@@ -201,7 +201,7 @@ def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output:
     time_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
     for axis, values, detector in zip(axes, (h1, l1), ("H1", "L1")):
         frequencies, times, power = spectrogram(
-            values, fs=fs, window="hann", nperseg=1024, noverlap=896,
+            values, fs=fs, window="hann", nperseg=512, noverlap=480,
             detrend="constant", scaling="density", mode="psd",
         )
         keep_f = (frequencies >= 20.0) & (frequencies <= 300.0)
