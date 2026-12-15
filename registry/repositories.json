@@ -831,15 +831,26 @@
       "resource_type": "research_code_and_verification_data",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "verification programs",
+            "spdx": "MIT",
+            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/main/LICENSE"
+          },
+          {
+            "scope": "manuscript, notes, and witness data",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds#license"
+          }
+        ]
       },
       "source_urls": [
         "https://github.com/zxcipo753/binary-matmul-lower-bounds",
         "https://hexagonmath.org/pdf/2612.00461v1"
       ],
       "last_checked": "2026-12-15",
-      "review_notes": "Identified by the paper as its reproducibility repository. The repository contents and license still require direct inspection; no license is inferred from public availability."
+      "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. The Library has not yet executed the companion scripts."
     }
   ]
 }
