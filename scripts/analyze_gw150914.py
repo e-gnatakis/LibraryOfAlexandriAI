@@ -13,11 +13,12 @@ from pathlib import Path
 
 import h5py
 import numpy as np
-from scipy.signal import butter, correlate, correlation_lags, sosfiltfilt
+from scipy.signal import butter, correlate, correlation_lags, sosfiltfilt, welch
 
 EXPECTED_FS = 4096.0
 EXPECTED_START = 1126259447.0
-EVENT_OFFSET = 15.4
+EVENT_GPS = 1126259462.422
+EVENT_OFFSET = EVENT_GPS - EXPECTED_START
 
 
 def sha256(path: Path) -> str:
@@ -61,6 +62,16 @@ def bandpass(values: np.ndarray, fs: float, low: float, high: float) -> np.ndarr
     return sosfiltfilt(sos, values)
 
 
+def whiten(values: np.ndarray, fs: float) -> np.ndarray:
+    """Whiten with a Welch PSD estimated from the released 32-second series."""
+    frequencies, psd = welch(values, fs=fs, nperseg=int(fs), noverlap=int(fs // 2), scaling="density")
+    fft_frequencies = np.fft.rfftfreq(len(values), d=1.0 / fs)
+    interpolated = np.interp(fft_frequencies, frequencies, psd)
+    floor = max(float(np.max(interpolated)) * 1e-12, np.finfo(float).tiny)
+    spectrum = np.fft.rfft(values)
+    return np.fft.irfft(spectrum / np.sqrt(np.maximum(interpolated, floor)), n=len(values))
+
+
 def lag_estimate(h: np.ndarray, l: np.ndarray, fs: float, max_lag_s: float = 0.010) -> dict:
     if len(h) != len(l) or len(h) < 16:
         raise ValueError("correlation inputs must have equal, nontrivial lengths")
@@ -96,26 +107,33 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         raise ValueError("H1/L1 sample counts differ")
 
     fs = h_fs
-    # Fixed window spanning the inspiral, merger, and early ringdown around the event time supplied by the GWOSC event record.
-    # This is intentionally a local timing check, not a discovery search.
-    window = (EVENT_OFFSET - 0.50, EVENT_OFFSET + 0.30)
+    # Fixed window centered on the event time in the discovery paper.
+    # The GWOSC tutorial shows the visible chirp in approximately [-0.10, 0] s
+    # relative to the event; this window includes margin on both sides.
+    window = (EVENT_OFFSET - 0.15, EVENT_OFFSET + 0.05)
     start, stop = (int(round(t * fs)) for t in window)
+
+    # Estimate each detector's noise spectrum from its full released series,
+    # whiten in the frequency domain, then apply a zero-phase bandpass.
+    hw = whiten(h, fs)
+    lw = whiten(l, fs)
     results = []
-    for low, high in ((35.0, 350.0), (40.0, 300.0), (50.0, 250.0)):
-        hf = bandpass(h, fs, low, high)[start:stop]
-        lf = bandpass(l, fs, low, high)[start:stop]
+    for low, high in ((20.0, 300.0), (30.0, 300.0), (40.0, 300.0)):
+        hf = bandpass(hw, fs, low, high)[start:stop]
+        lf = bandpass(lw, fs, low, high)[start:stop]
         results.append({
             "band_hz": [low, high],
             **lag_estimate(hf, lf, fs),
         })
 
-    # Off-source control windows use the same filter and lag search.
+    # Off-source controls use equal-duration windows with the broadest band.
     control = []
-    hf_all = bandpass(h, fs, 35.0, 350.0)
-    lf_all = bandpass(l, fs, 35.0, 350.0)
-    for a, b in ((3.0, 5.0), (7.0, 9.0), (20.0, 22.0), (25.0, 27.0)):
-        i, j = int(a * fs), int(b * fs)
-        control.append({"window_seconds": [a, b], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
+    hf_all = bandpass(hw, fs, 20.0, 300.0)
+    lf_all = bandpass(lw, fs, 20.0, 300.0)
+    duration = window[1] - window[0]
+    for a in (3.0, 7.0, 20.0, 25.0):
+        i, j = int(round(a * fs)), int(round((a + duration) * fs))
+        control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
 
     return {
         "experiment": "EXP-003",
@@ -125,11 +143,13 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
             "L1": {"file": l1_path.name, "bytes": l1_path.stat().st_size, "sha256": sha256(l1_path), "gps_start": l_start, "sample_rate_hz": l_fs, "samples": len(l), "metadata": l_meta},
         },
         "method": {
-            "filter": "4th-order Butterworth, zero-phase SOS bandpass",
+            "whitening": "frequency-domain whitening using a Welch PSD (1 s segments, 50% overlap) estimated from each full 32 s detector series",
+            "filter": "4th-order Butterworth, zero-phase SOS bandpass after whitening",
+            "event_gps": EVENT_GPS,
             "event_window_seconds_from_file_start": list(window),
             "lag_search_ms": [-10.0, 10.0],
             "lag_convention": "positive H1-minus-L1 means H1 is later and L1 arrived first",
-            "bands_hz": [[35, 350], [40, 300], [50, 250]],
+            "bands_hz": [[20, 300], [30, 300], [40, 300]],
             "warning": "Cross-correlation is a narrow timing diagnostic, not a matched-filter significance test.",
         },
         "event_window_estimates": results,
