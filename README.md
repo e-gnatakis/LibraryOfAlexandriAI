@@ -57,7 +57,7 @@ No paid API, hosted database, cloud subscription, or commercial AI provider is r
 
 The repository catalogue currently contains 24 candidates. Their presence in the catalogue means they were identified for inspection; it does not mean they have passed a full technical review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
 
-The first case study records the authors' reported 48-multiplication construction for 4×4 complex matrix multiplication associated with AlphaEvolve. The paper and author-provided verification notebook are linked. The Library has not independently executed the notebook, reproduced the result, established optimality, or formally verified the decomposition. See [the case study](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md).
+The initial evidence catalogue contains two scientific claim records. The AlphaEvolve case study records an author-reported 48-multiplication construction for 4×4 complex matrix multiplication; its notebook has not been independently executed by this Library. The AlphaFold 2 case study records the peer-reviewed CASP14 performance claim alongside independent assessment literature, while clearly limiting the claim to the benchmark and metrics studied. Neither record is presented as a universal guarantee or as independently reproduced by this Library. See [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md) and [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md).
 
 ## Principles
 
