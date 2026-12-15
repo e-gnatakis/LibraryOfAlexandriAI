@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 
-DEFAULT_SHIFTS = tuple(range(32, 257, 32))
+DEFAULT_SHIFTS = tuple(range(-256, 0, 32)) + tuple(range(32, 257, 32))
 
 
 def empirical_midrank(value: float, reference: list[float]) -> float:
