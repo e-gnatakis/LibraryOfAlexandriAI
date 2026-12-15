@@ -7,7 +7,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot, spectrogram_ridge, continuity_constrained_ridge
+from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot, spectrogram_ridge, continuity_constrained_ridge, q_transform_window
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -127,6 +127,28 @@ class CWNotchTests(unittest.TestCase):
         self.assertGreater(len(late), 0)
         self.assertGreater(np.median(late), np.median(early) + 25.0)
         self.assertGreater(ridge["frequency_time_correlation"], 0.90)
+
+
+    def test_q_transform_returns_finite_event_map_for_synthetic_chirp(self):
+        try:
+            import gwpy  # noqa: F401
+        except ImportError:
+            self.skipTest("GWpy is installed by the dedicated reproduction workflow")
+        fs = 1024.0
+        gps_start = 1000000000.0
+        t = np.arange(int(fs * 8)) / fs
+        chirp = np.sin(2 * np.pi * (40.0 * t + 8.0 * t * t))
+        result = q_transform_window(
+            chirp, fs, gps_start, (gps_start + 3.5, gps_start + 4.5),
+            qrange=(4.0, 32.0), frequency_range=(20.0, 250.0),
+        )
+        self.assertGreater(result["shape_frequency_by_time"][0], 10)
+        self.assertGreater(result["shape_frequency_by_time"][1], 10)
+        self.assertTrue(np.isfinite(result["peak_normalized_energy"]))
+        self.assertGreaterEqual(result["peak_frequency_hz"], 20.0)
+        self.assertLessEqual(result["peak_frequency_hz"], 250.0)
+        self.assertGreaterEqual(result["peak_gps"], gps_start + 3.5)
+        self.assertLessEqual(result["peak_gps"], gps_start + 4.5)
 
     def test_continuity_ridge_rejects_nonpositive_slope_bound(self):
         fs = 1024.0
