@@ -56,7 +56,7 @@ The formalization has important stated boundaries:
 2. The correspondence between the Lean data for AlphaTensor and Kauers–Moosbauer and the published schemes is not itself formalized.
 3. Some Lean evaluations use compiled decision procedures, so the trusted base includes the compiler for those checks.
 
-The Library has not yet executed the archived Lean development or its certificate checkers. The result remains a preprint claim in this registry.
+The Library has checked the v2.0 source ZIP MD5 and ZIP integrity and inspected the README, license files, build scripts, and checker specification, but has not yet executed the archived Lean development or its certificate checkers. The result remains a preprint claim in this registry.
 
 ## 5. Reproducibility archive
 
@@ -69,9 +69,11 @@ The author provides a versioned [Zenodo v2.0 archive](https://zenodo.org/records
 - selected large substitution and DAG certificates;
 - result tables, build/check instructions, and SHA-256 manifests.
 
+The archive README and license files were downloaded and inspected by a non-executing GitHub Actions workflow. The scope is explicit: all Python/C/C++/header/shell programs and scripts are Apache-2.0; decompositions, certificates, result tables, specifications, documentation, and the separate data-record files are CC-BY-4.0. The archive's ZIP integrity and published MD5 were checked by the Library. This is a source-integrity check, not execution of its research code.
+
 The archive description reports that every stored substitution certificate passes its checker and that the four difficult C3 DAG certificates pass the DAG checker with LRAT proofs checked by `lrat-check`. It also reports regeneration and checking of 14,229,154 post-processing certificates. These are source-reported outcomes; the Library has not yet rerun them.
 
-The archive lists the AlphaTensor depth-18 certificate `set2_at47.cert.zst` (22.0 MB compressed). Its uncompressed certificate is about 4.26 GB and the reported checker run processes 175,777,921 nodes in 473 seconds on one core. This provides a concrete first reproduction target, though it is resource-intensive.
+The archive lists the AlphaTensor depth-18 certificate `set2_at47.cert.zst` (22.0 MB compressed; Zenodo MD5 `a3fa8b0b0eae16f5ba5ce5bf77913f1a`). Its uncompressed certificate is about 4.26 GB and the reported checker run processes 175,777,921 nodes in 473 seconds on one core. The published uncompressed SHA-256 is `d2ac1a180375008a44788e3cc2555355a8f49e083f89775b23bbf9f8a7ff9179`. This provides a concrete first reproduction target, though it is resource-intensive.
 
 ## 6. What it does not prove
 
