@@ -23,7 +23,7 @@ The primary quantitative target is the relative arrival time. The discovery pape
 
 The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kHz release contained a downsampling phase error, corrected in v2 and later. The source strain data are released under CC BY 4.0; the Library must preserve attribution and the data-use acknowledgement.
 
-## 3. Planned method
+## 3. Method executed
 
 1. Download both official HDF5 files and record byte size, SHA-256, HDF5 metadata, GPS epoch, sample rate, channel names, and data-quality/injection masks.
 2. Confirm that H1 and L1 series cover the same GPS interval and have the expected 4096 Hz sampling. Decode the 1 Hz GWOSC DQ bitmasks and require DATA, CBC_CAT1, and CBC_CAT2 to pass in every event and off-source window.
@@ -38,7 +38,7 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 - The raw files and metadata are pinned by SHA-256 and source URLs.
 - The analysis script runs from a clean environment using documented, freely available Python packages.
 - The chirp's increasing-frequency morphology is visible in both detectors after the stated processing.
-- The estimated delay has the correct sign (Livingston first) and is consistent with the published approximately 6.9 ms result within the uncertainty justified by this analysis.
+- The estimated delay has the correct sign (Livingston first) and is close to the published approximately 6.9–7 ms description. The 7.324 ms estimate is sample-grid quantized; this analysis does not provide a calibrated uncertainty interval.
 - A corrupted input, mismatched sample rate, or invalid data-quality interval causes an explicit failure rather than a silent result.
 - Results include parameter sensitivity and off-source controls.
 
@@ -48,15 +48,21 @@ This experiment does **not** attempt to reproduce the published matched-filter n
 
 Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw150914.py), with synthetic lag-sign, polarity, and input-validation tests in [tests/test_gw150914.py](../../tests/test_gw150914.py). The whitening and band-pass sequence follows the data-processing approach described in the [GWOSC GW150914 open-data tutorial](https://gwosc.org/s/events/GW150914/GW150914_tutorial.html), while using the later v3 data release. The script also decodes the official HDF5 DQ bit names and fails closed if DATA, CBC_CAT1, or CBC_CAT2 do not pass over any analysis or control window. The dedicated [GitHub Actions workflow](../../.github/workflows/reproduce-gw150914.yml) downloads the official files, records SHA-256 values, runs the tests and analysis, and preserves the machine-readable output as an artifact. An initial band-pass-only run showed filter-sensitive, inconsistent lag estimates and is not accepted as a result; the pipeline was upgraded to PSD whitening. The accepted analysis protocol also tests three nearby event-window boundaries across three filter bands. The completed whitened run returned +7.32421875 ms (H1 minus L1) in all nine combinations of three event windows and three passbands. Peak absolute correlations ranged from 0.7168 to 0.7405; off-source controls ranged from 0.1223 to 0.2085 and had inconsistent lag signs. The DQ flags DATA, CBC_CAT1, and CBC_CAT2 passed in every event and control window for both detectors. See the [case study](../case-studies/gw150914-open-strain-timing.md) for hashes, exact output, and limitations.
 
-## 6. Reproducibility artifacts to add after execution
+## 6. Preserved reproducibility artifacts
 
-- Original H1/L1 data files or a documented retrieval-and-hash workflow, subject to repository size and licensing constraints.
-- Machine-readable source manifest with exact SHA-256 values.
-- Analysis script and tests for metadata, filtering, lag sign, and corrupted inputs.
-- Figures: raw/filtered time series, time-frequency representation, cross-correlation around zero lag, and off-source null distribution.
-- A case study distinguishing the Library's measured quantities from values quoted from the discovery paper.
+- Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
+- The workflow artifact preserves machine-readable JSON results and the SHA-256 manifest.
+- The analysis script and five synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, and invalid inputs.
+- The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, and limitations.
 
-## 7. References
+## 7. Remaining strengthening work
+
+- Add a time-frequency figure and inspect the chirp morphology directly rather than relying on the timing correlation alone.
+- Estimate sub-sample timing and a defensible uncertainty interval.
+- Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
+- Consider an independently implemented cross-check or comparison with a documented matched-filter result.
+
+## 8. References
 
 - Abbott et al. (2016), https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC event data release, https://gwosc.org/events/GW150914/
