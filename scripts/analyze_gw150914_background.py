@@ -17,6 +17,11 @@ from scipy.signal import periodogram
 
 GPS_START = 1126256640.0
 EVENT_GPS = 1126259462.422
+REFERENCE_START = 1126259447.0
+REFERENCE_SHA256 = {
+    "H1": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+    "L1": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4",
+}
 FS = 4096.0
 DURATION = 4096.0
 CONTEXT_HALF_WIDTH = 4.0
@@ -85,6 +90,59 @@ def read_long_strain(path: Path) -> dict:
         "sha256": sha256(path),
         "bytes": path.stat().st_size,
         "nan_fraction": float(np.mean(~np.isfinite(values))),
+    }
+
+
+def compare_segments(long_segment: np.ndarray, reference_segment: np.ndarray) -> dict:
+    """Compare two same-rate, same-epoch strain excerpts without assuming equality."""
+    long_segment = np.asarray(long_segment, dtype=np.float64)
+    reference_segment = np.asarray(reference_segment, dtype=np.float64)
+    if long_segment.ndim != 1 or reference_segment.ndim != 1 or long_segment.shape != reference_segment.shape:
+        raise ValueError("overlapping strain excerpts must be equal-length one-dimensional arrays")
+    if not np.isfinite(long_segment).all() or not np.isfinite(reference_segment).all():
+        raise ValueError("overlapping strain excerpts must contain only finite samples")
+    difference = long_segment - reference_segment
+    reference_rms = float(np.sqrt(np.mean(reference_segment ** 2)))
+    difference_rms = float(np.sqrt(np.mean(difference ** 2)))
+    if np.std(long_segment) == 0 or np.std(reference_segment) == 0:
+        correlation = None
+    else:
+        correlation = float(np.corrcoef(long_segment, reference_segment)[0, 1])
+    return {
+        "samples": int(len(long_segment)),
+        "exact_match": bool(np.array_equal(long_segment, reference_segment)),
+        "correlation": correlation,
+        "relative_rms_difference": float(difference_rms / max(reference_rms, np.finfo(float).tiny)),
+        "max_absolute_difference": float(np.max(np.abs(difference))),
+    }
+
+
+def compare_reference_segment(long_record: dict, reference_path: Path, detector: str) -> dict:
+    if detector not in REFERENCE_SHA256:
+        raise ValueError(f"unknown detector: {detector}")
+    reference_hash = sha256(reference_path)
+    if reference_hash != REFERENCE_SHA256[detector]:
+        raise ValueError(f"{detector} 32-second reference SHA-256 mismatch: {reference_hash}")
+    with h5py.File(reference_path, "r") as handle:
+        dataset = handle["strain/Strain"]
+        values = np.asarray(dataset[...], dtype=np.float64)
+        start = float(dataset.attrs["Xstart"])
+        fs = 1.0 / float(dataset.attrs["Xspacing"])
+    if not np.isclose(start, REFERENCE_START, atol=1e-6) or not np.isclose(fs, FS, atol=1e-9):
+        raise ValueError(f"{detector} reference has unexpected epoch or sample rate")
+    if len(values) != int(32 * FS):
+        raise ValueError(f"{detector} reference is not exactly 32 seconds")
+    offset = int(round((start - long_record["gps_start"]) * fs))
+    excerpt = long_record["values"][offset:offset + len(values)]
+    if len(excerpt) != len(values):
+        raise ValueError(f"{detector} long-record excerpt does not cover the reference interval")
+    return {
+        "reference_file": reference_path.name,
+        "reference_sha256": reference_hash,
+        "reference_gps_start": start,
+        "long_record_gps_start": long_record["gps_start"],
+        "comparison": compare_segments(excerpt, values),
+        "interpretation_warning": "This compares overlapping strain samples; it does not establish that the full 4096-second and 32-second releases are otherwise identical.",
     }
 
 
@@ -286,13 +344,27 @@ def write_plot(h1_summary: dict, l1_summary: dict, output: Path) -> None:
     plt.close(fig)
 
 
-def analyze(h1_path: Path, l1_path: Path, output_plot: Path) -> dict:
+def analyze(
+    h1_path: Path,
+    l1_path: Path,
+    output_plot: Path,
+    reference_h1_path: Path | None = None,
+    reference_l1_path: Path | None = None,
+) -> dict:
     h1 = read_long_strain(h1_path)
     l1 = read_long_strain(l1_path)
     if h1["metadata"].get("Detector") != "H1" or l1["metadata"].get("Detector") != "L1":
         raise ValueError("detector metadata does not match the supplied files")
     if len(h1["values"]) != len(l1["values"]):
         raise ValueError("H1/L1 sample counts differ")
+    if (reference_h1_path is None) != (reference_l1_path is None):
+        raise ValueError("provide both 32-second reference files or neither")
+    reference_compatibility = None
+    if reference_h1_path is not None and reference_l1_path is not None:
+        reference_compatibility = {
+            "H1": compare_reference_segment(h1, reference_h1_path, "H1"),
+            "L1": compare_reference_segment(l1, reference_l1_path, "L1"),
+        }
 
     event_center = EVENT_GPS
     if not window_is_valid(h1, event_center) or not window_is_valid(l1, event_center):
@@ -351,6 +423,7 @@ def analyze(h1_path: Path, l1_path: Path, output_plot: Path) -> dict:
             "event_exclusion_seconds": EVENT_EXCLUSION,
             "selection": "same GPS control centers for both detectors; require finite samples and DATA/CBC_CAT1/CBC_CAT2 across the full context",
         },
+        "reference_compatibility": reference_compatibility,
         "hardware_injections": {"H1": injection_summary(h1), "L1": injection_summary(l1)},
         "method": {
             "whitening": "fixed detector-specific PSD: median of valid one-second Hann periodograms across the full 4096-second record",
@@ -377,8 +450,10 @@ def main() -> None:
     parser.add_argument("--l1", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("exp004-results.json"))
     parser.add_argument("--plot", type=Path, default=Path("gw150914-background.png"))
+    parser.add_argument("--reference-h1", type=Path)
+    parser.add_argument("--reference-l1", type=Path)
     args = parser.parse_args()
-    result = analyze(args.h1, args.l1, args.plot)
+    result = analyze(args.h1, args.l1, args.plot, args.reference_h1, args.reference_l1)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "experiment": result["experiment"],
