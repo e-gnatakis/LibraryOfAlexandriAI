@@ -470,7 +470,7 @@ def write_q_transform_plot(
         power = np.asarray(qmap.value, dtype=np.float64)
         times = np.asarray(qmap.times.value, dtype=np.float64) - EVENT_GPS
         frequencies = np.asarray(qmap.frequencies.value, dtype=np.float64)
-        mesh = axis.pcolormesh(times, frequencies, power, shading="auto")
+        mesh = axis.pcolormesh(times, frequencies, power.T, shading="auto")
         axis.set_yscale("log")
         axis.set_ylim(20.0, 300.0)
         axis.set_ylabel("Frequency (Hz)")
