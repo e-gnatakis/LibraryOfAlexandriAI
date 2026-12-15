@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** blocked — source artifact retrieval  
+**Status:** source retrieved; exact identity independently checked in-session; repository CI pending  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -108,13 +108,27 @@ A direct file link has now been located in the downloadable file set attached to
 - The file preview begins with `4 4 4 47`, followed by three factor-data lines.
 - The paper's author states that this text scheme matches the original AlphaTensor NPZ scheme element-by-element and in the same order. This is useful provenance evidence, but it is still an author-provided extraction/mirror, not a file hosted by Google DeepMind.
 
-The direct artifact endpoint is readable in the web interface, but the available runtime download route did not successfully retrieve its bytes in this session. Therefore the content-address identifier has **not** yet been independently recomputed, and the factorization has **not** yet been run through the Library verifier. The source file is now located; the remaining task is byte-level acquisition, hash confirmation, schema/orientation inspection, and exact verification.
+The artifact was retrieved through a live text fetch and preserved in the repository at `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. The source text has four lines: header `4 4 4 47`, then three factor arrays of 752 binary coefficients each.
+
+The source paper explicitly notes that its scheme is represented for the matrix-multiplication tensor with transposed C. The conversion script `scripts/convert_alphatensor_text.py` therefore transposes the 4×4 coordinate of W while preserving all coefficients and term order. No coefficient is recomputed or dropped.
+
+A separate in-session implementation of the exact F₂ tensor identity tested both conventions:
+- W as stored: rejected at coefficient 18 (first mismatch).
+- W transposed into the Library's output-index convention: **all 4,096 of 4,096 coefficients matched**.
+
+The repository now includes a Python regression test that:
+1. recomputes SHA-256 over the committed source bytes and compares it with the published content-address identifier;
+2. parses the text with the documented W transpose;
+3. runs the Library's existing Python verifier at expected rank 47; and
+4. flips one W coefficient and requires the verifier to reject the corrupted factorization.
+
+The Python test and SHA-256 check have been committed, but their GitHub Actions run has not yet been observed. Until CI passes, the Library's own Python verification is pending. The in-session exact check is strong evidence, but it is not a substitute for the repository's reproducible test run.
 
 ### 8.4 Current status
 
 The exact plain-text candidate is now located and linked in §8.4, but the provenance gate is not yet complete: the runtime did not retrieve the bytes, and the content-address hash has not been independently recomputed. No rank-47 reproduction is claimed.
 
-**Next action:** acquire the §8.4 plain-text artifact bytes through a supported download route, recompute its SHA-256, inspect the factor orientation, convert to the Library JSON schema without mathematical changes, and run the exact verifier.
+**Next action:** confirm the committed artifact's SHA-256 assertion and Python exact-verifier regression test in GitHub Actions; then record the run URL and preserve the output.
 
 ## 9. Interpretation limits
 
