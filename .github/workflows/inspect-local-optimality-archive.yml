@@ -33,5 +33,19 @@ jobs:
             echo "===== $file ====="
             sed -n '1,260p' "$file"
           done < <(find archive -maxdepth 4 -iname 'README.md' -type f | sort)
+          echo "=== License files ==="
+          for file in archive/repo/LICENSE archive/repo/LICENSE-CC-BY-4.0; do
+            if [ -f "$file" ]; then
+              echo "===== $file ====="
+              sed -n '1,100p' "$file"
+            fi
+          done
+          echo "=== Selected build and check scripts (inspection only) ==="
+          for file in archive/repo/src/build.sh archive/repo/checkers/certcheck_cc/build.sh archive/repo/checkers/run_checks.sh archive/repo/checkers/certcheck_cc/README.md archive/repo/checkers/certcheck_peel/SPEC.md; do
+            if [ -f "$file" ]; then
+              echo "===== $file ====="
+              sed -n '1,220p' "$file"
+            fi
+          done
           echo "=== Build manifests ==="
           find archive -maxdepth 4 -type f \( -name 'lakefile.lean' -o -name 'lean-toolchain' -o -name 'CMakeLists.txt' -o -name 'Makefile' -o -name 'requirements.txt' -o -name 'pyproject.toml' \) -print | sort
