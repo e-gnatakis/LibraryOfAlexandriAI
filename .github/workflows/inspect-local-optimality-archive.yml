@@ -26,6 +26,7 @@ jobs:
           unzip -t local-optimality-code.zip
           mkdir archive
           unzip -q local-optimality-code.zip -d archive
+          (cd archive/repo && sha256sum -c SHA256SUMS)
           echo "=== Archive file inventory ==="
           find archive -maxdepth 4 -type f -printf '%p %s bytes\n' | sort | head -300
           echo "=== README files ==="
@@ -41,10 +42,10 @@ jobs:
             fi
           done
           echo "=== Selected build and check scripts (inspection only) ==="
-          for file in archive/repo/src/build.sh archive/repo/checkers/certcheck_cc/build.sh archive/repo/checkers/run_checks.sh archive/repo/checkers/certcheck_cc/README.md archive/repo/checkers/certcheck_peel/SPEC.md; do
+          for file in archive/repo/src/build.sh archive/repo/checkers/certcheck_cc/build.sh archive/repo/checkers/run_checks.sh archive/repo/checkers/certcheck_cc/README.md archive/repo/checkers/certcheck_peel/SPEC.md archive/repo/checkers/certcheck_cc/checker_peel.cc archive/repo/checkers/certcheck_peel/checker_peel.py; do
             if [ -f "$file" ]; then
               echo "===== $file ====="
-              sed -n '1,220p' "$file"
+              sed -n '1,900p' "$file"
             fi
           done
           echo "=== Build manifests ==="
