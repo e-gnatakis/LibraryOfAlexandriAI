@@ -9,6 +9,7 @@ except ImportError as exc:
 from scripts.analyze_gw150914_background import (
     CONTEXT_HALF_WIDTH,
     EVENT_GPS,
+    compare_segments,
     FS,
     GPS_START,
     dq_passes,
@@ -69,6 +70,17 @@ class BackgroundStudyTests(unittest.TestCase):
     def test_context_and_event_constants(self):
         self.assertEqual(CONTEXT_HALF_WIDTH, 4.0)
         self.assertGreater(EVENT_GPS, GPS_START)
+
+    def test_overlapping_release_comparison_detects_exact_and_changed_samples(self):
+        reference = np.array([1.0, -2.0, 3.0, -4.0])
+        exact = compare_segments(reference, reference.copy())
+        self.assertTrue(exact["exact_match"])
+        self.assertAlmostEqual(exact["correlation"], 1.0)
+        changed = reference.copy()
+        changed[2] += 0.01
+        result = compare_segments(changed, reference)
+        self.assertFalse(result["exact_match"])
+        self.assertGreater(result["relative_rms_difference"], 0.0)
 
     def test_summary_reports_sample_rank_without_claiming_significance(self):
         event = {"peak_energy_raw": 10.0}
