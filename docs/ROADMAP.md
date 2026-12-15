@@ -18,7 +18,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
 - [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
-- [ ] Add a small number of complete case studies rather than hundreds of shallow links.
+- [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, and the rank-39 lower-bound result).
 - [ ] Record negative results, corrections, disputes, and failed replications.
 
 ## Phase 3 — Library v0.1 discovery workflow
@@ -41,6 +41,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 ## Phase 5 — Reproducibility and analysis
 
 - [x] Add reproducibility protocols and environment descriptions.
+- [x] Run the first exact reproduction and cross-check it with an independently maintained verifier.
 - [ ] Integrate formal proof artifacts where appropriate.
 - [ ] Add independent review and replication records.
 - [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
@@ -78,4 +79,4 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [ ] Execute the companion exact scripts for the new published lower bound R_F₂(⟨4,4,4⟩) ≥ 39.
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
-**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂. The external catalog Java verifier and upstream provenance/license audit are still pending. This does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
+**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts are now being executed in CI. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
