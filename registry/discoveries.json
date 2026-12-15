@@ -354,7 +354,7 @@
           "id": "ev-tomar-local-optimality-code-data-archive",
           "type": "versioned_reproducibility_software_and_data_archive",
           "url": "https://zenodo.org/records/23652770",
-          "source_date": "2026-12-15",
+          "source_date": "2026-10-26",
           "supports": "The v2.0 Zenodo archive contains the five rank-47 schemes, programs, certificate checkers, result tables, Lean 4 development archives, and large depth-18 substitution/DAG certificates. Its README and MANIFEST specify commands, versions, hashes, and verification outcomes. The Library has identified the archive but has not yet executed its checkers."
         },
         {
