@@ -56,7 +56,7 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 
 - Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
 - The successful full-data workflow [run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) downloaded both official GWOSC v3 files, ran all 16 GW150914 tests, completed metadata/timing analysis, and preserved the JSON result, PNG time-frequency plot, and SHA-256 manifest in artifact `exp003-gw150914-results`.
-- The analysis script and sixteen synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, invalid inputs, CW-notch behavior, time-frequency output, and synthetic chirp-ridge behavior.
+- The analysis script and eighteen synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, invalid inputs, CW-notch behavior, time-frequency output, and synthetic chirp-ridge behavior.
 - The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, plot interpretation, and limitations.
 
 ## 8. Time-frequency diagnostic and remaining strengthening work
@@ -65,7 +65,8 @@ The full-data workflow now writes a whitened H1/L1 spectrogram over 20–300 Hz,
 
 Remaining strengthening work:
 
-- Replace the unconstrained maximum-bin overlay with a time-frequency ridge estimator that includes continuity constraints and explicit background/noise handling; validate it on synthetic chirps and off-source detector data before interpreting the event trace.
+- The first continuity-constrained ridge candidate was tested on synthetic chirps and full GW150914 data, but its event trace was rejected as non-diagnostic (see Section 12). Do not promote its output to a recovered chirp track.
+- Investigate a Q-transform or another time-frequency method with better time-frequency tiling, and compare event and off-source behavior before claiming chirp recovery.
 - Estimate sub-sample timing and a defensible uncertainty interval; the current 7.324 ms estimate is quantized to the 4096 Hz sample grid.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
 - Consider an independently implemented cross-check or comparison with a documented matched-filter result.
@@ -111,3 +112,22 @@ The workflow artifact `exp003-gw150914-results` preserves the machine-readable b
 The hardened download workflow completed successfully in [EXP-003 CI run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) on commit `2a48c601ff61257186e892805edc5b14169fcfd8`. All eight workflow steps succeeded, including official H1/L1 data download, all 16 GW150914 tests, metadata inspection, timing estimation, and artifact preservation. The `exp003-gw150914-results` artifact contains `exp003-results.json`, `gw150914-time-frequency.png`, and `data/exp003/SHA256SUMS`.
 
 The full-data result reproduced +7.32421875 ms in all nine baseline event configurations and preserved the earlier notch-sensitivity results. The spectrogram shows a localized broadband power increase near the event epoch in both detectors. Its unconstrained maximum-power-bin ridge is visibly discontinuous and must not be interpreted as the gravitational-wave frequency evolution. A continuity-constrained ridge/background estimator and sub-sample timing uncertainty remain open research tasks.
+
+
+## 12. Continuity-constrained ridge attempt — tested and not accepted
+
+A dynamic-programming ridge candidate was added in commit `6c19d7eae926fb99752c8cdca0844e1a049bb2b4`. It uses a 256-sample Hann window, 224-sample overlap, per-frequency robust standardization of log power against the full 32-second input, a 2500 Hz/s maximum step rate, and a smoothness penalty. The implementation and synthetic tests ran in [full-data EXP-003 CI run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358); all 18 GW150914 tests passed, official GWOSC files downloaded, and the analysis artifact was preserved. Repository validation passed in [CI run #250](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003410).
+
+The synthetic test follows a rising chirp in noise with a persistent 80 Hz line. However, the full-data diagnostic did **not** recover a convincing astrophysical chirp track:
+
+| Diagnostic | H1 | L1 |
+|---|---:|---:|
+| Frequency span over 1.6 s plot window | 256 Hz | 208 Hz |
+| Mean standardized excess along selected path | 0.994 | 1.010 |
+| Fraction of positive frequency steps | 0.157 | 0.152 |
+| Fraction of negative frequency steps | 0.211 | 0.176 |
+| Median tracked frequency in event-centered 15.35–15.50 s interval | 64 Hz | 96 Hz |
+
+The paths wander across broad frequency ranges, are not predominantly rising, and do not provide a coherent, detector-consistent frequency evolution. A successful synthetic test is not evidence that the estimator is valid on astrophysical data. The ridge output is therefore retained only as a documented failed diagnostic, not as a scientific result. The original timing reproduction remains intact.
+
+**Decision:** do not tune the ridge parameters until the desired-looking track appears. The next candidate should use a physically motivated time-frequency representation (for example, a Q-transform with multi-Q tiling) and pre-specified comparisons against off-source windows. Any claimed chirp track must be supported by detector consistency and background controls, not visual preference.
