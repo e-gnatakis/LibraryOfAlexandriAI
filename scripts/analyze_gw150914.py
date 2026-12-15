@@ -217,6 +217,99 @@ def spectrogram_ridge(values: np.ndarray, fs: float, time_window: tuple[float, f
     }
 
 
+
+def continuity_constrained_ridge(
+    values: np.ndarray,
+    fs: float,
+    time_window: tuple[float, float],
+    frequency_band: tuple[float, float] = (30.0, 300.0),
+    *,
+    nperseg: int = 256,
+    noverlap: int = 224,
+    max_slope_hz_s: float = 2500.0,
+    smoothness: float = 0.35,
+) -> dict:
+    """Track a locally significant, frequency-continuous path through a spectrogram.
+
+    Log power is robustly standardized per frequency against the full input
+    series. Dynamic programming maximizes excess power subject to a slope bound.
+    This is exploratory, not a calibrated gravitational-wave signal estimator.
+    """
+    values = np.asarray(values, dtype=np.float64)
+    if values.ndim != 1 or len(values) < nperseg:
+        raise ValueError("ridge input must be one-dimensional and at least nperseg long")
+    if nperseg < 64 or noverlap < 0 or noverlap >= nperseg:
+        raise ValueError("invalid spectrogram segment or overlap")
+    if max_slope_hz_s <= 0 or smoothness < 0:
+        raise ValueError("max slope must be positive and smoothness nonnegative")
+    t0, t1 = time_window
+    f0, f1 = frequency_band
+    if not (0 <= t0 < t1 <= len(values) / fs and 0 < f0 < f1 < fs / 2):
+        raise ValueError("invalid ridge time or frequency bounds")
+
+    frequencies, times, power = spectrogram(
+        values, fs=fs, window="hann", nperseg=nperseg, noverlap=noverlap,
+        detrend="constant", scaling="density", mode="psd",
+    )
+    keep_f = (frequencies >= f0) & (frequencies <= f1)
+    keep_t = (times >= t0) & (times <= t1)
+    if np.count_nonzero(keep_f) < 3 or np.count_nonzero(keep_t) < 3:
+        raise ValueError("requested ridge region has insufficient resolution")
+
+    log_power = np.log(np.maximum(power[keep_f], np.finfo(float).tiny))
+    baseline = np.median(log_power, axis=1, keepdims=True)
+    mad = np.median(np.abs(log_power - baseline), axis=1, keepdims=True)
+    scale = np.maximum(1.4826 * mad, 1e-6)
+    evidence = np.clip((log_power - baseline) / scale, -4.0, 8.0)[:, keep_t]
+
+    ridge_frequencies = frequencies[keep_f]
+    ridge_times = times[keep_t]
+    frame_dt = float(np.median(np.diff(ridge_times)))
+    max_step = max_slope_hz_s * frame_dt
+    n_freq, n_frames = evidence.shape
+    dp = np.full((n_freq, n_frames), -np.inf, dtype=np.float64)
+    back = np.full((n_freq, n_frames), -1, dtype=np.int32)
+    dp[:, 0] = evidence[:, 0]
+
+    for frame in range(1, n_frames):
+        for current in range(n_freq):
+            delta = ridge_frequencies[current] - ridge_frequencies
+            allowed = np.flatnonzero(np.abs(delta) <= max_step + 1e-9)
+            if allowed.size == 0:
+                continue
+            penalty = smoothness * (delta[allowed] / max(max_step, 1e-12)) ** 2
+            candidates = dp[allowed, frame - 1] - penalty
+            best = int(np.argmax(candidates))
+            previous = int(allowed[best])
+            dp[current, frame] = candidates[best] + evidence[current, frame]
+            back[current, frame] = previous
+
+    path = np.empty(n_frames, dtype=np.int32)
+    path[-1] = int(np.argmax(dp[:, -1]))
+    for frame in range(n_frames - 1, 0, -1):
+        previous = back[path[frame], frame]
+        if previous < 0:
+            raise ValueError("no continuous ridge path under declared slope bound")
+        path[frame - 1] = previous
+
+    tracked = ridge_frequencies[path]
+    diffs = np.diff(tracked)
+    return {
+        "time_seconds": ridge_times.tolist(),
+        "frequency_hz": tracked.tolist(),
+        "mean_standardized_excess_power": float(np.mean(evidence[path, np.arange(n_frames)])),
+        "frequency_span_hz": float(np.ptp(tracked)),
+        "positive_step_fraction": float(np.mean(diffs > 0)) if len(diffs) else 0.0,
+        "negative_step_fraction": float(np.mean(diffs < 0)) if len(diffs) else 0.0,
+        "parameters": {
+            "nperseg": nperseg, "noverlap": noverlap,
+            "max_slope_hz_per_second": max_slope_hz_s,
+            "smoothness": smoothness, "frequency_band_hz": [f0, f1],
+        },
+        "method_warning": "Exploratory dynamic-programming ridge; not a calibrated signal track, matched filter, or significance estimator.",
+    }
+
+
 def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output: Path) -> None:
     """Save a two-detector whitened spectrogram around the GW150914 event."""
     import matplotlib
@@ -239,8 +332,8 @@ def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output:
         db = 10.0 * np.log10(np.maximum(power[keep_f][:, keep_t], np.finfo(float).tiny))
         low, high = np.percentile(db, (5, 99.5))
         mesh = axis.pcolormesh(times[keep_t], frequencies[keep_f], db, shading="auto", vmin=low, vmax=high)
-        ridge = spectrogram_ridge(values, fs, time_window, (20.0, 300.0))
-        axis.plot(ridge["time_seconds"], ridge["frequency_hz"], linewidth=0.8, label="Max-power bin (exploratory)")
+        ridge = continuity_constrained_ridge(values, fs, time_window, (30.0, 300.0))
+        axis.plot(ridge["time_seconds"], ridge["frequency_hz"], linewidth=0.8, label="Continuity-constrained ridge (exploratory)")
         axis.axvline(EVENT_OFFSET, linestyle="--", linewidth=1.0, label="GW150914 GPS epoch")
         axis.set_ylabel("Frequency (Hz)")
         axis.set_title(f"{detector}: whitened strain spectrogram")
@@ -392,7 +485,7 @@ def main() -> None:
     l, _, _, _ = read_strain(args.l1)
     write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
     plot_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
-    result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": list(plot_window), "description": "Whitened H1/L1 spectrogram with exploratory maximum-power-bin overlays; not a matched-filter or significance result.", "ridge": {"H1": spectrogram_ridge(whiten(h, fs), fs, plot_window), "L1": spectrogram_ridge(whiten(l, fs), fs, plot_window)}}
+    result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": list(plot_window), "description": "Whitened H1/L1 spectrogram with continuity-constrained exploratory ridge overlays; not a matched-filter or significance result.", "continuity_ridge": {"H1": continuity_constrained_ridge(whiten(h, fs), fs, plot_window), "L1": continuity_constrained_ridge(whiten(l, fs), fs, plot_window)}}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
