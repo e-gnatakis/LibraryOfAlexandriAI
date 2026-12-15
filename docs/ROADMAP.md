@@ -80,6 +80,7 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Retrieve, hash-check, and inspect the v2.0 source archive for the rank-47 local-optimality proof without executing its research code.
 - [x] Audit the archived C++ certificate checker implementation and its independent specification; no network, shell execution, or file mutation found in the checker.
 - [ ] Reproduce the AlphaTensor depth-18 `set2_at47` certificate (CI run #1 pending).
+- [ ] Evaluate whether a depth-19 local-optimality search can find a rank-46 witness or produce a tractable certified search; a single 19-term subset with rank at most 18 would suffice for a rank-46 upper bound.
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
 **Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts have passed in CI; a separate local-optimality preprint is now recorded as a search constraint, not as a global rank lower bound. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
