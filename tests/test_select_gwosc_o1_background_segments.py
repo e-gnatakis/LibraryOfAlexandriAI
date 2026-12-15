@@ -58,6 +58,14 @@ class CandidateSelectionTests(unittest.TestCase):
             result["selected_pairs"][0]["minimum_detector_duty_cycle_percent"],
             95,
         )
+        screened = {
+            item["gps_start"]: item
+            for item in result["matched_interval_screen"]
+        }
+        self.assertIn(
+            "minimum_detector_duty_cycle_below_threshold",
+            screened[1126220000]["exclusion_reasons"],
+        )
 
     def test_wrong_duration_rate_and_format_are_rejected(self):
         h1 = [
