@@ -13,7 +13,7 @@ from pathlib import Path
 
 import h5py
 import numpy as np
-from scipy.signal import butter, correlate, correlation_lags, sosfiltfilt, welch
+from scipy.signal import butter, correlate, correlation_lags, filtfilt, iirnotch, sosfiltfilt, welch
 
 EXPECTED_FS = 4096.0
 EXPECTED_START = 1126259447.0
@@ -24,6 +24,16 @@ EXPECTED_SHA256 = {
     "L1": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4",
 }
 EXPECTED_LAG_SAMPLES = 30
+
+# O1 CW hardware-injection tracks listed by GWOSC (frequencies at O1 start).
+# This pre-registered sensitivity set includes only tracks inside 20–300 Hz.
+# It does not claim every track was active in L1 at this exact event time.
+CW_INJECTION_FREQUENCIES_HZ = (
+    26.3424843778, 31.4247618087, 38.519630125,
+    52.8083243585, 108.857159395, 146.214262349,
+    191.088971845, 265.575560658,
+)
+CW_NOTCH_Q = 1000.0
 
 
 def sha256(path: Path) -> str:
@@ -73,6 +83,21 @@ def bandpass(values: np.ndarray, fs: float, low: float, high: float) -> np.ndarr
         raise ValueError("invalid bandpass frequencies")
     sos = butter(4, [low, high], btype="bandpass", fs=fs, output="sos")
     return sosfiltfilt(sos, values)
+
+
+
+def notch_lines(values: np.ndarray, fs: float, frequencies: tuple[float, ...], q: float = CW_NOTCH_Q) -> np.ndarray:
+    """Apply zero-phase narrow notches at a pre-declared set of line frequencies."""
+    result = np.asarray(values, dtype=np.float64).copy()
+    if q <= 0:
+        raise ValueError("notch Q must be positive")
+    for frequency in frequencies:
+        if not (0 < frequency < fs / 2):
+            raise ValueError(f"invalid notch frequency: {frequency}")
+        b, a = iirnotch(frequency, q, fs=fs)
+        result = filtfilt(b, a, result)
+    return result
+
 
 
 def whiten(values: np.ndarray, fs: float) -> np.ndarray:
@@ -201,6 +226,14 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
     for low, high in ((20.0, 300.0), (30.0, 300.0), (40.0, 300.0)):
         filtered[(low, high)] = (bandpass(hw, fs, low, high), bandpass(lw, fs, low, high))
 
+    # Pre-registered sensitivity experiment: notch the published O1 CW tracks
+    # in L1 only, then repeat the exact same windows, bands and lag search.
+    l_notched = notch_lines(lw, fs, CW_INJECTION_FREQUENCIES_HZ)
+    filtered_notched = {
+        (low, high): (bandpass(hw, fs, low, high), bandpass(l_notched, fs, low, high))
+        for low, high in ((20.0, 300.0), (30.0, 300.0), (40.0, 300.0))
+    }
+
     results = []
     for window in windows:
         start, stop = (int(round(t * fs)) for t in window)
@@ -218,6 +251,23 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
     for a in control_starts:
         i, j = int(round(a * fs)), int(round((a + duration) * fs))
         control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
+
+    notched_results = []
+    for window in windows:
+        start, stop = (int(round(t * fs)) for t in window)
+        for (low, high), (hf_all, lf_all) in filtered_notched.items():
+            hf, lf = hf_all[start:stop], lf_all[start:stop]
+            notched_results.append({
+                "window_seconds_from_file_start": list(window),
+                "band_hz": [low, high],
+                **lag_estimate(hf, lf, fs),
+            })
+
+    notched_control = []
+    hf_all, lf_all = filtered_notched[(20.0, 300.0)]
+    for a in control_starts:
+        i, j = int(round(a * fs)), int(round((a + duration) * fs))
+        notched_control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j])})
 
     event_lags = {item["lag_samples"] for item in results}
     if event_lags != {EXPECTED_LAG_SAMPLES}:
@@ -252,6 +302,16 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         },
         "event_window_estimates": results,
         "off_source_controls": control,
+        "cw_line_mitigation_sensitivity": {
+            "scope": "L1-only narrow notches at published O1 CW injection track frequencies; sensitivity diagnostic, not proof every track was active at GW150914",
+            "source": "GWOSC O1 pulsar injection parameters",
+            "frequencies_hz": list(CW_INJECTION_FREQUENCIES_HZ),
+            "q": CW_NOTCH_Q,
+            "filter": "second-order IIR notch applied with forward-backward zero-phase filtering to whitened L1 strain before the same bandpasses",
+            "event_window_estimates": notched_results,
+            "off_source_controls": notched_control,
+            "interpretation_warning": "Compare against the unnotched estimates; this intervention can also remove astrophysical signal power near the listed frequencies.",
+        },
     }
 
 
