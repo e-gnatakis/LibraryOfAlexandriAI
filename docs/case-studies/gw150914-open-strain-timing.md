@@ -54,7 +54,7 @@ The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/a
 
 ## Known injection condition
 
-The L1 continuous-wave hardware injection is a confounder that must be quantified before treating the measured lag as robust to all instrumental contributions. The nine-window/filter stability and off-source comparisons remain valid descriptions of this particular processing run, but they do not prove that the CW injection has negligible influence. The next validation step is to inspect the narrowband spectral content and repeat the timing analysis under pre-specified line-mitigation settings, reporting both the original and modified results.
+The L1 continuous-wave hardware injection is a confounder that must be quantified before treating the measured lag as robust to all instrumental contributions. The nine-window/filter stability and off-source comparisons remain valid descriptions of this particular processing run, but they do not prove that the CW injection has negligible influence. The next validation step now has an executable pre-registered test: eight O1 CW pulsar-injection reference frequencies inside 20–300 Hz are notched in L1 only (Q=1000, zero-phase), and the identical nine event configurations and four off-source controls are rerun. The frequencies are O1-start reference values, not confirmation that each individual track was active at the event epoch. The result artifact reports both baseline and notched estimates. Since notching may also remove astrophysical signal power at those frequencies, the comparison is diagnostic rather than an assumed correction.
 
 ## Interpretation and limitations
 
@@ -74,4 +74,6 @@ The off-source controls are sanity checks only. Four short control windows are n
 - GWOSC, *Signal Processing with GW150914 Open Data*. https://gwosc.org/s/events/GW150914/GW150914_tutorial.html
 - GWOSC event data portal. https://gwosc.org/events/GW150914/
 - LIGO GW150914 detection-case report. https://dcc.ligo.org/public/0121/T1500506/010/GW150914caseS1.pdf
-- GWOSC O1 hardware injections. https://gwosc.org/o1_inj/
+- GWOSC O1 hardware injections and pulsar parameters. https://gwosc.org/o1_inj/
+- LIGO/Virgo O1 all-sky periodic-wave search, Table IV. https://doi.org/10.1103/PhysRevD.96.062002
+- GWOSC O1 instrumental spectral lines. https://gwosc.org/o1speclines/
