@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-15",
+  "entities": [
+    {
+      "id": "repo-alphaevolve",
+      "type": "repository",
+      "title_en": "AlphaEvolve",
+      "title_el": "AlphaEvolve",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "status": "candidate",
+      "license": "mixed",
+      "description_en": "Official code repository accompanying the AlphaEvolve paper, including a minimal implementation and mathematical verification materials.",
+      "description_el": "Επίσημο αποθετήριο κώδικα που συνοδεύει την εργασία AlphaEvolve, με ελάχιστη υλοποίηση και υλικό μαθηματικής επαλήθευσης.",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-alphaevolve-results",
+      "type": "repository",
+      "title_en": "AlphaEvolve results",
+      "title_el": "Αποτελέσματα AlphaEvolve",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve_results",
+      "areas": [
+        "mathematics",
+        "computer_science"
+      ],
+      "status": "candidate",
+      "license": "mixed",
+      "description_en": "Companion repository containing a notebook of mathematical results and code described by its maintainers as verification material.",
+      "description_el": "Συνοδευτικό αποθετήριο με notebook μαθηματικών αποτελεσμάτων και κώδικα που οι δημιουργοί περιγράφουν ως υλικό επαλήθευσης.",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "paper-alphaevolve-2025",
+      "type": "paper",
+      "title_en": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+      "title_el": "AlphaEvolve: Ένας coding agent για επιστημονική και αλγοριθμική ανακάλυψη",
+      "canonical_url": "https://arxiv.org/abs/2506.13131",
+      "external_ids": {
+        "arxiv": "2506.13131"
+      },
+      "areas": [
+        "artificial_intelligence",
+        "computer_science",
+        "mathematics"
+      ],
+      "publication_status": "preprint",
+      "date_first_public": "2025-06-16",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "claim-alphaevolve-4x4-48",
+      "type": "claim",
+      "title_en": "48 scalar multiplications for 4×4 complex matrix multiplication",
+      "title_el": "48 βαθμωτοί πολλαπλασιασμοί για μιγαδικό πολλαπλασιασμό πινάκων 4×4",
+      "canonical_url": "https://arxiv.org/abs/2506.13131",
+      "areas": [
+        "mathematics",
+        "computer_science"
+      ],
+      "status": "preprint",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "artifact-alphaevolve-results-notebook",
+      "type": "artifact",
+      "title_en": "AlphaEvolve mathematical results notebook",
+      "title_el": "Notebook μαθηματικών αποτελεσμάτων AlphaEvolve",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+      "artifact_type": "verification_notebook",
+      "availability": "available_not_executed_by_library",
+      "last_checked": "2026-12-15"
+    }
+  ]
+}
