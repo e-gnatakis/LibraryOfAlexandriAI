@@ -1,6 +1,6 @@
 # EXP-005 — GW150914 time-slide coincidence background
 
-**Status:** protocol drafted; first implementation and synthetic tests committed; CI and full-data execution pending  
+**Status:** first postprocessor result computed from the archived EXP-004 output; full-data workflow integration remains pending  
 **Type:** detector-coincidence background diagnostic  
 **Domain:** gravitational-wave data analysis  
 **Target:** GW150914, H1 and L1
@@ -40,7 +40,25 @@ Time slides test a different question: whether detector features line up more st
 - Detector-specific midrank percentiles use the complete corresponding single-detector control distribution; ties receive half weight. The joint statistic is the smaller of the two percentiles.
 - The JSON output reports every pair, shift counts, interval counts, unique-window counts, maximum reuse, and the event's empirical exceedance fraction.
 - `tests/test_gw150914_time_slides.py` covers tie handling, positive/negative shift direction, exact GPS pairing, file-boundary isolation, no wrap, zero-shift rejection, empty backgrounds, and window reuse.
-- The EXP-004 workflow now runs the EXP-005 synthetic tests and postprocessor, then preserves `exp005-results.json` alongside the EXP-004 outputs. This workflow has not yet been confirmed green.
+- The EXP-004 workflow is configured to run the EXP-005 synthetic tests and postprocessor, then preserve `exp005-results.json` alongside the EXP-004 outputs. The latest full-data attempt ([run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49631394635)) passed both EXP-004 and EXP-005 synthetic test steps but failed while downloading the official 4096-second GWOSC files; the Q-transform and time-slide steps were skipped. The workflow's doubled shell continuation was corrected in a later commit, but a fresh full-data run is still required.
+
+## First computed result (2026-12-15)
+
+The committed time-slide postprocessor was executed against the previously preserved, hash-verified EXP-004 three-segment result artifact (workflow run #14). This reuses the actual EXP-004 detector-specific Q-transform peak records; it does not rerun Q transforms or redownload strain.
+
+- Valid control windows: 372 per detector.
+- Shifts: −256, −224, −192, −160, −128, −96, −64, −32, +32, +64, +96, +128, +160, +192, +224, and +256 seconds.
+- Valid same-file, exact-GPS time-slide pairs: **5,720** (1,848 from the first segment, 1,896 from the adjacent segment, and 1,976 from the distant segment).
+- Event H1 midrank percentile: **1.0000**.
+- Event L1 midrank percentile: **0.9973118**.
+- Joint event statistic (minimum detector percentile): **0.9973118**.
+- Largest time-slide joint statistic: **0.9825269**.
+- Time-slide pairs at or above the event statistic: **0 / 5,720**.
+- Unique H1/L1 windows used: 372 each; maximum reuse: 16 times per detector window.
+
+The event statistic therefore exceeds every constructed nonzero time-slide pair in this finite sample. This is an exploratory coincidence result only. The 5,720 pairs are not independent trials: the same 372 windows per detector are reused across shifts, and the detector-specific rank maps are estimated from the same finite control samples. The observed zero exceedances must not be converted into a p-value, false-alarm probability, false-alarm rate, or calibrated significance. The persistent L1 continuous-wave injection caveat from EXP-004 remains.
+
+The machine-readable output, including all 5,720 pair records, was preserved as `exp005-results-exact.json` in the session artifact. A clean full-data workflow rerun and repository artifact preservation are still required before marking EXP-005 complete.
 
 ## Analysis sequence
 
