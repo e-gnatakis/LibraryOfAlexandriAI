@@ -53,6 +53,27 @@
         "https://arxiv.org/abs/2506.13131"
       ],
       "basis": "primary_source"
+    },
+    {
+      "id": "rel-formal-papers-builds-on-mathlib",
+      "subject": "repo-formal-papers",
+      "predicate": "builds_on",
+      "object": "repo-mathlib4",
+      "source_urls": [
+        "https://github.com/google-deepmind/formal-papers/blob/main/README.md"
+      ],
+      "basis": "The Formal Papers README states that PaperLib builds on Mathlib, among other Lean libraries."
+    },
+    {
+      "id": "rel-alphafold-repo-accompanies-paper",
+      "subject": "repo-alphafold2",
+      "predicate": "implements",
+      "object": "paper-alphafold-2021",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphafold/blob/main/README.md",
+        "https://doi.org/10.1038/s41586-021-03819-2"
+      ],
+      "basis": "The official repository identifies itself as the AlphaFold v2 inference implementation and explicitly cites the 2021 AlphaFold paper."
     }
   ]
 }
