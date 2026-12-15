@@ -160,6 +160,29 @@
       ],
       "basis": "repository_documentation",
       "notes": "The catalog README names alphatensor_F2-4x4x4_m47_a340.json as an AlphaTensor F₂ scheme and describes its factor-matrix format and verifier. The Library has not retrieved the file; this relation records a documented catalog reference, not independent verification."
+    },
+    {
+      "id": "rel-wu-peng-paper-proves-rank-lower-bound-39",
+      "subject": "paper-wu-peng-binary-matmul-lower-bounds-2026",
+      "predicate": "proves_lower_bound_for",
+      "object": "claim-alphatensor-f2-rank-lower-bound-39",
+      "source_urls": [
+        "https://hexagonmath.org/pdf/2612.00461v1"
+      ],
+      "basis": "theorem_1_1_in_preprint",
+      "notes": "Theorem 1.1 states R_F₂(⟨4,4,4⟩) ≥ 39. The paper explicitly says the existence of a 39-term decomposition remains open."
+    },
+    {
+      "id": "rel-lower-bound-constrains-alphatensor-upper-bound",
+      "subject": "claim-alphatensor-f2-rank-lower-bound-39",
+      "predicate": "constrains_lower_side_of_interval_for",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://hexagonmath.org/pdf/2612.00461v1",
+        "https://doi.org/10.1038/s41586-022-05172-4"
+      ],
+      "basis": "independent_lower_bound_and_published_upper_bound",
+      "notes": "Together the lower bound 39 and the AlphaTensor upper bound 47 give 39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47. Neither result alone proves rank 47 optimal."
     }
   ]
 }
