@@ -55,7 +55,7 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 ## 7. Preserved reproducibility artifacts
 
 - Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
-- The successful full-data workflow [run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) downloaded both official GWOSC v3 files, ran all 16 GW150914 tests, completed metadata/timing analysis, and preserved the JSON result, PNG time-frequency plot, and SHA-256 manifest in artifact `exp003-gw150914-results`.
+- The successful full-data workflow [run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) downloaded both official GWOSC v3 files, ran all 19 GW150914 tests, completed metadata/timing analysis, and preserved the JSON result, PNG time-frequency plot, and SHA-256 manifest in artifact `exp003-gw150914-results`.
 - The analysis script and eighteen synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, invalid inputs, CW-notch behavior, time-frequency output, and synthetic chirp-ridge behavior.
 - The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, plot interpretation, and limitations.
 
@@ -131,4 +131,44 @@ The synthetic test follows a rising chirp in noise with a persistent 80 Hz line.
 
 The paths wander across broad frequency ranges, are not predominantly rising, and do not provide a coherent, detector-consistent frequency evolution. A successful synthetic test is not evidence that the estimator is valid on astrophysical data. The ridge output is therefore retained only as a documented failed diagnostic, not as a scientific result. The original timing reproduction remains intact.
 
-**Decision:** do not tune the ridge parameters until the desired-looking track appears. The next candidate should use a physically motivated time-frequency representation (for example, a Q-transform with multi-Q tiling) and pre-specified comparisons against off-source windows. Any claimed chirp track must be supported by detector consistency and background controls, not visual preference.
+**Decision:** do not tune the ridge parameters until the desired-looking track appears. This candidate was superseded by the GWpy multi-Q transform in Section 13, which produced a clear qualitative event feature in both detectors. Statistical significance remains unestablished. Any claimed chirp track must be supported by detector consistency and background controls, not visual preference.
+
+
+## 13. GWpy multi-Q transform — full-data reproduction
+
+The rejected dynamic-programming ridge was followed by a multi-Q time-frequency analysis using **GWpy 4.2.0**. The official GWpy documentation describes the Q-transform as a standard transient time-frequency diagnostic and includes a GW150914 example ([GWpy Q-transform example](https://gwpy.readthedocs.io/en/stable/examples/timeseries/qscan/); [TimeSeries API](https://gwpy.readthedocs.io/en/stable/reference/gwpy.timeseries.TimeSeries/)).
+
+### Fixed analysis configuration
+
+- Input: the same SHA-256-pinned official GWOSC v3 H1/L1 4 kHz, 32-second files.
+- Each detector was whitened with the Library's existing Welch PSD procedure; GWpy's internal whitening was disabled to avoid applying a second whitening stage.
+- Q range: 4–64.
+- Frequency range: 20–300 Hz.
+- Maximum fractional mismatch: 0.2.
+- Output time resolution: 2 ms; frequency resolution: 1 Hz.
+- Event output interval: GPS 1126259462.122–1126259462.722 (±0.300 s around the event epoch).
+- Four predeclared off-source windows per detector: file-relative seconds 3.0–3.6, 7.0–7.6, 20.0–20.6, and 25.0–25.6.
+- The same full 32-second whitened series and Q-transform normalization convention were used for event and control windows.
+
+### Full-data results
+
+| Diagnostic | H1 | L1 |
+|---|---:|---:|
+| Event-window maximum normalized Q energy | 114.75 | 63.76 |
+| Peak frequency | 130 Hz | 177 Hz |
+| Peak GPS offset from event epoch | −1.99 ms | −3.99 ms |
+| Largest off-source-window peak | 14.70 | 12.79 |
+| Event peak / largest control peak | 7.81× | 4.98× |
+| Event peak exceeds all four controls | Yes | Yes |
+
+The event Q maps show a clear, compact upward-curving time-frequency feature in both detectors, qualitatively consistent with the expected inspiral-merger morphology. This is substantially more informative than the rejected maximum-bin and dynamic-programming ridge overlays. The H1 and L1 peak frequencies differ, and their individual maximum-energy timestamps are not a valid inter-detector arrival-time estimator; the existing cross-correlation result remains the separate timing diagnostic.
+
+**Interpretation limits:** the ratios above compare maxima in one event window against maxima in only four selected off-source windows. They are descriptive controls, not a false-alarm probability, p-value, detection significance, or a population model for the detector noise. The plot is a time-frequency visualization, not a matched-filter analysis, parameter estimation, or independent detection. The known L1 continuous-wave hardware-injection condition remains relevant; the current Q-transform has not isolated or removed that contribution.
+
+### Reproducibility
+
+- [Full-data Q-transform workflow run #37](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605582) — all workflow steps succeeded, including official data download, 19 GW tests, Q-transform analysis, and artifact preservation.
+- [Repository validation run #266](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605664) — passed.
+- The `exp003-gw150914-results` artifact (ID `16865541100`) contains the machine-readable JSON, the original spectrogram, the new `gw150914-q-transform.png`, and source SHA-256 manifest.
+
+**Decision:** accept the Q-transform as a reproducible qualitative time-frequency visualization for this event and preserve its fixed off-source comparisons. Do not promote the descriptive peak ratios to statistical significance. The next rigorous step is a calibrated background study (many valid off-source trials or time slides, with careful treatment of nonstationarity and the L1 CW injection), followed separately by sub-sample timing uncertainty.
