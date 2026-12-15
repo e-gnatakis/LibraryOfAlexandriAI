@@ -2,7 +2,7 @@
 
 **An open, evidence-first scientific knowledge infrastructure.**
 
-[Project status & progress](docs/PROJECT_STATUS.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+[Project status & progress](docs/PROJECT_STATUS.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [Next certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Project progress
 
