@@ -86,6 +86,15 @@ class TimeSlideTests(unittest.TestCase):
         self.assertEqual(event["L1_midrank_percentile"], 0.875)
         self.assertEqual(event["coincidence_statistic_min_detector_percentile"], 0.875)
 
+
+    def test_duplicate_window_keys_are_rejected(self):
+        summary = make_summary()
+        summary["results"]["H1"]["control_windows"].append(
+            dict(summary["results"]["H1"]["control_windows"][0])
+        )
+        with self.assertRaises(ValueError):
+            build_time_slides(summary, shifts=(32,))
+
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
         background = result["background"]
