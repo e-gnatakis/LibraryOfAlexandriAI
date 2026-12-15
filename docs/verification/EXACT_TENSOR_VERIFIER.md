@@ -1,0 +1,64 @@
+# Exact tensor-decomposition verifier over F₂
+
+This tool independently checks whether three binary factor matrices encode the
+matrix-multiplication tensor over the finite field F₂.
+
+## Input format
+
+Provide a UTF-8 JSON object with three row-major matrices:
+
+- `U`: (n²) × R left-encoder matrix
+- `V`: (n²) × R right-encoder matrix
+- `W`: (n²) × R output-decoder matrix
+
+Each column is one rank-one term. Every coefficient must be the integer 0 or 1.
+For every choice of input entries A[i,k], B[k',j], and output entry C[i',j'],
+the checker verifies the exact tensor coefficient identity
+
+```
+sum_r U[i*n+k,r] * V[k'*n+j,r] * W[i'*n+j',r]
+  = 1  iff  k = k', i = i', and j = j'   (mod 2)
+```
+
+All  n⁶  coefficients are checked using Python integer operations and XOR.
+No floating-point arithmetic, third-party packages, network access, or pickle
+deserialization is used.
+
+## Run
+
+```bash
+python scripts/verify_tensor_factorization.py factorization.json --expected-rank 47
+```
+
+A successful run reports the matrix dimension, rank, number of coefficients
+checked, field, and exact-match result. For 4×4 matrices it checks all 4,096
+tensor coefficients.
+
+## Current validation boundary
+
+The automated tests currently use a schoolbook 2×2 decomposition as a known
+positive fixture and deliberately corrupted fixtures as negative tests. They
+validate the checker implementation; they do **not** verify AlphaTensor's
+rank-47 artifact.
+
+The official AlphaTensor repository distributes `factorizations_f2.npz`.
+Its accompanying notebook uses NumPy object loading with pickle enabled.
+This project deliberately does not load that file with `allow_pickle=True`.
+Before making a verification claim about the rank-47 artifact, we must obtain
+the exact 4×4 factorization in a reviewable JSON representation, record its
+source commit and SHA-256, and run this checker against it.
+
+A contributor has separately posted a JSON factorization, an exact tensor
+verifier, and a 178-XOR circuit in
+[AlphaTensor issue #21](https://github.com/google-deepmind/alphatensor/issues/21).
+A later comment reports a 166-XOR circuit using a different basis. These are
+community contributions in an open issue, not an official AlphaTensor release
+or a global XOR-optimality result. The Library has not independently run those
+packages. The 178/166 figures count XOR gates in the linear stages, not total
+runtime or all arithmetic operations.
+
+## Scope
+
+An exact tensor identity establishes that the supplied factors implement
+matrix multiplication over F₂. It does not prove that the rank is minimal,
+that the algorithm is faster on hardware, or that a result transfers to ℝ or ℂ.
