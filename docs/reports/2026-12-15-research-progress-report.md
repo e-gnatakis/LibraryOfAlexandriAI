@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 27 | 9 registry-search tests + 11 tensor-factorization tests + 7 GW150914 tests |
+| Automated unit tests | 31 | 9 registry-search tests + 11 tensor-factorization tests + 11 GW150914 tests |
 
-The repository-wide validation most recently passed in [GitHub Actions run #203](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503819070).
+The repository-wide validation most recently passed in [GitHub Actions run #215](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886449).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -98,11 +98,11 @@ The Library implemented and ran a separate open-data analysis using official GWO
 - H1 file: 1,040,781 bytes; SHA-256 `c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9`.
 - L1 file: 1,007,262 bytes; SHA-256 `9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4`.
 - Both files contain 131,072 samples at 4096 Hz and share GPS start 1126259447.
-- DATA, CBC_CAT1, and CBC_CAT2 quality flags passed in every event and off-source window for both detectors. **Injection caveat:** the recorded injection masks are H1=31 and L1=23 throughout the excerpt; the unset L1 `NO_CW_HW_INJ` bit means a continuous-wave hardware injection is present, as also documented by the official GWOSC tutorial. The current cross-correlation analysis does not isolate or remove that component.
+- DATA, CBC_CAT1, and CBC_CAT2 quality flags passed in every event and off-source window for both detectors. **Injection caveat:** the recorded injection masks are H1=31 and L1=23 throughout the excerpt; the unset L1 `NO_CW_HW_INJ` bit means a continuous-wave hardware injection is present, as also documented by the official GWOSC tutorial. The current cross-correlation analysis does not isolate or remove that component. The pipeline now decodes and reports the injection flags explicitly in its machine-readable result artifact; see [injection-aware EXP-003 run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380).
 - Welch-PSD whitening followed by three passbands (20–300, 30–300, 40–300 Hz) and three nearby 200 ms event windows produced the same H1-minus-L1 lag in all 9 combinations: **+7.32421875 ms (30 samples)**.
 - Absolute event-window correlation ranged 0.7168–0.7405; four off-source controls ranged 0.1223–0.2085 and had inconsistent lag signs.
 - The pipeline now pins the source SHA-256 values and enforces the nine-case lag, polarity, and event-vs-control checks.
-- [EXP-003 CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620) passed; result JSON and SHA256 manifest were preserved as a workflow artifact.
+- [EXP-003 CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380) passed; result JSON and SHA256 manifest were preserved as a workflow artifact.
 
 This is a bounded cross-correlation timing and polarity reproduction, not a matched-filter significance calculation, calibrated timing posterior, or independent proof of astrophysical origin. See the [EXP-003 case study](../case-studies/gw150914-open-strain-timing.md).
 
