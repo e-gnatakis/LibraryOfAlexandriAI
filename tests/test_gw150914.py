@@ -7,7 +7,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot
+from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot, spectrogram_ridge
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -92,6 +92,20 @@ class CWNotchTests(unittest.TestCase):
             self.assertTrue(output.is_file())
             self.assertGreater(output.stat().st_size, 1000)
             self.assertEqual(output.read_bytes()[:8], bytes.fromhex("89504e470d0a1a0a"))
+
+
+    def test_spectrogram_ridge_tracks_increasing_synthetic_chirp(self):
+        fs = 1024.0
+        t = np.arange(int(fs * 4)) / fs
+        chirp = np.sin(2 * np.pi * (40.0 * t + 15.0 * t * t))
+        ridge = spectrogram_ridge(chirp, fs, (0.3, 3.5), (30.0, 90.0))
+        times = np.asarray(ridge["time_seconds"])
+        frequencies = np.asarray(ridge["frequency_hz"])
+        early = frequencies[times < 1.5]
+        late = frequencies[times > 2.5]
+        self.assertGreater(len(early), 0)
+        self.assertGreater(len(late), 0)
+        self.assertGreater(np.median(late), np.median(early) + 15.0)
 
 
 class InjectionMaskTests(unittest.TestCase):
