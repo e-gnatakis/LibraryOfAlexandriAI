@@ -126,7 +126,7 @@ class CWNotchTests(unittest.TestCase):
         self.assertGreater(len(early), 0)
         self.assertGreater(len(late), 0)
         self.assertGreater(np.median(late), np.median(early) + 25.0)
-        self.assertGreater(ridge["positive_step_fraction"], 0.55)
+        self.assertGreater(ridge["frequency_time_correlation"], 0.90)
 
     def test_continuity_ridge_rejects_nonpositive_slope_bound(self):
         fs = 1024.0
