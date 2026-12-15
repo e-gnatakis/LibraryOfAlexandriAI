@@ -198,32 +198,45 @@
           "url": "https://github.com/google-deepmind/alphatensor/issues/21",
           "source_date": "2026-12-14",
           "supports": "An open issue contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation for the released rank-47 factorization. A later comment reports a 166-XOR circuit after changing the factor basis and says an independent coefficient check passed. These are contributor-reported results in an open issue; this Library has not downloaded, run, or independently reviewed the submitted package."
+        },
+        {
+          "id": "ev-alphatensor-library-verification",
+          "type": "library_exact_reproduction",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892",
+          "source_date": "2026-12-15",
+          "supports": "The Library's two exact Python implementations passed on the ProofXiv extraction, and the independently maintained Matrix Multiplication Catalog's Java SymbolicVerifier returned OK F2: exact in F2 on the catalog JSON export. The external verifier rejected a one-bit-corrupted copy. This verifies the supplied rank-47 factorization but does not establish optimality."
         }
       ],
       "assessment": {
         "author_claim": "reported_in_peer_reviewed_paper",
         "correctness_basis": "tensor_decomposition_described_as_provably_correct_by_authors",
         "artifact_availability": "available",
-        "formal_verification": "not_assessed_by_this_Library",
+        "formal_verification": "exact_tensor_identity_checked_by_two_library_implementations_and_independent_Matrix_Multiplication_Catalog_Java_SymbolicVerifier",
         "independent_review": "peer_reviewed_primary_publication_identified",
-        "independent_reproduction": "not_performed_by_this_Library",
-        "optimality": "not_established",
+        "independent_reproduction": "exact_factorization_identity_reproduced_by_library_and_independent_external_verifier",
+        "optimality": "not_established; best_recorded_lower_bound_is_39",
         "community_verification_submission": "reported_in_open_upstream_issue",
         "community_verification_independently_checked_by_library": false
       },
       "limitations": [
         "The 47-multiplication result is specifically over F₂ (arithmetic modulo 2); it must not be conflated with algorithms over the real or complex numbers.",
         "This is a finite 4×4 tensor-rank construction and does not alone establish a new asymptotic matrix multiplication exponent over the real or complex fields.",
-        "The paper's description of provable correctness is based on the tensor-decomposition formulation; this Library has not independently checked the released factorization.",
         "The existence of a rank-47 decomposition establishes an upper bound for this tensor rank, not that 47 is optimal.",
         "The Library has not independently run the notebooks, checked the data files, or reproduced the hardware benchmarks.",
-        "The published paper reports other results in standard arithmetic and hardware-specific runtime optimization; those are distinct claims and are not covered by this record."
+        "The published paper reports other results in standard arithmetic and hardware-specific runtime optimization; those are distinct claims and are not covered by this record.",
+        "The Library has independently verified a traceable extracted factorization using two in-house exact methods and the Matrix Multiplication Catalog's external Java SymbolicVerifier; it has not byte-compared this extraction with the original DeepMind NPZ.",
+        "A December 2026 preprint proves a lower bound of 39 over F2, narrowing the known interval to [39,47]; rank 47 is still not proved optimal."
       ],
       "status_history": [
         {
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Initial evidence record created from the peer-reviewed Nature paper and official companion repository. The Library has not independently checked the released factorization or reproduced the reported benchmarks."
+        },
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Exact rank-47 tensor identity verified by two Library implementations and the independent Matrix Multiplication Catalog Java SymbolicVerifier. The external verifier also rejected a one-bit-corrupted copy. This establishes the supplied factorization's correctness, not rank optimality."
         }
       ]
     },
