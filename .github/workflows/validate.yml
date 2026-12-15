@@ -18,3 +18,5 @@ jobs:
           python-version: "3.x"
       - name: Validate registry records
         run: python scripts/validate_registry.py
+      - name: Test local registry search
+        run: python -m unittest discover -s tests -v
