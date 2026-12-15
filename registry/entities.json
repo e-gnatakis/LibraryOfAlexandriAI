@@ -515,6 +515,32 @@
         "computer_science",
         "formal_methods"
       ]
+    },
+    {
+      "id": "paper-tomar-rank47-local-optimality-2026",
+      "type": "paper",
+      "title": "Local optimality of rank-47 schemes for 4×4 matrix multiplication over F₂",
+      "canonical_url": "https://hexagonmath.org/2611.00375v2",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "algorithmic_complexity",
+        "formal_methods"
+      ],
+      "publication_status": "preprint",
+      "first_public_date": "2026-10-23"
+    },
+    {
+      "id": "claim-alphatensor-rank47-local-optimality-depth18",
+      "type": "claim",
+      "title": "Five rank-47 F₂ schemes are locally optimal to depth 18",
+      "canonical_url": "https://hexagonmath.org/2611.00375v2",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ],
+      "record_status": "candidate"
     }
   ]
 }
