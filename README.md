@@ -71,7 +71,7 @@ python scripts/search_registry.py --related claim-alphaevolve-4x4-48
 python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 ```
 
-The tool searches the checked-in JSON registries, reports which fields matched, displays full records including evidence and limitations, and can display sourced relations for an entity. It uses only the Python standard library. This is an early local prototype, not yet a hosted search service or browser interface.
+The command-line tool searches the checked-in JSON registries, reports which fields matched, displays full records with evidence and limitations, and can display sourced relations for an entity. A lightweight browser explorer is also available; see [web/README.md](web/README.md) for local setup. Both interfaces read the versioned JSON files directly and require no paid service. This is an early prototype, not a hosted search service or public API.
 
 ## Principles
 
