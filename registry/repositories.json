@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-15",
+  "repositories": [
+    {
+      "id": "alphageometry",
+      "name": "AlphaGeometry",
+      "url": "https://github.com/google-deepmind/alphageometry",
+      "owner": "google-deepmind",
+      "description_en": "Neuro-symbolic system for solving Olympiad-level geometry problems.",
+      "description_el": "Νευροσυμβολικό σύστημα για την επίλυση γεωμετρικών προβλημάτων επιπέδου Ολυμπιάδας.",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphageometry"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify current repository metadata, license, paper links, and activity."
+    },
+    {
+      "id": "alphageometry2",
+      "name": "AlphaGeometry 2",
+      "url": "https://github.com/google-deepmind/alphageometry2",
+      "owner": "google-deepmind",
+      "description_en": "Successor system for automated geometry problem solving.",
+      "description_el": "Διάδοχο σύστημα για την αυτοματοποιημένη επίλυση γεωμετρικών προβλημάτων.",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphageometry2"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify repository identity and current availability."
+    },
+    {
+      "id": "alphaevolve",
+      "name": "AlphaEvolve",
+      "url": "https://github.com/google-deepmind/alphaevolve",
+      "owner": "google-deepmind",
+      "description_en": "Repository associated with evolutionary coding and algorithm-discovery research.",
+      "description_el": "Αποθετήριο σχετικό με εξελικτική παραγωγή κώδικα και έρευνα ανακάλυψης αλγορίθμων.",
+      "areas": [
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphaevolve"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify exact public repository and scope before relying on this entry."
+    },
+    {
+      "id": "alphaevolve-results",
+      "name": "AlphaEvolve results",
+      "url": "https://github.com/google-deepmind/alphaevolve_results",
+      "owner": "google-deepmind",
+      "description_en": "Potential companion repository for AlphaEvolve results and artifacts.",
+      "description_el": "Πιθανό συνοδευτικό αποθετήριο αποτελεσμάτων και τεκμηρίων του AlphaEvolve.",
+      "areas": [
+        "computer_science",
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphaevolve_results"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify exact repository identity and contents."
+    },
+    {
+      "id": "materials-discovery",
+      "name": "Materials discovery",
+      "url": "https://github.com/google-deepmind/materials_discovery",
+      "owner": "google-deepmind",
+      "description_en": "Candidate research resource related to machine-learning-assisted materials discovery.",
+      "description_el": "Υποψήφιος ερευνητικός πόρος σχετικός με την ανακάλυψη υλικών με τη βοήθεια μηχανικής μάθησης.",
+      "areas": [
+        "materials_science",
+        "chemistry",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/materials_discovery"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify exact repository identity and current status."
+    },
+    {
+      "id": "mathlib4",
+      "name": "mathlib4",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "owner": "leanprover-community",
+      "description_en": "Community mathematics library for the Lean 4 theorem prover.",
+      "description_el": "Κοινοτική μαθηματική βιβλιοθήκη για τον theorem prover Lean 4.",
+      "areas": [
+        "mathematics",
+        "formal_methods"
+      ],
+      "resource_type": "formal_library",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/leanprover-community/mathlib4"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate; verify license and contribution guidance directly in repository."
+    },
+    {
+      "id": "physlib",
+      "name": "Physlib",
+      "url": "https://github.com/leanprover-community/physlib",
+      "owner": "leanprover-community",
+      "description_en": "Candidate formalization library for mathematical physics in Lean.",
+      "description_el": "Υποψήφια βιβλιοθήκη τυπικοποίησης για τη μαθηματική φυσική στο Lean.",
+      "areas": [
+        "physics",
+        "mathematics",
+        "formal_methods"
+      ],
+      "resource_type": "formal_library",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/leanprover-community/physlib"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify repository identity, activity, and scope."
+    },
+    {
+      "id": "physicsnemo",
+      "name": "PhysicsNeMo",
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "owner": "NVIDIA",
+      "description_en": "Open-source framework for physics-informed machine learning and scientific AI.",
+      "description_el": "Πλαίσιο ανοικτού κώδικα για μηχανική μάθηση με φυσικούς περιορισμούς και επιστημονική AI.",
+      "areas": [
+        "physics",
+        "engineering",
+        "artificial_intelligence"
+      ],
+      "resource_type": "platform",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/NVIDIA/physicsnemo"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate; verify license, supported workflows, and current documentation."
+    },
+    {
+      "id": "scienceevolve",
+      "name": "ScienceEvolve",
+      "url": "https://github.com/OpenMOSS/ScienceEvolve",
+      "owner": "OpenMOSS",
+      "description_en": "Candidate open research project exploring AI-driven scientific discovery workflows.",
+      "description_el": "Υποψήφιο ανοικτό ερευνητικό project που διερευνά ροές επιστημονικής ανακάλυψης με AI.",
+      "areas": [
+        "artificial_intelligence",
+        "scientific_discovery"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/OpenMOSS/ScienceEvolve"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify project scope and primary publication."
+    },
+    {
+      "id": "openphysics-bench",
+      "name": "OpenPhysics-Bench",
+      "url": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+      "owner": "OpenRSI-Foundation",
+      "description_en": "Candidate benchmark resource for evaluating AI systems on physics tasks.",
+      "description_el": "Υποψήφιος πόρος benchmark για την αξιολόγηση συστημάτων AI σε εργασίες φυσικής.",
+      "areas": [
+        "physics",
+        "artificial_intelligence",
+        "evaluation"
+      ],
+      "resource_type": "benchmark",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/OpenRSI-Foundation/openphysics-bench"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Candidate only; verify benchmark design, data provenance, and license."
+    }
+  ]
+}
