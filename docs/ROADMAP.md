@@ -18,7 +18,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
 - [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
-- [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, and the rank-39 lower-bound result).
+- [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, and rank-47 local optimality).
 - [ ] Record negative results, corrections, disputes, and failed replications.
 
 ## Phase 3 — Library v0.1 discovery workflow
@@ -79,4 +79,4 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Execute the companion exact Python/C++ scripts for the new lower bound R_F₂(⟨4,4,4⟩) ≥ 39 using pinned code and hash-checked inputs (CI run #2 passed).
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
-**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts are now being executed in CI. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
+**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts have passed in CI; a separate local-optimality preprint is now recorded as a search constraint, not as a global rank lower bound. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
