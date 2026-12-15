@@ -98,11 +98,23 @@ The attachment uses GitHub's legacy `user-attachments/files/` URL. The available
 
 A comment added on 2026-12-14 reports a separate 166-XOR implementation at the same 47 bilinear products, with a stated 4,096/4,096 coefficient check. This is a community-reported circuit-cost result, not a rank-46 result, not a global XOR-optimality claim, and not a runtime benchmark. We have not independently rerun it.
 
+### 8.4 Retrieved plain-text factorization candidate
+
+A direct file link has now been located in the downloadable file set attached to the ProofXiv paper [Mod-4 obstructions for completing the rank-47 F₂ algorithms for 4×4 matrix multiplication](https://proofxiv.org/papers/e30bb664-4af4-4072-98ca-7b84c02e631a):
+
+- **File:** `data/at444_f2_r47.txt`
+- **Direct download:** https://files.proofxiv.org/api/v1/artifacts/7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e
+- **Content-address identifier / claimed SHA-256:** `7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e`
+- The file preview begins with `4 4 4 47`, followed by three factor-data lines.
+- The paper's author states that this text scheme matches the original AlphaTensor NPZ scheme element-by-element and in the same order. This is useful provenance evidence, but it is still an author-provided extraction/mirror, not a file hosted by Google DeepMind.
+
+The direct artifact endpoint is readable in the web interface, but the available runtime download route did not successfully retrieve its bytes in this session. Therefore the content-address identifier has **not** yet been independently recomputed, and the factorization has **not** yet been run through the Library verifier. The source file is now located; the remaining task is byte-level acquisition, hash confirmation, schema/orientation inspection, and exact verification.
+
 ### 8.4 Current status
 
-The artifact retrieval path is better specified, but the provenance gate is still unmet: no raw factorization bytes, SHA-256, or pinned source file have been recorded. No rank-47 reproduction is claimed.
+The exact plain-text candidate is now located and linked in §8.4, but the provenance gate is not yet complete: the runtime did not retrieve the bytes, and the content-address hash has not been independently recomputed. No rank-47 reproduction is claimed.
 
-**Next action:** obtain the issue's JSON package through a supported attachment route or locate a plain-text export in a pinned repository commit; inspect its schema and hash before running any code.
+**Next action:** acquire the §8.4 plain-text artifact bytes through a supported download route, recompute its SHA-256, inspect the factor orientation, convert to the Library JSON schema without mathematical changes, and run the exact verifier.
 
 ## 9. Interpretation limits
 
