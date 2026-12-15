@@ -1,11 +1,13 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 try:
     import numpy as np
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten
+from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -78,6 +80,18 @@ class CWNotchTests(unittest.TestCase):
     def test_nonpositive_q_fails(self):
         with self.assertRaises(ValueError):
             notch_lines(np.ones(4096), 4096.0, (100.0,), q=0)
+
+
+    def test_time_frequency_plot_is_written(self):
+        fs = 4096.0
+        t = np.arange(int(fs * 4)) / fs
+        chirp = np.sin(2 * np.pi * (40.0 * t + 15.0 * t * t))
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "spectrogram.png"
+            write_time_frequency_plot(chirp, -chirp, fs, output)
+            self.assertTrue(output.is_file())
+            self.assertGreater(output.stat().st_size, 1000)
+            self.assertEqual(output.read_bytes()[:8], b"\\x89PNG\\r\\n\\x1a\\n")
 
 
 class InjectionMaskTests(unittest.TestCase):
