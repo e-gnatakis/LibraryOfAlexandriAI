@@ -40,6 +40,15 @@ class SearchRegistryTests(unittest.TestCase):
         self.assertEqual(results[0]['relation']['source_urls'][0], 'https://arxiv.org/abs/2506.13131')
         self.assertEqual(results[0]['subject']['title'], 'AlphaEvolve: A coding agent for algorithm discovery')
 
+    def test_project_registry_finds_alphaevolve_arxiv_identifier(self):
+        results = search_registry.search_records(search_registry.load_registries(), '2506.13131')
+        self.assertTrue(any(item['id'] == 'paper-alphaevolve-2025' for item in results))
+
+    def test_project_registry_exposes_alphaevolve_claim_relations(self):
+        results = search_registry.related_records(search_registry.load_registries(), 'claim-alphaevolve-4x4-48')
+        self.assertTrue(results)
+        self.assertTrue(all(item['relation']['source_urls'] for item in results))
+
     def test_cli_json_search(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name, records in self.registries.items():
