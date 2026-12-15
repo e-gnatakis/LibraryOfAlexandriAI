@@ -44,7 +44,7 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 
 ## 5. Known hardware-injection condition
 
-The archived HDF5 metadata records `Injmask=31` for H1 and `Injmask=23` for L1 across the 32-second excerpt. Under the GWOSC bit definitions, a set bit means the corresponding `NO_*_HW_INJ` condition passes; L1 therefore has `NO_CW_HW_INJ=0`, while the other four injection-absence flags pass. The official GWOSC tutorial explicitly notes that the released L1 data contain continuous-wave hardware injections. The current pipeline records these masks but does not remove or separately model the CW injection. Consequently, the stable event-window lag is a measured property of the released data and this processing pipeline, but the contribution of the known L1 CW injection has not yet been quantified. A follow-up must test narrowband-line mitigation and compare timing estimates before and after it; it must not silently relabel the input as injection-free.
+The archived HDF5 metadata records `Injmask=31` for H1 and `Injmask=23` for L1 across the 32-second excerpt. Under the GWOSC bit definitions, a set bit means the corresponding `NO_*_HW_INJ` condition passes; L1 therefore has `NO_CW_HW_INJ=0`, while the other four injection-absence flags pass. The official GWOSC tutorial explicitly notes that the released L1 data contain continuous-wave hardware injections. The current pipeline records these masks but does not remove or separately model the CW injection. This does not mean a transient compact-binary hardware injection was present: the LIGO GW150914 detection-case report states that no transient hardware injections were present at the event time, apart from the ongoing L1 CW injections, and that no CW injection started, stopped, or glitched near the event. Nevertheless, the contribution of the persistent L1 CW component to this simple cross-correlation has not yet been quantified. A follow-up must test narrowband-line mitigation and compare timing estimates before and after it; it must not silently relabel the input as injection-free.
 
 ## 6. Scope and limitations
 
@@ -72,5 +72,6 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 - Abbott et al. (2016), https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC event data release, https://gwosc.org/events/GW150914/
 - GWOSC technical details and injection-mask definitions, https://gwosc.org/techdetails/
+- GWOSC O1 continuous-wave injection information, https://gwosc.org/o1_inj/
 - GWOSC tutorials, https://gwosc.org/tutorials/
 - GWOSC v3 strain-file API, https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files
