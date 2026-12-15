@@ -61,7 +61,7 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 
 ## 8. Remaining strengthening work
 
-- Quantify the effect of the known L1 continuous-wave hardware injection using documented line inspection and pre-specified notch/line-mitigation sensitivity tests.
+- Evaluate the new pre-registered eight-track L1 notch sensitivity output; compare every event and off-source estimate against the unnotched baseline before drawing conclusions.
 - Add a time-frequency figure and inspect the chirp morphology directly as a separate validation objective.
 - Estimate sub-sample timing and a defensible uncertainty interval.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
@@ -72,6 +72,8 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 - Abbott et al. (2016), https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC event data release, https://gwosc.org/events/GW150914/
 - GWOSC technical details and injection-mask definitions, https://gwosc.org/techdetails/
-- GWOSC O1 continuous-wave injection information, https://gwosc.org/o1_inj/
+- GWOSC O1 continuous-wave injection information and pulsar parameters, https://gwosc.org/o1_inj/
+- LIGO/Virgo O1 all-sky periodic-wave search, Table IV (O1 CW injection frequencies), https://doi.org/10.1103/PhysRevD.96.062002
+- GWOSC O1 instrumental spectral lines, https://gwosc.org/o1speclines/
 - GWOSC tutorials, https://gwosc.org/tutorials/
 - GWOSC v3 strain-file API, https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files
