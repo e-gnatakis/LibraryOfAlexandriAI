@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** two in-house exact methods and the independent Matrix Multiplication Catalog Java SymbolicVerifier pass CI; lower-bound companion reproduction is in progress  
+**Status:** two in-house exact methods, the independent Matrix Multiplication Catalog Java SymbolicVerifier, and the companion finite checks for the rank-39 lower-bound preprint all pass CI  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -139,11 +139,11 @@ The exact tensor identity is now verified by the Library's own Python implementa
 
 The Matrix Multiplication Catalog's own Java `SymbolicVerifier` has now been executed from its pinned source commit `1cb19604aceb5575d110688416f5857c7547a742` against the pinned catalog JSON representation. It returned `OK F2 : exact in F2`. A one-bit-corrupted copy returned `FAIL F2 : F2 trilinear identity fails at 1 positions`, and the workflow required that rejection. GitHub Actions run [External AlphaTensor F2 verification #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892) passed. This is a genuine external implementation check, not just another implementation written by this Library.
 
-A separate preprint by Wu and Peng (version 1.1.0, 2026-12-05) proves `R_F₂(⟨4,4,4⟩) ≥ 39`, narrowing the current interval to `[39,47]`. The Library has added its claim, paper, companion repository, and case study. The authors' companion exact Python/C++ verifiers are now being added to the same CI workflow; their successful execution is not yet claimed.
+A separate preprint by Wu and Peng (version 1.1.0, 2026-12-05) proves `R_F₂(⟨4,4,4⟩) ≥ 39`, narrowing the current interval to `[39,47]`. The Library has added its claim, paper, companion repository, and case study. The authors' companion exact Python/C++ verifiers have now been run from pinned commit `82f799d1eafba087d35d9af66ea36a0067ac3538` with hash-pinned upstream inputs. `verify_rectangular_bootstrap.py`, `verify_rank36.py`, `verify_rank37.py`, and the C++17 `verify_capped_333.cpp` all passed in GitHub Actions run [#2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689). The C++ run checked 80,096,448 candidate unions across three cases and found zero survivors. This reproduces the authors' published finite checks; it is not an independent derivation of their theorem.
 
 Remaining: confirm the new companion-verifier CI run, complete the source extraction license/provenance audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
 
-**Next action:** run the lower-bound paper's pinned Python and C++ verification scripts in CI, then complete the source-artifact provenance review.
+**Next action:** complete the original AlphaTensor extraction's provenance/license review, then investigate the remaining rank interval [39,47] without claiming optimality.
 
 ## 9. Interpretation limits
 
