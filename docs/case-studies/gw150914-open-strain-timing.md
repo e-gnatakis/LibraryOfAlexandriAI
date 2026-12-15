@@ -1,0 +1,70 @@
+# GW150914: independent timing check from public strain data
+
+**Status:** bounded reproduction completed in Library CI  
+**Experiment:** [EXP-003](../experiments/EXP-003-gw150914-open-strain.md)  
+**Domain:** gravitational-wave astrophysics  
+**Target:** relative H1/L1 arrival time for GW150914
+
+## Result
+
+Using the official GWOSC v3 4 kHz H1 and L1 strain files, the Library's whitened, band-passed cross-correlation estimated:
+
+- **H1 minus L1: +7.32421875 ms** (30 samples at 4096 Hz).
+- Positive sign means H1 is later and L1 arrived first.
+- The same integer-sample lag appeared in all **9/9** combinations of three nearby event windows and three passbands.
+- Absolute peak correlation coefficients ranged from **0.7168 to 0.7405**.
+- The four off-source control windows produced lower absolute peak correlations, from **0.1223 to 0.2085**, with inconsistent lag signs.
+
+This is consistent with the approximately 7 ms alignment described in the GWOSC GW150914 tutorial, which shifts and inverts L1 to align the two detector signals. The result is a reproducible timing diagnostic, not a reanalysis of the LIGO detection significance.
+
+## Pinned source data
+
+Official GWOSC event version: `GW150914-v3`, catalog `GWTC-1-confident`.
+
+| Detector | File size | SHA-256 |
+|---|---:|---|
+| H1 | 1,040,781 bytes | `c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9` |
+| L1 | 1,007,262 bytes | `9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4` |
+
+Both files contain 131,072 samples, GPS start 1126259447, and 4096 Hz sample rate. The analysis checked the official 1 Hz DQ masks in all event and control windows; DATA, CBC_CAT1, and CBC_CAT2 passed for both detectors.
+
+Data source: https://gwosc.org/events/GW150914/  
+Strain-file API: https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files  
+Data license: CC BY 4.0; retain the GWOSC attribution and acknowledgement requirements.
+
+## Method
+
+1. Download the two official v3 32-second HDF5 files.
+2. Verify detector, GPS start, sample rate, sample count, finite values, and data-quality flags.
+3. Estimate a detector-specific power spectral density using Welch's method (1-second segments, 50% overlap).
+4. Whiten each 32-second series in the frequency domain.
+5. Apply a fourth-order zero-phase Butterworth band-pass.
+6. Cross-correlate a 200 ms interval around the event, searching ±10 ms and allowing either correlation polarity.
+7. Repeat across three windows and three passbands; compare with four equal-duration off-source windows.
+
+The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The five synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, and invalid inputs.
+
+## Reproduction record
+
+- Dedicated workflow: [EXP-003 CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621)
+- Result artifact: `exp003-gw150914-results` (includes JSON results and SHA256 manifest)
+- Dedicated workflow completed successfully.
+- Repository-wide validation: [CI run #187](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503266379) (success).
+
+## Interpretation and limitations
+
+The result establishes that this particular, documented processing pipeline recovers a stable inter-detector lag of 30 samples from the pinned public data. It also recovers the expected inverted relative polarity.
+
+It does **not** establish:
+- a false-alarm probability or detection significance;
+- a matched-filter likelihood or optimal arrival-time posterior;
+- a new astrophysical parameter estimate;
+- an independent proof of the event's astrophysical origin.
+
+The off-source controls are sanity checks only. Four short control windows are not a calibrated noise-background distribution. The lag is quantized to the 4096 Hz sample grid; sub-sample timing and a fuller noise model are future work.
+
+## References
+
+- Abbott et al. (2016), *Observation of Gravitational Waves from a Binary Black Hole Merger*, Physical Review Letters 116, 061102. https://doi.org/10.1103/PhysRevLett.116.061102
+- GWOSC, *Signal Processing with GW150914 Open Data*. https://gwosc.org/s/events/GW150914/GW150914_tutorial.html
+- GWOSC event data portal. https://gwosc.org/events/GW150914/
