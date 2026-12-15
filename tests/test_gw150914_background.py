@@ -20,7 +20,7 @@ from scripts.analyze_gw150914_background import (
 
 
 class BackgroundStudyTests(unittest.TestCase):
-    def make_record(self, detector, *, nan_second=None, bad_dq_second=None):
+    def make_record(self, detector, *, nan_second=None, bad_dq_second=None, gps_start=GPS_START):
         values = np.ones(int(64 * FS), dtype=np.float64)
         if nan_second is not None:
             values[nan_second * int(FS):(nan_second + 1) * int(FS)] = np.nan
@@ -36,7 +36,7 @@ class BackgroundStudyTests(unittest.TestCase):
         }
         return {
             "values": values,
-            "gps_start": GPS_START,
+            "gps_start": gps_start,
             "sample_rate_hz": FS,
             "metadata": {"Detector": detector, "quality": quality},
         }
@@ -54,9 +54,25 @@ class BackgroundStudyTests(unittest.TestCase):
              patch("scripts.analyze_gw150914_background.CONTROL_SPACING", 16.0), \
              patch("scripts.analyze_gw150914_background.EVENT_GPS", GPS_START + 1000.0), \
              patch("scripts.analyze_gw150914_background.EVENT_EXCLUSION", 1.0):
-            selected = select_common_controls(h1, l1, max_controls=1)
+            selected = select_common_controls(h1, l1, max_controls_per_record=1)
         self.assertEqual(len(selected), 1)
-        self.assertEqual(selected[0], GPS_START + 32.0)
+        self.assertEqual(selected[0][2], GPS_START + 32.0)
+
+    def test_common_control_selection_spans_multiple_matched_records(self):
+        h1_first = self.make_record("H1")
+        l1_first = self.make_record("L1")
+        h1_second = self.make_record("H1", gps_start=GPS_START + 64.0)
+        l1_second = self.make_record("L1", gps_start=GPS_START + 64.0)
+        with patch("scripts.analyze_gw150914_background.CONTROL_CANDIDATES", 1), \
+             patch("scripts.analyze_gw150914_background.CONTROL_FIRST_CENTER", 8.0), \
+             patch("scripts.analyze_gw150914_background.CONTROL_SPACING", 16.0), \
+             patch("scripts.analyze_gw150914_background.EVENT_GPS", GPS_START + 1000.0), \
+             patch("scripts.analyze_gw150914_background.EVENT_EXCLUSION", 1.0):
+            selected = select_common_controls(
+                [h1_first, h1_second], [l1_first, l1_second],
+                max_controls_per_record=1
+            )
+        self.assertEqual([item[2] for item in selected], [GPS_START + 8.0, GPS_START + 72.0])
 
     def test_whitening_uses_fixed_psd_and_returns_finite_values(self):
         rng = np.random.default_rng(42)
