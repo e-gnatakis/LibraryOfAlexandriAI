@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 DEFAULT_SHIFTS = tuple(range(-256, 0, 32)) + tuple(range(32, 257, 32))
+SOURCE_FILE_DURATION_SECONDS = 4096.0
 
 
 def empirical_midrank(value: float, reference: list[float]) -> float:
@@ -94,6 +95,56 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
     interval_counts = Counter(str(item["file_gps_start"]) for item in pairs)
     shift_counts = Counter(str(item["shift_seconds"]) for item in pairs)
 
+    # Sensitivity analysis: normalize each detector against controls from the
+    # same source-file interval, rather than pooling across potentially
+    # non-stationary segments.
+    common_file_starts = sorted(
+        {key[0] for key in h1} & {key[0] for key in l1}
+    )
+    event_file_starts = [
+        start for start in common_file_starts
+        if start <= float(summary["event_gps"]) < start + SOURCE_FILE_DURATION_SECONDS
+    ]
+    if len(event_file_starts) != 1:
+        raise ValueError(
+            "event GPS must fall in exactly one common source-file interval "
+            "for segment-conditioned sensitivity"
+        )
+    event_file_start = event_file_starts[0]
+    h1_by_file = {
+        start: [item["peak_energy_raw"] for (file_start, _), item in h1.items()
+                if file_start == start]
+        for start in common_file_starts
+    }
+    l1_by_file = {
+        start: [item["peak_energy_raw"] for (file_start, _), item in l1.items()
+                if file_start == start]
+        for start in common_file_starts
+    }
+    segment_event_h_rank = empirical_midrank(
+        h_event["peak_energy_raw"], h1_by_file[event_file_start]
+    )
+    segment_event_l_rank = empirical_midrank(
+        l_event["peak_energy_raw"], l1_by_file[event_file_start]
+    )
+    segment_event_stat = min(segment_event_h_rank, segment_event_l_rank)
+    segment_slide_stats = []
+    for item in pairs:
+        file_start = item["file_gps_start"]
+        h_rank = empirical_midrank(
+            item["H1_peak_energy_raw"], h1_by_file[file_start]
+        )
+        l_rank = empirical_midrank(
+            item["L1_peak_energy_raw"], l1_by_file[file_start]
+        )
+        segment_slide_stats.append(min(h_rank, l_rank))
+    segment_exceedances = sum(
+        value >= segment_event_stat for value in segment_slide_stats
+    )
+    segment_counts = Counter(
+        str(item["file_gps_start"]) for item in pairs
+    )
+
     return {
         "experiment": "EXP-005",
         "title": "GW150914 exploratory H1/L1 time-slide coincidence background",
@@ -113,6 +164,30 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
             "rank": "detector-specific empirical midrank percentile; ties receive half weight",
             "coincidence_statistic": "minimum of H1 and L1 detector-specific midrank percentiles",
             "input": "EXP-004 detector-specific maximum raw Q-transform peak records",
+        },
+        "segment_conditioned_sensitivity": {
+            "method": "Each detector's window is ranked only against valid control windows from the same 4096-second source-file interval; the event is ranked against its own source interval.",
+            "event_source_file_gps_start": event_file_start,
+            "event": {
+                "H1_midrank_percentile": segment_event_h_rank,
+                "L1_midrank_percentile": segment_event_l_rank,
+                "coincidence_statistic_min_detector_percentile": segment_event_stat,
+            },
+            "background": {
+                "pair_count": len(segment_slide_stats),
+                "pairs_by_file_gps_start": dict(segment_counts),
+                "maximum_coincidence_statistic": max(segment_slide_stats),
+                "event_or_above_count": int(segment_exceedances),
+                "empirical_event_exceedance_fraction": (
+                    segment_exceedances / len(segment_slide_stats)
+                ),
+            },
+            "limitations": [
+                "This is a sensitivity analysis, not a replacement for the pooled primary statistic.",
+                "Each interval contains only about 121–128 controls per detector, so its empirical ranks are coarse.",
+                "Time-slide pairs remain dependent because windows are reused across shifts.",
+                "The L1 continuous-wave hardware-injection condition remains present.",
+            ],
         },
         "background": {
             "pair_count": len(pairs),
