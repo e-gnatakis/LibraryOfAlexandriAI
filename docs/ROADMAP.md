@@ -14,12 +14,12 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Phase 2 — Evidence-led catalogue
 
-- [x] Add an initial cross-disciplinary set of 25 repository candidates, including formal mathematics, protein structure prediction, molecular simulation, scientific AI discovery indexes, and AlphaTensor.
-- Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
-- Prefer primary sources, artifacts, and reproducible work over popular projects.
+- [x] Add an initial cross-disciplinary set of repository candidates, including formal mathematics, protein structure prediction, molecular simulation, scientific AI discovery indexes, and AlphaTensor.
+- [ ] Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
+- [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
-- Add a small number of complete case studies rather than hundreds of shallow links.
-- Record negative results, corrections, disputes, and failed replications.
+- [ ] Add a small number of complete case studies rather than hundreds of shallow links.
+- [ ] Record negative results, corrections, disputes, and failed replications.
 
 ## Phase 3 — Library v0.1 discovery workflow
 
@@ -33,24 +33,24 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Phase 4 — Research knowledge graph
 
-- Expand typed entities and sourced relations.
-- Add duplicate detection and external scholarly identifiers (DOI, arXiv, ORCID, ROR, accession IDs).
-- Build lightweight local graph exploration using free tools.
-- Track provenance and source versions.
+- [ ] Expand typed entities and sourced relations.
+- [ ] Add duplicate detection and external scholarly identifiers (DOI, arXiv, ORCID, ROR, accession IDs).
+- [ ] Build lightweight local graph exploration using free tools.
+- [ ] Track provenance and source versions.
 
 ## Phase 5 — Reproducibility and analysis
 
-- Add reproducibility protocols and environment descriptions.
-- Integrate formal proof artifacts where appropriate.
-- Add independent review and replication records.
-- Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
+- [ ] Add reproducibility protocols and environment descriptions.
+- [ ] Integrate formal proof artifacts where appropriate.
+- [ ] Add independent review and replication records.
+- [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
 
 ## Phase 6 — Open research infrastructure
 
-- Publish a stable data format and read-only API/export.
-- Support independent contributors and research groups.
-- Add optional AI-assisted discovery and triage only with human-inspectable evidence trails.
-- Keep the core catalogue independent of paid providers and hosted services.
+- [ ] Publish a stable data format and read-only API/export.
+- [ ] Support independent contributors and research groups.
+- [ ] Add optional AI-assisted discovery and triage only with human-inspectable evidence trails.
+- [ ] Keep the core catalogue independent of paid providers and hosted services.
 
 ## Non-goals
 
@@ -59,3 +59,20 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - No single opaque verification score.
 - No expensive infrastructure before a demonstrated need.
 - No large web application before the underlying records are reliable.
+
+
+## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
+
+The first end-to-end pilot is an exact, finite mathematical reproduction rather than a broad scientific claim. It is selected because the target object is explicit, the coefficient field is finite, and correctness can be checked exhaustively.
+
+- [ ] Retrieve the exact JSON factorization from the pinned `matmulcatalog_schemes` submodule revision or another primary/traceable source.
+- [ ] Record source repository, commit, file path, license/provenance metadata, and SHA-256.
+- [ ] Independently inspect and document the factor-matrix orientation and flattening conventions.
+- [ ] Convert the source representation into the Library verifier input without changing the mathematical data.
+- [ ] Run the Library verifier over all 4,096 tensor coefficients in F₂ and require rank 47.
+- [ ] Add the source artifact (or a legally permissible reproducible retrieval recipe), conversion code, and regression fixture.
+- [ ] Add a deliberate corruption test proving that a changed coefficient is rejected.
+- [ ] Compare the result with the catalog's own verification route and record any discrepancy.
+- [ ] Publish a short reproducibility report stating exactly what was and was not established.
+
+**Pilot boundary:** an exact tensor identity verifies that the supplied factor matrices implement 4×4 matrix multiplication over F₂. It does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ. The pilot is currently blocked at safe artifact retrieval; no reproduction is claimed yet.
