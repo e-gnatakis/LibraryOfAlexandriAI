@@ -61,7 +61,7 @@ jobs:
             --plot gw150914-background.png
       - name: Build EXP-005 time-slide coincidence background
         run: |
-          python scripts/analyze_gw150914_time_slides.py \\
+          python scripts/analyze_gw150914_time_slides.py \
             --input exp004-results.json \\
             --output exp005-results.json
       - name: Preserve machine-readable results and plot
