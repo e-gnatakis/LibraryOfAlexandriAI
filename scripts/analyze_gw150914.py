@@ -107,30 +107,37 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         raise ValueError("H1/L1 sample counts differ")
 
     fs = h_fs
-    # Fixed window centered on the event time in the discovery paper.
-    # The GWOSC tutorial shows the visible chirp in approximately [-0.10, 0] s
-    # relative to the event; this window includes margin on both sides.
-    window = (EVENT_OFFSET - 0.15, EVENT_OFFSET + 0.05)
-    start, stop = (int(round(t * fs)) for t in window)
+    # Three equal-duration windows around the event test sensitivity to
+    # small changes in the analysis boundaries.
+    windows = [
+        (EVENT_OFFSET - 0.18, EVENT_OFFSET + 0.02),
+        (EVENT_OFFSET - 0.15, EVENT_OFFSET + 0.05),
+        (EVENT_OFFSET - 0.12, EVENT_OFFSET + 0.08),
+    ]
 
     # Estimate each detector's noise spectrum from its full released series,
-    # whiten in the frequency domain, then apply a zero-phase bandpass.
+    # whiten in the frequency domain, then apply zero-phase bandpasses.
     hw = whiten(h, fs)
     lw = whiten(l, fs)
-    results = []
+    filtered = {}
     for low, high in ((20.0, 300.0), (30.0, 300.0), (40.0, 300.0)):
-        hf = bandpass(hw, fs, low, high)[start:stop]
-        lf = bandpass(lw, fs, low, high)[start:stop]
-        results.append({
-            "band_hz": [low, high],
-            **lag_estimate(hf, lf, fs),
-        })
+        filtered[(low, high)] = (bandpass(hw, fs, low, high), bandpass(lw, fs, low, high))
 
-    # Off-source controls use equal-duration windows with the broadest band.
+    results = []
+    for window in windows:
+        start, stop = (int(round(t * fs)) for t in window)
+        for (low, high), (hf_all, lf_all) in filtered.items():
+            hf, lf = hf_all[start:stop], lf_all[start:stop]
+            results.append({
+                "window_seconds_from_file_start": list(window),
+                "band_hz": [low, high],
+                **lag_estimate(hf, lf, fs),
+            })
+
+    # Four equal-duration off-source controls use the broadest passband.
     control = []
-    hf_all = bandpass(hw, fs, 20.0, 300.0)
-    lf_all = bandpass(lw, fs, 20.0, 300.0)
-    duration = window[1] - window[0]
+    hf_all, lf_all = filtered[(20.0, 300.0)]
+    duration = windows[1][1] - windows[1][0]
     for a in (3.0, 7.0, 20.0, 25.0):
         i, j = int(round(a * fs)), int(round((a + duration) * fs))
         control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
@@ -146,7 +153,7 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
             "whitening": "frequency-domain whitening using a Welch PSD (1 s segments, 50% overlap) estimated from each full 32 s detector series",
             "filter": "4th-order Butterworth, zero-phase SOS bandpass after whitening",
             "event_gps": EVENT_GPS,
-            "event_window_seconds_from_file_start": list(window),
+            "event_windows_seconds_from_file_start": [list(window) for window in windows],
             "lag_search_ms": [-10.0, 10.0],
             "lag_convention": "positive H1-minus-L1 means H1 is later and L1 arrived first",
             "bands_hz": [[20, 300], [30, 300], [40, 300]],
