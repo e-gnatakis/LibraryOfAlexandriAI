@@ -51,4 +51,6 @@ jobs:
           path: |
             exp005-results.json
             source/EXP004-RESULT-SHA256.txt
+            source/exp004/gw150914-background.png
+            source/exp004/data/exp004/SHA256SUMS
           if-no-files-found: error
