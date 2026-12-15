@@ -84,7 +84,7 @@ class CWNotchTests(unittest.TestCase):
 
     def test_time_frequency_plot_is_written(self):
         fs = 4096.0
-        t = np.arange(int(fs * 4)) / fs
+        t = np.arange(int(fs * 32)) / fs
         chirp = np.sin(2 * np.pi * (40.0 * t + 15.0 * t * t))
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "spectrogram.png"
