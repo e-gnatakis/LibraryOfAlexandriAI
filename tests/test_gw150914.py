@@ -1,5 +1,10 @@
 import unittest
-import numpy as np
+
+try:
+    import numpy as np
+except ImportError as exc:
+    raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
+
 from scripts.analyze_gw150914 import lag_estimate
 
 
