@@ -22,7 +22,7 @@ def make_summary():
             "peak_energy_raw": float((index + 1) * 10),
         })
     return {
-        "event_gps": 150.0,
+        "event_gps": 1050.0,
         "results": {
             "H1": {
                 "event": {"peak_energy_raw": 4.0},
@@ -92,6 +92,24 @@ class TimeSlideTests(unittest.TestCase):
         summary["results"]["H1"]["control_windows"].append(
             dict(summary["results"]["H1"]["control_windows"][0])
         )
+        with self.assertRaises(ValueError):
+            build_time_slides(summary, shifts=(32,))
+
+    def test_segment_conditioned_sensitivity_uses_event_file_only(self):
+        result = build_time_slides(make_summary(), shifts=(32,))
+        sensitivity = result["segment_conditioned_sensitivity"]
+        self.assertEqual(sensitivity["event_source_file_gps_start"], 1000)
+        self.assertEqual(sensitivity["event"]["H1_midrank_percentile"], 0.875)
+        self.assertEqual(sensitivity["event"]["L1_midrank_percentile"], 0.875)
+        self.assertEqual(
+            sensitivity["event"]["coincidence_statistic_min_detector_percentile"],
+            0.875,
+        )
+        self.assertEqual(sensitivity["background"]["pair_count"], 3)
+
+    def test_segment_conditioned_sensitivity_rejects_event_outside_sources(self):
+        summary = make_summary()
+        summary["event_gps"] = 9000.0
         with self.assertRaises(ValueError):
             build_time_slides(summary, shifts=(32,))
 
