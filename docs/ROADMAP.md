@@ -76,7 +76,7 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Cross-check the source U/V/W arrays element-by-element against the independent Matrix Multiplication Catalog export.
 - [x] Add and execute a second exact verification implementation using basis-input products; check all 4,096 output bits and reject a corrupted factorization.
 - [x] Execute the Matrix Multiplication Catalog's Java `SymbolicVerifier` against the pinned scheme; it returns `OK F2 : exact in F2` and rejects a one-bit-corrupted copy (Library CI run #1).
-- [ ] Execute the companion exact scripts for the new published lower bound R_F₂(⟨4,4,4⟩) ≥ 39.
+- [x] Execute the companion exact Python/C++ scripts for the new lower bound R_F₂(⟨4,4,4⟩) ≥ 39 using pinned code and hash-checked inputs (CI run #2 passed).
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
 **Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts are now being executed in CI. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
