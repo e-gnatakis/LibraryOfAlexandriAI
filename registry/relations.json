@@ -106,6 +106,37 @@
       ],
       "basis": "independent_assessment",
       "notes": "Kinch et al. provide a CASP14 assessment of difficult targets; the authors are separate from the AlphaFold development team."
+    },
+    {
+      "id": "rel-alphatensor-paper-reports-rank47",
+      "subject": "paper-alphatensor-2022",
+      "predicate": "reports",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://doi.org/10.1038/s41586-022-05172-4"
+      ],
+      "basis": "primary_peer_reviewed_source"
+    },
+    {
+      "id": "rel-alphatensor-repo-accompanies-paper",
+      "subject": "repo-alphatensor",
+      "predicate": "accompanies",
+      "object": "paper-alphatensor-2022",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphatensor"
+      ],
+      "basis": "official_repository_statement"
+    },
+    {
+      "id": "rel-alphatensor-artifact-provides-material",
+      "subject": "artifact-alphatensor-factorizations",
+      "predicate": "provides_verification_material_for",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphatensor"
+      ],
+      "basis": "author_provided_algorithm_data",
+      "notes": "The repository publishes the factorizations, including F₂ algorithms. The Library has not independently checked the released files."
     }
   ]
 }
