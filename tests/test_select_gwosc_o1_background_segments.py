@@ -111,6 +111,8 @@ class CandidateSelectionTests(unittest.TestCase):
             select_candidates(h1, l1, max_selected=0)
         with self.assertRaises(ValueError):
             select_candidates(h1, l1, min_duty_cycle=101)
+        with self.assertRaises(ValueError):
+            select_candidates(h1, l1, archive_interval_gps=(200, 100))
 
 
 if __name__ == "__main__":
