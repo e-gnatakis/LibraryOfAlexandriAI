@@ -131,3 +131,15 @@ These event/control ratios are descriptive only. Four controls do not establish 
 The full-data analysis passed in [EXP-003 run #37](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605582); repository validation passed in [run #266](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605664). The workflow artifact ID is `16865541100`, containing JSON results and `gw150914-q-transform.png`.
 
 GWpy references: [Q-transform example](https://gwpy.readthedocs.io/en/stable/examples/timeseries/qscan/) and [TimeSeries API](https://gwpy.readthedocs.io/en/stable/reference/gwpy.timeseries.TimeSeries/).
+
+
+## Long-baseline Q-transform background check (EXP-004)
+
+The follow-up [EXP-004](../experiments/EXP-004-gw150914-long-baseline-background.md) uses two contiguous 4096-second O1 H1/L1 file pairs, with a detector-specific fixed PSD estimated across both records and 244 common valid 0.6-second control windows.
+
+- H1's event maximum raw Q energy ranked first, but exceeded the largest sampled control by only 6.6% (ratio 1.066).
+- L1's event ranked second: one sampled control from the adjacent segment exceeded the event (event/max-control ratio 0.927).
+- The event Q maxima were at 73 Hz (H1) and 180 Hz (L1); their peak times are not inter-detector delay estimates.
+- The L1 continuous-wave hardware-injection flag remained present throughout both files.
+
+This is a descriptive time-frequency comparison, not a false-alarm probability, p-value, matched-filter significance, or independent detection. The extended full-data workflow passed in [EXP-004 run #13](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492387). The overlapping 32-second v3 excerpts agree with the 4096-second O1 files to relative RMS differences of about 2.8e-12, without being bitwise identical.
