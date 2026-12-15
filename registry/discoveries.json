@@ -274,6 +274,13 @@
           "type": "reproducibility_repository",
           "url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
           "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. The Library has not yet run these scripts."
+        },
+        {
+          "id": "ev-wu-peng-lower-bound-library-reproduction",
+          "type": "library_reproduction_of_author_verification_scripts",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689",
+          "source_date": "2026-12-15",
+          "supports": "The Library ran the companion repository at pinned commit 82f799d1eafba087d35d9af66ea36a0067ac3538. The exact Python verifiers verify_rectangular_bootstrap.py, verify_rank36.py, and verify_rank37.py passed; the C++17 verify_capped_333.cpp check passed after verifying the SHA-256 of the pinned seeded334.tsv input. The C++ check rejected 80,096,448 candidate unions across three cases with zero survivors. This reproduces the authors' finite checks; it is not an independent derivation of the theorem."
         }
       ],
       "assessment": {
@@ -281,9 +288,9 @@
         "mathematical_result": "lower_bound_39",
         "upper_bound_source": "AlphaTensor rank-47 factorization",
         "current_interval": "[39,47]",
-        "computational_verification": "authors_report_exact_integer_and_rational_verifiers",
+        "computational_verification": "authors_exact_integer_and_rational_verifiers_reproduced_by_library_CI_with_pinned_code_and_hash_checked_inputs",
         "formal_verification": "not_claimed_for_this_new_39_bound",
-        "independent_reproduction": "not_performed_by_this_Library",
+        "independent_reproduction": "author_companion_verification_scripts_reproduced_by_library; independent_new_proof_not_performed",
         "peer_review": "not_established",
         "optimality": "open"
       },
@@ -299,6 +306,11 @@
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Added from the version 1.1.0 preprint dated 2026-12-05. The reported lower bound is 39; Library reproduction of the companion verification scripts is pending."
+        },
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Library reproduced the pinned companion Python and C++ finite verification scripts in CI run #2. The record remains a preprint claim; reproduction of author code is not a new proof or peer review."
         }
       ]
     }
