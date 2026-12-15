@@ -141,8 +141,8 @@ def select_candidates(
             "dataset": "O1",
             "archive_interval_gps": list(archive_interval_gps),
             "archive_endpoints": [
-                "https://gwosc.org/archive/links/O1/H1/1126224017/1126310417/json/",
-                "https://gwosc.org/archive/links/O1/L1/1126224017/1126310417/json/",
+                f"https://gwosc.org/archive/links/O1/H1/{archive_interval_gps[0]}/{archive_interval_gps[1]}/json/",
+                f"https://gwosc.org/archive/links/O1/L1/{archive_interval_gps[0]}/{archive_interval_gps[1]}/json/",
             ],
             "selection_requirements": [
                 "matched H1/L1 GPS start",
