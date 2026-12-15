@@ -8,12 +8,13 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Separate repositories, entities, relations, and scientific claims.
 - [x] Define independent evidence dimensions.
 - [x] Add a standard-library registry validator and pull-request workflow.
-- [ ] Audit every initial repository record against its canonical source.
-- [ ] Confirm license scope for every initial candidate.
+- [ ] Audit every repository record against its canonical source.
+- [ ] Confirm license scope for every candidate.
 - [ ] Add source snapshots or immutable commit/release references where useful.
 
 ## Phase 2 — Evidence-led catalogue
 
+- [x] Add an initial cross-disciplinary set of 19 repository candidates, including formal mathematics, protein structure prediction, molecular simulation, and scientific AI discovery indexes.
 - Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
 - Prefer primary sources, artifacts, and reproducible work over popular projects.
 - Add a small number of complete case studies rather than hundreds of shallow links.
