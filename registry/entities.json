@@ -408,15 +408,15 @@
     {
       "id": "paper-casp14-alphafold-assessment",
       "type": "paper",
-      "title": "Applying and improving AlphaFold at CASP14",
-      "canonical_url": "https://doi.org/10.1093/bioinformatics/btac286",
+      "title": "Topology evaluation of models for difficult targets in the 14th round of CASP14",
+      "canonical_url": "https://doi.org/10.1002/prot.26172",
       "areas": [
         "structural_biology",
         "bioinformatics",
         "artificial_intelligence"
       ],
       "publication_status": "peer_reviewed",
-      "first_public_date": "2022-05-01"
+      "first_public_date": "2021-07-23"
     }
   ]
 }
