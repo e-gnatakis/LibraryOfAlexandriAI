@@ -1,57 +1,58 @@
 # Library of AlexandriAI
 
-**An open, bilingual catalogue of scientific discovery, AI-assisted research, and the tools that make research reproducible.**
+**An open, bilingual, evidence-first knowledge base for scientific research, discoveries, proofs, data, and tools.**
 
-[Ελληνική έκδοση](README.el.md) · [Methodology](docs/METHODOLOGY.md) · [Contributing](CONTRIBUTING.md)
+[Ελληνική έκδοση](README.el.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md)
 
 ## Mission
 
-Library of AlexandriAI is an open, interdisciplinary reference library for scientific work produced, assisted, formalized, or enabled by humans and artificial intelligence systems.
+Library of AlexandriAI is an open, interdisciplinary scientific knowledge library. It does more than collect links: it connects papers, claims, repositories, datasets, code, experiments, formal proofs, reviews, and corrections so that the path from a scientific statement to its evidence can be inspected.
 
-It aims to make discoveries easier to find and, more importantly, easier to inspect. We catalogue research claims alongside their papers, code, datasets, formal proofs, replication artifacts, reviews, corrections, and subsequent history.
-
-The library is **not** a leaderboard and does not treat an announcement, a preprint, a benchmark score, or a machine-generated proof as automatic scientific confirmation.
+The long-term goal is to make useful cross-disciplinary connections discoverable without confusing a similarity, correlation, or AI-generated suggestion with a scientific result.
 
 ## Scope
 
-We welcome work across mathematics, physics, computer science, chemistry, biology, materials science, medicine, astronomy, earth sciences, and other disciplines, including:
+Mathematics and logic; physics and astronomy; chemistry, biology, medicine, and materials science; Earth and climate sciences; AI for Science; scientific software, datasets, benchmarks, simulators, and laboratory infrastructure; independent reviews, replications, negative results, corrections, and disputes.
 
-- AI-assisted and AI-generated scientific research.
-- Mathematical discoveries and formal verification (Lean, Coq, Isabelle, and related systems).
-- Scientific agents, autonomous laboratories, and discovery systems.
-- Open-source simulation, modelling, analysis, and theorem-proving tools.
-- Research datasets, benchmarks, reproducibility packages, and negative results.
-- Independent reviews, replications, corrections, and disputes.
+## Evidence, not popularity
 
-## Evidence before conclusions
+The library is not a leaderboard and does not certify truth. It distinguishes what authors claim, what papers state, which artifacts are available, what has been formally checked, what has been independently reviewed or reproduced, and what remains uncertain.
 
-Every entry should distinguish what is claimed from what has actually been checked. We record primary sources and preserve the status history. A formal proof artifact, independent review, peer review, and successful reproduction are distinct forms of evidence; none should be silently substituted for another.
+A public GitHub repository is not automatically open-source: its license must be checked. A verification notebook is not an independent reproduction until someone outside the originating work has run and assessed it.
 
-Initial repository entries are discovery candidates, not endorsements. The discovery registry starts empty until individual research claims have been sourced and assessed.
+## Knowledge graph
 
-## Repository map
+- registry/repositories.json — repository catalogue.
+- registry/discoveries.json — specific scientific claims and evidence.
+- registry/entities.json — typed entities such as papers, claims, repositories, and artifacts.
+- registry/relations.json — sourced links between those entities.
+- registry/schema.md — field definitions and conventions.
 
-- `registry/repositories.json` — candidate and reviewed research repositories.
-- `registry/discoveries.json` — individual scientific claims and their evidence trail.
-- `docs/METHODOLOGY.md` — inclusion, evidence, and status methodology.
-- `docs/METHODOLOGY.el.md` — Ελληνική μεθοδολογία.
-- `registry/schema.md` — registry field guide.
-- `CONTRIBUTING.md` / `CONTRIBUTING.el.md` — contribution guidance.
+This structure can grow into a scientific knowledge graph while keeping every relationship traceable to a source.
 
-## Principles
+## Free-first infrastructure
 
-1. **Open and accessible:** prioritize public sources and free-to-use research resources.
-2. **Interdisciplinary:** no single field or institution defines the scope.
-3. **Provenance-first:** link claims to primary artifacts and dated evidence.
-4. **Intellectual honesty:** label uncertainty, limitations, disputes, and failures.
-5. **Reproducibility:** record what is needed to independently inspect a result.
-6. **Bilingual access:** maintain English and Greek documentation where practical.
-7. **No pay-to-rank:** no sponsored placement or commercial ranking.
+The project is designed to operate without investment or paid infrastructure. GitHub hosts the source of truth and version history; public scholarly metadata APIs and official repositories are preferred; Python's standard library is enough for the initial validation workflow; local analysis can use free, open-source tools such as DuckDB, NetworkX, and Lean.
+
+No paid API, cloud service, or subscription is a requirement for the core catalogue. Optional services may be documented later, but the library must remain usable without them. Never commit API keys or personal credentials.
 
 ## Current state
 
-This is the initial catalogue structure. Repository candidates are not yet individually audited, and no scientific discovery is being represented as verified by this first commit. See the JSON registries for current records and statuses.
+The initial 14 repository candidates were checked for public GitHub existence and non-archived status on 2026-12-15. This is an availability check, not a full technical review. Licenses remain unknown unless an official license file or project statement was inspected; mixed licenses are recorded explicitly.
+
+The first case study records AlphaEvolve's reported 48-multiplication algorithm for 4×4 complex matrix multiplication. The paper and author-provided verification notebook are linked. The Library has not independently executed the notebook, formally verified the result, or reproduced it. See docs/case-studies/alphaevolve-4x4-matrix-multiplication.md.
+
+## Principles
+
+1. Open access first.
+2. Provenance first: every important claim and relationship points to a source.
+3. Granular evidence: publication, formal proof, independent review, and reproduction are separate.
+4. Preserve corrections, disputes, negative results, and failures.
+5. Interdisciplinary by design, without treating a suggested connection as a discovery.
+6. No pay-to-rank or sponsored placement.
+7. Bilingual access in English and Greek.
+8. No fabricated certainty: unknown means unknown.
 
 ## License
 
-No project-wide license has been selected yet. Until one is added, do not assume that repository contents may be redistributed beyond the permissions granted by their respective sources. Each external project retains its own license and terms.
+The project-wide license has not yet been selected. External records retain their own licenses and terms. Do not assume that catalogued content may be copied or redistributed.
