@@ -89,3 +89,26 @@ The L1 injection mask is retained and reported. The O1 data release records a co
 - Analysis: scripts/analyze_gw150914_background.py
 - Tests: tests/test_gw150914_background.py
 - Workflow: .github/workflows/reproduce-gw150914-background.yml
+
+
+## Three-segment extension — run #14
+
+The analysis was extended with a third matched 4096-second O1 H1/L1 file pair beginning at GPS 1126309888, approximately 13.65 hours after the first pair. The successful [three-segment workflow run #14](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49516122979) downloaded all six official files, passed the dedicated tests, completed the Q-transform analysis, and preserved JSON results and a plot in artifact `16867483399`.
+
+The extension retained **372 common valid control windows**: 121 from GPS 1126256640, 123 from GPS 1126260736, and 128 from GPS 1126309888. The combined fixed PSD used 12,284 valid one-second segments for H1 and 11,958 for L1.
+
+| Diagnostic | H1 | L1 |
+|---|---:|---:|
+| Event maximum raw Q energy | 4.59980e-7 at 73 Hz | 1.79544e-7 at 180 Hz |
+| Largest of 372 control peaks | 4.43375e-7 | 2.22757e-7 |
+| Event / largest-control ratio | **1.037** | **0.806** |
+| Controls at or above event | 0 / 372 | 1 / 372 |
+| Descriptive rank | 1st | 2nd |
+
+The H1 event remains the largest sampled value, but its margin over the largest control is now only **3.7%**, down from 6.6% in the two-segment sample. The L1 event remains second; its largest control is about 24.1% above the event. These are ranks in this selected sample, not calibrated tail probabilities or significance estimates.
+
+The third segment's maximum control was lower than the maxima in the first two segments for both detectors: H1 2.81904e-7 and L1 1.22381e-7. This reinforces the need to model temporal variation rather than treating pooled windows as identically distributed. It does not by itself identify the cause of the variation.
+
+All three L1 files have the `NO_CW_HW_INJ` flag unset throughout, so the continuous-wave hardware-injection condition remains present across all three records. The third H1 file has a mixed `NO_BURST_HW_INJ` flag (set for 4094 of 4096 seconds); the other reported H1 injection flags are set throughout. The third L1 file has no NaN samples; the first two retain NaN fractions of 4.614% and 3.442%, with invalid contexts excluded. The six source-file SHA-256 values are preserved in the run artifact's `data/exp004/SHA256SUMS`.
+
+**Updated conclusion:** adding a distant third segment further reduces H1's already modest event/control margin and leaves L1 below one sampled background peak. EXP-004 therefore does not demonstrate a strong two-detector Q-transform separation. The pooled 372-window exceedance counts (0/372 H1, 1/372 L1) remain descriptive only: the windows are not established as independent or stationary, and this analysis is not a p-value, false-alarm rate, matched-filter significance, parameter estimation, or independent detection.
