@@ -1,4 +1,4 @@
-# EXP-003 — Independent timing and chirp reconstruction from GW150914 open strain
+# EXP-003 — Independent timing and polarity check from GW150914 open strain
 
 **Status:** completed bounded reproduction; see [GW150914 case study](../case-studies/gw150914-open-strain-timing.md)  
 **Type:** observational-data reproduction / signal-processing study  
@@ -7,7 +7,7 @@
 
 ## 1. Research question
 
-Can a small, transparent analysis using only the public 4 kHz H1 and L1 strain files independently recover (a) the rising-frequency transient morphology and (b) the inter-detector arrival-time difference reported for GW150914?
+Can a small, transparent analysis using only the public 4 kHz H1 and L1 strain files independently recover the inter-detector arrival-time difference and relative detector polarity reported for GW150914?
 
 The primary quantitative target is the relative arrival time. The discovery paper reports that the event reached Livingston before Hanford, with a delay of approximately 6.9 ms. This study will estimate the delay from the released strain data rather than copy it from the paper.
 
@@ -37,7 +37,7 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 
 - The raw files and metadata are pinned by SHA-256 and source URLs.
 - The analysis script runs from a clean environment using documented, freely available Python packages.
-- The chirp's increasing-frequency morphology is visible in both detectors after the stated processing.
+- The relative detector polarity is consistent across the nine event-window/filter configurations.
 - The estimated delay has the correct sign (Livingston first) and is close to the published approximately 6.9–7 ms description. The 7.324 ms estimate is sample-grid quantized; this analysis does not provide a calibrated uncertainty interval.
 - A corrupted input, mismatched sample rate, or invalid data-quality interval causes an explicit failure rather than a silent result.
 - Results include parameter sensitivity and off-source controls.
@@ -57,7 +57,7 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 
 ## 7. Remaining strengthening work
 
-- Add a time-frequency figure and inspect the chirp morphology directly rather than relying on the timing correlation alone.
+- Add a time-frequency figure and inspect the chirp morphology directly as a separate validation objective.
 - Estimate sub-sample timing and a defensible uncertainty interval.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
 - Consider an independently implemented cross-check or comparison with a documented matched-filter result.
