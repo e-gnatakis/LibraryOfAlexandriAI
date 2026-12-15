@@ -226,6 +226,68 @@
           "note": "Initial evidence record created from the peer-reviewed Nature paper and official companion repository. The Library has not independently checked the released factorization or reproduced the reported benchmarks."
         }
       ]
+    },
+    {
+      "id": "alphatensor-f2-rank-lower-bound-39",
+      "title": "A lower bound of 39 for 4×4 matrix multiplication over F₂",
+      "claim": "Wu and Peng prove that the exact bilinear tensor rank of 4×4 matrix multiplication over F₂ is at least 39. Combined with the rank-47 AlphaTensor decomposition, the currently recorded interval is 39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47.",
+      "scope": "The lower bound concerns exact non-commutative bilinear algorithms for the 4×4×4 matrix multiplication tensor over F₂. The authors also state that it applies to exact algorithms with integer coefficients and rational coefficients whose denominators are odd. It does not establish that rank 47 is optimal; ranks 39 through 47 are not excluded by this lower bound.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "algorithmic_complexity",
+        "formal_methods"
+      ],
+      "first_public_date": "2026-12-05",
+      "contributors": [
+        {
+          "name": "Peiwei Wu and Qian Peng",
+          "role": "authors",
+          "ai_contribution": "The authors state that OpenAI Codex assisted with linear-programming exploration, proof derivation, implementation of Python/C++ verifiers and a second derivation, while Google Gemini assisted with provenance checks, rerunning finite verifiers, and manuscript preparation. This is recorded as the authors' disclosure, not independently audited by the Library."
+        }
+      ],
+      "publication_status": "preprint",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-wu-peng-lower-bound-39-paper",
+          "type": "research_preprint",
+          "url": "https://hexagonmath.org/pdf/2612.00461v1",
+          "source_date": "2026-12-05",
+          "supports": "Theorem 1.1 proves R_F₂(⟨3,4,4⟩) ≥ 32 and R_F₂(⟨4,4,4⟩) ≥ 39. The paper describes exact integer/rational counting arguments, including the contradictions 1136 > 900 and 33696 > 6750, and explicitly states that deciding whether a 39-term binary decomposition exists remains open."
+        },
+        {
+          "id": "ev-wu-peng-lower-bound-39-code",
+          "type": "reproducibility_repository",
+          "url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
+          "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. The Library has not yet run these scripts."
+        }
+      ],
+      "assessment": {
+        "author_claim": "reported_in_preprint",
+        "mathematical_result": "lower_bound_39",
+        "upper_bound_source": "AlphaTensor rank-47 factorization",
+        "current_interval": "[39,47]",
+        "computational_verification": "authors_report_exact_integer_and_rational_verifiers",
+        "formal_verification": "not_claimed_for_this_new_39_bound",
+        "independent_reproduction": "not_performed_by_this_Library",
+        "peer_review": "not_established",
+        "optimality": "open"
+      },
+      "limitations": [
+        "This is a preprint record; peer-reviewed publication status is not established.",
+        "The result is a lower bound of 39, not an exact determination of the rank.",
+        "The rank-47 AlphaTensor construction remains the upper bound; rank 46 and all ranks 39 through 46 are not excluded by this theorem.",
+        "The paper's companion verification scripts and pinned inputs have not yet been executed by this Library.",
+        "The paper's authors disclose AI assistance in proof development and verification; the contribution statement is attributed to the authors."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Added from the version 1.1.0 preprint dated 2026-12-05. The reported lower bound is 39; Library reproduction of the companion verification scripts is pending."
+        }
+      ]
     }
   ]
 }
