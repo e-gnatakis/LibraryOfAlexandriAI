@@ -347,6 +347,119 @@ def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output:
     plt.close(fig)
 
 
+
+def q_transform_window(
+    values: np.ndarray,
+    fs: float,
+    gps_start: float,
+    window_gps: tuple[float, float],
+    *,
+    qrange: tuple[float, float] = (4.0, 64.0),
+    frequency_range: tuple[float, float] = (20.0, 300.0),
+) -> dict:
+    """Compute a GWpy multi-Q map and return compact, reproducible diagnostics."""
+    from gwpy.timeseries import TimeSeries
+
+    values = np.asarray(values, dtype=np.float64)
+    start, stop = window_gps
+    if values.ndim != 1 or len(values) < int(fs * 4):
+        raise ValueError("Q-transform input must be a one-dimensional series of at least four seconds")
+    if not (gps_start <= start < stop <= gps_start + len(values) / fs):
+        raise ValueError("Q-transform output window lies outside the supplied GPS series")
+    if not (0 < frequency_range[0] < frequency_range[1] < fs / 2):
+        raise ValueError("invalid Q-transform frequency range")
+    if not (0 < qrange[0] < qrange[1]):
+        raise ValueError("invalid Q range")
+
+    series = TimeSeries(values, sample_rate=fs, t0=gps_start)
+    qmap = series.q_transform(
+        qrange=qrange,
+        frange=frequency_range,
+        outseg=window_gps,
+        whiten=False,
+        norm="median",
+        mismatch=0.2,
+        tres=0.002,
+        fres=1.0,
+    )
+    power = np.asarray(qmap.value, dtype=np.float64)
+    times = np.asarray(qmap.times.value, dtype=np.float64)
+    frequencies = np.asarray(qmap.frequencies.value, dtype=np.float64)
+    if power.ndim != 2 or power.shape != (len(frequencies), len(times)):
+        raise ValueError("GWpy returned an unexpected Q-transform array shape")
+    if not power.size or not np.isfinite(power).all():
+        raise ValueError("GWpy Q-transform returned empty or non-finite power")
+    peak_index = np.unravel_index(int(np.argmax(power)), power.shape)
+    peak_frequency = float(frequencies[peak_index[0]])
+    peak_time = float(times[peak_index[1]])
+    column_peaks = np.max(power, axis=0)
+    return {
+        "window_gps": [start, stop],
+        "time_seconds_from_file_start": [float(times[0] - gps_start), float(times[-1] - gps_start)],
+        "frequency_range_hz": list(frequency_range),
+        "q_range": list(qrange),
+        "shape_frequency_by_time": [int(power.shape[0]), int(power.shape[1])],
+        "peak_normalized_energy": float(power[peak_index]),
+        "peak_frequency_hz": peak_frequency,
+        "peak_gps": peak_time,
+        "peak_seconds_from_event": peak_time - EVENT_GPS,
+        "median_column_peak_energy": float(np.median(column_peaks)),
+        "p95_column_peak_energy": float(np.percentile(column_peaks, 95)),
+        "method": "GWpy multi-Q transform; input pre-whitened with Library Welch whitening; Q-transform internal whitening disabled; median normalization",
+    }
+
+
+def write_q_transform_plot(
+    h1: np.ndarray,
+    l1: np.ndarray,
+    fs: float,
+    gps_start: float,
+    output: Path,
+) -> dict:
+    """Write event-centred H1/L1 Q-transform panels and return map diagnostics."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    event_window = (EVENT_GPS - 0.30, EVENT_GPS + 0.30)
+    maps = {
+        "H1": q_transform_window(h1, fs, gps_start, event_window),
+        "L1": q_transform_window(l1, fs, gps_start, event_window),
+    }
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True, constrained_layout=True)
+    for axis, (detector, values) in zip(axes, (("H1", h1), ("L1", l1))):
+        series = __import__("gwpy.timeseries", fromlist=["TimeSeries"]).TimeSeries(
+            values, sample_rate=fs, t0=gps_start
+        )
+        qmap = series.q_transform(
+            qrange=(4.0, 64.0), frange=(20.0, 300.0),
+            outseg=event_window, whiten=False, norm="median",
+            mismatch=0.2, tres=0.002, fres=1.0,
+        )
+        power = np.asarray(qmap.value, dtype=np.float64)
+        times = np.asarray(qmap.times.value, dtype=np.float64) - EVENT_GPS
+        frequencies = np.asarray(qmap.frequencies.value, dtype=np.float64)
+        mesh = axis.pcolormesh(times, frequencies, power, shading="auto")
+        axis.set_yscale("log")
+        axis.set_ylim(20.0, 300.0)
+        axis.set_ylabel("Frequency (Hz)")
+        axis.set_title(f"{detector}: GWpy multi-Q normalized energy")
+        fig.colorbar(mesh, ax=axis, label="Normalized Q energy")
+    axes[-1].set_xlabel("Seconds from GW150914 GPS epoch")
+    fig.suptitle("GW150914 H1/L1 Q-transform (20–300 Hz, Q=4–64)")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+    return {
+        "file": output.name,
+        "event_window_gps": list(event_window),
+        "frequency_range_hz": [20.0, 300.0],
+        "q_range": [4.0, 64.0],
+        "detectors": maps,
+        "warning": "Q-transform energy is a time-frequency diagnostic, not a detection statistic or calibrated significance estimate.",
+    }
+
+
 def analyze(h1_path: Path, l1_path: Path) -> dict:
     h, h_start, h_fs, h_meta = read_strain(h1_path)
     l, l_start, l_fs, l_meta = read_strain(l1_path)
@@ -480,6 +593,7 @@ def main() -> None:
     parser.add_argument("--l1", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("exp003-results.json"))
     parser.add_argument("--plot", type=Path, default=Path("gw150914-time-frequency.png"))
+    parser.add_argument("--qplot", type=Path, default=Path("gw150914-q-transform.png"))
     args = parser.parse_args()
     result = analyze(args.h1, args.l1)
     h, _, fs, _ = read_strain(args.h1)
@@ -487,6 +601,7 @@ def main() -> None:
     write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
     plot_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
     result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": list(plot_window), "description": "Whitened H1/L1 spectrogram with continuity-constrained exploratory ridge overlays; not a matched-filter or significance result.", "continuity_ridge": {"H1": continuity_constrained_ridge(whiten(h, fs), fs, plot_window), "L1": continuity_constrained_ridge(whiten(l, fs), fs, plot_window)}}
+    result["q_transform"] = write_q_transform_plot(whiten(h, fs), whiten(l, fs), fs, h_start, args.qplot)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
