@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Build an exploratory H1/L1 time-slide background from EXP-004 Q peaks.
+
+This reuses detector-specific Q-transform peaks; it does not rerun transforms.
+It is a coincidence diagnostic, not a calibrated false-alarm calculation.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+
+DEFAULT_SHIFTS = tuple(range(32, 257, 32))
+
+
+def empirical_midrank(value: float, reference: list[float]) -> float:
+    """Return midrank percentile in [0, 1], with ties assigned half weight."""
+    if not reference:
+        raise ValueError("reference distribution must not be empty")
+    less = sum(item < value for item in reference)
+    equal = sum(item == value for item in reference)
+    return (less + 0.5 * equal) / len(reference)
+
+
+def _index_windows(summary: dict, detector: str) -> dict[tuple[int, float], dict]:
+    indexed = {}
+    for item in summary["results"][detector]["control_windows"]:
+        key = (int(round(item["record_gps_start"])), float(item["center_gps"]))
+        if key in indexed:
+            raise ValueError(f"duplicate {detector} control window: {key}")
+        indexed[key] = item
+    return indexed
+
+
+def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -> dict:
+    """Pair H1(t) with L1(t+shift), only within the same source-file interval."""
+    if not shifts or any(not isinstance(shift, int) or shift == 0 for shift in shifts):
+        raise ValueError("time slides must be nonzero integer-second offsets")
+    if len(set(shifts)) != len(shifts):
+        raise ValueError("time-slide offsets must be unique")
+
+    h1 = _index_windows(summary, "H1")
+    l1 = _index_windows(summary, "L1")
+    h1_values = [item["peak_energy_raw"] for item in h1.values()]
+    l1_values = [item["peak_energy_raw"] for item in l1.values()]
+    if not h1_values or not l1_values:
+        raise ValueError("both detectors need at least one valid control window")
+
+    # Rank values against their own detector's complete valid control distribution.
+    def ranked(item, reference):
+        return empirical_midrank(item["peak_energy_raw"], reference)
+
+    h1_ranks = {key: ranked(item, h1_values) for key, item in h1.items()}
+    l1_ranks = {key: ranked(item, l1_values) for key, item in l1.items()}
+
+    pairs = []
+    used_h1 = Counter()
+    used_l1 = Counter()
+    for shift in sorted(shifts):
+        for (file_start, h_center), h_item in sorted(h1.items()):
+            l_center = h_center + shift
+            l_key = (file_start, l_center)
+            l_item = l1.get(l_key)
+            if l_item is None:
+                continue
+            h_rank = h1_ranks[(file_start, h_center)]
+            l_rank = l1_ranks[l_key]
+            pairs.append({
+                "shift_seconds": shift,
+                "file_gps_start": file_start,
+                "H1_center_gps": h_center,
+                "L1_center_gps": l_center,
+                "H1_peak_energy_raw": h_item["peak_energy_raw"],
+                "L1_peak_energy_raw": l_item["peak_energy_raw"],
+                "H1_midrank_percentile": h_rank,
+                "L1_midrank_percentile": l_rank,
+                "coincidence_statistic": min(h_rank, l_rank),
+            })
+            used_h1[(file_start, h_center)] += 1
+            used_l1[l_key] += 1
+
+    if not pairs:
+        raise ValueError("no valid nonzero time-slide pairs; check shift grid and windows")
+
+    h_event = summary["results"]["H1"]["event"]
+    l_event = summary["results"]["L1"]["event"]
+    event_h_rank = empirical_midrank(h_event["peak_energy_raw"], h1_values)
+    event_l_rank = empirical_midrank(l_event["peak_energy_raw"], l1_values)
+    event_stat = min(event_h_rank, event_l_rank)
+    slide_stats = [item["coincidence_statistic"] for item in pairs]
+    exceedances = sum(value >= event_stat for value in slide_stats)
+    interval_counts = Counter(str(item["file_gps_start"]) for item in pairs)
+    shift_counts = Counter(str(item["shift_seconds"]) for item in pairs)
+
+    return {
+        "experiment": "EXP-005",
+        "title": "GW150914 exploratory H1/L1 time-slide coincidence background",
+        "status": "computed_from_EXP-004_control_peak_records",
+        "event": {
+            "event_gps": summary["event_gps"],
+            "H1_peak_energy_raw": h_event["peak_energy_raw"],
+            "L1_peak_energy_raw": l_event["peak_energy_raw"],
+            "H1_midrank_percentile": event_h_rank,
+            "L1_midrank_percentile": event_l_rank,
+            "coincidence_statistic_min_detector_percentile": event_stat,
+        },
+        "method": {
+            "pairing": "H1 at t paired with L1 at t + shift; exact same source-file GPS interval required",
+            "shift_seconds": list(sorted(shifts)),
+            "zero_lag_included": False,
+            "rank": "detector-specific empirical midrank percentile; ties receive half weight",
+            "coincidence_statistic": "minimum of H1 and L1 detector-specific midrank percentiles",
+            "input": "EXP-004 detector-specific maximum raw Q-transform peak records",
+        },
+        "background": {
+            "pair_count": len(pairs),
+            "unique_H1_windows_used": len(used_h1),
+            "unique_L1_windows_used": len(used_l1),
+            "maximum_H1_window_reuse": max(used_h1.values()),
+            "maximum_L1_window_reuse": max(used_l1.values()),
+            "pairs_by_file_gps_start": dict(interval_counts),
+            "pairs_by_shift_seconds": dict(shift_counts),
+            "event_or_above_count": int(exceedances),
+            "empirical_event_exceedance_fraction": exceedances / len(pairs),
+            "slide_coincidence_statistics": slide_stats,
+            "pairs": pairs,
+        },
+        "limitations": [
+            "The number of pairs is not the number of independent trials: windows are reused across shifts.",
+            "The 32-second control cadence and finite three-segment sample limit the background resolution.",
+            "Pairing is restricted to the same source-file interval; no circular wrap or cross-file pairing is performed.",
+            "The detector-specific marginal distributions are estimated from the same finite control sample used to construct slides.",
+            "The L1 continuous-wave hardware-injection condition remains present in the source records.",
+            "The Q-transform maximum is not a matched-filter signal-to-noise ratio.",
+            "The empirical exceedance fraction is exploratory, not a p-value, false-alarm probability, false-alarm rate, or calibrated significance.",
+            "This does not reproduce the collaboration's detection pipeline or establish an independent detection.",
+        ],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True, help="EXP-004 JSON result")
+    parser.add_argument("--output", type=Path, default=Path("exp005-results.json"))
+    parser.add_argument("--shifts", type=int, nargs="+", default=list(DEFAULT_SHIFTS))
+    args = parser.parse_args()
+    source = json.loads(args.input.read_text(encoding="utf-8"))
+    result = build_time_slides(source, tuple(args.shifts))
+    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "experiment": result["experiment"],
+        "pair_count": result["background"]["pair_count"],
+        "event_statistic": result["event"]["coincidence_statistic_min_detector_percentile"],
+        "event_or_above_count": result["background"]["event_or_above_count"],
+        "empirical_exceedance_fraction": result["background"]["empirical_event_exceedance_fraction"],
+        "output": str(args.output),
+        "warning": "exploratory only; pairs are dependent and this is not calibrated significance",
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
