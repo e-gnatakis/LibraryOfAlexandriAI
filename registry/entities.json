@@ -317,6 +317,80 @@
       ],
       "publication_status": "peer_reviewed",
       "first_public_date": "2021-07-15"
+    },
+    {
+      "id": "repo-openmm",
+      "type": "repository",
+      "title": "OpenMM",
+      "canonical_url": "https://github.com/openmm/openmm",
+      "areas": [
+        "chemistry",
+        "computational_chemistry",
+        "molecular_simulation",
+        "biophysics"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-biopython",
+      "type": "repository",
+      "title": "Biopython",
+      "canonical_url": "https://github.com/biopython/biopython",
+      "areas": [
+        "biology",
+        "bioinformatics",
+        "computational_biology",
+        "genomics"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-scanpy",
+      "type": "repository",
+      "title": "Scanpy",
+      "canonical_url": "https://github.com/scverse/scanpy",
+      "areas": [
+        "biology",
+        "bioinformatics",
+        "genomics",
+        "single_cell_biology"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-astropy",
+      "type": "repository",
+      "title": "Astropy",
+      "canonical_url": "https://github.com/astropy/astropy",
+      "areas": [
+        "astronomy",
+        "astrophysics",
+        "scientific_computing",
+        "physics"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-qiskit",
+      "type": "repository",
+      "title": "Qiskit",
+      "canonical_url": "https://github.com/Qiskit/qiskit",
+      "areas": [
+        "quantum_science",
+        "quantum_computing",
+        "computer_science"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
     }
   ]
 }
