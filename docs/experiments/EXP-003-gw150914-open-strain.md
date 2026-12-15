@@ -61,13 +61,37 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 
 ## 8. Remaining strengthening work
 
-- Evaluate the new pre-registered eight-track L1 notch sensitivity output; compare every event and off-source estimate against the unnotched baseline before drawing conclusions.
+- Complete the eight-track L1 notch sensitivity comparison; preserve baseline and notched values for all nine event configurations and four controls.
 - Add a time-frequency figure and inspect the chirp morphology directly as a separate validation objective.
 - Estimate sub-sample timing and a defensible uncertainty interval.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
 - Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 
-## 9. References
+## 9. CW-line notch sensitivity result
+
+The pre-registered sensitivity run completed successfully in [EXP-003 CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245), on commit `75b8e2c6035a40650b0fc39dc3ca0e5a0df60dfc`. All 14 GW150914 unit tests passed, including the three new notch-filter tests. The repository-wide validation also passed in [CI run #231](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087222).
+
+The same eight O1-start reference frequencies were notched in L1 only, using second-order IIR notches, forward-backward zero-phase filtering, and Q=1000. Across all nine combinations of three event windows and three passbands, the estimated lag remained **+7.32421875 ms (30 samples)**. The absolute event-window correlations changed as follows:
+
+| Event window (s from file start) | Passband (Hz) | Baseline | L1 notched | Lag unchanged |
+|---|---:|---:|---:|---|
+| 15.242–15.442 | 20–300 | 0.7251 | 0.6353 | yes |
+| 15.242–15.442 | 30–300 | 0.7380 | 0.7188 | yes |
+| 15.242–15.442 | 40–300 | 0.7405 | 0.7360 | yes |
+| 15.272–15.472 | 20–300 | 0.7334 | 0.6698 | yes |
+| 15.272–15.472 | 30–300 | 0.7398 | 0.7284 | yes |
+| 15.272–15.472 | 40–300 | 0.7394 | 0.7334 | yes |
+| 15.302–15.502 | 20–300 | 0.7168 | 0.6511 | yes |
+| 15.302–15.502 | 30–300 | 0.7258 | 0.7141 | yes |
+| 15.302–15.502 | 40–300 | 0.7247 | 0.7205 | yes |
+
+Across the four off-source controls, absolute correlations changed from 0.1790, 0.2085, 0.1223, and 0.1895 to 0.2439, 0.1650, 0.1240, and 0.2094 respectively. These controls are too few to form a calibrated background distribution; their mixed response is not evidence that the notch operation improves or worsens detection significance.
+
+**Interpretation:** the sample-grid timing estimate is robust to this particular L1-only notch intervention, while correlation amplitude is sensitive to it. This does not identify which individual CW tracks were active at the event epoch, prove that the injection caused the correlation change, or establish that the notch frequencies contain no astrophysical signal. Q=1000 is a declared sensitivity setting, not a physical estimate of the injected line widths. The test is a bounded robustness check, not a correction to the official data.
+
+The workflow artifact `exp003-gw150914-results` preserves the machine-readable baseline and notched estimates plus the SHA-256 manifest.
+
+## 10. References
 
 - Abbott et al. (2016), https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC event data release, https://gwosc.org/events/GW150914/
