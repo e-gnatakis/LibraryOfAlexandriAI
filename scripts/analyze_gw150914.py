@@ -47,6 +47,14 @@ def read_strain(path: Path) -> tuple[np.ndarray, float, float, dict]:
                 if key in handle["meta"]:
                     item = handle["meta"][key][()]
                     meta[key] = item.decode() if isinstance(item, bytes) else np.asarray(item).tolist()
+        quality = {}
+        if "quality/simple/DQmask" in handle and "quality/simple/DQShortnames" in handle:
+            quality["dq_names"] = [x.decode() if isinstance(x, bytes) else str(x) for x in handle["quality/simple/DQShortnames"][()]]
+            quality["dq_mask"] = np.asarray(handle["quality/simple/DQmask"][...], dtype=np.uint32).tolist()
+        if "quality/injections/Injmask" in handle and "quality/injections/InjShortnames" in handle:
+            quality["inj_names"] = [x.decode() if isinstance(x, bytes) else str(x) for x in handle["quality/injections/InjShortnames"][()]]
+            quality["inj_mask"] = np.asarray(handle["quality/injections/Injmask"][...], dtype=np.uint32).tolist()
+        meta["quality"] = quality
         fs = 1.0 / dt
         if not np.isfinite(values).all():
             raise ValueError(f"{path}: strain contains non-finite samples")
@@ -96,6 +104,31 @@ def lag_estimate(h: np.ndarray, l: np.ndarray, fs: float, max_lag_s: float = 0.0
     }
 
 
+def require_quality(meta: dict, windows: list[tuple[float, float]], label: str) -> dict:
+    quality = meta.get("quality", {})
+    names, masks = quality.get("dq_names"), quality.get("dq_mask")
+    if not names or not masks:
+        raise ValueError(f"{label}: missing GWOSC data-quality mask or bit names")
+    required = ("DATA", "CBC_CAT1", "CBC_CAT2")
+    missing = [name for name in required if name not in names]
+    if missing:
+        raise ValueError(f"{label}: missing required DQ flags: {missing}")
+    checked = []
+    for start, stop in windows:
+        first = max(0, int(np.floor(start)))
+        last = min(len(masks), int(np.ceil(stop)))
+        if first >= last:
+            raise ValueError(f"{label}: quality interval outside mask coverage")
+        passed = {}
+        for name in required:
+            bit = names.index(name)
+            passed[name] = all((int(value) & (1 << bit)) != 0 for value in masks[first:last])
+        if not all(passed.values()):
+            raise ValueError(f"{label}: data-quality failure in {start:.3f}-{stop:.3f}s: {passed}")
+        checked.append({"window_seconds": [start, stop], "passed": passed})
+    return {"checked_windows": checked}
+
+
 def analyze(h1_path: Path, l1_path: Path) -> dict:
     h, h_start, h_fs, h_meta = read_strain(h1_path)
     l, l_start, l_fs, l_meta = read_strain(l1_path)
@@ -114,6 +147,12 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         (EVENT_OFFSET - 0.15, EVENT_OFFSET + 0.05),
         (EVENT_OFFSET - 0.12, EVENT_OFFSET + 0.08),
     ]
+
+    control_starts = (3.0, 7.0, 20.0, 25.0)
+    duration = windows[1][1] - windows[1][0]
+    all_quality_windows = windows + [(a, a + duration) for a in control_starts]
+    h_quality = require_quality(h_meta, all_quality_windows, "H1")
+    l_quality = require_quality(l_meta, all_quality_windows, "L1")
 
     # Estimate each detector's noise spectrum from its full released series,
     # whiten in the frequency domain, then apply zero-phase bandpasses.
@@ -137,8 +176,7 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
     # Four equal-duration off-source controls use the broadest passband.
     control = []
     hf_all, lf_all = filtered[(20.0, 300.0)]
-    duration = windows[1][1] - windows[1][0]
-    for a in (3.0, 7.0, 20.0, 25.0):
+    for a in control_starts:
         i, j = int(round(a * fs)), int(round((a + duration) * fs))
         control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
 
@@ -149,6 +187,7 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
             "H1": {"file": h1_path.name, "bytes": h1_path.stat().st_size, "sha256": sha256(h1_path), "gps_start": h_start, "sample_rate_hz": h_fs, "samples": len(h), "metadata": h_meta},
             "L1": {"file": l1_path.name, "bytes": l1_path.stat().st_size, "sha256": sha256(l1_path), "gps_start": l_start, "sample_rate_hz": l_fs, "samples": len(l), "metadata": l_meta},
         },
+        "data_quality": {"H1": h_quality, "L1": l_quality},
         "method": {
             "whitening": "frequency-domain whitening using a Welch PSD (1 s segments, 50% overlap) estimated from each full 32 s detector series",
             "filter": "4th-order Butterworth, zero-phase SOS bandpass after whitening",
