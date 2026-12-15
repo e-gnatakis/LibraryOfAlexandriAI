@@ -734,6 +734,43 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "Official README license badge and LICENSE.txt inspected. Qiskit is quantum-computing infrastructure; its presence does not imply experimental validation of algorithms or hardware claims."
+    },
+    {
+      "id": "alphatensor",
+      "type": "repository",
+      "title": "AlphaTensor",
+      "owner": "google-deepmind",
+      "canonical_url": "https://github.com/google-deepmind/alphatensor",
+      "description": "Code and released algorithm data accompanying the AlphaTensor research on reinforcement-learning-guided discovery of matrix-multiplication algorithms. Includes tensor factorizations, GPU benchmarking utilities, nonequivalence analysis, and recombination code.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence",
+        "algorithmic_discovery"
+      ],
+      "resource_type": "research_code_and_algorithm_data",
+      "record_status": "candidate",
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "software",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/alphatensor/blob/main/README.md"
+          },
+          {
+            "scope": "other repository materials and algorithm data",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/google-deepmind/alphatensor/blob/main/README.md"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/google-deepmind/alphatensor",
+        "https://www.nature.com/articles/s41586-022-05172-4"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README inspected. The repository states that software is Apache-2.0 and other materials are CC-BY-4.0. It contains factorization data and notebooks as well as benchmarking and recombination code. This Library has not independently executed its notebooks or benchmarking code."
     }
   ]
 }
