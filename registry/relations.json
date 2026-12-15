@@ -206,6 +206,29 @@
       ],
       "basis": "rank46_overlap_corollary_in_preprint",
       "notes": "A rank-46 decomposition shares at most 28 terms with each of the five listed rank-47 classes. Any search initialized from these schemes must therefore explore beyond small local term replacements."
+    },
+    {
+      "id": "rel-tomar-paper-accompanied-by-archive",
+      "subject": "paper-tomar-rank47-local-optimality-2026",
+      "predicate": "accompanied_by",
+      "object": "artifact-tomar-rank47-local-optimality-v2-archive",
+      "source_urls": [
+        "https://hexagonmath.org/2611.00375v2",
+        "https://zenodo.org/records/23652770"
+      ],
+      "basis": "paper_data_and_code_availability_statement_and_Zenodo_record",
+      "notes": "The archive includes the five decompositions, programs, certificate checkers, result tables, Lean 4 developments, and selected depth-18 certificates. The Library has not yet executed the archive."
+    },
+    {
+      "id": "rel-archive-contains-depth18-certificates",
+      "subject": "artifact-tomar-rank47-local-optimality-v2-archive",
+      "predicate": "contains",
+      "object": "artifact-tomar-rank47-local-optimality-depth18-certificates",
+      "source_urls": [
+        "https://zenodo.org/records/23652770"
+      ],
+      "basis": "Zenodo_archive_description_and_MANIFEST",
+      "notes": "The archive includes three large substitution certificates and four DAG certificates; the manifest records their hashes, subset identifiers, and prior checker outcomes."
     }
   ]
 }
