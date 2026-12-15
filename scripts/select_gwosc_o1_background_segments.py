@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 FILE_DURATION_SECONDS = 4096
+DEFAULT_ARCHIVE_INTERVAL = (1126224017, 1126310417)
 
 
 def _records_by_start(payload: dict, detector: str) -> dict[int, dict]:
@@ -48,11 +49,14 @@ def select_candidates(
     existing_starts: tuple[int, ...] = (1126256640, 1126260736, 1126309888),
     max_selected: int = 6,
     min_duty_cycle: float = 90.0,
+    archive_interval_gps: tuple[int, int] = DEFAULT_ARCHIVE_INTERVAL,
 ) -> dict:
     if max_selected < 1:
         raise ValueError("max_selected must be at least one")
     if not 0 <= min_duty_cycle <= 100:
         raise ValueError("min_duty_cycle must be between 0 and 100")
+    if len(archive_interval_gps) != 2 or archive_interval_gps[0] >= archive_interval_gps[1]:
+        raise ValueError("archive_interval_gps must be an increasing (start, end) pair")
 
     h1 = _records_by_start(h1_payload, "H1")
     l1 = _records_by_start(l1_payload, "L1")
@@ -135,7 +139,7 @@ def select_candidates(
         "status": "metadata_screen_only",
         "source": {
             "dataset": "O1",
-            "archive_interval_gps": [1126224017, 1126310417],
+            "archive_interval_gps": list(archive_interval_gps),
             "archive_endpoints": [
                 "https://gwosc.org/archive/links/O1/H1/1126224017/1126310417/json/",
                 "https://gwosc.org/archive/links/O1/L1/1126224017/1126310417/json/",
@@ -174,12 +178,15 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("exp006-candidates.json"))
     parser.add_argument("--max-selected", type=int, default=6)
     parser.add_argument("--min-duty-cycle", type=float, default=90.0)
+    parser.add_argument("--gps-start", type=int, default=DEFAULT_ARCHIVE_INTERVAL[0])
+    parser.add_argument("--gps-end", type=int, default=DEFAULT_ARCHIVE_INTERVAL[1])
     args = parser.parse_args()
     result = select_candidates(
         json.loads(args.h1.read_text(encoding="utf-8")),
         json.loads(args.l1.read_text(encoding="utf-8")),
         max_selected=args.max_selected,
         min_duty_cycle=args.min_duty_cycle,
+        archive_interval_gps=(args.gps_start, args.gps_end),
     )
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
