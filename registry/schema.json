@@ -350,7 +350,117 @@
         }
       },
       "additionalProperties": false
+    },
+    "repositoriesRegistry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "last_updated",
+        "repositories"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/repository"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "entitiesRegistry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "last_updated",
+        "entities"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationsRegistry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "last_updated",
+        "relations"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "discoveriesRegistry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "last_updated",
+        "discoveries"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "discoveries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/discovery"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "$ref": "#/$defs/repositoriesRegistry"
+    },
+    {
+      "$ref": "#/$defs/entitiesRegistry"
+    },
+    {
+      "$ref": "#/$defs/relationsRegistry"
+    },
+    {
+      "$ref": "#/$defs/discoveriesRegistry"
+    }
+  ]
 }
