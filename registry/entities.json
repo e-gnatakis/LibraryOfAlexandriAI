@@ -541,6 +541,32 @@
         "formal_methods"
       ],
       "record_status": "candidate"
+    },
+    {
+      "id": "artifact-tomar-rank47-local-optimality-v2-archive",
+      "type": "artifact",
+      "title": "Programs, certificates and Lean formalization for rank-47 local optimality (v2.0)",
+      "canonical_url": "https://zenodo.org/records/23652770",
+      "artifact_type": "versioned_software_data_and_proof_archive",
+      "availability": "available_not_executed_by_library",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ]
+    },
+    {
+      "id": "artifact-tomar-rank47-local-optimality-depth18-certificates",
+      "type": "dataset",
+      "title": "Depth-18 local-optimality substitution and DAG certificates",
+      "canonical_url": "https://zenodo.org/records/23652770",
+      "artifact_type": "compressed_formal_and_computational_certificates",
+      "availability": "available_not_executed_by_library",
+      "areas": [
+        "mathematics",
+        "formal_methods",
+        "computational_complexity"
+      ]
     }
   ]
 }
