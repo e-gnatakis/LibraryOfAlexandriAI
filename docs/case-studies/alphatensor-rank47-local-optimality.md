@@ -36,7 +36,13 @@ This does **not** show that rank 46 is impossible. It says that a successful ran
 
 ## 4. Proof and verification status
 
-The author reports that local optimality to depth 18 is also proved in Lean 4. The paper describes a combination of:
+The paper formalizes Theorems 3.1(a), 1.1 and 7.10 and local optimality through depth 16 in Lean 4; the depth-17 and depth-18 checks use compiled `native_decide` evaluations. The paper states that the kernel checks the formal lemmas, certificate-checker soundness, and enumeration soundness, while the trusted base for compiled evaluations also includes the Lean compiler and runtime. The proof of local optimality to depth 8 for every equivalent decomposition is kernel-only.
+
+The formalization does not cover the pairwise inequivalence of the five schemes, their automorphism-group orders, distinctness of their factors, or that the Lean data for AT47 and KM47 match the published schemes. Those are explicitly stated boundaries, not reasons to discard the formal result.
+
+The author explicitly discloses substantial generative-AI contributions: AI tools helped with the conceptual approach and central technical work, including finding and proving results, the peeling lemma, enumeration and certification methods, programs, certificate checkers, Lean formalization, and error checking. The author states that they take full responsibility for the paper. This is the author's contribution statement, not an independent audit.
+
+The paper describes a combination of:
 
 - a peeling lemma;
 - substitution methods;
@@ -50,9 +56,24 @@ The formalization has important stated boundaries:
 2. The correspondence between the Lean data for AlphaTensor and Kauers–Moosbauer and the published schemes is not itself formalized.
 3. Some Lean evaluations use compiled decision procedures, so the trusted base includes the compiler for those checks.
 
-The Library has not yet downloaded or executed the Lean development. The result remains a preprint claim in this registry.
+The Library has not yet executed the archived Lean development or its certificate checkers. The result remains a preprint claim in this registry.
 
-## 5. What it does not prove
+## 5. Reproducibility archive
+
+The author provides a versioned [Zenodo v2.0 archive](https://zenodo.org/records/23652770), containing:
+
+- five rank-47 decompositions (AT47, KM47, C3, C4, C5);
+- enumeration and certification programs;
+- independently written certificate checkers in Python and C++;
+- Lean 4 development archives;
+- selected large substitution and DAG certificates;
+- result tables, build/check instructions, and SHA-256 manifests.
+
+The archive description reports that every stored substitution certificate passes its checker and that the four difficult C3 DAG certificates pass the DAG checker with LRAT proofs checked by `lrat-check`. It also reports regeneration and checking of 14,229,154 post-processing certificates. These are source-reported outcomes; the Library has not yet rerun them.
+
+The archive lists the AlphaTensor depth-18 certificate `set2_at47.cert.zst` (22.0 MB compressed). Its uncompressed certificate is about 4.26 GB and the reported checker run processes 175,777,921 nodes in 473 seconds on one core. This provides a concrete first reproduction target, though it is resource-intensive.
+
+## 6. What it does not prove
 
 - It does not prove that the tensor rank is 47.
 - It does not rule out a rank-46 decomposition that is substantially different from the five known rank-47 classes.
@@ -60,7 +81,7 @@ The Library has not yet downloaded or executed the Lean development. The result 
 - It does not imply anything directly about real or complex matrix multiplication.
 - It does not establish a hardware-speed improvement or an XOR-gate optimum.
 
-## 6. Relation to the Library's current rank interval
+## 7. Relation to the Library's current rank interval
 
 The Library currently records:
 
@@ -72,7 +93,7 @@ The rank-39 lower bound comes from Wu and Peng's separate preprint. The rank-47 
 
 Tomar's local-optimality result does not tighten either endpoint. It constrains the geometry of the search space between them.
 
-## 7. Recommended next experiments
+## 8. Recommended next experiments
 
 1. Retrieve the exact versioned source bundle and identify the Lean project revision and all external dependencies.
 2. Reproduce the formal build in a pinned environment, recording compiler, Lean, Mathlib, and SAT-checker versions.
@@ -83,6 +104,6 @@ Tomar's local-optimality result does not tighten either endpoint. It constrains 
 ## 8. Sources
 
 - Tomar, *Local optimality of rank-47 schemes for 4×4 matrix multiplication over F₂*, [Hexagon version 2](https://hexagonmath.org/2611.00375v2).
-- [Zenodo version 4 archive](https://doi.org/10.5281/zenodo.24645836).
+- [Zenodo version 4 preprint archive](https://doi.org/10.5281/zenodo.24645836).\n- [Zenodo v2.0 code, Lean, and certificate archive](https://zenodo.org/records/23652770).
 - Fawzi et al., *Discovering faster matrix multiplication algorithms with reinforcement learning*, [Nature 2022](https://doi.org/10.1038/s41586-022-05172-4).
 - Wu and Peng, *Lower bounds of 32 and 39 for binary matrix multiplication*, [preprint version 1.1.0](https://hexagonmath.org/pdf/2612.00461v1).
