@@ -55,7 +55,7 @@ The authors disclose that OpenAI Codex assisted with linear-programming explorat
 - This is a preprint record; peer-reviewed publication status is not established.
 - The result is a lower bound, not an exact rank determination.
 - The interval [39,47] leaves eight possible values.
-- The companion scripts' results are reported by the authors; this Library has not reproduced them yet.
+- The Library reproduced the authors' pinned finite-verification scripts; this is not a new proof independently derived by the Library or peer review.
 - The new lower bound is over F₂. It must not be transferred to real or complex matrix multiplication without a separate argument.
 - The AlphaTensor rank-47 factorization is an upper bound; the 39 lower bound does not imply a rank-39 algorithm exists.
 
