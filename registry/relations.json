@@ -102,10 +102,10 @@
       "predicate": "independently_assesses",
       "object": "claim-alphafold2-casp14-accuracy",
       "source_urls": [
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299164/"
+        "https://doi.org/10.1002/prot.26172"
       ],
       "basis": "independent_assessment",
-      "notes": "CASP14 assessment literature evaluates the AlphaFold2 entry against experimental target structures and competing submissions."
+      "notes": "Kinch et al. provide a CASP14 assessment of difficult targets; the authors are separate from the AlphaFold development team."
     }
   ]
 }
