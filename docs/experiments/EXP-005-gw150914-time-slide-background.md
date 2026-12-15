@@ -1,0 +1,68 @@
+# EXP-005 — GW150914 time-slide coincidence background
+
+**Status:** protocol drafted; implementation and execution pending  
+**Type:** detector-coincidence background diagnostic  
+**Domain:** gravitational-wave data analysis  
+**Target:** GW150914, H1 and L1
+
+## Research question
+
+Does the event-centred H1/L1 Q-transform activity remain unusual when the two detectors are paired at deliberately non-physical relative times, while retaining each detector's own measured strain and noise?
+
+This is a diagnostic extension of EXP-003 and EXP-004. It is not a matched-filter search, a calibrated false-alarm-rate calculation, or an independent detection.
+
+## Motivation
+
+EXP-004 compared the event with 372 same-time, common-valid off-source windows. Its event-to-largest-control ratios were 1.037 for H1 and 0.806 for L1. The H1 event ranked first; the L1 event ranked second. These marginal detector results do not by themselves establish that the two detectors show an unusually coincident feature.
+
+Time slides test a different question: whether detector features line up more strongly at the physical event time than when one detector is deliberately shifted relative to the other by much more than the inter-site light-travel time.
+
+## Frozen design decisions
+
+1. Reuse the pinned, hash-verified official GWOSC O1 H1/L1 strain segments and the exact quality-screening rules from EXP-004. Do not silently substitute data releases or alter the event interval.
+2. Keep H1 and L1 preprocessing detector-specific. Use the existing fixed-PSD whitening and identical Q-transform parameters from EXP-004; do not estimate a new PSD for each window.
+3. Require DATA, CBC_CAT1, and CBC_CAT2 to pass throughout each full eight-second context in both detectors, and reject any context containing non-finite strain.
+4. Preserve hardware-injection masks in the output. In particular, the L1 continuous-wave injection condition is present in all three EXP-004 segments. Do not describe the data as injection-free.
+5. Define a per-detector window statistic before combining detectors: the maximum raw Q-transform energy in the same central 0.6-second target window. Retain the component H1 and L1 values for every pair.
+6. Build time slides only from valid, matched-duration windows within the same matched file interval. Do not circularly wrap across file boundaries or across missing/invalid windows.
+7. Use relative shifts substantially larger than the approximately 10 ms inter-site light-travel time. The initial implementation should use integer multiples of the existing 32-second control cadence, with both positive and negative offsets, and should record the exact GPS centers paired.
+8. Exclude zero-lag pairs from the time-slide background. Keep the physical zero-lag event pair separate and label it explicitly.
+9. Do not treat overlapping or reused windows as statistically independent. Report the number of unique detector windows, the number of pairs, shift values, and reuse counts.
+10. Predefine a coincidence statistic that does not compare uncalibrated raw H1 and L1 energies directly. The preferred first diagnostic is the minimum of the two detector-specific empirical percentile ranks, with each detector's rank mapping derived from its own valid single-detector window distribution and documented tie handling.
+11. Report the observed zero-lag coincidence statistic against the empirical time-slide distribution, but label the result exploratory. The finite, correlated, non-stationary sample and persistent L1 injection prevent interpreting it as a calibrated p-value, false-alarm probability, or false-alarm rate.
+12. Include negative controls and unit tests for shift direction, exact GPS pairing, invalid-window exclusion, no boundary wrap, zero-lag exclusion, and deterministic output.
+
+## Analysis sequence
+
+1. Extract and cache the per-detector Q-transform peak for every eligible window once. This avoids recomputing the same transform for every slide.
+2. Construct a table keyed by detector, file interval, and GPS centre. Verify that every pair uses the same interval and that each component window passed its own quality and finite-data checks.
+3. Compute detector-specific empirical percentile ranks using a documented convention (including ties); do not pool H1 and L1 energies.
+4. Construct the zero-lag event pair and the allowed nonzero time-slide pairs from the frozen shift list.
+5. Calculate the predeclared coincidence statistic for each pair and compare the zero-lag value with the slide distribution.
+6. Repeat summaries by file interval and by shift direction to expose temporal asymmetry and background drift.
+7. Preserve machine-readable JSON, a plot, input hashes, configuration, and test output.
+
+## Interpretation limits
+
+- A time slide is a diagnostic background construction, not a physical alternative universe or a substitute for a full LIGO/Virgo search pipeline.
+- The available three 4096-second segments are a small sample. Reusing windows across shifts creates dependence; the number of pairs must never be presented as the number of independent trials.
+- The per-detector Q-transform maximum is a broad time-frequency statistic, not a matched-filter signal-to-noise ratio.
+- The persistent L1 continuous-wave hardware injection and time-varying detector noise remain potential confounders.
+- No p-value, false-alarm probability, false-alarm rate, or detection significance will be claimed from this experiment.
+- The experiment cannot establish an independent astrophysical detection or reproduce the collaboration's full detection analysis.
+
+## Acceptance criteria
+
+- The shift/pairing implementation is covered by deterministic synthetic tests.
+- Every included pair has auditable detector-specific source windows and GPS centres.
+- No pair crosses file intervals, wraps around an interval, uses an invalid context, or uses zero lag in the background.
+- Results preserve marginal H1/L1 statistics alongside the joint statistic.
+- The output and documentation explicitly disclose dependence, limited baseline, non-stationarity, and the L1 injection condition.
+- The full-data workflow completes and preserves JSON, plot, and SHA-256 manifest before EXP-005 is marked executed.
+
+## Sources and upstream work
+
+- [EXP-003 — GW150914 open-strain timing reproduction](EXP-003-gw150914-open-strain.md)
+- [EXP-004 — GW150914 long-baseline Q-transform background](EXP-004-gw150914-long-baseline-background.md)
+- [GWOSC](https://gwosc.org/)
+- [LIGO GW150914 detection-case report](https://dcc.ligo.org/public/0121/T1500506/010/GW150914caseS1.pdf)
