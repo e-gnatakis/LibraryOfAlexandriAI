@@ -26,7 +26,7 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated tests | 31 |
+| Automated tests | 34 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
 
@@ -46,7 +46,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 
 ## Cross-disciplinary reproduction — GW150914
 
-[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded timing reproduction. The official GWOSC v3 H1/L1 4 kHz files were downloaded and SHA-256 pinned; DATA, CBC_CAT1, and CBC_CAT2 passed in all analysis and control windows. Nine combinations of three event windows and three whitened passbands all returned **+7.32421875 ms** (H1 minus L1), with absolute correlation 0.7168–0.7405. Four off-source controls had lower peak absolute correlations (0.1223–0.2085). **Injection caveat:** the recorded injection masks are H1=31 and L1=23; the unset L1 `NO_CW_HW_INJ` bit means a continuous-wave hardware injection is present, as documented by GWOSC. Its influence has not yet been quantified, so line-mitigation sensitivity testing is the next EXP-003 task. See the [GW150914 case study](case-studies/gw150914-open-strain-timing.md) and [successful CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380). This is a timing diagnostic, not a matched-filter significance reproduction.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded timing reproduction. The official GWOSC v3 H1/L1 4 kHz files were downloaded and SHA-256 pinned; DATA, CBC_CAT1, and CBC_CAT2 passed in all analysis and control windows. Nine combinations of three event windows and three whitened passbands all returned **+7.32421875 ms** (H1 minus L1), with baseline absolute correlation 0.7168–0.7405. Four off-source controls had lower baseline peak absolute correlations (0.1223–0.2085). **Injection caveat:** the recorded injection masks are H1=31 and L1=23; the unset L1 `NO_CW_HW_INJ` bit means a continuous-wave hardware injection is present, as documented by GWOSC. A pre-registered L1-only notch sensitivity test at eight O1 CW reference frequencies (Q=1000) preserved the same 30-sample lag in all nine event configurations, while reducing event correlation amplitudes. Off-source controls changed in mixed directions. This quantifies sensitivity to one declared filtering intervention, but does not identify the active tracks at event time or prove the CW injection caused the correlation change. See the [GW150914 case study](case-studies/gw150914-open-strain-timing.md), [notch sensitivity CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245), and [successful repository validation #231](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087222). This is a timing diagnostic, not a matched-filter significance reproduction.
 
 ## Remaining work
 
@@ -55,7 +55,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 
-Registry validation and the full automated test suite passed in [GitHub Actions run #215](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886449); subsequent documentation updates also passed CI in runs #216–#221. The dedicated GW150914 reproduction and injection-mask decoding passed in [EXP-003 CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380). See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
+Registry validation and the full automated test suite passed in [GitHub Actions run #231](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087222). The dedicated GW150914 notch-sensitivity reproduction passed in [EXP-003 CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245). See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
 ## Definition of done
 
