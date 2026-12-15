@@ -64,7 +64,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Cross-disciplinary reproduction — GW150914 open strain
 
-[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded physics replication using official GWOSC v3 H1/L1 4 kHz strain. The nine whitened cross-correlation estimates (three nearby event windows × three passbands) all recover a +7.32421875 ms H1-minus-L1 lag. DQ flags passed in event and control windows. See the [case study](case-studies/gw150914-open-strain-timing.md) and [CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). This is not a matched-filter detection-significance reproduction.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded physics replication using official GWOSC v3 H1/L1 4 kHz strain. The nine whitened cross-correlation estimates (three nearby event windows × three passbands) all recover a +7.32421875 ms H1-minus-L1 lag. DQ flags passed in event and control windows. See the [case study](case-studies/gw150914-open-strain-timing.md) and [CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620). This is not a matched-filter detection-significance reproduction.
 
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
