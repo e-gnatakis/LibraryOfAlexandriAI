@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** exact tensor identity verified by Library CI; provenance audit and independent cross-check pending  
+**Status:** exact tensor identity verified by Library CI; independent catalog data cross-check passed; external verifier execution and provenance audit pending  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -116,6 +116,10 @@ A separate in-session implementation of the exact F₂ tensor identity tested bo
 - W as stored: rejected at coefficient 18 (first mismatch).
 - W transposed into the Library's output-index convention: **all 4,096 of 4,096 coefficients matched**.
 
+A second, separately maintained data source was then retrieved from `solven-eu/matmulcatalog_schemes`: `schemes/known/section4/4x4x4-r47-alphatensor_F2-258e5b7.json`. It is pinned here to data-repository commit `fa2ae5f8e81bbc70333ec1a3234a565020f53fc8` and Git blob `857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f`. Its `u`, `v`, and `w` arrays match the ProofXiv text arrays element-for-element and in the same term order; the catalog explicitly tags the scheme as `F2`, shape `[4,4,4]`, rank 47, and `verified: true`. The Library preserves this second representation at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`, and the test suite now checks the factor-by-factor equality. GitHub Actions run [#97](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494579741) passed with this cross-source test included.
+
+The catalog's codebase also contains a separate Java `SymbolicVerifier` with an F₂ path that checks the full trilinear identity using parity arithmetic. We inspected that implementation and its catalog spot-check test, but have **not** executed that Java verifier ourselves on this exact scheme. The catalog's scheduled `Verify catalog` run #334 on 2026-12-15 failed in the separate rank-claims step; the subsequent all-schemes verification step was skipped. We therefore do not count that workflow as an independent successful execution.
+
 The repository now includes a Python regression test that:
 1. recomputes SHA-256 over the committed source bytes and compares it with the published content-address identifier;
 2. parses the text with the documented W transpose;
@@ -130,7 +134,7 @@ The provenance chain is not yet complete: the artifact is an author-provided ext
 
 ### 8.5 Remaining work
 
-The exact tensor identity is now verified by the Library's own Python implementation and CI. The remaining work is a second independent verification route (for example, the Matrix Multiplication Catalog checker or the community verifier from AlphaTensor issue #21), a fuller upstream provenance/license audit, and a concise final report that distinguishes factorization correctness from rank optimality and implementation cost.
+The exact tensor identity is now verified by the Library's own Python implementation and CI. The remaining work is to execute a second independent verifier (for example, the Matrix Multiplication Catalog Java checker or the community verifier from AlphaTensor issue #21), complete the upstream provenance/license audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
 
 **Next action:** retrieve and run a genuinely independent checker against the same source factors, then compare its conventions and result with the Library verifier.
 
