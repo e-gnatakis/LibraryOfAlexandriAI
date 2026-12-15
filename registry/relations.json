@@ -74,6 +74,16 @@
         "https://doi.org/10.1038/s41586-021-03819-2"
       ],
       "basis": "The official repository identifies itself as the AlphaFold v2 inference implementation and explicitly cites the 2021 AlphaFold paper."
+    },
+    {
+      "id": "rel-somd2-builds-on-openmm",
+      "subject": "repo-somd2",
+      "predicate": "builds_on",
+      "object": "repo-openmm",
+      "source_urls": [
+        "https://github.com/OpenBioSim/somd2/blob/main/README.md"
+      ],
+      "basis": "The SOMD2 README explicitly states that SOMD2 is built on top of Sire and OpenMM."
     }
   ]
 }
