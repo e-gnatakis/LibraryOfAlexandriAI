@@ -24,8 +24,8 @@ Percentages count completed checklist items within each phase; they are planning
 |---|---:|
 | Repository records | 27 |
 | Scientific discovery records | 5 |
-| Typed entities | 41 |
-| Sourced relations | 19 |
+| Typed entities | 43 |
+| Sourced relations | 21 |
 | Automated tests | 20 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
@@ -41,7 +41,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 - Both in-house methods reject deliberately corrupted factors.
 - The independent Matrix Multiplication Catalog Java SymbolicVerifier returned `OK F2 : exact in F2` on the pinned catalog scheme and rejected a one-bit-corrupted copy. See [external verification CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892).
 - A separate December 2026 preprint proves a lower bound of 39. Together with the rank-47 construction, the recorded interval is **39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47**. See the [rank-39 case study](case-studies/binary-matrix-multiplication-lower-bound-39.md).
-- A separate preprint proves local optimality to depth 18 for five rank-47 schemes and bounds the overlap of any rank-46 scheme with each at 28 terms. This constrains local search but is not a global lower bound. See [local-optimality case study](case-studies/alphatensor-rank47-local-optimality.md).
+- A separate preprint proves local optimality to depth 18 for five rank-47 schemes and bounds the overlap of any rank-46 scheme with each at 28 terms. This constrains local search but is not a global lower bound. See [local-optimality case study](case-studies/alphatensor-rank47-local-optimality.md). Its v2.0 archive has been downloaded, hash-checked, ZIP-tested, and inspected without executing its research code; the first AlphaTensor certificate check is planned in EXP-002.
 - The authors' companion exact Python/C++ checks for the lower-bound proof passed in [external verification CI run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689), using pinned code and hash-checked inputs. The C++ finite check rejected all 80,096,448 candidate unions across its three cases.
 
 ## Remaining work
