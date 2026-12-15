@@ -1,5 +1,69 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "last_updated": "2026-12-15",
-  "discoveries": []
+  "discoveries": [
+    {
+      "id": "alphaevolve-4x4-complex-matmul-48",
+      "title_en": "A 48-multiplication algorithm for 4×4 complex matrix multiplication",
+      "title_el": "Αλγόριθμος 48 πολλαπλασιασμών για πολλαπλασιασμό μιγαδικών πινάκων 4×4",
+      "claim_en": "The AlphaEvolve paper reports an algorithm that multiplies two 4×4 complex-valued matrices using 48 scalar multiplications, improving on the previously known 49-multiplication construction attributed to Strassen in this setting.",
+      "claim_el": "Η εργασία του AlphaEvolve αναφέρει αλγόριθμο που πολλαπλασιάζει δύο μιγαδικούς πίνακες 4×4 με 48 βαθμωτούς πολλαπλασιασμούς, βελτιώνοντας την προηγουμένως γνωστή κατασκευή 49 πολλαπλασιασμών σε αυτή την περίπτωση.",
+      "scope": "Exact bilinear algorithm for the product of two 4×4 matrices over the complex numbers; this is a finite-dimensional matrix multiplication result, not a new bound on the asymptotic matrix multiplication exponent ω.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "first_public_date": "2025-06-16",
+      "contributors": [
+        {
+          "name": "Alexander Novikov et al.",
+          "role": "authors",
+          "ai_contribution": "The paper describes AlphaEvolve as the coding agent used to discover the algorithm; the exact division of human and AI contributions is not independently assessed here."
+        }
+      ],
+      "status": "preprint",
+      "evidence": [
+        {
+          "type": "primary_manuscript",
+          "url": "https://arxiv.org/abs/2506.13131",
+          "date": "2025-06-16",
+          "scope_or_outcome": "Primary manuscript reports the 48-multiplication algorithm and identifies it as an improvement over Strassen's 4×4 complex-matrix result."
+        },
+        {
+          "type": "official_code_and_results_repository",
+          "url": "https://github.com/google-deepmind/alphaevolve",
+          "date": "2026-12-15",
+          "scope_or_outcome": "Official repository includes matrix-multiplication tensor decomposition materials and verification notebooks."
+        },
+        {
+          "type": "author_provided_verification_material",
+          "url": "https://github.com/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+          "date": "2026-12-15",
+          "scope_or_outcome": "Companion repository describes this notebook as containing mathematical discoveries from the paper and corresponding code for checking correctness. The Library has not executed the notebook."
+        }
+      ],
+      "verification": {
+        "artifact_available": "yes",
+        "formal_proof": "not_assessed",
+        "independent_review": "not_recorded",
+        "independent_reproduction": "not_performed_by_library",
+        "peer_review": "not_established",
+        "scope_note": "Availability of author-provided verification code is not equivalent to independent reproduction or machine-checked formal proof."
+      },
+      "limitations": [
+        "This entry records the authors' reported finite 4×4 complex-matrix result; it does not establish a general asymptotic improvement to ω.",
+        "The verification notebook has not been executed by the Library.",
+        "No independent review or reproduction has yet been recorded by the Library.",
+        "The exact comparison baseline and algebraic model should be checked directly against the manuscript and notebook during the next review."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-15",
+          "status": "preprint",
+          "note": "Initial Library record created from the primary manuscript and official companion repositories; no independent execution or review claimed."
+        }
+      ]
+    }
+  ]
 }
