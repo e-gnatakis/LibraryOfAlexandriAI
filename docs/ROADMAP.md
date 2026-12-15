@@ -79,7 +79,7 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Execute the companion exact Python/C++ scripts for the new lower bound R_F₂(⟨4,4,4⟩) ≥ 39 using pinned code and hash-checked inputs (CI run #2 passed).
 - [x] Retrieve, hash-check, and inspect the v2.0 source archive for the rank-47 local-optimality proof without executing its research code.
 - [x] Audit the archived C++ certificate checker implementation and its independent specification; no network, shell execution, or file mutation found in the checker.
-- [ ] Reproduce the AlphaTensor depth-18 `set2_at47` certificate (CI run #1 pending).
+- [x] Reproduce the AlphaTensor depth-18 `set2_at47` certificate for the AlphaTensor scheme (one valid block, zero invalid blocks; [CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483)).
 - [ ] Evaluate whether a depth-19 local-optimality search can find a rank-46 witness or produce a tractable certified search; a single 19-term subset with rank at most 18 would suffice for a rank-46 upper bound.
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
