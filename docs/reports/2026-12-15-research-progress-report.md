@@ -98,7 +98,7 @@ The Library implemented and ran a separate open-data analysis using official GWO
 - H1 file: 1,040,781 bytes; SHA-256 `c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9`.
 - L1 file: 1,007,262 bytes; SHA-256 `9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4`.
 - Both files contain 131,072 samples at 4096 Hz and share GPS start 1126259447.
-- DATA, CBC_CAT1, and CBC_CAT2 quality flags passed in every event and off-source window for both detectors.
+- DATA, CBC_CAT1, and CBC_CAT2 quality flags passed in every event and off-source window for both detectors. **Injection caveat:** the recorded injection masks are H1=31 and L1=23 throughout the excerpt; the unset L1 `NO_CW_HW_INJ` bit means a continuous-wave hardware injection is present, as also documented by the official GWOSC tutorial. The current cross-correlation analysis does not isolate or remove that component.
 - Welch-PSD whitening followed by three passbands (20–300, 30–300, 40–300 Hz) and three nearby 200 ms event windows produced the same H1-minus-L1 lag in all 9 combinations: **+7.32421875 ms (30 samples)**.
 - Absolute event-window correlation ranged 0.7168–0.7405; four off-source controls ranged 0.1223–0.2085 and had inconsistent lag signs.
 - The pipeline now pins the source SHA-256 values and enforces the nine-case lag, polarity, and event-vs-control checks.
@@ -146,7 +146,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Strengthen EXP-003 with sub-sample timing and a larger, pre-specified off-source background study; add a direct time-frequency visualization of the chirp.
+1. Strengthen EXP-003 by quantifying the known L1 continuous-wave injection, then add sub-sample timing, a larger pre-specified off-source background study, and a direct time-frequency visualization of the chirp.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
