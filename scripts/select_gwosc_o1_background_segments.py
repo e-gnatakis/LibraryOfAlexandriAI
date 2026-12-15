@@ -85,6 +85,19 @@ def select_candidates(
     selected = []
     remaining = list(candidates)
     anchors = list(existing_starts)
+    if remaining and not anchors:
+        # With no pre-existing intervals, seed deterministically with the
+        # highest-duty candidate (earliest GPS start breaks ties).
+        choice = max(
+            remaining,
+            key=lambda item: (
+                item["minimum_detector_duty_cycle_percent"],
+                -item["gps_start"],
+            ),
+        )
+        selected.append(choice)
+        anchors.append(choice["gps_start"])
+        remaining.remove(choice)
     while remaining and len(selected) < max_selected:
         choice = max(
             remaining,
