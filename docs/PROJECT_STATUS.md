@@ -10,7 +10,7 @@ This dashboard reports progress by phase. It deliberately does **not** combine p
 | Phase | Completed | Progress | Current state |
 |---|---:|---|---|
 | 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator and CI exist; source-by-source audit remains. |
-| 2. Evidence-led catalogue | 2 / 6 | `███░░░░░░░` 33% | Initial 25-repository catalogue and three case studies exist; deeper coverage and audits remain. |
+| 2. Evidence-led catalogue | 2 / 6 | `███░░░░░░░` 33% | Initial 26-repository catalogue and three case studies exist; deeper coverage and audits remain. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | Local CLI search/inspection, relation traversal, browser prototype and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing typed entities and sourced relations are groundwork, not completion of this phase. |
 | 5. Reproducibility and analysis | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing verifier tooling is an initial component, not completion of the phase. |
@@ -31,6 +31,9 @@ Percentages are simple completed-checklist-item counts within each phase, rounde
 Counts describe the current checked-in inventory, not the number of fully audited or independently verified records. Repository entries remain candidates unless their record status says otherwise.
 
 ## Active work
+
+The first end-to-end reproducibility protocol is [EXP-001: AlphaTensor F₂ rank-47 reproduction](experiments/EXP-001-alphatensor-rank47-reproduction.md). It is a defined experiment, not a completed reproduction; artifact retrieval remains blocked.
+
 
 1. **AlphaTensor artifact verification — blocked on safe artifact retrieval:** the official repository publishes `factorizations_f2.npz`; its README documents loading the NPZ through NumPy object deserialization. The Library will not enable pickle loading on an untrusted artifact. Upstream issue #21 includes a legacy `/user-attachments/files/` ZIP link containing a JSON export, but the available GitHub attachment downloader does not accept that legacy URL form. The issue's 2026-12-14 comment additionally reports a 166-XOR circuit after invertible basis changes and says an independent coefficient check passed; this remains a contributor-reported result, not a Library verification. The independent `solven-eu/matmulcatalog` project is now indexed in the Library as a candidate research resource. Its README documents an AlphaTensor F₂ rank-47 JSON scheme (`alphatensor_F2-4x4x4_m47_a340.json`) in the separate `matmulcatalog_schemes` data repository and describes exact verification tooling. The exact file path could not yet be resolved through the connected GitHub file API, so this remains a documented retrieval lead, not an acquired artifact. Next: retrieve that JSON from the pinned data-repository revision, record its source commit and SHA-256, inspect its field/shape conventions, adapt only the input mapping if needed, and run our own checker against all 4,096 tensor coefficients.
 2. **Repository audit:** inspect candidate records against canonical upstream sources, especially license scope, artifact availability, and source versions.
