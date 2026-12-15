@@ -58,7 +58,13 @@ The Library separately records AlphaEvolve's 48-multiplication construction for 
 
 The coefficient field changes the tensor and the admissible decompositions. The records must remain distinct rather than being merged into a simplistic leaderboard.
 
-## 7. Next verification steps
+## 7. Existing community verification work
+
+An open issue in the official AlphaTensor repository contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation of the released rank-47 factorization. A comment dated 2026-12-14 reports a 166-XOR circuit after changing the factor basis, with a stated coefficient-by-coefficient check. These are community-reported results in an open issue, not an official release or a global optimality result. The Library has not independently downloaded, executed, or reviewed the submitted package. See [upstream issue #21](https://github.com/google-deepmind/alphatensor/issues/21).
+
+The Library has now added a separate standard-library Python verifier for JSON factor matrices. Its unit tests currently validate the verifier on a known 2×2 schoolbook decomposition and corrupted negative fixtures. The 4×4 rank-47 AlphaTensor artifact has **not** yet been run through this verifier.
+
+## 8. Next verification steps
 
 1. Pin the exact factorization file and repository commit used for assessment.
 2. Write a small independent checker using exact arithmetic in F₂.
@@ -67,10 +73,11 @@ The coefficient field changes the tensor and the admissible decompositions. The 
 5. Have an independent reviewer inspect the checker, inputs, and output.
 6. Record hashes, code, environment, reviewer, and date before changing any evidence status.
 
-## 8. Registry links
+## 9. Registry links
 
 - [Repository catalogue](../../registry/repositories.json)
 - [Discovery record](../../registry/discoveries.json)
 - [Entities](../../registry/entities.json)
 - [Relations](../../registry/relations.json)
 - [Methodology](../METHODOLOGY.md)
+- [Exact F₂ tensor verifier](../verification/EXACT_TENSOR_VERIFIER.md)
