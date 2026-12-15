@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** exact tensor identity verified by Library CI; independent catalog data cross-check passed; external verifier execution and provenance audit pending  
+**Status:** two distinct exact verification methods pass CI; independent catalog data cross-check passes; external third-party verifier execution and provenance audit pending  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -120,11 +120,12 @@ A second, separately maintained data source was then retrieved from `solven-eu/m
 
 The catalog's codebase also contains a separate Java `SymbolicVerifier` with an F₂ path that checks the full trilinear identity using parity arithmetic. We inspected that implementation and its catalog spot-check test, but have **not** executed that Java verifier ourselves on this exact scheme. The catalog's scheduled `Verify catalog` run #334 on 2026-12-15 failed in the separate rank-claims step; the subsequent all-schemes verification step was skipped. We therefore do not count that workflow as an independent successful execution.
 
-The repository now includes a Python regression test that:
+The repository now includes regression tests that:
 1. recomputes SHA-256 over the committed source bytes and compares it with the published content-address identifier;
 2. parses the text with the documented W transpose;
 3. runs the Library's existing Python verifier at expected rank 47; and
-4. flips one W coefficient and requires the verifier to reject the corrupted factorization.
+4. flips one W coefficient and requires the tensor-coefficient verifier to reject it; and
+5. checks the same factorization with the separate basis-product implementation, including a corruption control.
 
 GitHub Actions **run #89** passed for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620` on 2026-12-15. The run completed the registry validator, all Python unit tests (including the new AlphaTensor fixture and corruption control), and the browser JavaScript syntax check. The SHA-256 assertion passed, so the committed fixture bytes match the published content-address identifier. The run is available at https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968.
 
@@ -134,9 +135,11 @@ The provenance chain is not yet complete: the artifact is an author-provided ext
 
 ### 8.5 Remaining work
 
-The exact tensor identity is now verified by the Library's own Python implementation and CI. The remaining work is to execute a second independent verifier (for example, the Matrix Multiplication Catalog Java checker or the community verifier from AlphaTensor issue #21), complete the upstream provenance/license audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
+The exact tensor identity is now verified by the Library's own Python implementation and CI. A second in-house verification implementation has now been added: `scripts/verify_tensor_basis_products.py`. Instead of expanding each tensor coefficient, it evaluates all 256 pairs of matrix-unit inputs, packs each 4×4 output as a 16-bit vector, and compares all 4,096 output bits against ordinary matrix multiplication. It is exercised both from the ProofXiv source and from a direct adapter for the Matrix Multiplication Catalog's rank-major/column-major JSON encoding. A one-bit corruption is rejected. GitHub Actions run [#103](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494985316) passed.
 
-**Next action:** retrieve and run a genuinely independent checker against the same source factors, then compare its conventions and result with the Library verifier.
+This is a distinct algorithmic formulation and implementation, but it is still our own Python code; it is not the catalog's Java verifier or an external third-party audit. The remaining work is to execute that external verifier (or the community verifier from AlphaTensor issue #21), complete the upstream provenance/license audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
+
+**Next action:** run the catalog's Java verifier against the exact scheme, then complete source-license and upstream-provenance review.
 
 ## 9. Interpretation limits
 
