@@ -5,7 +5,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate
+from scripts.analyze_gw150914 import lag_estimate, whiten
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -26,6 +26,13 @@ class LagEstimateTests(unittest.TestCase):
         result = lag_estimate(h1, l1, 4096)
         self.assertEqual(result["lag_samples"], delay)
         self.assertEqual(result["polarity"], "inverted")
+
+    def test_whitening_preserves_length_and_finite_values(self):
+        rng = np.random.default_rng(99)
+        values = rng.normal(size=4096 * 4)
+        result = whiten(values, 4096)
+        self.assertEqual(result.shape, values.shape)
+        self.assertTrue(np.isfinite(result).all())
 
     def test_mismatched_lengths_fail(self):
         with self.assertRaises(ValueError):
