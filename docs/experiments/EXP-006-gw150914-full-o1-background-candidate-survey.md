@@ -47,7 +47,7 @@ The H1 and L1 metadata response SHA-256 values were:
 
 ## Full O1 run survey
 
-Because the event-centred day did not provide additional high-duty matched files, the survey was expanded to the full O1 run GPS interval [1126051217, 1137254417], as documented by the [GWOSC API](https://gwosc.org/api/v1/docs/). The full-run candidate workflow passed in [CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49638790746).
+Because the event-centred day did not provide additional high-duty matched files, the survey was expanded to the full O1 run GPS interval [1126051217, 1137254417], as documented by the [GWOSC API](https://gwosc.org/api/v1/docs/). The full-run candidate workflow passed in [CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49638790746) and was repeated after correcting the source-endpoint metadata in [CI run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189330). The repeated run confirms the same counts and selected intervals, and its output records the full-run H1/L1 endpoints rather than the event-centred 24-hour URLs.
 
 | Metadata screen | Count |
 |---|---:|
@@ -78,7 +78,7 @@ Full-run metadata SHA-256 values:
 - H1: `c747c0b79f34d8c88cab0522966298794f033ae5444c82b0d51d65374dafb914`
 - L1: `e9c3a5c221210a791a36a7c859603ce486e210fbe76dbe7d2adfc127b10c7af3`
 
-The preserved candidate artifact is `exp006-o1-fullrun-background-candidates`, artifact ID `16925004872`, archive SHA-256 `2cc5d2193504cf7beee539ac11c80247c896868d6ee28d28791019cffc87c108`.
+The final preserved candidate artifact is `exp006-o1-fullrun-background-candidates`, artifact ID `16927220862`, archive SHA-256 `f3bed4e55dbb8bf7dfe5e3b3e10295f039ca71f5800e2338b18248e157f8c36d`.
 
 ## Interpretation and limitations
 
