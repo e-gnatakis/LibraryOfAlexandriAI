@@ -56,6 +56,8 @@ The committed time-slide postprocessor was executed against the previously prese
 - Time-slide pairs at or above the event statistic: **0 / 5,720**.
 - Unique H1/L1 windows used: 372 each; maximum reuse: 16 times per detector window.
 
+The pooled time-slide coincidence-statistic distribution has median 0.28898, 95th percentile 0.77554, 99th percentile 0.89651, and maximum 0.98253. The negative-shift half has maximum 0.98253, while the positive-shift half has maximum 0.95833; this directional difference is recorded descriptively and is not assigned a physical interpretation. By source segment, the maximum statistics are 0.93145 (first), 0.98253 (adjacent), and 0.97984 (distant). The variation reinforces that the finite background is not a single stationary, independent sample.
+
 The event statistic therefore exceeds every constructed nonzero time-slide pair in this finite sample. This is an exploratory coincidence result only. The 5,720 pairs are not independent trials: the same 372 windows per detector are reused across shifts, and the detector-specific rank maps are estimated from the same finite control samples. The observed zero exceedances must not be converted into a p-value, false-alarm probability, false-alarm rate, or calibrated significance. The persistent L1 continuous-wave injection caveat from EXP-004 remains.
 
 The machine-readable output, including all 5,720 pair records, was preserved as `exp005-results-exact.json` in the session artifact. A clean full-data workflow rerun and repository artifact preservation are still required before marking EXP-005 complete.
