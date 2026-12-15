@@ -1,52 +1,56 @@
 # Project Status
 
 **Last updated:** 2026-12-15  
-**Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the verified repository inventory below.
+**Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
-This dashboard reports progress by phase. It deliberately does **not** combine phases into one overall percentage: the tasks differ substantially in size and importance.
+This dashboard reports progress by phase. It does not combine phases into one overall percentage.
 
 ## Roadmap progress
 
 | Phase | Completed | Progress | Current state |
 |---|---:|---|---|
-| 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator and CI exist; source-by-source audit remains. |
-| 2. Evidence-led catalogue | 2 / 6 | `███░░░░░░░` 33% | Initial 26-repository catalogue and three case studies exist; deeper coverage and audits remain. |
-| 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | Local CLI search/inspection, relation traversal, browser prototype and tests exist; registry contract stabilization remains. |
-| 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing typed entities and sourced relations are groundwork, not completion of this phase. |
-| 5. Reproducibility and analysis | 1 / 4 | `███░░░░░░░` 25% | First exact reproduction now passes CI; independent review and cross-field analysis remain. |
-| 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Not started. |
+| 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator, and CI exist; source-by-source and license audits remain. |
+| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and four evidence-led case studies exist; broader scientific coverage remains. |
+| 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
+| 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
+| 5. Reproducibility and analysis | 2 / 5 | `████░░░░░░` 40% | First exact reproduction passes two in-house methods and an external Java verifier; lower-bound script reproduction is running in CI. |
+| 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
-Percentages are simple completed-checklist-item counts within each phase, rounded to the nearest whole percent. They are planning indicators, not measures of scientific quality or project value. Phase 4–6 counts reflect the currently defined roadmap work items; add or split tasks only by updating the roadmap and this dashboard together.
+Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
 
 ## Current inventory
 
-| Resource | Current count |
+| Resource | Count |
 |---|---:|
-| Repository records | 26 |
-| Scientific discovery records | 3 |
-| Typed entities | 36 |
-| Sourced relations | 15 |
+| Repository records | 27 |
+| Scientific discovery records | 4 |
+| Typed entities | 39 |
+| Sourced relations | 17 |
 | Automated tests | 20 |
 
-Counts describe the current checked-in inventory, not the number of fully audited or independently verified records. Repository entries remain candidates unless their record status says otherwise.
+Counts describe checked-in records, not the number of fully audited or independently verified resources.
 
-## Active work
+## Active scientific pilot
 
-The first end-to-end pilot, [EXP-001: AlphaTensor F₂ rank-47 reproduction](experiments/EXP-001-alphatensor-rank47-reproduction.md), now passes two distinct exact Python verification methods in GitHub Actions: coefficient expansion and basis-input evaluation. Both check all 4,096 output bits. The ProofXiv source and a separately maintained Matrix Multiplication Catalog export agree element-by-element for U/V/W. The external Matrix Multiplication Catalog Java verifier now passes; reproduction of the separate lower-bound paper's companion scripts and final provenance review remain.
+[EXP-001: AlphaTensor F₂ rank-47 reproduction](experiments/EXP-001-alphatensor-rank47-reproduction.md)
 
+- The ProofXiv text factorization is preserved with its published content-address hash checked by CI.
+- Its U/V/W arrays agree element-by-element with the separately maintained Matrix Multiplication Catalog JSON export.
+- The Library's coefficient-expansion verifier checks all 4,096 tensor coefficients over F₂.
+- A second in-house verifier checks all 256 matrix-unit input pairs and all 4,096 output bits.
+- Both in-house methods reject deliberately corrupted factors.
+- The independent Matrix Multiplication Catalog Java SymbolicVerifier returned `OK F2 : exact in F2` on the pinned catalog scheme and rejected a one-bit-corrupted copy. See [external verification CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892).
+- A separate December 2026 preprint proves a lower bound of 39. Together with the rank-47 construction, the recorded interval is **39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47**. See the [rank-39 case study](case-studies/binary-matrix-multiplication-lower-bound-39.md).
+- The authors' companion exact Python/C++ checks for the lower-bound proof are being run in [external verification CI run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689). The run is not yet counted as passed.
 
-1. **AlphaTensor artifact verification — blocked on safe artifact retrieval:** the official repository publishes `factorizations_f2.npz`; its README documents loading the NPZ through NumPy object deserialization. The Library will not enable pickle loading on an untrusted artifact. Upstream issue #21 includes a legacy `/user-attachments/files/` ZIP link containing a JSON export, but the available GitHub attachment downloader does not accept that legacy URL form. The issue's 2026-12-14 comment additionally reports a 166-XOR circuit after invertible basis changes and says an independent coefficient check passed; this remains a contributor-reported result, not a Library verification. The independent `solven-eu/matmulcatalog` project is now indexed in the Library as a candidate research resource. Its README documents an AlphaTensor F₂ rank-47 JSON scheme (`alphatensor_F2-4x4x4_m47_a340.json`) in the separate `matmulcatalog_schemes` data repository and describes exact verification tooling. The data repository README establishes the expected path as `schemes/known/section4/alphatensor_F2-4x4x4_m47_a340.json`; the main repository mounts that data repository at `src/main/resources/catalog/`. The exact submodule commit and file bytes have not yet been retrieved through the connected GitHub file API, so this remains a documented retrieval lead, not an acquired artifact. Next: retrieve that JSON from the pinned data-repository revision, record its source commit and SHA-256, inspect its field/shape conventions, adapt only the input mapping if needed, and run our own checker against all 4,096 tensor coefficients.
-2. **Repository audit:** inspect candidate records against canonical upstream sources, especially license scope, artifact availability, and source versions.
-3. **v0.1 completion:** stabilize the registry contract and improve browser-side record inspection.
+## Remaining work
+
+1. Confirm the companion lower-bound Python and C++ verifiers pass, and preserve their logs and input hashes.
+2. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
+3. Investigate the remaining rank interval [39,47] without claiming that the 47 upper bound is optimal.
+4. Continue auditing repository licenses and primary-source coverage.
+5. Stabilize the registry contract and browser inspection experience.
 
 ## Definition of done
 
-A roadmap item is marked complete only when its stated deliverable exists in the repository and its relevant checks pass. A tool existing does not mean every external artifact has been verified with it. A paper being peer-reviewed does not mean the Library independently reproduced its result.
-
-## Updating this dashboard
-
-When a roadmap checkbox changes:
-1. Update the corresponding phase count and bar here.
-2. Update the inventory only from checked-in registry data or completed test runs.
-3. Keep unfinished, blocked, and externally unverified work visibly unfinished.
-4. Do not calculate a single overall percentage unless a future roadmap defines explicit task weights.
+A roadmap item is complete only when its deliverable exists and its relevant checks pass. An external paper's reported computation is not a Library reproduction until the Library runs the pinned code and inputs itself.
