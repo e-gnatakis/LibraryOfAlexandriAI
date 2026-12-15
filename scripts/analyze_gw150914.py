@@ -385,8 +385,10 @@ def q_transform_window(
     power = np.asarray(qmap.value, dtype=np.float64)
     times = np.asarray(qmap.times.value, dtype=np.float64)
     frequencies = np.asarray(qmap.frequencies.value, dtype=np.float64)
-    if power.ndim != 2 or power.shape != (len(frequencies), len(times)):
-        raise ValueError("GWpy returned an unexpected Q-transform array shape")
+    if power.ndim != 2 or power.shape not in ((len(frequencies), len(times)), (len(times), len(frequencies))):
+        raise ValueError(f"GWpy returned unexpected Q-transform shape {power.shape}; frequency count={len(frequencies)}, time count={len(times)}")
+    if power.shape == (len(times), len(frequencies)):
+        power = power.T
     if not power.size or not np.isfinite(power).all():
         raise ValueError("GWpy Q-transform returned empty or non-finite power")
     peak_index = np.unravel_index(int(np.argmax(power)), power.shape)
