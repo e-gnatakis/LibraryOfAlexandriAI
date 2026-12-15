@@ -44,10 +44,21 @@ class SearchRegistryTests(unittest.TestCase):
         results = search_registry.search_records(search_registry.load_registries(), '2506.13131')
         self.assertTrue(any(item['id'] == 'paper-alphaevolve-2025' for item in results))
 
+    def test_project_registry_can_inspect_alphafold_evidence_and_limitations(self):
+        record = search_registry.find_record(search_registry.load_registries(), 'alphafold2-casp14-structure-accuracy')
+        self.assertIsNotNone(record)
+        self.assertIn('evidence', record['record'])
+        self.assertIn('limitations', record['record'])
+
     def test_project_registry_exposes_alphaevolve_claim_relations(self):
         results = search_registry.related_records(search_registry.load_registries(), 'claim-alphaevolve-4x4-48')
         self.assertTrue(results)
         self.assertTrue(all(item['relation']['source_urls'] for item in results))
+
+    def test_cli_show_outputs_full_record(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/search_registry.py'), '--show', 'alphafold2-casp14-structure-accuracy', '--json'], capture_output=True, text=True, check=True)
+        self.assertIn('limitations', result.stdout)
+        self.assertIn('evidence', result.stdout)
 
     def test_cli_json_search(self):
         with tempfile.TemporaryDirectory() as tmp:
