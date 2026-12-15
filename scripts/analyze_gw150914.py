@@ -19,6 +19,11 @@ EXPECTED_FS = 4096.0
 EXPECTED_START = 1126259447.0
 EVENT_GPS = 1126259462.422
 EVENT_OFFSET = EVENT_GPS - EXPECTED_START
+EXPECTED_SHA256 = {
+    "H1": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+    "L1": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4",
+}
+EXPECTED_LAG_SAMPLES = 30
 
 
 def sha256(path: Path) -> str:
@@ -138,6 +143,11 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         raise ValueError(f"unexpected GPS start: H1={h_start}, L1={l_start}")
     if len(h) != len(l):
         raise ValueError("H1/L1 sample counts differ")
+    if h_meta.get("Detector") != "H1" or l_meta.get("Detector") != "L1":
+        raise ValueError(f"detector metadata mismatch: H1={h_meta.get('Detector')}, L1={l_meta.get('Detector')}")
+    h_sha, l_sha = sha256(h1_path), sha256(l1_path)
+    if h_sha != EXPECTED_SHA256["H1"] or l_sha != EXPECTED_SHA256["L1"]:
+        raise ValueError(f"source file SHA-256 mismatch: H1={h_sha}, L1={l_sha}")
 
     fs = h_fs
     # Three equal-duration windows around the event test sensitivity to
@@ -180,12 +190,20 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         i, j = int(round(a * fs)), int(round((a + duration) * fs))
         control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
 
+    event_lags = {item["lag_samples"] for item in results}
+    if event_lags != {EXPECTED_LAG_SAMPLES}:
+        raise ValueError(f"event lag stability gate failed: expected {EXPECTED_LAG_SAMPLES} samples in all 9 cases, got {sorted(event_lags)}")
+    if not all(item["polarity"] == "inverted" for item in results):
+        raise ValueError("expected inverted relative H1/L1 polarity in all event windows")
+    if min(item["absolute_correlation"] for item in results) <= max(item["absolute_correlation"] for item in control):
+        raise ValueError("event-window correlation does not separate from off-source controls")
+
     return {
         "experiment": "EXP-003",
         "event": "GW150914",
         "data": {
-            "H1": {"file": h1_path.name, "bytes": h1_path.stat().st_size, "sha256": sha256(h1_path), "gps_start": h_start, "sample_rate_hz": h_fs, "samples": len(h), "metadata": h_meta},
-            "L1": {"file": l1_path.name, "bytes": l1_path.stat().st_size, "sha256": sha256(l1_path), "gps_start": l_start, "sample_rate_hz": l_fs, "samples": len(l), "metadata": l_meta},
+            "H1": {"file": h1_path.name, "bytes": h1_path.stat().st_size, "sha256": h_sha, "gps_start": h_start, "sample_rate_hz": h_fs, "samples": len(h), "metadata": h_meta},
+            "L1": {"file": l1_path.name, "bytes": l1_path.stat().st_size, "sha256": l_sha, "gps_start": l_start, "sample_rate_hz": l_fs, "samples": len(l), "metadata": l_meta},
         },
         "data_quality": {"H1": h_quality, "L1": l_quality},
         "method": {
@@ -196,6 +214,7 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
             "lag_search_ms": [-10.0, 10.0],
             "lag_convention": "positive H1-minus-L1 means H1 is later and L1 arrived first",
             "bands_hz": [[20, 300], [30, 300], [40, 300]],
+            "expected_lag_samples_reproduction_gate": EXPECTED_LAG_SAMPLES,
             "warning": "Cross-correlation is a narrow timing diagnostic, not a matched-filter significance test.",
         },
         "event_window_estimates": results,
