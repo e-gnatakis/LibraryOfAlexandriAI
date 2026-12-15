@@ -1,6 +1,6 @@
 # EXP-004 — GW150914 long-baseline Q-transform background characterization
 
-**Status:** implementation and full-data reproduction pending  
+**Status:** completed bounded descriptive reproduction; not a calibrated significance analysis  
 **Type:** observational-data analysis / time-frequency background comparison  
 **Domain:** gravitational-wave astrophysics  
 **Target:** GW150914, H1 and L1
@@ -34,6 +34,19 @@ The API reports a 100% duty cycle for H1 and 95.3857421875% for L1. The L1 file 
 7. Evaluate the event and up to 128 deterministic control windows nominally 32 seconds apart. Use identical control GPS centers for H1 and L1. Skip contexts failing either detector's finite-sample or data-quality checks and exclude controls within 16 seconds of the event.
 8. Report the event's rank and the fraction of sampled controls whose maximum is at least as large. This is a descriptive sample statistic only.
 
+## Executed result
+
+The full 4096-second H1/L1 workflow completed successfully in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and a repeat [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481). Both downloaded the official files, passed the unit tests, completed the analysis, and preserved the JSON, histogram, and SHA-256 manifest. The repository-wide validation after the test-skip fix also passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529).
+
+- **121 common valid control windows** were retained for both detectors, with nominal 32-second spacing and identical 0.6-second target windows.
+- H1: event maximum raw Q energy 4.38117e-7 at 73 Hz; largest sampled control 4.27322e-7; event/control-maximum ratio **1.025**. No control equalled or exceeded the event, but the event is only about 2.5% above the largest sampled control.
+- L1: event maximum raw Q energy 1.85355e-7 at 179 Hz; largest sampled control 9.55556e-8; event/control-maximum ratio **1.940**. No sampled control equalled or exceeded the event.
+- Event peak times were 15.99 ms before the chosen center in H1 and 3.99 ms before it in L1. These Q-map maxima are not inter-detector arrival-time estimates. The peak frequencies also differ, so this statistic alone does not establish a coherent two-detector signal.
+- H1 supplied 4,095 valid one-second PSD segments and had no NaN samples. L1 supplied 3,907 valid PSD segments and had a 4.614% NaN fraction; invalid contexts were excluded.
+- The L1 NO_CW_HW_INJ flag was unset for all 4,096 seconds, while the H1 flag was set throughout. The L1 continuous-wave injection condition therefore remains present in both the event and background sample.
+
+The zero sampled exceedance count has a finite empirical resolution of approximately 1/121 (0.83%). It is not a p-value or a calibrated tail probability. In particular, H1's 2.5% margin over the largest sampled control is modest and should not be described as strong separation.
+
 ## Hardware injections
 
 The L1 injection mask is retained and reported. The O1 data release records a continuous-wave hardware-injection condition in L1. This analysis does not silently remove that component or assume that a line is absent. Because the same long record supplies the PSD and the controls, the persistent condition is represented in both event and background windows, but nonstationarity and any event-time change still require separate investigation.
@@ -52,7 +65,7 @@ The L1 injection mask is retained and reported. The O1 data release records a co
 - A sampled-window exceedance fraction is not a p-value, false-alarm probability, false-alarm rate, or detection significance.
 - The selected windows are not guaranteed to be statistically independent or stationary; 32-second spacing reduces overlap but does not establish independence.
 - The L1 continuous-wave injection condition remains present and is not removed.
-- The 4096-second O1 archive is not asserted to be byte-identical to the separate 32-second GWOSC v3 files used in EXP-003.
+- The 4096-second O1 archive is not asserted to be byte-identical to the separate 32-second GWOSC v3 files used in EXP-003; a direct overlapping-segment comparison remains a follow-up.
 - This is not matched filtering, parameter estimation, an independent astrophysical detection, or a proof of source origin.
 
 ## Implementation
