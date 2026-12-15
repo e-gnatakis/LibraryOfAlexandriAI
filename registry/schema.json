@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/registry/schema.json",
+  "title": "Library of AlexandriAI registry schema",
+  "type": "object",
+  "$defs": {
+    "licenseComponent": {
+      "type": "object",
+      "required": [
+        "scope",
+        "spdx",
+        "source_url"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spdx": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": true
+    },
+    "repository": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "canonical_url",
+        "owner",
+        "description",
+        "areas",
+        "resource_type",
+        "record_status",
+        "license",
+        "source_urls",
+        "last_checked",
+        "review_notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "repository"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "resource_type": {
+          "type": "string"
+        },
+        "record_status": {
+          "enum": [
+            "candidate",
+            "under_review",
+            "reviewed",
+            "disputed",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "status",
+            "components"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "confirmed",
+                "mixed",
+                "confirmed_with_restrictions"
+              ]
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/licenseComponent"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "source_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "last_checked": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "enum": [
+            "repository",
+            "paper",
+            "claim",
+            "artifact",
+            "dataset",
+            "experiment",
+            "review",
+            "person",
+            "organization"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "predicate",
+        "object",
+        "source_urls",
+        "basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "predicate": {
+          "type": "string"
+        },
+        "object": {
+          "type": "string"
+        },
+        "source_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "url",
+        "supports"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "discovery": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "claim",
+        "scope",
+        "areas",
+        "publication_status",
+        "record_status",
+        "evidence",
+        "assessment",
+        "limitations",
+        "status_history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "first_public_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "publication_status": {
+          "enum": [
+            "unknown",
+            "preprint",
+            "peer_reviewed",
+            "corrected",
+            "retracted",
+            "withdrawn"
+          ]
+        },
+        "record_status": {
+          "enum": [
+            "candidate",
+            "under_review",
+            "reviewed",
+            "disputed",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "assessment": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "record_status",
+              "note"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "record_status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
