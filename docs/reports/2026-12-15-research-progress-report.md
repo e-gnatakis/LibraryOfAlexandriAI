@@ -142,7 +142,7 @@ These are planning indicators, not scientific-quality scores.
 5. **Coverage:** 27 repository candidates are not 27 fully audited resources.
 6. **Product maturity:** the CLI and local browser explorer are prototypes; there is no hosted public API or deployed discovery service.
 7. **Formalization:** the full Lean development and all of the local-optimality certificates have not yet been rebuilt and checked by the Library.
-8. **GW150914 timing scope:** the cross-correlation lag is stable across the selected filters and windows, but is sample-grid quantized. Four off-source windows are sanity checks, not a calibrated noise-background distribution. Sub-sample timing and matched-filter analysis remain open.
+8. **GW150914 timing scope:** the cross-correlation lag is stable across the selected filters and windows, but is sample-grid quantized. Four off-source windows are sanity checks, not a calibrated noise-background distribution. The L1 excerpt contains a documented continuous-wave hardware injection that has not yet been isolated; its effect on the measured lag must be quantified. Sub-sample timing and matched-filter analysis remain open.
 
 ## 8. Next actions
 
