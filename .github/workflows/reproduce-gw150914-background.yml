@@ -55,6 +55,31 @@ jobs:
             --reference-l1 data/exp004/L1-v3-32.hdf5 \
             --output exp004-results.json \
             --plot gw150914-background.png
+      - name: Run segment-local PSD sensitivity analysis
+        run: |
+          python scripts/analyze_gw150914_background.py \
+            --h1 data/exp004/H1-4096.hdf5 \
+            --l1 data/exp004/L1-4096.hdf5 \
+            --extra-h1 data/exp004/H1-4096-next.hdf5 \
+            --extra-l1 data/exp004/L1-4096-next.hdf5 \
+            --extra-h1 data/exp004/H1-4096-far.hdf5 \
+            --extra-l1 data/exp004/L1-4096-far.hdf5 \
+            --reference-h1 data/exp004/H1-v3-32.hdf5 \
+            --reference-l1 data/exp004/L1-v3-32.hdf5 \
+            --psd-mode per-record \
+            --output exp007-results.json \
+            --plot gw150914-segment-local-background.png
+      - name: Preserve global and segment-local PSD results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp007-gw150914-segment-local-psd-pilot
+          path: |
+            exp004-results.json
+            gw150914-background.png
+            exp007-results.json
+            gw150914-segment-local-background.png
+            data/exp004/SHA256SUMS
+          if-no-files-found: error
       - name: Preserve machine-readable results and plot
         uses: actions/upload-artifact@v4
         with:
