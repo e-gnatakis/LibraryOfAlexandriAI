@@ -102,7 +102,7 @@ The off-source controls are sanity checks only. Four short control windows are n
 
 ## Time-frequency diagnostic
 
-The full-data artifact includes a whitened H1/L1 spectrogram over 20–300 Hz around the event epoch. Both detectors show a localized broadband power increase near the event. The overlaid maximum-power bin is discontinuous and jumps among unrelated frequency bins; it is an exploratory display of per-frame maxima, **not** a recovered chirp track. A synthetic chirp unit test confirms only that the helper follows a rising synthetic tone under controlled conditions. It does not validate the estimator on GW150914. The next step is a continuity-constrained ridge estimator with background/noise handling, tested against synthetic signals and off-source data. The current result remains a bounded timing reproduction, not matched-filter significance or independent astrophysical detection.
+The full-data artifact includes a whitened H1/L1 spectrogram over 20–300 Hz around the event epoch. Both detectors show a localized broadband power increase near the event. The overlaid maximum-power bin is discontinuous and jumps among unrelated frequency bins; it is an exploratory display of per-frame maxima, **not** a recovered chirp track. A synthetic chirp unit test confirms only that the helper follows a rising synthetic tone under controlled conditions. It does not validate the estimator on GW150914. The first continuity-constrained ridge was tested and rejected on the real data; a subsequent GWpy multi-Q transform now provides a reproducible qualitative time-frequency visualization. See the section below for its fixed event/off-source comparison and limitations. The current result remains a bounded timing reproduction, not matched-filter significance or independent astrophysical detection.
 
 
 ## Exploratory ridge-tracking attempt (not accepted as a chirp result)
@@ -110,3 +110,24 @@ The full-data artifact includes a whitened H1/L1 spectrogram over 20–300 Hz ar
 A continuity-constrained dynamic-programming ridge was tested on both synthetic and official GWOSC full-data inputs in [EXP-003 run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358). The final 18-test full-data run passed in [EXP-003 CI run #30](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511381912), including a noisy synthetic chirp with a persistent narrowband line. An earlier test assertion based on the fraction of positive steps was too strict for quantized frequency-bin plateaus; it was replaced with a frequency/time correlation criterion. On the real data, the full-window paths were not predominantly rising and did not show convincing detector-to-detector frequency agreement: the frequency/time correlations were −0.654 (H1) and −0.224 (L1), while the selected paths spanned 256 Hz and 208 Hz respectively over the 1.6-second plot interval. Positive-step fractions were only 0.157 (H1) and 0.152 (L1). Event-centered median frequencies were 64 Hz (H1) and 96 Hz (L1). These results are not a recovered astrophysical chirp track.
 
 The candidate is retained as a tested but rejected diagnostic. We will not tune it to produce a visually appealing result. The next attempt will investigate a Q-transform or multi-resolution time-frequency representation, with pre-specified off-source controls and explicit detector-consistency checks. The bounded 30-sample timing reproduction remains the accepted EXP-003 result.
+
+
+## GWpy multi-Q time-frequency reproduction
+
+The full-data pipeline now computes a GWpy 4.2.0 multi-Q transform for H1 and L1 using Q=4–64 and 20–300 Hz, with 2 ms time and 1 Hz frequency output resolution. The input is whitened once using the Library's Welch procedure; GWpy's internal whitening is disabled. The event window is ±0.300 s around GPS 1126259462.422. Four fixed 0.600-second off-source windows (file-relative starts 3, 7, 20, and 25 seconds) are evaluated with the same full-series normalization.
+
+| Diagnostic | H1 | L1 |
+|---|---:|---:|
+| Event maximum normalized Q energy | 114.75 | 63.76 |
+| Peak frequency | 130 Hz | 177 Hz |
+| Peak offset from event epoch | −1.99 ms | −3.99 ms |
+| Maximum of four control peaks | 14.70 | 12.79 |
+| Event/control maximum ratio | 7.81× | 4.98× |
+
+The event maps show a compact upward-curving time-frequency feature in both detectors. The maximum-energy peak frequencies and timestamps differ between detectors; these peaks must not be used as an inter-detector arrival-time estimate. The established 30-sample cross-correlation remains a separate timing result.
+
+These event/control ratios are descriptive only. Four controls do not establish a calibrated noise distribution, false-alarm probability, p-value, or detection significance. The result is not matched filtering or parameter estimation, and the known L1 continuous-wave hardware-injection condition has not been isolated in this Q-transform. The Q-transform is accepted as a reproducible qualitative visualization, not as a new independent detection claim.
+
+The full-data analysis passed in [EXP-003 run #37](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605582); repository validation passed in [run #266](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49512605664). The workflow artifact ID is `16865541100`, containing JSON results and `gw150914-q-transform.png`.
+
+GWpy references: [Q-transform example](https://gwpy.readthedocs.io/en/stable/examples/timeseries/qscan/) and [TimeSeries API](https://gwpy.readthedocs.io/en/stable/reference/gwpy.timeseries.TimeSeries/).
