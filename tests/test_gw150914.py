@@ -7,7 +7,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot, spectrogram_ridge
+from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten, write_time_frequency_plot, spectrogram_ridge, continuity_constrained_ridge
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -106,6 +106,33 @@ class CWNotchTests(unittest.TestCase):
         self.assertGreater(len(early), 0)
         self.assertGreater(len(late), 0)
         self.assertGreater(np.median(late), np.median(early) + 15.0)
+
+
+    def test_continuity_ridge_tracks_noisy_chirp_against_stationary_line(self):
+        fs = 1024.0
+        t = np.arange(int(fs * 4)) / fs
+        rng = np.random.default_rng(20261215)
+        chirp = 1.2 * np.sin(2 * np.pi * (40.0 * t + 10.0 * t * t))
+        persistent_line = 1.5 * np.sin(2 * np.pi * 80.0 * t)
+        values = chirp + persistent_line + 0.35 * rng.normal(size=t.size)
+        ridge = continuity_constrained_ridge(
+            values, fs, (0.3, 3.5), (30.0, 140.0),
+            max_slope_hz_s=2500.0, smoothness=0.35,
+        )
+        times = np.asarray(ridge["time_seconds"])
+        frequencies = np.asarray(ridge["frequency_hz"])
+        early = frequencies[times < 1.5]
+        late = frequencies[times > 2.5]
+        self.assertGreater(len(early), 0)
+        self.assertGreater(len(late), 0)
+        self.assertGreater(np.median(late), np.median(early) + 25.0)
+        self.assertGreater(ridge["positive_step_fraction"], 0.55)
+
+    def test_continuity_ridge_rejects_nonpositive_slope_bound(self):
+        fs = 1024.0
+        values = np.random.default_rng(1).normal(size=4096)
+        with self.assertRaises(ValueError):
+            continuity_constrained_ridge(values, fs, (0.2, 3.5), (30.0, 200.0), max_slope_hz_s=0.0)
 
 
 class InjectionMaskTests(unittest.TestCase):
