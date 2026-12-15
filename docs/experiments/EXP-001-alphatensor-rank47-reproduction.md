@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** two distinct exact verification methods pass CI; independent catalog data cross-check passes; external third-party verifier execution and provenance audit pending  
+**Status:** two in-house exact methods and the independent Matrix Multiplication Catalog Java SymbolicVerifier pass CI; lower-bound companion reproduction is in progress  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -137,9 +137,13 @@ The provenance chain is not yet complete: the artifact is an author-provided ext
 
 The exact tensor identity is now verified by the Library's own Python implementation and CI. A second in-house verification implementation has now been added: `scripts/verify_tensor_basis_products.py`. Instead of expanding each tensor coefficient, it evaluates all 256 pairs of matrix-unit inputs, packs each 4×4 output as a 16-bit vector, and compares all 4,096 output bits against ordinary matrix multiplication. It is exercised both from the ProofXiv source and from a direct adapter for the Matrix Multiplication Catalog's rank-major/column-major JSON encoding. A one-bit corruption is rejected. GitHub Actions run [#103](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494985316) passed.
 
-This is a distinct algorithmic formulation and implementation, but it is still our own Python code; it is not the catalog's Java verifier or an external third-party audit. The remaining work is to execute that external verifier (or the community verifier from AlphaTensor issue #21), complete the upstream provenance/license audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
+The Matrix Multiplication Catalog's own Java `SymbolicVerifier` has now been executed from its pinned source commit `1cb19604aceb5575d110688416f5857c7547a742` against the pinned catalog JSON representation. It returned `OK F2 : exact in F2`. A one-bit-corrupted copy returned `FAIL F2 : F2 trilinear identity fails at 1 positions`, and the workflow required that rejection. GitHub Actions run [External AlphaTensor F2 verification #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892) passed. This is a genuine external implementation check, not just another implementation written by this Library.
 
-**Next action:** run the catalog's Java verifier against the exact scheme, then complete source-license and upstream-provenance review.
+A separate preprint by Wu and Peng (version 1.1.0, 2026-12-05) proves `R_F₂(⟨4,4,4⟩) ≥ 39`, narrowing the current interval to `[39,47]`. The Library has added its claim, paper, companion repository, and case study. The authors' companion exact Python/C++ verifiers are now being added to the same CI workflow; their successful execution is not yet claimed.
+
+Remaining: confirm the new companion-verifier CI run, complete the source extraction license/provenance audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
+
+**Next action:** run the lower-bound paper's pinned Python and C++ verification scripts in CI, then complete the source-artifact provenance review.
 
 ## 9. Interpretation limits
 
