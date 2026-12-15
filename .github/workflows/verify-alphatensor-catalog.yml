@@ -82,3 +82,25 @@ jobs:
           else
             echo "PASS: external verifier rejected the corrupted scheme"
           fi
+
+      - name: Check out lower-bound paper's reproducibility code
+        uses: actions/checkout@v4
+        with:
+          repository: zxcipo753/binary-matmul-lower-bounds
+          ref: 82f799d1eafba087d35d9af66ea36a0067ac3538
+          path: external/binary-matmul-lower-bounds
+
+      - name: Reproduce lower-bound paper's exact Python verifiers
+        working-directory: external/binary-matmul-lower-bounds
+        run: |
+          python3 verify_rectangular_bootstrap.py
+          python3 verify_rank36.py
+          python3 verify_rank37.py
+
+      - name: Reproduce the capped 3x3x3 C++ finite check
+        working-directory: external/binary-matmul-lower-bounds
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/tejasvi/rank444-f2/22f87dd705718246e3256f4cb5b5bc47311eb53d/search/inputs/seeded334.tsv" -o seeded334.tsv
+          echo "550d5618f85ed581a6aadf0ae99be07a3d52f2c1768403987e3dac07c22f643e  seeded334.tsv" | sha256sum -c -
+          g++ -O3 -std=c++17 verify_capped_333.cpp -o check-capped-333
+          ./check-capped-333 seeded334.tsv
