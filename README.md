@@ -2,7 +2,11 @@
 
 **An open, evidence-first scientific knowledge infrastructure.**
 
-[Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+[Project status & progress](docs/PROJECT_STATUS.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+
+## Project progress
+
+See the [live project status dashboard](docs/PROJECT_STATUS.md) for phase-by-phase progress bars, current inventory, active work, and completion criteria. Progress is reported per phase rather than as a misleading single overall percentage.
 
 ## Mission
 
