@@ -313,6 +313,68 @@
           "note": "Library reproduced the pinned companion Python and C++ finite verification scripts in CI run #2. The record remains a preprint claim; reproduction of author code is not a new proof or peer review."
         }
       ]
+    },
+    {
+      "id": "alphatensor-rank47-local-optimality-depth18",
+      "title": "Five rank-47 F₂ matrix-multiplication schemes are locally optimal to depth 18",
+      "claim": "Tomar proves that five pairwise inequivalent rank-47 decompositions of the 4×4 matrix-multiplication tensor over F₂ are locally optimal to depth 18: no subset of at most 18 rank-one terms in any of these decompositions can be replaced by fewer rank-one terms with the same combined contribution. The five classes include the AlphaTensor scheme and all public rank-47 F₂ decompositions known to the author at the time. Consequently, any rank-46 decomposition shares at most 28 terms with any of these five schemes.",
+      "scope": "Local replacement optimality for five specific equivalence classes of exact rank-47 decompositions of the 4×4×4 matrix-multiplication tensor over F₂. This is not a global lower bound of 47 and does not rule out a rank-46 decomposition that differs substantially from the known schemes.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "algorithmic_complexity",
+        "formal_methods"
+      ],
+      "first_public_date": "2026-10-23",
+      "contributors": [
+        {
+          "name": "Tejasvi Singh Tomar",
+          "role": "author",
+          "ai_contribution": "The Hexagon record describes the text as a mix of human-written and AI-generated material and states that all parts were checked and understood by a human. This attribution is taken from the source record."
+        }
+      ],
+      "publication_status": "preprint",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-tomar-rank47-local-optimality-hexagon",
+          "type": "research_preprint",
+          "url": "https://hexagonmath.org/2611.00375v2",
+          "source_date": "2026-11-29",
+          "supports": "Version 2 states that five pairwise inequivalent rank-47 F₂ schemes, including AlphaTensor and every public rank-47 scheme known to the author, are locally optimal to depth 18; a rank-46 decomposition can share at most 28 terms with any of those five classes. The paper says the local-optimality result is proved in Lean 4."
+        },
+        {
+          "id": "ev-tomar-rank47-local-optimality-zenodo",
+          "type": "versioned_preprint_archive",
+          "url": "https://doi.org/10.5281/zenodo.24645836",
+          "source_date": "2026-11-29",
+          "supports": "The author identifies Zenodo version 4 as an archive of the current version of the work."
+        }
+      ],
+      "assessment": {
+        "author_claim": "reported_in_preprint",
+        "formal_verification": "local_optimality_to_depth_18_formalized_in_Lean_4_with_stated_compiler_and_data_correspondence_caveats",
+        "scope_of_formalization": "The paper reports Lean proofs of local optimality for decompositions represented in its formal development. It explicitly notes that pairwise inequivalence of the five schemes and the correspondence of the Lean data for AlphaTensor/Kauers-Moosbauer with the published schemes are not themselves formalized.",
+        "independent_reproduction": "not_performed_by_this_Library",
+        "peer_review": "not_established",
+        "global_rank_lower_bound": "not_established",
+        "consequence_for_rank46_search": "any_rank46_scheme_shares_at_most_28_terms_with_each_of_the_five_listed_rank47_classes"
+      },
+      "limitations": [
+        "This is a preprint, not a peer-reviewed publication in this record.",
+        "Local optimality to depth 18 is not a global proof that rank 47 is minimal.",
+        "The result only constrains rank-46 decompositions relative to the five listed rank-47 equivalence classes; it does not rule out a substantially different rank-46 scheme.",
+        "The paper states that the Lean formalization does not itself establish that the five schemes are pairwise inequivalent or that the formalized AlphaTensor and Kauers-Moosbauer data match the published schemes.",
+        "The Library has not independently executed or audited the paper's Lean development.",
+        "The result concerns F₂ and must not be transferred to real or complex matrix multiplication."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Added from the current Hexagon version 2 and its linked Zenodo version 4. Local optimality and the rank-46 overlap consequence are recorded as author claims; Library reproduction is pending."
+        }
+      ]
     }
   ]
 }
