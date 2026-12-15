@@ -32,7 +32,7 @@ Counts describe the current checked-in inventory, not the number of fully audite
 
 ## Active work
 
-1. **AlphaTensor artifact verification:** obtain a safe, reviewable JSON export of the published 4×4 F₂ rank-47 factorization, record its upstream provenance and SHA-256, then run the Library's exact tensor checker against all 4,096 tensor coefficients.
+1. **AlphaTensor artifact verification — blocked on safe artifact retrieval:** the official repository publishes `factorizations_f2.npz`; its README documents loading the NPZ through NumPy object deserialization. The Library will not enable pickle loading on an untrusted artifact. Upstream issue #21 includes a legacy `/user-attachments/files/` ZIP link containing a JSON export, but the available GitHub attachment downloader does not accept that legacy URL form. The issue's 2026-12-14 comment additionally reports a 166-XOR circuit after invertible basis changes and says an independent coefficient check passed; this remains a contributor-reported result, not a Library verification. Next: obtain the JSON artifact through a safe, reviewable route, record its source commit and SHA-256, then run our own checker against all 4,096 tensor coefficients.
 2. **Repository audit:** inspect candidate records against canonical upstream sources, especially license scope, artifact availability, and source versions.
 3. **v0.1 completion:** stabilize the registry contract and improve browser-side record inspection.
 
