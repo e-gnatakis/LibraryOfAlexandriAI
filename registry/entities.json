@@ -1,45 +1,204 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "last_updated": "2026-12-15",
   "entities": [
     {
-      "id": "repo-alphaevolve",
+      "id": "repo-alphageometry",
       "type": "repository",
-      "title_en": "AlphaEvolve",
-      "title_el": "AlphaEvolve",
-      "canonical_url": "https://github.com/google-deepmind/alphaevolve",
+      "title": "AlphaGeometry",
+      "canonical_url": "https://github.com/google-deepmind/alphageometry",
       "areas": [
         "mathematics",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-alphageometry2",
+      "type": "repository",
+      "title": "AlphaGeometry 2",
+      "canonical_url": "https://github.com/google-deepmind/alphageometry2",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "unknown",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-alphaevolve",
+      "type": "repository",
+      "title": "AlphaEvolve",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve",
+      "areas": [
         "computer_science",
         "artificial_intelligence"
       ],
-      "status": "candidate",
-      "license": "mixed",
-      "description_en": "Official code repository accompanying the AlphaEvolve paper, including a minimal implementation and mathematical verification materials.",
-      "description_el": "Επίσημο αποθετήριο κώδικα που συνοδεύει την εργασία AlphaEvolve, με ελάχιστη υλοποίηση και υλικό μαθηματικής επαλήθευσης.",
+      "record_status": "candidate",
+      "license_status": "mixed",
       "last_checked": "2026-12-15"
     },
     {
       "id": "repo-alphaevolve-results",
       "type": "repository",
-      "title_en": "AlphaEvolve results",
-      "title_el": "Αποτελέσματα AlphaEvolve",
+      "title": "AlphaEvolve results",
       "canonical_url": "https://github.com/google-deepmind/alphaevolve_results",
       "areas": [
+        "computer_science",
         "mathematics",
-        "computer_science"
+        "artificial_intelligence"
       ],
-      "status": "candidate",
-      "license": "mixed",
-      "description_en": "Companion repository containing a notebook of mathematical results and code described by its maintainers as verification material.",
-      "description_el": "Συνοδευτικό αποθετήριο με notebook μαθηματικών αποτελεσμάτων και κώδικα που οι δημιουργοί περιγράφουν ως υλικό επαλήθευσης.",
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-materials-discovery",
+      "type": "repository",
+      "title": "Materials discovery",
+      "canonical_url": "https://github.com/google-deepmind/materials_discovery",
+      "areas": [
+        "materials_science",
+        "chemistry",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "unknown",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-mathlib4",
+      "type": "repository",
+      "title": "mathlib4",
+      "canonical_url": "https://github.com/leanprover-community/mathlib4",
+      "areas": [
+        "mathematics",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-physlib",
+      "type": "repository",
+      "title": "Physlib",
+      "canonical_url": "https://github.com/leanprover-community/physlib",
+      "areas": [
+        "physics",
+        "mathematics",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-physicsnemo",
+      "type": "repository",
+      "title": "PhysicsNeMo",
+      "canonical_url": "https://github.com/NVIDIA/physicsnemo",
+      "areas": [
+        "physics",
+        "engineering",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-scienceevolve",
+      "type": "repository",
+      "title": "ScienceEvolve",
+      "canonical_url": "https://github.com/OpenMOSS/ScienceEvolve",
+      "areas": [
+        "artificial_intelligence",
+        "scientific_discovery"
+      ],
+      "record_status": "candidate",
+      "license_status": "unknown",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-openphysics-bench",
+      "type": "repository",
+      "title": "OpenPhysics-Bench",
+      "canonical_url": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+      "areas": [
+        "physics",
+        "artificial_intelligence",
+        "evaluation"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed_with_restrictions",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-deepmind-formal-conjectures",
+      "type": "repository",
+      "title": "Formal Conjectures",
+      "canonical_url": "https://github.com/google-deepmind/formal-conjectures",
+      "areas": [
+        "mathematics",
+        "formal_methods",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-synthetic-sciences-openscience",
+      "type": "repository",
+      "title": "OpenScience (Synthetic Sciences)",
+      "canonical_url": "https://github.com/synthetic-sciences/openscience",
+      "areas": [
+        "scientific_discovery",
+        "artificial_intelligence",
+        "biology",
+        "chemistry",
+        "physics"
+      ],
+      "record_status": "candidate",
+      "license_status": "unknown",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-mujoco-warp",
+      "type": "repository",
+      "title": "MuJoCo Warp",
+      "canonical_url": "https://github.com/google-deepmind/mujoco_warp",
+      "areas": [
+        "physics",
+        "robotics",
+        "simulation",
+        "computational_science"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "id": "repo-alphaevolve-mathematical-problem-repository",
+      "type": "repository",
+      "title": "Mathematical Problem Repository for AlphaEvolve",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "unknown",
       "last_checked": "2026-12-15"
     },
     {
       "id": "paper-alphaevolve-2025",
       "type": "paper",
-      "title_en": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
-      "title_el": "AlphaEvolve: Ένας coding agent για επιστημονική και αλγοριθμική ανακάλυψη",
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
       "canonical_url": "https://arxiv.org/abs/2506.13131",
       "external_ids": {
         "arxiv": "2506.13131"
@@ -50,31 +209,26 @@
         "mathematics"
       ],
       "publication_status": "preprint",
-      "date_first_public": "2025-06-16",
-      "last_checked": "2026-12-15"
+      "first_public_date": "2025-06-16"
     },
     {
       "id": "claim-alphaevolve-4x4-48",
       "type": "claim",
-      "title_en": "48 scalar multiplications for 4×4 complex matrix multiplication",
-      "title_el": "48 βαθμωτοί πολλαπλασιασμοί για μιγαδικό πολλαπλασιασμό πινάκων 4×4",
+      "title": "48 scalar multiplications for 4×4 complex matrix multiplication",
       "canonical_url": "https://arxiv.org/abs/2506.13131",
       "areas": [
         "mathematics",
         "computer_science"
       ],
-      "status": "preprint",
-      "last_checked": "2026-12-15"
+      "record_status": "candidate"
     },
     {
       "id": "artifact-alphaevolve-results-notebook",
       "type": "artifact",
-      "title_en": "AlphaEvolve mathematical results notebook",
-      "title_el": "Notebook μαθηματικών αποτελεσμάτων AlphaEvolve",
-      "canonical_url": "https://github.com/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb",
+      "title": "AlphaEvolve mathematical results notebook",
+      "canonical_url": "https://github.com/google-deepmind/alphaevolve_results/blob/main/mathematical_results.ipynb",
       "artifact_type": "verification_notebook",
-      "availability": "available_not_executed_by_library",
-      "last_checked": "2026-12-15"
+      "availability": "available_not_executed_by_library"
     }
   ]
 }
