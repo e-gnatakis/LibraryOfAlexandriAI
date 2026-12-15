@@ -5,7 +5,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, require_quality, summarize_injections, whiten
+from scripts.analyze_gw150914 import lag_estimate, notch_lines, require_quality, summarize_injections, whiten
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -51,6 +51,28 @@ class LagEstimateTests(unittest.TestCase):
     def test_zero_energy_fails(self):
         with self.assertRaises(ValueError):
             lag_estimate(np.zeros(100), np.zeros(100), 4096)
+
+
+class CWNotchTests(unittest.TestCase):
+    def test_notch_suppresses_declared_tone_and_preserves_nearby_tone(self):
+        fs = 4096.0
+        t = np.arange(int(fs * 4)) / fs
+        target = 108.857159395
+        values = np.sin(2 * np.pi * target * t) + 0.5 * np.sin(2 * np.pi * 130.0 * t)
+        filtered = notch_lines(values, fs, (target,), q=1000.0)
+        # Ignore edge transients from forward-backward filtering.
+        interior = slice(int(fs * 0.5), -int(fs * 0.5))
+        before_target = np.sqrt(np.mean(np.sin(2 * np.pi * target * t[interior]) ** 2))
+        after_target = np.sqrt(np.mean((filtered[interior] - 0.5 * np.sin(2 * np.pi * 130.0 * t[interior])) ** 2))
+        self.assertLess(after_target, before_target * 0.1)
+
+    def test_invalid_notch_frequency_fails(self):
+        with self.assertRaises(ValueError):
+            notch_lines(np.ones(4096), 4096.0, (2048.0,))
+
+    def test_nonpositive_q_fails(self):
+        with self.assertRaises(ValueError):
+            notch_lines(np.ones(4096), 4096.0, (100.0,), q=0)
 
 
 class InjectionMaskTests(unittest.TestCase):
