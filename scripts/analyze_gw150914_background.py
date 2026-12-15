@@ -246,6 +246,18 @@ def estimate_global_psd(records) -> dict:
     }
 
 
+def estimate_per_record_psds(records) -> dict:
+    """Estimate a detector-specific PSD from each source record independently."""
+    records = _as_records(records)
+    starts = [round(float(record["gps_start"]), 6) for record in records]
+    if len(starts) != len(set(starts)):
+        raise ValueError("per-record PSD input contains duplicate GPS start times")
+    return {
+        start: estimate_global_psd([record])
+        for start, record in zip(starts, records)
+    }
+
+
 def whiten_window(values: np.ndarray, fs: float, psd: dict) -> np.ndarray:
     values = np.asarray(values, dtype=np.float64)
     if values.ndim != 1 or not np.isfinite(values).all():
@@ -387,7 +399,10 @@ def analyze(
     reference_l1_path: Path | None = None,
     extra_h1_paths: list[Path] | None = None,
     extra_l1_paths: list[Path] | None = None,
+    psd_mode: str = "global",
 ) -> dict:
+    if psd_mode not in {"global", "per-record"}:
+        raise ValueError("psd_mode must be 'global' or 'per-record'")
     h1 = read_long_strain(h1_path)
     l1 = read_long_strain(l1_path)
     if h1["metadata"].get("Detector") != "H1" or l1["metadata"].get("Detector") != "L1":
@@ -423,16 +438,28 @@ def analyze(
     controls = select_common_controls(h1_records, l1_records)
     if len(controls) < 50:
         raise ValueError(f"only {len(controls)} common valid control windows; at least 50 required")
-    h_psd = estimate_global_psd(h1_records)
-    l_psd = estimate_global_psd(l1_records)
+    if psd_mode == "global":
+        h_psd = estimate_global_psd(h1_records)
+        l_psd = estimate_global_psd(l1_records)
+        h_psd_by_start = {round(item["gps_start"], 6): h_psd for item in h1_records}
+        l_psd_by_start = {round(item["gps_start"], 6): l_psd for item in l1_records}
+    else:
+        h_psd_by_start = estimate_per_record_psds(h1_records)
+        l_psd_by_start = estimate_per_record_psds(l1_records)
+        h_psd = h_psd_by_start[round(h1["gps_start"], 6)]
+        l_psd = l_psd_by_start[round(l1["gps_start"], 6)]
 
-    h_event = q_transform_peak(h1, h_psd, event_center)
-    l_event = q_transform_peak(l1, l_psd, event_center)
+    h_event = q_transform_peak(h1, h_psd_by_start[round(h1["gps_start"], 6)], event_center)
+    l_event = q_transform_peak(l1, l_psd_by_start[round(l1["gps_start"], 6)], event_center)
     h_controls = []
     l_controls = []
     for h_record, l_record, center in controls:
-        h_controls.append(q_transform_peak(h_record, h_psd, center))
-        l_controls.append(q_transform_peak(l_record, l_psd, center))
+        h_controls.append(q_transform_peak(
+            h_record, h_psd_by_start[round(h_record["gps_start"], 6)], center
+        ))
+        l_controls.append(q_transform_peak(
+            l_record, l_psd_by_start[round(l_record["gps_start"], 6)], center
+        ))
 
     h_summary = summarize_detector(h_event, h_controls)
     l_summary = summarize_detector(l_event, l_controls)
@@ -455,14 +482,36 @@ def analyze(
         source_key = str(int(source_start))
         control_counts_by_start[source_key] = control_counts_by_start.get(source_key, 0) + 1
 
+    psd_counts_by_record = {
+        "H1": {str(int(start)): int(psd["valid_seconds"]) for start, psd in h_psd_by_start.items()},
+        "L1": {str(int(start)): int(psd["valid_seconds"]) for start, psd in l_psd_by_start.items()},
+    }
+
     return {
-        "experiment": "EXP-004",
-        "title": "GW150914 long-baseline Q-transform background characterization",
+        "experiment": "EXP-007" if psd_mode == "per-record" else "EXP-004",
+        "title": (
+            "GW150914 segment-local PSD background characterization"
+            if psd_mode == "per-record"
+            else "GW150914 long-baseline Q-transform background characterization"
+        ),
         "event_gps": EVENT_GPS,
         "data": {
             "H1": [record_summary(item) for item in h1_records],
             "L1": [record_summary(item) for item in l1_records],
-            "psd_valid_seconds": {"H1": h_psd["valid_seconds"], "L1": l_psd["valid_seconds"]},
+            "psd_valid_seconds": {
+                "H1": (
+                    sum(item["valid_seconds"] for item in h_psd_by_start.values())
+                    if psd_mode == "per-record" else h_psd["valid_seconds"]
+                ),
+                "L1": (
+                    sum(item["valid_seconds"] for item in l_psd_by_start.values())
+                    if psd_mode == "per-record" else l_psd["valid_seconds"]
+                ),
+            },
+            **(
+                {"psd_valid_seconds_by_record": psd_counts_by_record}
+                if psd_mode == "per-record" else {}
+            ),
         },
         "sources": {
             "dataset": "GWOSC O1 4 kHz, 4096-second HDF5 strain",
@@ -486,7 +535,20 @@ def analyze(
             "L1": [{"file": item["file"], "gps_start": item["gps_start"], "flags": injection_summary(item)} for item in l1_records],
         },
         "method": {
-            "whitening": "fixed detector-specific PSD: median of valid one-second Hann periodograms across all supplied 4096-second records",
+            "whitening": (
+                "per-record detector-specific PSD: median of valid one-second Hann periodograms "
+                "within each 4096-second source record; event and control windows use the PSD "
+                "of their own source record"
+                if psd_mode == "per-record"
+                else "fixed detector-specific PSD: median of valid one-second Hann periodograms across all supplied 4096-second records"
+            ),
+            "psd_mode": psd_mode,
+            "cross_record_energy_comparison": (
+                "Do not pool raw Q-energy values across records as if the noise were stationary; "
+                "use within-record ranks or segment-conditioned comparisons."
+                if psd_mode == "per-record"
+                else "All records share one detector-specific PSD estimated across the supplied records."
+            ),
             "q_transform": "GWpy 4.2.0 multi-Q; Q=4–64; 20–300 Hz; 0.002 s time resolution; 1 Hz frequency resolution",
             "normalization": "norm=False; compare raw Q energy after applying the same full-record-set PSD to every equal-duration window",
             "window": "0.6 s target interval with 8 s context",
@@ -514,10 +576,14 @@ def main() -> None:
     parser.add_argument("--reference-l1", type=Path)
     parser.add_argument("--extra-h1", type=Path, action="append", default=[])
     parser.add_argument("--extra-l1", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--psd-mode", choices=("global", "per-record"), default="global",
+        help="Use one PSD across all records (legacy default) or a separate PSD per source record.",
+    )
     args = parser.parse_args()
     result = analyze(
         args.h1, args.l1, args.plot, args.reference_h1, args.reference_l1,
-        args.extra_h1, args.extra_l1
+        args.extra_h1, args.extra_l1, psd_mode=args.psd_mode
     )
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({

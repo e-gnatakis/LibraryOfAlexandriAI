@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 try:
@@ -10,6 +11,8 @@ from scripts.analyze_gw150914_background import (
     CONTEXT_HALF_WIDTH,
     EVENT_GPS,
     compare_segments,
+    estimate_per_record_psds,
+    analyze,
     FS,
     GPS_START,
     dq_passes,
@@ -82,6 +85,31 @@ class BackgroundStudyTests(unittest.TestCase):
         whitened = whiten_window(values, FS, psd)
         self.assertEqual(whitened.shape, values.shape)
         self.assertTrue(np.isfinite(whitened).all())
+
+    def test_per_record_psds_are_estimated_once_per_unique_source_record(self):
+        first = self.make_record("H1", gps_start=GPS_START)
+        second = self.make_record("H1", gps_start=GPS_START + 64.0)
+        fake_psd = {"valid_seconds": 500}
+        with patch(
+            "scripts.analyze_gw150914_background.estimate_global_psd",
+            side_effect=[fake_psd, fake_psd],
+        ) as estimator:
+            result = estimate_per_record_psds([first, second])
+        self.assertEqual(set(result), {round(GPS_START, 6), round(GPS_START + 64.0, 6)})
+        self.assertEqual(estimator.call_count, 2)
+        self.assertEqual(estimator.call_args_list[0].args[0], [first])
+        self.assertEqual(estimator.call_args_list[1].args[0], [second])
+
+    def test_per_record_psd_rejects_duplicate_gps_starts(self):
+        first = self.make_record("H1", gps_start=GPS_START)
+        duplicate = self.make_record("H1", gps_start=GPS_START)
+        with self.assertRaisesRegex(ValueError, "duplicate GPS"):
+            estimate_per_record_psds([first, duplicate])
+
+    def test_analyze_rejects_unknown_psd_mode_before_reading_files(self):
+        with self.assertRaisesRegex(ValueError, "psd_mode"):
+            analyze(Path("missing-h1.hdf5"), Path("missing-l1.hdf5"), Path("out.png"),
+                    psd_mode="pooled-ish")
 
     def test_context_and_event_constants(self):
         self.assertEqual(CONTEXT_HALF_WIDTH, 4.0)
