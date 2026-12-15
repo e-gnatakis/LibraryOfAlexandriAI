@@ -20,3 +20,5 @@ jobs:
         run: python scripts/validate_registry.py
       - name: Test local registry search
         run: python -m unittest discover -s tests -v
+      - name: Check browser explorer JavaScript syntax
+        run: node --check web/app.js
