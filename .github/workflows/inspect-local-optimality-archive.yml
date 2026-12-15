@@ -1,0 +1,37 @@
+name: Inspect rank-47 local-optimality archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-local-optimality-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Library of AlexandriAI
+        uses: actions/checkout@v4
+
+      - name: Download the versioned public source archive
+        run: |
+          curl -fsSL "https://zenodo.org/records/23652770/files/mm444-f2-local-optimality-code-v2.0.zip?download=1" -o local-optimality-code.zip
+          echo "53f5b467f7aaa24c4381b42b85d1198a  local-optimality-code.zip" | md5sum -c -
+
+      - name: Inspect archive integrity and source layout (do not execute research code)
+        run: |
+          unzip -t local-optimality-code.zip
+          mkdir archive
+          unzip -q local-optimality-code.zip -d archive
+          echo "=== Archive file inventory ==="
+          find archive -maxdepth 4 -type f -printf '%p %s bytes\n' | sort | head -300
+          echo "=== README files ==="
+          while IFS= read -r file; do
+            echo "===== $file ====="
+            sed -n '1,260p' "$file"
+          done < <(find archive -maxdepth 4 -iname 'README.md' -type f | sort)
+          echo "=== Build manifests ==="
+          find archive -maxdepth 4 -type f \( -name 'lakefile.lean' -o -name 'lean-toolchain' -o -name 'CMakeLists.txt' -o -name 'Makefile' -o -name 'requirements.txt' -o -name 'pyproject.toml' \) -print | sort
