@@ -46,9 +46,11 @@ Counts describe checked-in records, not the number of fully audited or independe
 ## Remaining work
 
 1. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
-3. Investigate the remaining rank interval [39,47] without claiming that the 47 upper bound is optimal.
-4. Continue auditing repository licenses and primary-source coverage.
-5. Stabilize the registry contract and browser inspection experience.
+2. Investigate the remaining rank interval [39,47] without claiming that the 47 upper bound is optimal.
+3. Continue auditing repository licenses and primary-source coverage.
+4. Stabilize the registry contract and browser inspection experience.
+
+Latest registry validation: [GitHub Actions run #128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495917027) passed after the lower-bound reproduction record was added.
 
 ## Definition of done
 
