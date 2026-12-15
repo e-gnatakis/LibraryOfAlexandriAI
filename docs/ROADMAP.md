@@ -24,9 +24,9 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
 - [ ] Stabilize the registry contract and search fields.
-- [ ] Build local text and identifier search over the JSON registries.
+- [x] Build local text and identifier search over the JSON registries.
 - [ ] Build claim and entity inspection views with evidence and limitations.
-- [ ] Add sourced relation traversal and a lightweight graph view.
+- [x] Add CLI traversal of sourced relations; a visual graph view remains open.
 - [ ] Add acceptance tests for the AlphaEvolve and AlphaFold 2 records.
 
 ## Phase 4 — Research knowledge graph
