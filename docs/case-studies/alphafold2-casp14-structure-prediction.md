@@ -19,13 +19,13 @@ This is a benchmark-specific result. It is not a claim that every AlphaFold pred
 
 1. **Primary peer-reviewed paper:** [Jumper et al., *Highly accurate protein structure prediction with AlphaFold*, Nature (2021)](https://doi.org/10.1038/s41586-021-03819-2).
 2. **Official implementation:** [google-deepmind/alphafold](https://github.com/google-deepmind/alphafold). The repository distinguishes source-code licensing from model-parameter and CASP15-data terms; other databases and dependencies can have separate terms.
-3. **CASP14 assessment report:** [Applying and improving AlphaFold at CASP14](https://pmc.ncbi.nlm.nih.gov/articles/PMC9299164/). This report describes the system's CASP14 performance and the assessment context.
+3. **Independent CASP14 assessment:** [Kinch et al., *Topology evaluation of models for difficult targets in CASP14*](https://doi.org/10.1002/prot.26172). The authors are separate from the AlphaFold development team. They report that AlphaFold2 outperformed other groups on all but two of the difficult targets and produced high-quality models (GDT_TS above 70) for 86% of them.
 4. **Structural-biology community assessment:** [A structural biology community assessment of AlphaFold2 applications](https://www.nature.com/articles/s41594-022-00849-w). This review discusses the scope of validation and the limits of applying predictions to downstream biological questions.
 5. **EMBL-EBI evidence synthesis:** [How have AlphaFold2's predictions been validated?](https://www.ebi.ac.uk/training/online/courses/alphafold/validation-and-impact/how-have-alphafolds-predictions-of-protein-structure-been-validated/). This resource summarizes CASP and experimental validation evidence.
 
 ## 4. What is independently supported
 
-CASP is a blind assessment: target structures are experimentally determined but withheld from participants until predictions have been submitted. The CASP14 assessment literature independently evaluates submitted predictions against those experimental structures.
+CASP is a blind assessment: target structures are experimentally determined but withheld from participants until predictions have been submitted. The Independent CASP14 assessors evaluate submitted predictions against experimental target structures. Kinch et al. report strong AlphaFold2 performance on difficult targets, while also documenting challenges involving flexible regions and obligate oligomeric assemblies.
 
 The later structural-biology literature also examines validation and practical use. These sources strengthen the evidence beyond the original authors' headline claim, but they do not imply that every predicted structure or downstream interpretation is reliable.
 
@@ -45,7 +45,7 @@ The primary paper identifies important limitations:
 |---|---|---|
 | Primary publication | Peer-reviewed Nature paper | The method and benchmark results are published. |
 | Blind benchmark | CASP14 | Predictions were compared with withheld experimental target structures. |
-| Independent assessment | CASP14 assessment literature identified | The benchmark result is not supported only by the authors' own summary. |
+| Independent assessment | Independent CASP14 assessment identified | The benchmark result is not supported only by the authors' own summary. |
 | Community review | Identified | Downstream scope and limitations are discussed by structural-biology researchers. |
 | Independent reproduction by this Library | Not performed | We have not rerun the model or benchmark. |
 | Generalization to all proteins | Not established | Applicability depends on target and biological context. |
