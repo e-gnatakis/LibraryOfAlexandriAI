@@ -2,7 +2,7 @@
 
 **An open, evidence-first scientific knowledge infrastructure.**
 
-[Product specification](docs/MVP.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+[Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Mission
 
