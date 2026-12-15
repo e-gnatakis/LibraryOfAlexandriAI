@@ -84,6 +84,28 @@
         "https://github.com/OpenBioSim/somd2/blob/main/README.md"
       ],
       "basis": "The SOMD2 README explicitly states that SOMD2 is built on top of Sire and OpenMM."
+    },
+    {
+      "id": "rel-alphafold-paper-reports-casp14-claim",
+      "subject": "paper-alphafold-2021",
+      "predicate": "reports",
+      "object": "claim-alphafold2-casp14-accuracy",
+      "source_urls": [
+        "https://doi.org/10.1038/s41586-021-03819-2"
+      ],
+      "basis": "primary_source",
+      "notes": "The paper reports AlphaFold 2's blind CASP14 performance and the corresponding accuracy metrics."
+    },
+    {
+      "id": "rel-casp14-assessment-evaluates-alphafold-claim",
+      "subject": "paper-casp14-alphafold-assessment",
+      "predicate": "independently_assesses",
+      "object": "claim-alphafold2-casp14-accuracy",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299164/"
+      ],
+      "basis": "independent_assessment",
+      "notes": "CASP14 assessment literature evaluates the AlphaFold2 entry against experimental target structures and competing submissions."
     }
   ]
 }
