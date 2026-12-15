@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_tensor_factorization as verifier
 import convert_alphatensor_text as alpha_parser
+import verify_tensor_basis_products as basis_verifier
 
 
 def naive_factorization(n):
@@ -70,6 +71,47 @@ class TensorFactorizationVerifierTests(unittest.TestCase):
         data = alpha_parser.parse_source(source_path.read_text(encoding="utf-8"))
         result = verifier.verify_factorization(data, expected_rank=47)
         self.assertEqual(result["coefficients_checked"], 4096)
+
+    def test_independent_basis_product_verifier_on_proofxiv_source(self):
+        source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
+        data = alpha_parser.parse_source(source_path.read_text(encoding="utf-8"))
+        result = basis_verifier.verify_basis_products(data, expected_rank=47)
+        self.assertEqual(result, {
+            "dimension": 4,
+            "rank": 47,
+            "basis_input_pairs_checked": 256,
+            "output_bits_compared": 4096,
+            "field": "F_2",
+            "result": "exact_match",
+            "method": "basis-product evaluation",
+        })
+
+    def test_independent_basis_verifier_from_catalog_encoding(self):
+        catalog_path = ROOT / "experiments" / "fixtures" / "alphatensor-matmulcatalog-scheme.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        rank = catalog["m"]
+        factors = {
+            "U": [[catalog["u"][term][a] for term in range(rank)] for a in range(16)],
+            "V": [[catalog["v"][term][b] for term in range(rank)] for b in range(16)],
+            "W": [[0] * rank for _ in range(16)],
+        }
+        # The catalog stores W with column-major C coordinates q = j*4+i.
+        # Convert directly from its own representation, independently of the
+        # ProofXiv text parser.
+        for term in range(rank):
+            for q in range(16):
+                c_index = (q % 4) * 4 + q // 4
+                factors["W"][c_index][term] = catalog["w"][term][q]
+        result = basis_verifier.verify_basis_products(factors, expected_rank=47)
+        self.assertEqual(result["basis_input_pairs_checked"], 256)
+        self.assertEqual(result["output_bits_compared"], 4096)
+
+    def test_independent_basis_verifier_rejects_corruption(self):
+        source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
+        data = alpha_parser.parse_source(source_path.read_text(encoding="utf-8"))
+        data["W"][0][0] ^= 1
+        with self.assertRaisesRegex(ValueError, "basis-product mismatch"):
+            basis_verifier.verify_basis_products(data, expected_rank=47)
 
     def test_alphatensor_rank47_fixture_rejects_one_bit_corruption(self):
         source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
