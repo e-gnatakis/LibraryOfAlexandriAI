@@ -409,6 +409,35 @@ def q_transform_window(
     }
 
 
+
+def q_transform_background_comparison(
+    values: np.ndarray,
+    fs: float,
+    gps_start: float,
+) -> dict:
+    """Compare the event Q-energy peak with four predeclared off-source windows."""
+    event_window = (EVENT_GPS - 0.30, EVENT_GPS + 0.30)
+    control_starts = (3.0, 7.0, 20.0, 25.0)
+    event = q_transform_window(values, fs, gps_start, event_window)
+    controls = [
+        q_transform_window(
+            values, fs, gps_start,
+            (gps_start + start, gps_start + start + 0.60),
+        )
+        for start in control_starts
+    ]
+    control_peaks = [item["peak_normalized_energy"] for item in controls]
+    maximum_control = max(control_peaks)
+    ratio = event["peak_normalized_energy"] / maximum_control if maximum_control > 0 else None
+    return {
+        "event": event,
+        "off_source_controls": controls,
+        "event_peak_to_max_control_peak_ratio": ratio,
+        "event_peak_exceeds_all_controls": bool(event["peak_normalized_energy"] > maximum_control),
+        "interpretation_warning": "This is a descriptive maximum-energy comparison across five fixed windows, not a false-alarm probability, p-value, or detection significance estimate. The four controls are not a population model.",
+    }
+
+
 def write_q_transform_plot(
     h1: np.ndarray,
     l1: np.ndarray,
@@ -601,7 +630,12 @@ def main() -> None:
     write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
     plot_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
     result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": list(plot_window), "description": "Whitened H1/L1 spectrogram with continuity-constrained exploratory ridge overlays; not a matched-filter or significance result.", "continuity_ridge": {"H1": continuity_constrained_ridge(whiten(h, fs), fs, plot_window), "L1": continuity_constrained_ridge(whiten(l, fs), fs, plot_window)}}
-    result["q_transform"] = write_q_transform_plot(whiten(h, fs), whiten(l, fs), fs, h_start, args.qplot)
+    h_white, l_white = whiten(h, fs), whiten(l, fs)
+    result["q_transform"] = write_q_transform_plot(h_white, l_white, fs, h_start, args.qplot)
+    result["q_transform"]["background_comparison"] = {
+        "H1": q_transform_background_comparison(h_white, fs, h_start),
+        "L1": q_transform_background_comparison(l_white, fs, h_start),
+    }
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
