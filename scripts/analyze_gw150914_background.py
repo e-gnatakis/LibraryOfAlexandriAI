@@ -76,14 +76,15 @@ def read_long_strain(path: Path) -> dict:
         meta["quality"] = quality
     if values.ndim != 1 or len(values) != int(DURATION * FS):
         raise ValueError(f"{path}: expected exactly {int(DURATION * FS)} strain samples")
-    if not np.isclose(gps_start, GPS_START, atol=1e-6) or not np.isclose(fs, FS, atol=1e-9):
-        raise ValueError(f"{path}: unexpected GPS start or sample rate ({gps_start}, {fs})")
+    if not np.isclose(fs, FS, atol=1e-9):
+        raise ValueError(f"{path}: unexpected sample rate ({fs})")
     if not quality.get("dq_names") or len(quality.get("dq_mask", [])) != int(DURATION):
         raise ValueError(f"{path}: missing or malformed 1 Hz data-quality mask")
     if not quality.get("inj_names") or len(quality.get("inj_mask", [])) != int(DURATION):
         raise ValueError(f"{path}: missing or malformed 1 Hz injection mask")
     return {
         "values": values,
+        "file": path.name,
         "gps_start": gps_start,
         "sample_rate_hz": fs,
         "metadata": meta,
@@ -166,7 +167,7 @@ def dq_passes(meta: dict, start_gps: float, stop_gps: float, gps_start: float = 
 def window_is_valid(record: dict, center_gps: float) -> bool:
     start = center_gps - CONTEXT_HALF_WIDTH
     stop = center_gps + CONTEXT_HALF_WIDTH
-    if not dq_passes(record["metadata"], start, stop):
+    if not dq_passes(record["metadata"], start, stop, gps_start=record["gps_start"]):
         return False
     values = record["values"]
     i0 = int(round((start - record["gps_start"]) * record["sample_rate_hz"]))
@@ -174,43 +175,63 @@ def window_is_valid(record: dict, center_gps: float) -> bool:
     return i0 >= 0 and i1 <= len(values) and np.isfinite(values[i0:i1]).all()
 
 
-def select_common_controls(h1: dict, l1: dict, max_controls: int = CONTROL_CANDIDATES) -> list[float]:
-    candidates = [
-        GPS_START + CONTROL_FIRST_CENTER + CONTROL_SPACING * i
-        for i in range(CONTROL_CANDIDATES)
-    ]
+def _as_records(records) -> list[dict]:
+    return [records] if isinstance(records, dict) else list(records)
+
+
+def select_common_controls(
+    h1_records,
+    l1_records,
+    max_controls_per_record: int = CONTROL_CANDIDATES,
+) -> list[tuple[dict, dict, float]]:
+    h1_records = _as_records(h1_records)
+    l1_records = _as_records(l1_records)
+    h1_by_start = {round(item["gps_start"], 6): item for item in h1_records}
+    l1_by_start = {round(item["gps_start"], 6): item for item in l1_records}
+    common_starts = sorted(set(h1_by_start) & set(l1_by_start))
+    if not common_starts:
+        raise ValueError("H1 and L1 have no matching GPS file intervals")
     selected = []
-    for center in candidates:
-        if abs(center - EVENT_GPS) <= EVENT_EXCLUSION:
-            continue
-        if window_is_valid(h1, center) and window_is_valid(l1, center):
-            selected.append(center)
-        if len(selected) >= max_controls:
-            break
+    for file_start in common_starts:
+        h1_record = h1_by_start[file_start]
+        l1_record = l1_by_start[file_start]
+        count_for_record = 0
+        for index in range(CONTROL_CANDIDATES):
+            center = file_start + CONTROL_FIRST_CENTER + CONTROL_SPACING * index
+            if abs(center - EVENT_GPS) <= EVENT_EXCLUSION:
+                continue
+            if window_is_valid(h1_record, center) and window_is_valid(l1_record, center):
+                selected.append((h1_record, l1_record, center))
+                count_for_record += 1
+            if count_for_record >= max_controls_per_record:
+                break
     return selected
 
 
-def estimate_global_psd(record: dict) -> dict:
-    """Median of valid, DQ-passing one-second periodograms."""
-    values = record["values"]
-    fs = int(record["sample_rate_hz"])
-    quality = record["metadata"]["quality"]
-    names = quality["dq_names"]
-    masks = quality["dq_mask"]
-    if any(name not in names for name in REQUIRED_DQ):
-        raise ValueError("required DQ flags are absent")
-    bits = [names.index(name) for name in REQUIRED_DQ]
+def estimate_global_psd(records) -> dict:
+    """Median PSD across valid one-second segments from all supplied records."""
+    records = _as_records(records)
     spectra = []
-    for second, mask in enumerate(masks):
-        if not all((int(mask) & (1 << bit)) != 0 for bit in bits):
-            continue
-        segment = values[second * fs:(second + 1) * fs]
-        if len(segment) != fs or not np.isfinite(segment).all():
-            continue
-        frequencies, power = periodogram(
-            segment, fs=fs, window="hann", detrend="constant", scaling="density"
-        )
-        spectra.append(power)
+    frequencies = None
+    for record in records:
+        values = record["values"]
+        fs = int(record["sample_rate_hz"])
+        quality = record["metadata"]["quality"]
+        names = quality["dq_names"]
+        masks = quality["dq_mask"]
+        if any(name not in names for name in REQUIRED_DQ):
+            raise ValueError(f"{record['file']}: required DQ flags are absent")
+        bits = [names.index(name) for name in REQUIRED_DQ]
+        for second, mask in enumerate(masks):
+            if not all((int(mask) & (1 << bit)) != 0 for bit in bits):
+                continue
+            segment = values[second * fs:(second + 1) * fs]
+            if len(segment) != fs or not np.isfinite(segment).all():
+                continue
+            frequencies, power = periodogram(
+                segment, fs=fs, window="hann", detrend="constant", scaling="density"
+            )
+            spectra.append(power)
     if len(spectra) < 500:
         raise ValueError(f"only {len(spectra)} valid one-second PSD segments")
     psd = np.median(np.asarray(spectra, dtype=np.float64), axis=0)
@@ -220,7 +241,8 @@ def estimate_global_psd(record: dict) -> dict:
         "frequencies_hz": frequencies,
         "power": psd,
         "valid_seconds": len(spectra),
-        "method": "median of one-second Hann periodograms from finite, DQ-passing seconds",
+        "records": len(records),
+        "method": "median of one-second Hann periodograms from finite, DQ-passing seconds across all supplied records",
     }
 
 
@@ -274,6 +296,7 @@ def q_transform_peak(record: dict, psd: dict, center_gps: float) -> dict:
     index = np.unravel_index(int(np.argmax(power)), power.shape)
     return {
         "center_gps": float(center_gps),
+        "record_gps_start": float(record["gps_start"]),
         "window_gps": list(target),
         "peak_energy_raw": float(power[index]),
         "peak_frequency_hz": float(frequencies[index[0]]),
@@ -287,8 +310,20 @@ def summarize_detector(event: dict, controls: list[dict]) -> dict:
     event_value = event["peak_energy_raw"]
     exceedances = sum(value >= event_value for value in control_values)
     maximum = max(control_values)
+    by_record = {}
+    for item in controls:
+        key = str(int(item["record_gps_start"]))
+        by_record.setdefault(key, []).append(item["peak_energy_raw"])
+    segment_summary = {
+        key: {
+            "control_count": len(values),
+            "maximum_control_peak_energy_raw": float(max(values)),
+        }
+        for key, values in by_record.items()
+    }
     return {
         "event": event,
+        "control_segment_summary": segment_summary,
         "control_windows": controls,
         "control_count": len(controls),
         "controls_at_or_above_event": int(exceedances),
@@ -350,15 +385,30 @@ def analyze(
     output_plot: Path,
     reference_h1_path: Path | None = None,
     reference_l1_path: Path | None = None,
+    extra_h1_paths: list[Path] | None = None,
+    extra_l1_paths: list[Path] | None = None,
 ) -> dict:
     h1 = read_long_strain(h1_path)
     l1 = read_long_strain(l1_path)
     if h1["metadata"].get("Detector") != "H1" or l1["metadata"].get("Detector") != "L1":
         raise ValueError("detector metadata does not match the supplied files")
-    if len(h1["values"]) != len(l1["values"]):
-        raise ValueError("H1/L1 sample counts differ")
     if (reference_h1_path is None) != (reference_l1_path is None):
         raise ValueError("provide both 32-second reference files or neither")
+    extra_h1_paths = extra_h1_paths or []
+    extra_l1_paths = extra_l1_paths or []
+    if len(extra_h1_paths) != len(extra_l1_paths):
+        raise ValueError("provide matching numbers of extra H1 and L1 files")
+    h1_records = [h1] + [read_long_strain(path) for path in extra_h1_paths]
+    l1_records = [l1] + [read_long_strain(path) for path in extra_l1_paths]
+    for detector, records in (("H1", h1_records), ("L1", l1_records)):
+        starts = [round(item["gps_start"], 6) for item in records]
+        if len(starts) != len(set(starts)):
+            raise ValueError(f"{detector} has duplicate file start times")
+        if any(item["metadata"].get("Detector") != detector for item in records):
+            raise ValueError(f"{detector} file list contains mismatched detector metadata")
+    if {round(item["gps_start"], 6) for item in h1_records} != {round(item["gps_start"], 6) for item in l1_records}:
+        raise ValueError("H1/L1 extra files must have matching GPS start times")
+
     reference_compatibility = None
     if reference_h1_path is not None and reference_l1_path is not None:
         reference_compatibility = {
@@ -370,76 +420,85 @@ def analyze(
     if not window_is_valid(h1, event_center) or not window_is_valid(l1, event_center):
         raise ValueError("the event context fails finite-sample or data-quality checks")
 
-    controls_gps = select_common_controls(h1, l1)
-    if len(controls_gps) < 50:
-        raise ValueError(f"only {len(controls_gps)} common valid control windows; at least 50 required")
-    h_psd = estimate_global_psd(h1)
-    l_psd = estimate_global_psd(l1)
+    controls = select_common_controls(h1_records, l1_records)
+    if len(controls) < 50:
+        raise ValueError(f"only {len(controls)} common valid control windows; at least 50 required")
+    h_psd = estimate_global_psd(h1_records)
+    l_psd = estimate_global_psd(l1_records)
 
     h_event = q_transform_peak(h1, h_psd, event_center)
     l_event = q_transform_peak(l1, l_psd, event_center)
     h_controls = []
     l_controls = []
-    for center in controls_gps:
-        h_controls.append(q_transform_peak(h1, h_psd, center))
-        l_controls.append(q_transform_peak(l1, l_psd, center))
+    for h_record, l_record, center in controls:
+        h_controls.append(q_transform_peak(h_record, h_psd, center))
+        l_controls.append(q_transform_peak(l_record, l_psd, center))
 
     h_summary = summarize_detector(h_event, h_controls)
     l_summary = summarize_detector(l_event, l_controls)
     write_plot(h_summary, l_summary, output_plot)
+
+    def record_summary(record):
+        return {
+            "file": record["file"], "bytes": record["bytes"], "sha256": record["sha256"],
+            "gps_start": record["gps_start"], "sample_rate_hz": record["sample_rate_hz"],
+            "duration_seconds": DURATION, "nan_fraction": record["nan_fraction"],
+        }
+
+    control_counts_by_start = {}
+    for _, _, center in controls:
+        key = str(int((center - CONTROL_FIRST_CENTER) // 1 / CONTROL_SPACING) if False else int(round(center - CONTROL_FIRST_CENTER)))
+        # Count by the containing source-file GPS start, not by an inferred cadence.
+        source_start = next(start for start in sorted({item["gps_start"] for item in h1_records})
+                            if start <= center < start + DURATION)
+        source_key = str(int(source_start))
+        control_counts_by_start[source_key] = control_counts_by_start.get(source_key, 0) + 1
 
     return {
         "experiment": "EXP-004",
         "title": "GW150914 long-baseline Q-transform background characterization",
         "event_gps": EVENT_GPS,
         "data": {
-            "H1": {
-                "file": h1_path.name, "bytes": h1["bytes"], "sha256": h1["sha256"],
-                "gps_start": h1["gps_start"], "sample_rate_hz": h1["sample_rate_hz"],
-                "duration_seconds": DURATION, "nan_fraction": h1["nan_fraction"],
-                "psd_valid_seconds": h_psd["valid_seconds"],
-            },
-            "L1": {
-                "file": l1_path.name, "bytes": l1["bytes"], "sha256": l1["sha256"],
-                "gps_start": l1["gps_start"], "sample_rate_hz": l1["sample_rate_hz"],
-                "duration_seconds": DURATION, "nan_fraction": l1["nan_fraction"],
-                "psd_valid_seconds": l_psd["valid_seconds"],
-            },
+            "H1": [record_summary(item) for item in h1_records],
+            "L1": [record_summary(item) for item in l1_records],
+            "psd_valid_seconds": {"H1": h_psd["valid_seconds"], "L1": l_psd["valid_seconds"]},
         },
         "sources": {
             "dataset": "GWOSC O1 4 kHz, 4096-second HDF5 strain",
             "api": "https://gwosc.org/api/v2/events/GW150914/strain-files?format=api",
-            "H1": "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5",
-            "L1": "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5",
             "license": "CC BY 4.0; retain GWOSC attribution and acknowledgement",
         },
         "quality": {
             "required_flags": list(REQUIRED_DQ),
             "event_context_seconds": [EVENT_GPS - CONTEXT_HALF_WIDTH, EVENT_GPS + CONTEXT_HALF_WIDTH],
-            "common_control_count": len(controls_gps),
+            "common_control_count": len(controls),
+            "control_count_by_record_gps_start": control_counts_by_start,
             "control_spacing_seconds": CONTROL_SPACING,
             "control_context_half_width_seconds": CONTEXT_HALF_WIDTH,
             "target_window_duration_seconds": 2 * WINDOW_HALF_WIDTH,
             "event_exclusion_seconds": EVENT_EXCLUSION,
-            "selection": "same GPS control centers for both detectors; require finite samples and DATA/CBC_CAT1/CBC_CAT2 across the full context",
+            "selection": "same GPS control centers for both detectors in each matching file interval; require finite samples and DATA/CBC_CAT1/CBC_CAT2 across the full context",
         },
         "reference_compatibility": reference_compatibility,
-        "hardware_injections": {"H1": injection_summary(h1), "L1": injection_summary(l1)},
+        "hardware_injections": {
+            "H1": [{"file": item["file"], "gps_start": item["gps_start"], "flags": injection_summary(item)} for item in h1_records],
+            "L1": [{"file": item["file"], "gps_start": item["gps_start"], "flags": injection_summary(item)} for item in l1_records],
+        },
         "method": {
-            "whitening": "fixed detector-specific PSD: median of valid one-second Hann periodograms across the full 4096-second record",
+            "whitening": "fixed detector-specific PSD: median of valid one-second Hann periodograms across all supplied 4096-second records",
             "q_transform": "GWpy 4.2.0 multi-Q; Q=4–64; 20–300 Hz; 0.002 s time resolution; 1 Hz frequency resolution",
-            "normalization": "norm=False; compare raw Q energy after applying the same full-record PSD to every equal-duration window",
+            "normalization": "norm=False; compare raw Q energy after applying the same full-record-set PSD to every equal-duration window",
             "window": "0.6 s target interval with 8 s context",
-            "background_sampling": "up to 128 deterministic candidate windows, nominally 32 s apart; invalid windows skipped",
+            "background_sampling": "up to 128 deterministic candidate windows per matching file interval, nominally 32 s apart; invalid windows skipped",
         },
         "results": {"H1": h_summary, "L1": l_summary},
         "plot": output_plot.name,
         "limitations": [
             "The sampled windows are a descriptive background subset, not a calibrated noise population.",
             "Temporal nonstationarity and residual correlations are not fully modelled.",
-            "The L1 record contains a continuous-wave hardware-injection condition; it is recorded, not removed.",
+            "The L1 continuous-wave hardware-injection condition is recorded in each file and is not removed.",
             "This is not matched filtering, a false-alarm-rate estimate, a p-value, parameter estimation, or an independent detection.",
-            "The 4096-second O1 archive release is not asserted to be byte-identical to the separate 32-second GWOSC v3 files used in EXP-003.",
+            "The overlapping 32-second v3 comparison applies only to the event interval, not to the full 4096-second records.",
         ],
     }
 
@@ -452,8 +511,13 @@ def main() -> None:
     parser.add_argument("--plot", type=Path, default=Path("gw150914-background.png"))
     parser.add_argument("--reference-h1", type=Path)
     parser.add_argument("--reference-l1", type=Path)
+    parser.add_argument("--extra-h1", type=Path, action="append", default=[])
+    parser.add_argument("--extra-l1", type=Path, action="append", default=[])
     args = parser.parse_args()
-    result = analyze(args.h1, args.l1, args.plot, args.reference_h1, args.reference_l1)
+    result = analyze(
+        args.h1, args.l1, args.plot, args.reference_h1, args.reference_l1,
+        args.extra_h1, args.extra_l1
+    )
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "experiment": result["experiment"],
