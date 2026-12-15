@@ -405,6 +405,171 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+    },
+    {
+      "id": "formal-papers",
+      "type": "repository",
+      "title": "Formal Papers & PaperLib",
+      "owner": "google-deepmind",
+      "canonical_url": "https://github.com/google-deepmind/formal-papers",
+      "description": "A shared Lean 4 library and linked corpus of machine-checked formalizations of mathematical and computer-science papers. The repository README documents megatheorems and axiom dependencies; inclusion must not be interpreted as every formalization being axiom-free.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ],
+      "resource_type": "formalization_infrastructure",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository code and documentation",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/formal-papers/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/google-deepmind/formal-papers",
+        "https://github.com/google-deepmind/formal-papers/blob/main/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README and LICENSE inspected. Formalizations are Lean artifacts; inspect each paper's formalization.yaml and axiom status individually. This repository is a shared library, while formalized works are distributed across period repositories."
+    },
+    {
+      "id": "alphafold2",
+      "type": "repository",
+      "title": "AlphaFold 2",
+      "owner": "google-deepmind",
+      "canonical_url": "https://github.com/google-deepmind/alphafold",
+      "description": "Open-source implementation of the AlphaFold 2 inference pipeline, including AlphaFold-Multimer and technical documentation.",
+      "areas": [
+        "biology",
+        "structural_biology",
+        "bioinformatics",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "source code",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/alphafold/blob/main/LICENSE"
+          },
+          {
+            "scope": "model parameters and CASP15 prediction data",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/google-deepmind/alphafold#model-parameters"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/google-deepmind/alphafold",
+        "https://doi.org/10.1038/s41586-021-03819-2"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README explicitly distinguishes Apache-2.0 code from CC-BY-4.0 model parameters and CASP15 prediction data. Other downloaded databases have their own provenance and terms; do not assume all dependencies inherit either license."
+    },
+    {
+      "id": "deepmind-research",
+      "type": "repository",
+      "title": "DeepMind Research",
+      "owner": "google-deepmind",
+      "canonical_url": "https://github.com/google-deepmind/deepmind-research",
+      "description": "Collection of implementations and illustrative code accompanying DeepMind publications, with links to research environments and datasets.",
+      "areas": [
+        "artificial_intelligence",
+        "computer_science",
+        "scientific_computing"
+      ],
+      "resource_type": "research_software_collection",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository root code and documentation",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/deepmind-research/blob/master/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/google-deepmind/deepmind-research",
+        "https://github.com/google-deepmind/deepmind-research/blob/master/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README and root LICENSE inspected. Individual projects, datasets, environments, and linked external resources may have separate terms; check each subproject before reuse."
+    },
+    {
+      "id": "somd2",
+      "type": "repository",
+      "title": "SOMD2",
+      "owner": "OpenBioSim",
+      "canonical_url": "https://github.com/OpenBioSim/somd2",
+      "description": "GPU-accelerated molecular dynamics engine for alchemical free-energy simulations, built on Sire and OpenMM.",
+      "areas": [
+        "chemistry",
+        "computational_chemistry",
+        "molecular_simulation",
+        "biophysics"
+      ],
+      "resource_type": "research_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository software",
+            "spdx": "GPL-3.0-only",
+            "source_url": "https://github.com/OpenBioSim/somd2/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/OpenBioSim/somd2",
+        "https://github.com/OpenBioSim/somd2/blob/main/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README and LICENSE inspected. The repository states that SOMD2 is built on Sire and OpenMM; dependency licenses and compatibility must be assessed separately for redistributed combinations."
+    },
+    {
+      "id": "awesome-ai-for-science",
+      "type": "repository",
+      "title": "Awesome AI for Science",
+      "owner": "ai4s-research",
+      "canonical_url": "https://github.com/ai4s-research/awesome-ai-for-science",
+      "description": "Community-maintained discovery index of AI tools, papers, datasets, benchmarks, and research infrastructure across scientific disciplines. It is a discovery aid, not primary evidence or an endorsement of listed resources.",
+      "areas": [
+        "artificial_intelligence",
+        "physics",
+        "chemistry",
+        "biology",
+        "materials_science",
+        "earth_science"
+      ],
+      "resource_type": "curated_discovery_index",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository contents",
+            "spdx": "MIT",
+            "source_url": "https://github.com/ai4s-research/awesome-ai-for-science/blob/master/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/ai4s-research/awesome-ai-for-science",
+        "https://github.com/ai4s-research/awesome-ai-for-science/blob/master/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Included strictly as a discovery index. Its entries must be independently checked against primary sources before being imported into this Library."
     }
   ]
 }
