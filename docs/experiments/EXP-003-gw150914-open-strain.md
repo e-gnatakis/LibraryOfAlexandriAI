@@ -52,7 +52,7 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 
 - Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
 - The workflow artifact preserves machine-readable JSON results and the SHA-256 manifest.
-- The analysis script and five synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, and invalid inputs.
+- The analysis script and seven synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, and invalid inputs.
 - The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, and limitations.
 
 ## 7. Remaining strengthening work
