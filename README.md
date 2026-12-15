@@ -1,58 +1,75 @@
 # Library of AlexandriAI
 
-**An open, bilingual, evidence-first knowledge base for scientific research, discoveries, proofs, data, and tools.**
+**An open, evidence-first scientific knowledge infrastructure.**
 
-[Ελληνική έκδοση](README.el.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md)
+[Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Mission
 
-Library of AlexandriAI is an open, interdisciplinary scientific knowledge library. It does more than collect links: it connects papers, claims, repositories, datasets, code, experiments, formal proofs, reviews, and corrections so that the path from a scientific statement to its evidence can be inspected.
+Library of AlexandriAI is an open, interdisciplinary index and knowledge graph for scientific research. It connects precise scientific claims to papers, repositories, datasets, code, experiments, formal proofs, independent reviews, replications, corrections, and disputes.
 
-The long-term goal is to make useful cross-disciplinary connections discoverable without confusing a similarity, correlation, or AI-generated suggestion with a scientific result.
+The aim is not to become the largest link collection. It is to make the provenance and evidential status of scientific knowledge inspectable, and to help researchers discover useful cross-disciplinary connections without mistaking similarity or an AI-generated suggestion for a scientific result.
 
 ## Scope
 
-Mathematics and logic; physics and astronomy; chemistry, biology, medicine, and materials science; Earth and climate sciences; AI for Science; scientific software, datasets, benchmarks, simulators, and laboratory infrastructure; independent reviews, replications, negative results, corrections, and disputes.
+- Mathematics, logic, and formal methods
+- Physics, astronomy, and quantum science
+- Chemistry, biology, medicine, and materials science
+- Earth, climate, and environmental sciences
+- AI for Science and computational discovery
+- Scientific software, datasets, benchmarks, simulators, and laboratory infrastructure
+- Replications, negative results, corrections, reviews, and disputes
 
-## Evidence, not popularity
+## Evidence before endorsement
 
-The library is not a leaderboard and does not certify truth. It distinguishes what authors claim, what papers state, which artifacts are available, what has been formally checked, what has been independently reviewed or reproduced, and what remains uncertain.
+The Library does not certify truth and is not a popularity ranking. It distinguishes:
+- what an author or team claims;
+- what a publication actually states;
+- which artifacts are available;
+- what has been formally checked, and under which assumptions;
+- what has been independently reviewed or reproduced;
+- what remains disputed, unknown, or untested.
 
-A public GitHub repository is not automatically open-source: its license must be checked. A verification notebook is not an independent reproduction until someone outside the originating work has run and assessed it.
+Peer review, formal verification, empirical replication, and artifact availability are different evidence dimensions. None should be collapsed into a single "verified" badge.
 
-## Knowledge graph
+## Knowledge model
 
-- registry/repositories.json — repository catalogue.
-- registry/discoveries.json — specific scientific claims and evidence.
-- registry/entities.json — typed entities such as papers, claims, repositories, and artifacts.
-- registry/relations.json — sourced links between those entities.
-- registry/schema.md — field definitions and conventions.
+- `registry/repositories.json` — catalogue of research repositories and tools.
+- `registry/discoveries.json` — precise scientific claims and their evidence.
+- `registry/entities.json` — typed records for papers, claims, repositories, artifacts, and other entities.
+- `registry/relations.json` — sourced relationships between entities.
+- `registry/schema.json` — machine-readable JSON Schema.
+- `docs/case-studies/` — deeper evidence-led examinations of selected claims.
 
-This structure can grow into a scientific knowledge graph while keeping every relationship traceable to a source.
+The registries are deliberately plain JSON so they can be inspected, versioned, reused, and processed without a database or paid service.
 
-## Free-first infrastructure
+## Free-first operation
 
-The project is designed to operate without investment or paid infrastructure. GitHub hosts the source of truth and version history; public scholarly metadata APIs and official repositories are preferred; Python's standard library is enough for the initial validation workflow; local analysis can use free, open-source tools such as DuckDB, NetworkX, and Lean.
+The core project requires no investment:
+- GitHub stores the source records and their complete version history.
+- Public scholarly sources and official project repositories are preferred.
+- Registry validation uses Python's standard library.
+- Local analysis can use free and open-source tools such as DuckDB, NetworkX, and Lean when justified.
 
-No paid API, cloud service, or subscription is a requirement for the core catalogue. Optional services may be documented later, but the library must remain usable without them. Never commit API keys or personal credentials.
+No paid API, hosted database, cloud subscription, or commercial AI provider is required to use or maintain the core catalogue. Optional integrations must never become dependencies. Never commit API keys, credentials, private data, or restricted research material.
 
-## Current state
+## Initial contents and limitations
 
-The initial 14 repository candidates were checked for public GitHub existence and non-archived status on 2026-12-15. This is an availability check, not a full technical review. Licenses remain unknown unless an official license file or project statement was inspected; mixed licenses are recorded explicitly.
+The initial repository catalogue contains 14 candidates. Their presence in the catalogue means they were identified for inspection; it does not mean they have passed a full technical review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
 
-The first case study records AlphaEvolve's reported 48-multiplication algorithm for 4×4 complex matrix multiplication. The paper and author-provided verification notebook are linked. The Library has not independently executed the notebook, formally verified the result, or reproduced it. See docs/case-studies/alphaevolve-4x4-matrix-multiplication.md.
+The first case study records the authors' reported 48-multiplication construction for 4×4 complex matrix multiplication associated with AlphaEvolve. The paper and author-provided verification notebook are linked. The Library has not independently executed the notebook, reproduced the result, established optimality, or formally verified the decomposition. See [the case study](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md).
 
 ## Principles
 
-1. Open access first.
-2. Provenance first: every important claim and relationship points to a source.
-3. Granular evidence: publication, formal proof, independent review, and reproduction are separate.
-4. Preserve corrections, disputes, negative results, and failures.
-5. Interdisciplinary by design, without treating a suggested connection as a discovery.
-6. No pay-to-rank or sponsored placement.
-7. Bilingual access in English and Greek.
-8. No fabricated certainty: unknown means unknown.
+1. Provenance first: every important claim and relationship points to a source.
+2. Granular evidence: publication, formal proof, independent review, and reproduction remain separate.
+3. Preserve uncertainty, disagreement, corrections, negative results, and failures.
+4. Interdisciplinary by design, without promoting suggested connections to discoveries.
+5. Equal standards for established institutions, independent researchers, and AI-assisted work.
+6. No pay-to-rank, sponsored placement, or popularity-based scientific status.
+7. Unknown means unknown; never fabricate certainty.
+8. Keep the core usable with free tools and without paid infrastructure.
 
-## License
+## Project license
 
-The project-wide license has not yet been selected. External records retain their own licenses and terms. Do not assume that catalogued content may be copied or redistributed.
+The project-wide license has not yet been selected. External records retain their own licenses and access terms. Cataloguing a resource does not grant permission to copy or redistribute it.
