@@ -42,7 +42,7 @@ Data license: CC BY 4.0; retain the GWOSC attribution and acknowledgement requir
 6. Cross-correlate a 200 ms interval around the event, searching ±10 ms and allowing either correlation polarity.
 7. Repeat across three windows and three passbands; compare with four equal-duration off-source windows.
 
-The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The eleven synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, and invalid inputs.
+The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The fourteen synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, invalid inputs, and CW notch behavior.
 
 ## Reproduction record
 
@@ -55,6 +55,26 @@ The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/a
 ## Known injection condition
 
 The L1 continuous-wave hardware injection is a confounder that must be quantified before treating the measured lag as robust to all instrumental contributions. The nine-window/filter stability and off-source comparisons remain valid descriptions of this particular processing run, but they do not prove that the CW injection has negligible influence. The next validation step now has an executable pre-registered test: eight O1 CW pulsar-injection reference frequencies inside 20–300 Hz are notched in L1 only (Q=1000, zero-phase), and the identical nine event configurations and four off-source controls are rerun. The frequencies are O1-start reference values, not confirmation that each individual track was active at the event epoch. The result artifact reports both baseline and notched estimates. Since notching may also remove astrophysical signal power at those frequencies, the comparison is diagnostic rather than an assumed correction.
+
+## CW-line notch sensitivity result
+
+The pre-registered L1-only sensitivity run passed in [EXP-003 CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245); the repository-wide validation passed in [run #231](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087222). The workflow applied second-order IIR notches with Q=1000 and forward-backward zero-phase filtering at eight O1-start CW injection reference frequencies between 20 and 300 Hz. This does not establish that every listed track was active at the event epoch.
+
+| Event window (s from file start) | Passband (Hz) | Baseline \\(|r|\\) | L1 notched \\(|r|\\) | Lag |
+|---|---:|---:|---:|---:|
+| 15.242–15.442 | 20–300 | 0.7251 | 0.6353 | +7.3242 ms |
+| 15.242–15.442 | 30–300 | 0.7380 | 0.7188 | +7.3242 ms |
+| 15.242–15.442 | 40–300 | 0.7405 | 0.7360 | +7.3242 ms |
+| 15.272–15.472 | 20–300 | 0.7334 | 0.6698 | +7.3242 ms |
+| 15.272–15.472 | 30–300 | 0.7398 | 0.7284 | +7.3242 ms |
+| 15.272–15.472 | 40–300 | 0.7394 | 0.7334 | +7.3242 ms |
+| 15.302–15.502 | 20–300 | 0.7168 | 0.6511 | +7.3242 ms |
+| 15.302–15.502 | 30–300 | 0.7258 | 0.7141 | +7.3242 ms |
+| 15.302–15.502 | 40–300 | 0.7247 | 0.7205 | +7.3242 ms |
+
+The lag remained exactly 30 samples in all nine configurations. Correlation amplitudes decreased in all nine event windows, by different amounts. Off-source absolute correlations changed from [0.1790, 0.2085, 0.1223, 0.1895] to [0.2439, 0.1650, 0.1240, 0.2094]. Four controls are sanity checks, not a calibrated background. The notch frequencies are reference values; Q=1000 is a sensitivity setting, not a measured physical line width. Because notching can also remove astrophysical power, this result supports only the narrow statement that the sample-grid lag is stable under this particular intervention. It does not show that the CW injection caused the original correlation or that the intervention improves detection significance.
+
+The result artifact `exp003-gw150914-results` contains the JSON output and SHA-256 manifest.
 
 ## Interpretation and limitations
 
