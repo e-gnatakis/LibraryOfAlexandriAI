@@ -72,7 +72,8 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Run the Library verifier over all 4,096 tensor coefficients in F₂ and require rank 47 (GitHub Actions run #89 passed).
 - [x] Add the source artifact, conversion code, and regression fixture; license/provenance review remains open.
 - [x] Add a deliberate corruption test proving that a changed coefficient is rejected.
-- [ ] Compare the result with the catalog's own verification route and record any discrepancy.
+- [x] Cross-check the source U/V/W arrays element-by-element against the independent Matrix Multiplication Catalog export.
+- [ ] Execute the catalog's independent Java verifier or another second implementation against this exact scheme, and record any discrepancy.
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
 **Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂. The second independent checker and upstream provenance/license audit are still pending. This does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
