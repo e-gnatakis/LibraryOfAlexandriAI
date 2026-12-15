@@ -267,7 +267,7 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
     hf_all, lf_all = filtered_notched[(20.0, 300.0)]
     for a in control_starts:
         i, j = int(round(a * fs)), int(round((a + duration) * fs))
-        notched_control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j])})
+        notched_control.append({"window_seconds": [a, a + duration], **lag_estimate(hf_all[i:j], lf_all[i:j], fs)})
 
     event_lags = {item["lag_samples"] for item in results}
     if event_lags != {EXPECTED_LAG_SAMPLES}:
