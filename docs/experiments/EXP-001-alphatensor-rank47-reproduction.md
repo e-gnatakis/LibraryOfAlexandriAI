@@ -1,150 +1,121 @@
-# EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
+# EXP-001 — Exact verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** two in-house exact methods, the independent Matrix Multiplication Catalog Java SymbolicVerifier, and the companion finite checks for the rank-39 lower-bound preprint all pass CI  
+**Status:** supplied rank-47 factorization passes two Library implementations and an independently maintained Java verifier; the companion finite checks for the rank-39 lower-bound preprint also pass CI.  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
-**Target:** 4×4 matrix multiplication over the finite field F₂  
-**Claim under test:** the published AlphaTensor factorization has rank 47 and reconstructs the matrix-multiplication tensor exactly.
+**Target:** 4×4 matrix multiplication over F₂
 
-## 1. Research question
+## 1. Research questions
 
-Does the exact, publicly released factorization associated with AlphaTensor's reported rank-47 construction satisfy the 4×4 matrix-multiplication tensor identity over F₂ when independently parsed and checked by this Library?
+1. Does the supplied rank-47 factorization implement the 4×4 matrix-multiplication tensor exactly over F₂?
+2. Do different verification implementations agree on the same factors?
+3. What is the strongest lower bound currently recorded for this tensor rank?
 
-This experiment tests the supplied artifact, not the historical authorship or the global optimality of rank 47.
+This experiment verifies a concrete factorization and reproduces published finite checks. It does not prove that rank 47 is optimal.
 
-## 2. Why this is the first pilot
+## 2. Upper-bound artifact and provenance
 
-- The target is mathematically precise and finite.
-- All arithmetic is exact in F₂; no floating-point tolerance is involved.
-- The full tensor identity has 4,096 coefficients and can be exhaustively checked.
-- The result is small enough for a transparent, standard-library implementation.
-- The experiment tests the complete path from source provenance to a reproducible computational result.
+The factorization source is the plain-text artifact attached to the ProofXiv paper [Mod-4 obstructions for completing the rank-47 F₂ algorithms for 4×4 matrix multiplication](https://proofxiv.org/papers/e30bb664-4af4-4072-98ca-7b84c02e631a):
 
-## 3. Hypothesis and falsification
+- File: `data/at444_f2_r47.txt`
+- Direct artifact: https://files.proofxiv.org/api/v1/artifacts/7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e
+- Published content-address identifier: `7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e`
+- Preserved Library fixture: `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`
 
-**H1:** after a documented, semantics-preserving conversion to the Library's input convention, the source factorization has rank 47 and passes every tensor coefficient check.
+The source paper's author states that the text scheme matches the original AlphaTensor NPZ scheme element-by-element and in the same order. That statement is attributed provenance, not a byte-level comparison performed by this Library. The original DeepMind NPZ has not been independently downloaded or compared; its Python object serialization was deliberately not unpickled.
 
-**H0 / failure conditions:** the artifact cannot be authenticated, its field or shape differs from the stated target, conversion requires an undocumented mathematical change, the rank is not 47, or any tensor coefficient differs.
+A second representation is preserved at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`, from `solven-eu/matmulcatalog_schemes` commit `fa2ae5f8e81bbc70333ec1a3234a565020f53fc8`, Git blob `857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f`. Its U/V/W arrays agree element-by-element and term-by-term with the ProofXiv text source. The catalog identifies the scheme as F₂, shape [4,4,4], rank 47.
 
-A retrieval failure is not evidence against the mathematical claim; it means the experiment remains blocked.
+The source uses a transposed-C convention. The parser `scripts/convert_alphatensor_text.py` applies the documented transpose to W when mapping into the Library's output-index convention. No coefficient is rounded, dropped, or recomputed.
 
-## 4. Mathematical check
+**Remaining provenance gap:** the original NPZ bytes have not been compared against the extracted text file, and the extracted data's separate redistribution license has not yet been established.
 
-For each rank term r, the supplied factor matrices U, V, W define one bilinear contribution. The verifier checks:
+## 3. Exact identity checks
 
-```
-sum_r U[i*4+k,r] V[k'*4+j,r] W[i'*4+j',r]
-  = 1  iff  k=k', i=i', and j=j'  (mod 2)
-```
+### 3.1 Library verifier A — coefficient expansion
 
-All 4,096 choices of (i,k,k',j,i',j') are checked. The verifier must report dimension 4, rank 47, field F₂, and exact_match.
+`scripts/verify_tensor_factorization.py` checks the tensor identity coefficient-by-coefficient over F₂. It checks all 4,096 coefficients and requires rank 47.
 
-## 5. Provenance gate
+### 3.2 Library verifier B — basis-input evaluation
 
-Before execution, record:
+`scripts/verify_tensor_basis_products.py` evaluates all 256 pairs of matrix-unit inputs. Each product is compared as a complete 16-bit output vector, for 4,096 output bits total. This uses a different evaluation/contraction order from verifier A.
 
-- canonical source repository and immutable commit;
-- exact file path and source license/provenance notice;
-- raw artifact bytes and SHA-256;
-- parser/conversion version and documented matrix orientation;
-- whether the file is primary, author-provided, or a third-party mirror.
+Both implementations are exercised using the ProofXiv text source. The basis-product verifier is also exercised from the Matrix Multiplication Catalog JSON representation.
 
-Do not deserialize untrusted Python pickle data. Prefer plain JSON or another non-executable representation.
+### 3.3 Negative controls
 
-## 6. Procedure
+Both Library implementations reject a deliberately corrupted factorization. The regression suite also checks source SHA-256, parser conventions, dimensions, field, and rank.
 
-1. Retrieve the exact factorization from a pinned, traceable source.
-2. Inspect its schema and field marker; confirm F₂ rather than infer the field from the filename.
-3. Derive and document the mapping from source U/V/W storage to the Library's row-major factor matrices.
-4. Convert without dropping, rounding, or recomputing coefficients.
-5. Verify the converted dimensions and rank before tensor evaluation.
-6. Run `python scripts/verify_tensor_factorization.py <artifact.json> --expected-rank 47`.
-7. Add a negative control by flipping one factor coefficient and require rejection.
-8. Compare against an independent verifier or the catalog's exact verification route.
-9. Preserve command output, source hashes, environment details, and any discrepancies.
+### 3.4 External Java verifier
 
-## 7. Acceptance criteria
+The Matrix Multiplication Catalog's own `SymbolicVerifier` was compiled from pinned source commit `1cb19604aceb5575d110688416f5857c7547a742` and run against the catalog JSON export.
 
-The pilot is complete only if:
+Observed output:
 
-- provenance and SHA-256 are recorded;
-- field, dimensions, rank, and storage convention are independently understood;
-- all 4,096 tensor coefficients match exactly;
-- the negative control fails as expected;
-- a second verification route agrees or any disagreement is resolved;
-- a report distinguishes exact correctness from optimality and runtime.
+- Valid factorization: `OK F2 : exact in F2`
+- One-bit-corrupted copy: `FAIL F2 : F2 trilinear identity fails at 1 positions`
 
-## 8. Retrieval investigation and verification status
+The workflow requires both the positive result and the negative-control rejection. [GitHub Actions external verification run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892) passed.
 
-The Library's verifier exists and its unit tests pass on a known 2×2 schoolbook decomposition and corrupted fixtures. That does not verify the AlphaTensor artifact.
+This is an external implementation maintained in a separate project, not a third verifier written by this Library.
 
-### 8.1 Primary AlphaTensor data
+## 4. Lower bound and current interval
 
-The official AlphaTensor repository identifies `algorithms/factorizations_f2.npz` as the source collection. The NPZ contains Python object data; the catalog's importer uses NumPy with `allow_pickle=True`. We will not execute or deserialize that untrusted pickle merely to obtain the factorization.
+Wu and Peng, [Lower bounds of 32 and 39 for binary matrix multiplication](https://hexagonmath.org/pdf/2612.00461v1), version 1.1.0 dated 2026-12-05, prove:
 
-### 8.2 Independent catalog lead
+- (R_{F_2}(\langle 3,4,4\rangle) \ge 32)
+- (R_{F_2}(\langle 4,4,4\rangle) \ge 39)
 
-The independent [Matrix Multiplication Catalog](https://github.com/solven-eu/matmulcatalog) has a separate data repository, [matmulcatalog_schemes](https://github.com/solven-eu/matmulcatalog_schemes), mounted as a submodule. Its data README describes imported schemes under `schemes/known/`.
+Combined with the rank-47 construction, the current recorded interval is:
 
-The catalog's importer source, [import_alphatensor_f2_npz.py](https://github.com/solven-eu/matmulcatalog/blob/1cb19604aceb5575d110688416f5857c7547a742/tools/import_alphatensor_f2_npz.py), documents a JSON naming pattern of `alphatensor-F2_{n}x{m}x{p}_r{rank}_aN.json`, a section directory based on the largest dimension, and an important W-matrix storage convention. Its import-time check samples five random input pairs; that is useful screening, not an exhaustive tensor-identity proof.
+**(39 \le R_{F_2}(\langle 4,4,4\rangle) \le 47).**
 
-The repository README's `schemes/known/` description and the importer script's `schemes/sectionN/` output path do not identify a currently retrievable exact file path by themselves. Attempts to fetch the likely paths through the GitHub file API returned 404. The pinned submodule commit and the target file's raw bytes remain unresolved.
+The paper explicitly says that deciding whether a 39-term binary decomposition exists remains open. Rank 47 is not proved optimal.
 
-### 8.3 Community reproducibility package
+### 4.1 Reproduction of the lower-bound paper's finite checks
 
-AlphaTensor issue [#21](https://github.com/google-deepmind/alphatensor/issues/21) advertises `alphatensor_rank47_add178_submission.zip`. Its stated contents include the released factorization in JSON, a 178-XOR circuit, an exact tensor verifier, a fixed-span enumeration certificate, and reproduction instructions.
+The authors' companion repository was pinned to commit `82f799d1eafba087d35d9af66ea36a0067ac3538` (tag `v1.1.0`). Its scripts were run by this Library in [GitHub Actions external verification run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689), which passed.
 
-The attachment uses GitHub's legacy `user-attachments/files/` URL. The available attachment retrieval route rejected that URL format, and the archive has not been obtained or inspected. The issue's description is therefore a lead, not evidence that this Library has verified the package.
+Executed successfully:
 
-A comment added on 2026-12-14 reports a separate 166-XOR implementation at the same 47 bilinear products, with a stated 4,096/4,096 coefficient check. This is a community-reported circuit-cost result, not a rank-46 result, not a global XOR-optimality claim, and not a runtime benchmark. We have not independently rerun it.
+- `verify_rectangular_bootstrap.py`
+- `verify_rank36.py`
+- `verify_rank37.py`
+- C++17 `verify_capped_333.cpp)
 
-### 8.4 Retrieved plain-text factorization candidate
+The workflow fetched the input table from pinned upstream commit `22f87dd705718246e3256f4cb5b5bc47311eb53d` and checked its SHA-256 before the C++ run:
 
-A direct file link has now been located in the downloadable file set attached to the ProofXiv paper [Mod-4 obstructions for completing the rank-47 F₂ algorithms for 4×4 matrix multiplication](https://proofxiv.org/papers/e30bb664-4af4-4072-98ca-7b84c02e631a):
+- `seeded334.tsv`: `550d5618f85ed581a6aadf0ae99be07a3d52f2c1768403987e3dac07c22f643e`
+- `table_v2.tsv`: `06915f50549de2103b62200d0c5c63e9198ebf59a67275c8186efaa18560f792` (checked by the Python verifier)
 
-- **File:** `data/at444_f2_r47.txt`
-- **Direct download:** https://files.proofxiv.org/api/v1/artifacts/7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e
-- **Content-address identifier / claimed SHA-256:** `7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e`
-- The file preview begins with `4 4 4 47`, followed by three factor-data lines.
-- The paper's author states that this text scheme matches the original AlphaTensor NPZ scheme element-by-element and in the same order. This is useful provenance evidence, but it is still an author-provided extraction/mirror, not a file hosted by Google DeepMind.
+The C++ check examined 77,109,685, 2,875,085, and 111,678 candidate unions in its three cases; all had zero survivors, for 80,096,448 total. This reproduces the authors' finite checks from pinned code and inputs. It is not a new proof independently derived by the Library, and the paper remains a preprint record.
 
-The artifact was retrieved through a live text fetch and preserved in the repository at `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. The source text has four lines: header `4 4 4 47`, then three factor arrays of 752 binary coefficients each.
+## 5. CI and repository records
 
-The source paper explicitly notes that its scheme is represented for the matrix-multiplication tensor with transposed C. The conversion script `scripts/convert_alphatensor_text.py` therefore transposes the 4×4 coordinate of W while preserving all coefficients and term order. No coefficient is recomputed or dropped.
+- Library exact tensor checks and factor-source comparison: [run #103](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494985316).
+- External Matrix Multiplication Catalog Java verifier: [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892).
+- Lower-bound paper's Python/C++ finite checks: [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689).
+- Registry and documentation validation after the latest research updates: [run #128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495917027), passed.
 
-A separate in-session implementation of the exact F₂ tensor identity tested both conventions:
-- W as stored: rejected at coefficient 18 (first mismatch).
-- W transposed into the Library's output-index convention: **all 4,096 of 4,096 coefficients matched**.
+Related records:
 
-A second, separately maintained data source was then retrieved from `solven-eu/matmulcatalog_schemes`: `schemes/known/section4/4x4x4-r47-alphatensor_F2-258e5b7.json`. It is pinned here to data-repository commit `fa2ae5f8e81bbc70333ec1a3234a565020f53fc8` and Git blob `857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f`. Its `u`, `v`, and `w` arrays match the ProofXiv text arrays element-for-element and in the same term order; the catalog explicitly tags the scheme as `F2`, shape `[4,4,4]`, rank 47, and `verified: true`. The Library preserves this second representation at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`, and the test suite now checks the factor-by-factor equality. GitHub Actions run [#97](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494579741) passed with this cross-source test included.
+- [Rank-47 upper-bound case study](../case-studies/alphatensor-4x4-f2-matrix-multiplication.md)
+- [Rank-39 lower-bound case study](../case-studies/binary-matrix-multiplication-lower-bound-39.md)
+- [Exact tensor verifier documentation](../verification/EXACT_TENSOR_VERIFIER.md)
 
-The catalog's codebase also contains a separate Java `SymbolicVerifier` with an F₂ path that checks the full trilinear identity using parity arithmetic. We inspected that implementation and its catalog spot-check test, but have **not** executed that Java verifier ourselves on this exact scheme. The catalog's scheduled `Verify catalog` run #334 on 2026-12-15 failed in the separate rank-claims step; the subsequent all-schemes verification step was skipped. We therefore do not count that workflow as an independent successful execution.
+## 6. Interpretation and limitations
 
-The repository now includes regression tests that:
-1. recomputes SHA-256 over the committed source bytes and compares it with the published content-address identifier;
-2. parses the text with the documented W transpose;
-3. runs the Library's existing Python verifier at expected rank 47; and
-4. flips one W coefficient and requires the tensor-coefficient verifier to reject it; and
-5. checks the same factorization with the separate basis-product implementation, including a corruption control.
+- The rank-47 factorization is an exact upper-bound witness over F₂.
+- The lower-bound preprint gives 39; together they leave the interval [39,47].
+- The lower-bound paper is a preprint, not a peer-reviewed publication in this record.
+- Reproducing author-provided finite scripts is not the same as independently deriving the theorem.
+- No proof that rank 47 is optimal has been established.
+- No conclusion about real or complex matrix multiplication follows from this F₂ result.
+- No hardware speed or XOR-gate optimality claim is established by this experiment.
+- The community-reported 178-XOR and 166-XOR circuit submissions in AlphaTensor issue #21 have not been independently rerun by this Library.
 
-GitHub Actions **run #89** passed for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620` on 2026-12-15. The run completed the registry validator, all Python unit tests (including the new AlphaTensor fixture and corruption control), and the browser JavaScript syntax check. The SHA-256 assertion passed, so the committed fixture bytes match the published content-address identifier. The run is available at https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968.
+## 7. Next work
 
-**Result:** the Library's Python verifier has reproduced the exact rank-47 tensor identity for 4×4 matrix multiplication over F₂, checking all 4,096 coefficients. The deliberate one-bit corruption is rejected. This is an exact verification of the supplied factorization, not a proof that rank 47 is optimal.
-
-The provenance chain is not yet complete: the artifact is an author-provided extraction hosted by ProofXiv, not the original DeepMind-hosted NPZ; we have not independently inspected the NPZ bytes, pinned the upstream source commit, or established a separate license statement for the extracted data. The paper's author reports element-by-element identity with the original AlphaTensor NPZ. We retain that as attributed provenance evidence, not as our own comparison.
-
-### 8.5 Remaining work
-
-The exact tensor identity is now verified by the Library's own Python implementation and CI. A second in-house verification implementation has now been added: `scripts/verify_tensor_basis_products.py`. Instead of expanding each tensor coefficient, it evaluates all 256 pairs of matrix-unit inputs, packs each 4×4 output as a 16-bit vector, and compares all 4,096 output bits against ordinary matrix multiplication. It is exercised both from the ProofXiv source and from a direct adapter for the Matrix Multiplication Catalog's rank-major/column-major JSON encoding. A one-bit corruption is rejected. GitHub Actions run [#103](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494985316) passed.
-
-The Matrix Multiplication Catalog's own Java `SymbolicVerifier` has now been executed from its pinned source commit `1cb19604aceb5575d110688416f5857c7547a742` against the pinned catalog JSON representation. It returned `OK F2 : exact in F2`. A one-bit-corrupted copy returned `FAIL F2 : F2 trilinear identity fails at 1 positions`, and the workflow required that rejection. GitHub Actions run [External AlphaTensor F2 verification #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892) passed. This is a genuine external implementation check, not just another implementation written by this Library.
-
-A separate preprint by Wu and Peng (version 1.1.0, 2026-12-05) proves `R_F₂(⟨4,4,4⟩) ≥ 39`, narrowing the current interval to `[39,47]`. The Library has added its claim, paper, companion repository, and case study. The authors' companion exact Python/C++ verifiers have now been run from pinned commit `82f799d1eafba087d35d9af66ea36a0067ac3538` with hash-pinned upstream inputs. `verify_rectangular_bootstrap.py`, `verify_rank36.py`, `verify_rank37.py`, and the C++17 `verify_capped_333.cpp` all passed in GitHub Actions run [#2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689). The C++ run checked 80,096,448 candidate unions across three cases and found zero survivors. This reproduces the authors' published finite checks; it is not an independent derivation of their theorem.
-
-Remaining: confirm the new companion-verifier CI run, complete the source extraction license/provenance audit, and preserve a final report distinguishing factorization correctness from rank optimality and implementation cost.
-
-**Next action:** complete the original AlphaTensor extraction's provenance/license review, then investigate the remaining rank interval [39,47] without claiming optimality.
-
-## 9. Interpretation limits
-
-A successful run establishes that this exact rank-47 factorization implements 4×4 matrix multiplication over F₂. It does not establish that rank 47 is minimal, that the scheme is faster on any hardware, or that it works over the real or complex numbers.
+1. Complete provenance and licensing review for the extracted upper-bound artifact; seek a safe, byte-level comparison with the official NPZ.
+2. Study the remaining rank interval [39,47], including published local-optimality results and possible routes to stronger lower bounds.
+3. Preserve all future independent checks, failed attempts, and discrepancies as separate evidence records.
