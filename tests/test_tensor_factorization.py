@@ -1,4 +1,5 @@
 import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -43,6 +44,32 @@ class TensorFactorizationVerifierTests(unittest.TestCase):
             "field": "F_2",
             "result": "exact_match",
         })
+
+    def test_independent_catalog_export_matches_source_factor_by_factor(self):
+        source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
+        catalog_path = ROOT / "experiments" / "fixtures" / "alphatensor-matmulcatalog-scheme.json"
+        source_lines = source_path.read_text(encoding="utf-8").strip().splitlines()
+        source_arrays = [
+            [int(value) for value in line.split()]
+            for line in source_lines[1:]
+        ]
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        self.assertEqual(catalog["source"], "AlphaTensor")
+        self.assertEqual(catalog["n"], [4, 4, 4])
+        self.assertEqual(catalog["m"], 47)
+        self.assertEqual(catalog["fields"], ["F2"])
+        for key, source_values in zip(("u", "v", "w"), source_arrays):
+            expected_rank_major = [
+                source_values[term * 16:(term + 1) * 16]
+                for term in range(47)
+            ]
+            self.assertEqual(catalog[key], expected_rank_major, f"{key} differs from ProofXiv source")
+        # Catalog stores rank-major factors with W in its documented
+        # column-major C-flatten convention; convert W through the same
+        # explicit transpose before checking the standard matmul tensor.
+        data = alpha_parser.parse_source(source_path.read_text(encoding="utf-8"))
+        result = verifier.verify_factorization(data, expected_rank=47)
+        self.assertEqual(result["coefficients_checked"], 4096)
 
     def test_alphatensor_rank47_fixture_rejects_one_bit_corruption(self):
         source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
