@@ -1,6 +1,6 @@
 # EXP-005 — GW150914 time-slide coincidence background
 
-**Status:** first postprocessor result computed from the archived EXP-004 output; full-data workflow integration remains pending  
+**Status:** executed and reproduced in dedicated GitHub Actions run #1 from the pinned EXP-004 result artifact  
 **Type:** detector-coincidence background diagnostic  
 **Domain:** gravitational-wave data analysis  
 **Target:** GW150914, H1 and L1
@@ -59,6 +59,10 @@ The committed time-slide postprocessor was executed against the previously prese
 The event statistic therefore exceeds every constructed nonzero time-slide pair in this finite sample. This is an exploratory coincidence result only. The 5,720 pairs are not independent trials: the same 372 windows per detector are reused across shifts, and the detector-specific rank maps are estimated from the same finite control samples. The observed zero exceedances must not be converted into a p-value, false-alarm probability, false-alarm rate, or calibrated significance. The persistent L1 continuous-wave injection caveat from EXP-004 remains.
 
 The machine-readable output, including all 5,720 pair records, was preserved as `exp005-results-exact.json` in the session artifact. A clean full-data workflow rerun and repository artifact preservation are still required before marking EXP-005 complete.
+
+## Dedicated reproducibility workflow
+
+To avoid making a deterministic postprocessing experiment depend on repeatedly downloading six large GWOSC files, EXP-005 now has its own workflow: `.github/workflows/reproduce-gw150914-time-slides.yml`. It consumes the immutable EXP-004 run #14 artifact by artifact ID, verifies the downloaded ZIP SHA-256, records the extracted JSON SHA-256, runs the EXP-005 unit tests, computes the time slides, and preserves the machine-readable result plus source hash. The dedicated workflow passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845431). Repository validation also passed in [run #322](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845365).
 
 ## Analysis sequence
 
