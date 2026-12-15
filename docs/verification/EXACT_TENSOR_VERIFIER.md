@@ -36,10 +36,12 @@ tensor coefficients.
 
 ## Current validation boundary
 
-The automated tests currently use a schoolbook 2×2 decomposition as a known
-positive fixture and deliberately corrupted fixtures as negative tests. They
-validate the checker implementation; they do **not** verify AlphaTensor's
-rank-47 artifact.
+The test suite includes:
+- a schoolbook 2×2 decomposition as a known positive fixture;
+- deliberately corrupted and malformed fixtures as negative tests; and
+- the retrieved AlphaTensor 4×4 F₂ rank-47 text artifact, with a SHA-256 assertion, documented W-coordinate transpose, exhaustive 4,096-coefficient check, and one-bit corruption control.
+
+The source parser is `scripts/convert_alphatensor_text.py`; the preserved source is `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. The parser transposes W's 4×4 coordinate because the source paper specifies the scheme with transposed C. The regression test exercises the parser and this verifier directly. A successful local/in-session check has been obtained; the corresponding GitHub Actions run must still be confirmed before treating the repository CI result as passed.
 
 The official AlphaTensor repository distributes `factorizations_f2.npz`.
 Its accompanying notebook uses NumPy object loading with pickle enabled.
