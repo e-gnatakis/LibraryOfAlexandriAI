@@ -27,7 +27,7 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 
 1. Download both official HDF5 files and record byte size, SHA-256, HDF5 metadata, GPS epoch, sample rate, channel names, and data-quality/injection masks.
 2. Confirm that H1 and L1 series cover the same GPS interval and have the expected 4096 Hz sampling. Decode the 1 Hz GWOSC DQ bitmasks and require DATA, CBC_CAT1, and CBC_CAT2 to pass in every event and off-source window.
-3. Estimate each detector's noise PSD with Welch's method (1-second segments, 50% overlap), whiten the full 32-second strain series in the frequency domain, then apply a fourth-order, zero-phase Butterworth band-pass.
+3. Inspect both data-quality and hardware-injection masks. The decoded injection masks show H1 `NO_*` flags all set (31), but L1 `NO_CW_HW_INJ` is unset throughout the 32-second file (L1 mask 23); GWOSC identifies this as a continuous-wave hardware injection. This is a known condition, not a clean no-injection dataset. Estimate each detector's noise PSD with Welch's method (1-second segments, 50% overlap), whiten the full 32-second strain series in the frequency domain, then apply a fourth-order, zero-phase Butterworth band-pass.
 4. Estimate relative delay with normalized absolute cross-correlation in three equal-duration windows around the event GPS 1126259462.422 (15.422 seconds after this file's GPS start): [−0.18,+0.02], [−0.15,+0.05], and [−0.12,+0.08] seconds relative to the event. Search lags from −10 to +10 ms and evaluate both correlation polarities.
 5. Repeat across 20–300 Hz, 30–300 Hz, and 40–300 Hz, reporting all nine combinations rather than selecting the most favorable one.
 6. Run four equal-duration off-source control windows (starting at 3, 7, 20, and 25 seconds after file start) with the same 20–300 Hz filter and lag range.
@@ -42,30 +42,35 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 - A corrupted input, mismatched sample rate, or invalid data-quality interval causes an explicit failure rather than a silent result.
 - Results include parameter sensitivity and off-source controls.
 
-## 5. Scope and limitations
+## 5. Known hardware-injection condition
+
+The archived HDF5 metadata records `Injmask=31` for H1 and `Injmask=23` for L1 across the 32-second excerpt. Under the GWOSC bit definitions, a set bit means the corresponding `NO_*_HW_INJ` condition passes; L1 therefore has `NO_CW_HW_INJ=0`, while the other four injection-absence flags pass. The official GWOSC tutorial explicitly notes that the released L1 data contain continuous-wave hardware injections. The current pipeline records these masks but does not remove or separately model the CW injection. Consequently, the stable event-window lag is a measured property of the released data and this processing pipeline, but the contribution of the known L1 CW injection has not yet been quantified. A follow-up must test narrowband-line mitigation and compare timing estimates before and after it; it must not silently relabel the input as injection-free.
+
+## 6. Scope and limitations
 
 This experiment does **not** attempt to reproduce the published matched-filter network SNR of 24, the false-alarm rate, Bayesian source parameters, sky localization, or the full general-relativistic parameter-estimation analysis. A cross-correlation of two filtered detector time series is a deliberately narrower check. Agreement in arrival time alone is not an independent proof of astrophysical origin.
 
 Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw150914.py), with synthetic lag-sign, polarity, and input-validation tests in [tests/test_gw150914.py](../../tests/test_gw150914.py). The whitening and band-pass sequence follows the data-processing approach described in the [GWOSC GW150914 open-data tutorial](https://gwosc.org/s/events/GW150914/GW150914_tutorial.html), while using the later v3 data release. The script pins both source SHA-256 values and the detector/GPS metadata, decodes the official HDF5 DQ bit names, and fails closed if DATA, CBC_CAT1, or CBC_CAT2 do not pass over any analysis or control window. It also enforces the observed 30-sample lag in all nine event configurations, inverted relative polarity, and separation of the minimum event correlation from the maximum off-source control correlation. The dedicated [GitHub Actions workflow](../../.github/workflows/reproduce-gw150914.yml) downloads the official files, records SHA-256 values, runs the tests and analysis, and preserves the machine-readable output as an artifact. An initial band-pass-only run showed filter-sensitive, inconsistent lag estimates and is not accepted as a result; the pipeline was upgraded to PSD whitening. The accepted analysis protocol also tests three nearby event-window boundaries across three filter bands. The completed whitened run returned +7.32421875 ms (H1 minus L1) in all nine combinations of three event windows and three passbands; these conditions are now executable acceptance gates. Peak absolute correlations ranged from 0.7168 to 0.7405; off-source controls ranged from 0.1223 to 0.2085 and had inconsistent lag signs. The DQ flags DATA, CBC_CAT1, and CBC_CAT2 passed in every event and control window for both detectors. See the [case study](../case-studies/gw150914-open-strain-timing.md) for hashes, exact output, and limitations.
 
-## 6. Preserved reproducibility artifacts
+## 7. Preserved reproducibility artifacts
 
 - Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
 - The workflow artifact preserves machine-readable JSON results and the SHA-256 manifest.
 - The analysis script and seven synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, and invalid inputs.
 - The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, and limitations.
 
-## 7. Remaining strengthening work
+## 8. Remaining strengthening work
 
+- Quantify the effect of the known L1 continuous-wave hardware injection using documented line inspection and pre-specified notch/line-mitigation sensitivity tests.
 - Add a time-frequency figure and inspect the chirp morphology directly as a separate validation objective.
 - Estimate sub-sample timing and a defensible uncertainty interval.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
 - Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 
-## 8. References
+## 9. References
 
 - Abbott et al. (2016), https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC event data release, https://gwosc.org/events/GW150914/
-- GWOSC technical details, https://gwosc.org/techdetails/
+- GWOSC technical details and injection-mask definitions, https://gwosc.org/techdetails/
 - GWOSC tutorials, https://gwosc.org/tutorials/
 - GWOSC v3 strain-file API, https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files
