@@ -73,7 +73,8 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Add the source artifact, conversion code, and regression fixture; license/provenance review remains open.
 - [x] Add a deliberate corruption test proving that a changed coefficient is rejected.
 - [x] Cross-check the source U/V/W arrays element-by-element against the independent Matrix Multiplication Catalog export.
-- [ ] Execute the catalog's independent Java verifier or another second implementation against this exact scheme, and record any discrepancy.
+- [x] Add and execute a second exact verification implementation using basis-input products; check all 4,096 output bits and reject a corrupted factorization.
+- [ ] Execute the catalog's independent Java verifier or the community verifier against this exact scheme.
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
-**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂. The second independent checker and upstream provenance/license audit are still pending. This does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
+**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂. The external catalog Java verifier and upstream provenance/license audit are still pending. This does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
