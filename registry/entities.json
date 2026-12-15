@@ -417,6 +417,51 @@
       ],
       "publication_status": "peer_reviewed",
       "first_public_date": "2021-07-23"
+    },
+    {
+      "id": "repo-alphatensor",
+      "type": "repository",
+      "title": "AlphaTensor",
+      "canonical_url": "https://github.com/google-deepmind/alphatensor",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed"
+    },
+    {
+      "id": "paper-alphatensor-2022",
+      "type": "paper",
+      "title": "Discovering faster matrix multiplication algorithms with reinforcement learning",
+      "canonical_url": "https://doi.org/10.1038/s41586-022-05172-4",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "publication_status": "peer_reviewed",
+      "first_public_date": "2022-10-05"
+    },
+    {
+      "id": "claim-alphatensor-4x4-f2-rank47",
+      "type": "claim",
+      "title": "47 scalar multiplications for 4×4 matrix multiplication over F₂",
+      "canonical_url": "https://doi.org/10.1038/s41586-022-05172-4",
+      "areas": [
+        "mathematics",
+        "computer_science"
+      ],
+      "record_status": "candidate"
+    },
+    {
+      "id": "artifact-alphatensor-factorizations",
+      "type": "artifact",
+      "title": "AlphaTensor released matrix-multiplication factorizations",
+      "canonical_url": "https://github.com/google-deepmind/alphatensor/tree/main/algorithms",
+      "artifact_type": "algorithm_factorization_data",
+      "availability": "available_not_independently_checked"
     }
   ]
 }
