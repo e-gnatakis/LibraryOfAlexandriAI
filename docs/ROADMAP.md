@@ -20,21 +20,30 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - Add a small number of complete case studies rather than hundreds of shallow links.
 - Record negative results, corrections, disputes, and failed replications.
 
-## Phase 3 — Research knowledge graph
+## Phase 3 — Library v0.1 discovery workflow
+
+- [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
+- [ ] Stabilize the registry contract and search fields.
+- [ ] Build local text and identifier search over the JSON registries.
+- [ ] Build claim and entity inspection views with evidence and limitations.
+- [ ] Add sourced relation traversal and a lightweight graph view.
+- [ ] Add acceptance tests for the AlphaEvolve and AlphaFold 2 records.
+
+## Phase 4 — Research knowledge graph
 
 - Expand typed entities and sourced relations.
 - Add duplicate detection and external scholarly identifiers (DOI, arXiv, ORCID, ROR, accession IDs).
 - Build lightweight local graph exploration using free tools.
 - Track provenance and source versions.
 
-## Phase 4 — Reproducibility and analysis
+## Phase 5 — Reproducibility and analysis
 
 - Add reproducibility protocols and environment descriptions.
 - Integrate formal proof artifacts where appropriate.
 - Add independent review and replication records.
 - Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
 
-## Phase 5 — Open research infrastructure
+## Phase 6 — Open research infrastructure
 
 - Publish a stable data format and read-only API/export.
 - Support independent contributors and research groups.
