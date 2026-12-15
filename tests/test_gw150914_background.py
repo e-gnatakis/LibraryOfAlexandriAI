@@ -13,6 +13,7 @@ from scripts.analyze_gw150914_background import (
     GPS_START,
     dq_passes,
     select_common_controls,
+    summarize_detector,
     whiten_window,
 )
 
@@ -68,6 +69,20 @@ class BackgroundStudyTests(unittest.TestCase):
     def test_context_and_event_constants(self):
         self.assertEqual(CONTEXT_HALF_WIDTH, 4.0)
         self.assertGreater(EVENT_GPS, GPS_START)
+
+    def test_summary_reports_sample_rank_without_claiming_significance(self):
+        event = {"peak_energy_raw": 10.0}
+        controls = [
+            {"peak_energy_raw": 3.0},
+            {"peak_energy_raw": 8.0},
+            {"peak_energy_raw": 10.0},
+        ]
+        summary = summarize_detector(event, controls)
+        self.assertEqual(summary["control_count"], 3)
+        self.assertEqual(summary["controls_at_or_above_event"], 1)
+        self.assertAlmostEqual(summary["empirical_exceedance_fraction"], 1 / 3)
+        self.assertEqual(summary["event_rank_1_is_loudest"], 2)
+        self.assertIn("not a p-value", summary["interpretation_warning"])
 
 
 if __name__ == "__main__":
