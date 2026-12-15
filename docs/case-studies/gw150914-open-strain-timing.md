@@ -26,7 +26,7 @@ Official GWOSC event version: `GW150914-v3`, catalog `GWTC-1-confident`.
 | H1 | 1,040,781 bytes | `c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9` |
 | L1 | 1,007,262 bytes | `9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4` |
 
-Both files contain 131,072 samples, GPS start 1126259447, and 4096 Hz sample rate. The analysis enforces the pinned H1/L1 SHA-256 values, detector/GPS metadata, and official 1 Hz DQ masks. DATA, CBC_CAT1, and CBC_CAT2 passed in all event and control windows for both detectors. The executable result gate requires all nine event configurations to return the same 30-sample lag, inverted relative polarity, and event correlations above all four off-source controls.
+Both files contain 131,072 samples, GPS start 1126259447, and 4096 Hz sample rate. The analysis enforces the pinned H1/L1 SHA-256 values, detector/GPS metadata, and official 1 Hz DQ masks. The HDF5 injection masks are H1=31 and L1=23 throughout the excerpt. Because the bit `NO_CW_HW_INJ` is unset for L1, the file is not injection-free: the official GWOSC tutorial identifies a continuous-wave hardware injection in L1. The current timing pipeline records this metadata but does not isolate or remove the CW contribution. DATA, CBC_CAT1, and CBC_CAT2 passed in all event and control windows for both detectors. The executable result gate requires all nine event configurations to return the same 30-sample lag, inverted relative polarity, and event correlations above all four off-source controls.
 
 Data source: https://gwosc.org/events/GW150914/  
 Strain-file API: https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files  
@@ -51,6 +51,10 @@ The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/a
 - Dedicated workflow completed successfully.
 - Repository-wide validation: [CI run #198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503660495) (success).
 
+## Known injection condition
+
+The L1 continuous-wave hardware injection is a confounder that must be quantified before treating the measured lag as robust to all instrumental contributions. The nine-window/filter stability and off-source comparisons remain valid descriptions of this particular processing run, but they do not prove that the CW injection has negligible influence. The next validation step is to inspect the narrowband spectral content and repeat the timing analysis under pre-specified line-mitigation settings, reporting both the original and modified results.
+
 ## Interpretation and limitations
 
 The result establishes that this particular, documented processing pipeline recovers a stable inter-detector lag of 30 samples from the pinned public data. It also recovers the expected inverted relative polarity.
@@ -61,7 +65,7 @@ It does **not** establish:
 - a new astrophysical parameter estimate;
 - an independent proof of the event's astrophysical origin.
 
-The off-source controls are sanity checks only. Four short control windows are not a calibrated noise-background distribution. The lag is quantized to the 4096 Hz sample grid; sub-sample timing and a fuller noise model are future work.
+The off-source controls are sanity checks only. Four short control windows are not a calibrated noise-background distribution. The L1 CW hardware injection has not yet been isolated or ruled out as a contributor. The lag is quantized to the 4096 Hz sample grid; sub-sample timing and a fuller noise model are future work.
 
 ## References
 
