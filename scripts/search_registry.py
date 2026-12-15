@@ -66,6 +66,12 @@ def search_records(registries, query, record_type=None, limit=20):
     results.sort(key=lambda item: (-item['score'], item['title'].casefold(), item['id']))
     return results[:limit]
 
+def find_record(registries, record_id):
+    for record in build_records(registries):
+        if record['id'] == record_id:
+            return record
+    return None
+
 def related_records(registries, entity_id):
     entities = {item['id']: item for item in registries['entities']}
     relations = []
@@ -84,13 +90,16 @@ def main(argv=None):
     parser.add_argument('--limit', type=int, default=20, help='Maximum results to return (default: 20).')
     parser.add_argument('--json', action='store_true', help='Emit machine-readable JSON.')
     parser.add_argument('--related', metavar='ENTITY_ID', help='Show sourced relations touching an entity ID instead of searching.')
+    parser.add_argument('--show', metavar='RECORD_ID', help='Display the complete record, including evidence and limitations.')
     parser.add_argument('--registry-dir', type=Path, default=DEFAULT_REGISTRY, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error('--limit must be at least 1')
     try:
         registries = load_registries(args.registry_dir)
-        if args.related:
+        if args.show:
+            output = find_record(registries, args.show)
+        elif args.related:
             output = related_records(registries, args.related)
         else:
             if not args.query:
@@ -98,6 +107,11 @@ def main(argv=None):
             output = search_records(registries, args.query, args.record_type, args.limit)
         if args.json:
             print(json.dumps(output, indent=2, ensure_ascii=False))
+        elif args.show:
+            if output is None:
+                print(f'No record found with ID {args.show}.')
+            else:
+                print(json.dumps(output['record'], indent=2, ensure_ascii=False))
         elif args.related:
             if not output:
                 print(f'No registered relations for {args.related}.')
