@@ -70,7 +70,10 @@ def main():
         if entity.get("canonical_url"):
             valid_url(entity["canonical_url"], f"{eid}.canonical_url")
 
+    relation_ids = set()
     for relation in relations_doc["relations"]:
+        require(relation["id"] not in relation_ids, f"Duplicate relation id: {relation['id']}")
+        relation_ids.add(relation["id"])
         require(relation["subject"] in entity_ids, f"{relation['id']}: missing subject {relation['subject']}")
         require(relation["object"] in entity_ids, f"{relation['id']}: missing object {relation['object']}")
         require(relation["subject"] != relation["object"], f"{relation['id']}: self relation is not allowed")
@@ -78,6 +81,7 @@ def main():
             valid_url(url, f"{relation['id']}.source_urls")
 
     discovery_ids = set()
+    evidence_ids = set()
     for item in discoveries["discoveries"]:
         did = item["id"]
         require(did not in discovery_ids, f"Duplicate discovery id: {did}")
@@ -85,6 +89,8 @@ def main():
         require(item["record_status"] in RECORD_STATUSES, f"{did}: invalid record_status")
         require(item["publication_status"] in PUBLICATION_STATUSES, f"{did}: invalid publication_status")
         for ev in item["evidence"]:
+            require(ev["id"] not in evidence_ids, f"Duplicate evidence id: {ev['id']}")
+            evidence_ids.add(ev["id"])
             valid_url(ev["url"], f"{did}.{ev['id']}.url")
             if ev.get("source_date"):
                 valid_date(ev["source_date"], f"{did}.{ev['id']}.source_date")
