@@ -1,6 +1,6 @@
 # EXP-005 — GW150914 time-slide coincidence background
 
-**Status:** protocol drafted; implementation and execution pending  
+**Status:** protocol drafted; first implementation and synthetic tests committed; CI and full-data execution pending  
 **Type:** detector-coincidence background diagnostic  
 **Domain:** gravitational-wave data analysis  
 **Target:** GW150914, H1 and L1
@@ -31,6 +31,16 @@ Time slides test a different question: whether detector features line up more st
 10. Predefine a coincidence statistic that does not compare uncalibrated raw H1 and L1 energies directly. The preferred first diagnostic is the minimum of the two detector-specific empirical percentile ranks, with each detector's rank mapping derived from its own valid single-detector window distribution and documented tie handling.
 11. Report the observed zero-lag coincidence statistic against the empirical time-slide distribution, but label the result exploratory. The finite, correlated, non-stationary sample and persistent L1 injection prevent interpreting it as a calibrated p-value, false-alarm probability, or false-alarm rate.
 12. Include negative controls and unit tests for shift direction, exact GPS pairing, invalid-window exclusion, no boundary wrap, zero-lag exclusion, and deterministic output.
+
+## First implementation
+
+- `scripts/analyze_gw150914_time_slides.py` consumes the detector-specific Q-transform peak records produced by EXP-004; it does not rerun Q transforms.
+- It pairs H1 at GPS centre `t` with L1 at `t + shift`, using shifts from −256 to −32 seconds and +32 to +256 seconds in 32-second increments.
+- Pairing requires an exact matching source-file GPS interval and exact sampled GPS centre. There is no circular wrap and no cross-file pairing.
+- Detector-specific midrank percentiles use the complete corresponding single-detector control distribution; ties receive half weight. The joint statistic is the smaller of the two percentiles.
+- The JSON output reports every pair, shift counts, interval counts, unique-window counts, maximum reuse, and the event's empirical exceedance fraction.
+- `tests/test_gw150914_time_slides.py` covers tie handling, positive/negative shift direction, exact GPS pairing, file-boundary isolation, no wrap, zero-shift rejection, empty backgrounds, and window reuse.
+- The EXP-004 workflow now runs the EXP-005 synthetic tests and postprocessor, then preserves `exp005-results.json` alongside the EXP-004 outputs. This workflow has not yet been confirmed green.
 
 ## Analysis sequence
 
