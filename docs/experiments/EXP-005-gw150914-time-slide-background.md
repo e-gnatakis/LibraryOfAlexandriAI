@@ -1,6 +1,6 @@
 # EXP-005 — GW150914 time-slide coincidence background
 
-**Status:** executed and reproduced in dedicated GitHub Actions run #1 from the pinned EXP-004 result artifact  
+**Status:** executed and reproduced in dedicated GitHub Actions runs #1 and #2 from the pinned EXP-004 result artifact  
 **Type:** detector-coincidence background diagnostic  
 **Domain:** gravitational-wave data analysis  
 **Target:** GW150914, H1 and L1
@@ -62,7 +62,7 @@ The machine-readable output, including all 5,720 pair records, was preserved as 
 
 ## Dedicated reproducibility workflow
 
-To avoid making a deterministic postprocessing experiment depend on repeatedly downloading six large GWOSC files, EXP-005 now has its own workflow: `.github/workflows/reproduce-gw150914-time-slides.yml`. It consumes the immutable EXP-004 run #14 artifact by artifact ID, verifies the downloaded ZIP SHA-256, records the extracted JSON SHA-256, runs the EXP-005 unit tests, computes the time slides, and preserves the machine-readable result plus source hash. The dedicated workflow passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845431). Repository validation also passed in [run #322](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845365).
+To avoid making a deterministic postprocessing experiment depend on repeatedly downloading six large GWOSC files, EXP-005 now has its own workflow: `.github/workflows/reproduce-gw150914-time-slides.yml`. It consumes the immutable EXP-004 run #14 artifact by artifact ID, verifies the downloaded ZIP SHA-256, records the extracted JSON SHA-256, runs the EXP-005 unit tests, computes the time slides, and preserves the machine-readable result plus source hash. The dedicated workflow passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845431) and [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49637025646). The second run's artifact contains the complete 5,720-pair JSON, the source-result hash, the EXP-004 plot, and the original data SHA-256 manifest; its archive SHA-256 is `a1311e5b00c03107446b29d7fea9d2ecee60538dfb0a40d06aab0ffe43a3ad6b`. The regenerated JSON SHA-256 is `56ac6668d45d201c00189c05a9ca26b7829fa1d765899b1c7b7f94e33d076d6b` and is byte-for-byte identical to the first dedicated run's output. Repository validation passed in [run #322](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49636845365) and again in [run #324](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49637025683).
 
 ## Analysis sequence
 
