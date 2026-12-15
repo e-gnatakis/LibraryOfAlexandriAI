@@ -330,7 +330,7 @@
         {
           "name": "Tejasvi Singh Tomar",
           "role": "author",
-          "ai_contribution": "The Hexagon record describes the text as a mix of human-written and AI-generated material and states that all parts were checked and understood by a human. This attribution is taken from the source record."
+          "ai_contribution": "The author explicitly states that generative AI tools contributed to the conceptual approach and made central technical contributions, including finding and proving results, developing the peeling lemma, enumeration and certification methods, writing programs, certificate checkers and Lean formalization, and reviewing proofs and code. The author states that they take full responsibility for the paper. This is the author's disclosure, not an independent audit of the contribution split."
         }
       ],
       "publication_status": "preprint",
@@ -349,13 +349,20 @@
           "url": "https://doi.org/10.5281/zenodo.24645836",
           "source_date": "2026-11-29",
           "supports": "The author identifies Zenodo version 4 as an archive of the current version of the work."
+        },
+        {
+          "id": "ev-tomar-local-optimality-code-data-archive",
+          "type": "versioned_reproducibility_software_and_data_archive",
+          "url": "https://zenodo.org/records/23652770",
+          "source_date": "2026-12-15",
+          "supports": "The v2.0 Zenodo archive contains the five rank-47 schemes, programs, certificate checkers, result tables, Lean 4 development archives, and large depth-18 substitution/DAG certificates. Its README and MANIFEST specify commands, versions, hashes, and verification outcomes. The Library has identified the archive but has not yet executed its checkers."
         }
       ],
       "assessment": {
         "author_claim": "reported_in_preprint",
-        "formal_verification": "local_optimality_to_depth_18_formalized_in_Lean_4_with_stated_compiler_and_data_correspondence_caveats",
-        "scope_of_formalization": "The paper reports Lean proofs of local optimality for decompositions represented in its formal development. It explicitly notes that pairwise inequivalence of the five schemes and the correspondence of the Lean data for AlphaTensor/Kauers-Moosbauer with the published schemes are not themselves formalized.",
-        "independent_reproduction": "not_performed_by_this_Library",
+        "formal_verification": "Lean_4_formalization_of_local_optimality_depth_18_with_compiled_native_decide_evaluations_for_some_checks; trusted_base_includes_compiler_and_runtime_for_those_evaluations",
+        "scope_of_formalization": "The paper states that Lean formalizes Theorems 3.1(a), 1.1 and 7.10 and local optimality through depth 16, with depth 17 and 18 development using compiled native_decide evaluations. The formalization does not cover pairwise inequivalence of the five schemes, their automorphism-group orders, distinctness of factors, or that the Lean AT47/KM47 data match the published schemes. The proof of local optimality to depth 8 for equivalent decompositions is kernel-only.",
+        "independent_reproduction": "not_performed_by_this_Library; versioned source and certificate archive identified",
         "peer_review": "not_established",
         "global_rank_lower_bound": "not_established",
         "consequence_for_rank46_search": "any_rank46_scheme_shares_at_most_28_terms_with_each_of_the_five_listed_rank47_classes"
@@ -366,13 +373,20 @@
         "The result only constrains rank-46 decompositions relative to the five listed rank-47 equivalence classes; it does not rule out a substantially different rank-46 scheme.",
         "The paper states that the Lean formalization does not itself establish that the five schemes are pairwise inequivalent or that the formalized AlphaTensor and Kauers-Moosbauer data match the published schemes.",
         "The Library has not independently executed or audited the paper's Lean development.",
-        "The result concerns F₂ and must not be transferred to real or complex matrix multiplication."
+        "The result concerns F₂ and must not be transferred to real or complex matrix multiplication.",
+        "The author explicitly discloses substantial generative-AI contributions to the conceptual approach and central technical work, including proof development, enumeration, programs, checkers, and Lean formalization; the author takes responsibility for the paper.",
+        "The archive reports that depth-18 work includes about 6.3×10^10 to 6.7×10^10 weighted non-peelable subsets per decomposition, illustrating the computational scale."
       ],
       "status_history": [
         {
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Added from the current Hexagon version 2 and its linked Zenodo version 4. Local optimality and the rank-46 overlap consequence are recorded as author claims; Library reproduction is pending."
+        },
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Identified the v2.0 Zenodo reproducibility archive (source, Lean development, certificates, hashes and commands). The author’s explicit AI-contribution disclosure and the exact Lean trust boundaries have been added. Library execution remains pending."
         }
       ]
     }
