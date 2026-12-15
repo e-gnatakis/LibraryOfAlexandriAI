@@ -55,7 +55,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 
-Latest registry validation: [GitHub Actions run #162](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49499411205) passed. See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
+Latest repository-wide validation: [GitHub Actions run #187](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503266379) passed. The dedicated GW150914 reproduction also passed in [EXP-003 CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
 ## Definition of done
 
