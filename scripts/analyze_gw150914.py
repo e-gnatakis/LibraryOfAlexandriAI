@@ -301,6 +301,7 @@ def continuity_constrained_ridge(
         "frequency_span_hz": float(np.ptp(tracked)),
         "positive_step_fraction": float(np.mean(diffs > 0)) if len(diffs) else 0.0,
         "negative_step_fraction": float(np.mean(diffs < 0)) if len(diffs) else 0.0,
+        "frequency_time_correlation": float(np.corrcoef(ridge_times, tracked)[0, 1]) if len(tracked) > 2 and np.std(tracked) > 0 else 0.0,
         "parameters": {
             "nperseg": nperseg, "noverlap": noverlap,
             "max_slope_hz_per_second": max_slope_hz_s,
