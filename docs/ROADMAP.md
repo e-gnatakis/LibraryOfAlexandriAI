@@ -40,7 +40,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Phase 5 — Reproducibility and analysis
 
-- [ ] Add reproducibility protocols and environment descriptions.
+- [x] Add reproducibility protocols and environment descriptions.
 - [ ] Integrate formal proof artifacts where appropriate.
 - [ ] Add independent review and replication records.
 - [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
