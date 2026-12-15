@@ -553,7 +553,23 @@
         "mathematics",
         "computer_science",
         "formal_methods"
-      ]
+      ],
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "programs and scripts (*.py, *.cc, *.cpp, *.c, *.h, *.sh)",
+            "spdx": "Apache-2.0",
+            "source_url": "https://zenodo.org/records/23652770"
+          },
+          {
+            "scope": "decompositions, certificates, result tables, specifications, documentation, and files in the companion data record",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://zenodo.org/records/23652770"
+          }
+        ]
+      },
+      "last_checked": "2026-12-15"
     },
     {
       "id": "artifact-tomar-rank47-local-optimality-depth18-certificates",
