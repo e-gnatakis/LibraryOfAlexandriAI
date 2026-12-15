@@ -59,7 +59,21 @@ The repository catalogue currently contains 24 candidates. Their presence in the
 
 The initial evidence catalogue contains two scientific claim records. The AlphaEvolve case study records an author-reported 48-multiplication construction for 4×4 complex matrix multiplication; its notebook has not been independently executed by this Library. The AlphaFold 2 case study records the peer-reviewed CASP14 performance claim alongside independent assessment literature, while clearly limiting the claim to the benchmark and metrics studied. Neither record is presented as a universal guarantee or as independently reproduced by this Library. See [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md) and [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md).
 
-## Principles
+## Local discovery prototype
+
+A minimal read-only command-line search is now available. From the repository root:
+
+```bash
+python scripts/search_registry.py "AlphaEvolve"
+python scripts/search_registry.py 2506.13131 --type paper
+python scripts/search_registry.py "protein structure" --json
+python scripts/search_registry.py --related claim-alphaevolve-4x4-48
+```
+
+The tool searches the checked-in JSON registries, reports which fields matched, and can display sourced relations for an entity. It uses only the Python standard library. This is an early local prototype, not yet a hosted search service or browser interface.
+
+##
+Principles
 
 1. Provenance first: every important claim and relationship points to a source.
 2. Granular evidence: publication, formal proof, independent review, and reproduction remain separate.
