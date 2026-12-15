@@ -60,11 +60,16 @@ class CWNotchTests(unittest.TestCase):
         target = 108.857159395
         values = np.sin(2 * np.pi * target * t) + 0.5 * np.sin(2 * np.pi * 130.0 * t)
         filtered = notch_lines(values, fs, (target,), q=1000.0)
-        # Ignore edge transients from forward-backward filtering.
+        # Estimate only the target-frequency component by least-squares
+        # projection; this avoids counting residual energy from the 130 Hz tone.
         interior = slice(int(fs * 0.5), -int(fs * 0.5))
-        before_target = np.sqrt(np.mean(np.sin(2 * np.pi * target * t[interior]) ** 2))
-        after_target = np.sqrt(np.mean((filtered[interior] - 0.5 * np.sin(2 * np.pi * 130.0 * t[interior])) ** 2))
-        self.assertLess(after_target, before_target * 0.1)
+        ti = t[interior]
+        basis = np.column_stack((np.sin(2 * np.pi * target * ti), np.cos(2 * np.pi * target * ti)))
+        before_coeff = np.linalg.lstsq(basis, values[interior], rcond=None)[0]
+        after_coeff = np.linalg.lstsq(basis, filtered[interior], rcond=None)[0]
+        before_amplitude = np.linalg.norm(before_coeff)
+        after_amplitude = np.linalg.norm(after_coeff)
+        self.assertLess(after_amplitude, before_amplitude * 0.1)
 
     def test_invalid_notch_frequency_fails(self):
         with self.assertRaises(ValueError):
