@@ -35,7 +35,7 @@ The paper's data manifest reports that this certificate passed the author's C++ 
 
 The Library has already downloaded the v2.0 code archive in CI, verified its published MD5, tested ZIP integrity, inspected the README, license files, build scripts, and checker specification, and confirmed the scoped licenses: Apache-2.0 for programs/scripts and CC-BY-4.0 for schemes, certificates, result tables, specifications, and documentation. The C++ `checker_peel` implementation and the Python reference checker were inspected. The C++ checker reads the scheme and certificate files, performs F₂ rank calculations, and emits a validity summary; source inspection found no shell execution, network calls, or file mutation in the checker.
 
-The Library has started the pinned CI reproduction:
+The Library has started the pinned CI reproduction (currently running in [EXP-002 CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483); the certificate-check step has not yet completed):
 
 1. Download the pinned Zenodo v2.0 code archive and verify its published MD5.
 2. Download `set2_at47.cert.zst` and verify its published MD5.
@@ -60,7 +60,7 @@ A failed run must be preserved as a discrepancy. Do not silently patch the check
 
 The archive is public research code. The Library's inspection workflow downloaded it, checked the published archive MD5, tested ZIP integrity, and inspected the README, license files, build scripts, and checker specification. It did **not** execute the research code.
 
-Execution is a separate step and will use a pinned, ephemeral GitHub Actions runner. No paid infrastructure, external API key, or persistent service is required.
+Execution is a separate step and is using a pinned, ephemeral GitHub Actions runner. No paid infrastructure, external API key, or persistent service is required.
 
 ## 6. What remains outside this experiment
 
