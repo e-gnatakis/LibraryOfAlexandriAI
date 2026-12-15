@@ -1,0 +1,51 @@
+name: Reproduce GW150914 long-baseline Q-transform background
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/analyze_gw150914_background.py"
+      - "tests/test_gw150914_background.py"
+      - ".github/workflows/reproduce-gw150914-background.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free scientific Python dependencies
+        run: python -m pip install --upgrade numpy scipy h5py matplotlib gwpy==4.2.0
+      - name: Run background-study unit tests
+        run: python -m unittest discover -s tests -p "test_gw150914_background.py" -v
+      - name: Download official GWOSC 4096-second H1/L1 strain
+        run: |
+          set -euo pipefail
+          mkdir -p data/exp004
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/H1-4096.hdf5 "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/L1-4096.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5"
+          test "$(stat -c%s data/exp004/H1-4096.hdf5)" = "130159479"
+          test "$(stat -c%s data/exp004/L1-4096.hdf5)" = "120033701"
+          sha256sum data/exp004/*.hdf5 | tee data/exp004/SHA256SUMS
+      - name: Run quality-aware Q-transform background analysis
+        run: |
+          python scripts/analyze_gw150914_background.py \
+            --h1 data/exp004/H1-4096.hdf5 \
+            --l1 data/exp004/L1-4096.hdf5 \
+            --output exp004-results.json \
+            --plot gw150914-background.png
+      - name: Preserve machine-readable results and plot
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp004-gw150914-background
+          path: |
+            exp004-results.json
+            gw150914-background.png
+            data/exp004/SHA256SUMS
+          if-no-files-found: error
