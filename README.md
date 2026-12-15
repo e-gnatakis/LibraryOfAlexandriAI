@@ -55,7 +55,7 @@ No paid API, hosted database, cloud subscription, or commercial AI provider is r
 
 ## Initial contents and limitations
 
-The initial repository catalogue contains 14 candidates. Their presence in the catalogue means they were identified for inspection; it does not mean they have passed a full technical review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
+The repository catalogue currently contains 19 candidates. Their presence in the catalogue means they were identified for inspection; it does not mean they have passed a full technical review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
 
 The first case study records the authors' reported 48-multiplication construction for 4×4 complex matrix multiplication associated with AlphaEvolve. The paper and author-provided verification notebook are linked. The Library has not independently executed the notebook, reproduced the result, established optimality, or formally verified the decomposition. See [the case study](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md).
 
