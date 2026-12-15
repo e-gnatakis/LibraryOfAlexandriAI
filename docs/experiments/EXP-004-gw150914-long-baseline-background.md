@@ -17,39 +17,43 @@ The official GWOSC event strain-file API lists 4096-second, 4 kHz HDF5 records f
 
 - API: https://gwosc.org/api/v2/events/GW150914/strain-files?format=api
 - H1: https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5
-- L1: https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5
+- L1, first segment: https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5
+- H1, adjacent segment: https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126260736-4096.hdf5
+- L1, adjacent segment: https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126260736-4096.hdf5
+- [GWOSC 24-hour archive listing for H1](https://gwosc.org/archive/links/O1/H1/1126224017/1126310417/html/) and [L1](https://gwosc.org/archive/links/O1/L1/1126224017/1126310417/html/).
 - Pinned 32-second v3 references used for the overlap check: H1 and L1, GPS start 1126259447; SHA-256 values are the same ones pinned in EXP-003.
 
-Both 4096-second files begin at GPS 1126256640. The overlapping 32-second event segment is compared directly against the pinned v3 references; this avoids assuming that similarly timed files from different release labels are byte-identical. The official API reports file sizes of 130,159,479 bytes (H1) and 120,033,701 bytes (L1). The O1 release is distributed under CC BY 4.0; retain the GWOSC attribution and acknowledgement.
+The two matched 4096-second file pairs begin at GPS 1126256640 and 1126260736, respectively, and are contiguous. The overlapping 32-second event segment is compared directly against the pinned v3 references; this avoids assuming that similarly timed files from different release labels are byte-identical. The official API reports file sizes of 130,159,479 bytes (H1) and 120,033,701 bytes (L1). The O1 release is distributed under CC BY 4.0; retain the GWOSC attribution and acknowledgement.
 
-The API reports a 100% duty cycle for H1 and 95.3857421875% for L1. The L1 file contains NaN samples. These gaps must be excluded, not interpolated into apparently valid strain.
+The archive listing reports 100% DATA for H1 and 95.4% for L1 in the first pair; in the adjacent pair it reports 100% for H1 and 96.6% for L1. The downloaded L1 files contain NaN samples (4.614% in the first file and 3.442% in the adjacent file). These gaps must be excluded, not interpolated into apparently valid strain.
 
 ## Method
 
-1. Download the two official 4096-second, 4 kHz HDF5 files; verify the API-reported byte sizes and preserve SHA-256 hashes.
+1. Download two matched, contiguous pairs of official 4096-second, 4 kHz HDF5 files; verify the first pair's API-reported byte sizes and preserve SHA-256 hashes for all four files.
 2. Download the pinned 32-second GWOSC v3 event files, verify their EXP-003 SHA-256 values, and compare the overlapping 131,072 samples in each detector.
 3. Decode the HDF5 1 Hz data-quality and hardware-injection masks. Require DATA, CBC_CAT1, and CBC_CAT2 to pass throughout each eight-second context.
 4. Reject any event or control context containing a non-finite strain sample.
-5. Estimate a detector-specific fixed PSD as the median of one-second Hann periodograms from finite, data-quality-passing seconds across the full record.
+5. Estimate a detector-specific fixed PSD as the median of one-second Hann periodograms from finite, data-quality-passing seconds across both 4096-second records.
 6. Apply that same detector PSD to whiten every equal-length eight-second context. Do not re-estimate or re-normalize the spectrum independently for each event/control window.
 7. Compute the GWpy 4.2.0 multi-Q transform with Q=4–64, 20–300 Hz, norm=False, 0.002-second time resolution, and 1 Hz frequency resolution. Extract the maximum raw Q energy only within the central 0.6-second target window.
-8. Evaluate the event and up to 128 deterministic control windows nominally 32 seconds apart. Use identical control GPS centers for H1 and L1. Skip contexts failing either detector's finite-sample or data-quality checks and exclude controls within 16 seconds of the event.
+8. Evaluate the event and up to 128 deterministic control windows per matched file interval, nominally 32 seconds apart. Use identical control GPS centers for H1 and L1. Skip contexts failing either detector's finite-sample or data-quality checks and exclude controls within 16 seconds of the event.
 9. Report the event's rank and the fraction of sampled controls whose maximum is at least as large. This is a descriptive sample statistic only.
 
 ## Executed result
 
-The full 4096-second H1/L1 analysis completed successfully in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and repeat [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481). The pinned 32-second v3 overlap comparison, including checksum verification, passed in [run #8](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646710). All dedicated numerical tests passed, and the final run preserved the JSON, histogram, and SHA-256 manifest. Repository-wide validation passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529) and [run #283](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646582).
+The initial single-segment analysis passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and repeat [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481), producing 121 common controls. The extended, two-segment analysis passed in [run #13](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492387), with all six dedicated numerical tests passing. The overlapping 32-second v3 comparison and checksums also passed in [run #8](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646710). Repository validation passed in [run #292](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492778).
 
-- **121 common valid control windows** were retained for both detectors, with nominal 32-second spacing and identical 0.6-second target windows.
-- H1: event maximum raw Q energy 4.38117e-7 at 73 Hz; largest sampled control 4.27322e-7; event/control-maximum ratio **1.025**. No control equalled or exceeded the event, but the event is only about 2.5% above the largest sampled control.
-- L1: event maximum raw Q energy 1.85355e-7 at 179 Hz; largest sampled control 9.55556e-8; event/control-maximum ratio **1.940**. No sampled control equalled or exceeded the event.
+The two-segment analysis retained **244 common valid control windows**: 121 from the first file pair (GPS 1126256640) and 123 from the adjacent pair (GPS 1126260736). The same control centers were used for H1 and L1, with 32-second nominal spacing and identical 0.6-second target windows.
+
+- H1: event maximum raw Q energy 4.23218e-7 at 73 Hz; largest sampled control 3.96983e-7; event/control-maximum ratio **1.066**. No sampled control equalled or exceeded the event. The event is about 6.6% above the largest sampled control.
+- L1: event maximum raw Q energy 1.76502e-7 at 180 Hz; largest sampled control 1.90496e-7; event/control-maximum ratio **0.927**. One of 244 controls exceeded the event, so the event ranks **2nd**, not 1st.
+- The strongest H1 control was similar in both segments (3.96052e-7 and 3.96983e-7). The strongest L1 control came from the second segment (1.90496e-7), substantially above the largest control in the first segment (1.03861e-7). This is evidence that the sampled background varies over time; it is not evidence that the control is a gravitational-wave event.
 - Event peak times were 15.99 ms before the chosen center in H1 and 3.99 ms before it in L1. These Q-map maxima are not inter-detector arrival-time estimates. The peak frequencies also differ, so this statistic alone does not establish a coherent two-detector signal.
-- H1 supplied 4,095 valid one-second PSD segments and had no NaN samples. L1 supplied 3,907 valid PSD segments and had a 4.614% NaN fraction; invalid contexts were excluded.
-- The L1 NO_CW_HW_INJ flag was unset for all 4,096 seconds, while the H1 flag was set throughout. The L1 continuous-wave injection condition therefore remains present in both the event and background sample.
-- The 131,072-sample overlap comparison found correlation 1.0 for H1 and 0.9999999999999996 for L1. Relative RMS differences were 2.8394e-12 (H1) and 2.8544e-12 (L1); maximum absolute differences were 6.13e-30 and 1.57e-29, respectively. The excerpts are not bitwise identical, but they agree to near numerical precision over the overlapping event segment. This does not establish identity of the complete 4096-second and 32-second files.
+- The combined PSD used 8,190 valid one-second segments for H1 and 7,862 for L1. H1 had no NaN samples in either file. L1 had NaN fractions of 4.614% and 3.442% in the first and adjacent files, respectively; invalid contexts were excluded.
+- The L1 NO_CW_HW_INJ flag was unset for all 4,096 seconds in both files, while the H1 flag was set throughout both. The L1 continuous-wave injection condition therefore remains present in the event and background sample.
+- The 131,072-sample overlap comparison found correlation 1.0 for H1 and 0.9999999999999996 for L1. Relative RMS differences were 2.8394e-12 (H1) and 2.8544e-12 (L1); maximum absolute differences were 6.13e-30 and 1.57e-29. The excerpts are not bitwise identical, but agree to near numerical precision. This does not establish identity of the complete files.
 
-The zero sampled exceedance count has a finite empirical resolution of approximately 1/121 (0.83%). It is not a p-value or a calibrated tail probability. In particular, H1's 2.5% margin over the largest sampled control is modest and should not be described as strong separation.
-
+The empirical exceedance counts are 0/244 for H1 and 1/244 for L1. The sample resolution is approximately 1/244 (0.41%). These are descriptive ranks, not p-values, calibrated tail probabilities, false-alarm rates, or detection significance. In particular, L1's event is not the largest sampled Q peak, and H1's 6.6% margin is modest. The expanded sample therefore does **not** establish a strong two-detector Q-transform separation.
 ## Hardware injections
 
 The L1 injection mask is retained and reported. The O1 data release records a continuous-wave hardware-injection condition in L1. This analysis does not silently remove that component or assume that a line is absent. Because the same long record supplies the PSD and the controls, the persistent condition is represented in both event and background windows, but nonstationarity and any event-time change still require separate investigation.
@@ -58,15 +62,15 @@ The L1 injection mask is retained and reported. The O1 data release records a co
 
 - The official data files pass size checks and are recorded by SHA-256.
 - The event context passes finite-sample and required DQ checks in both detectors.
-- At least 50 common, valid control windows are available.
+- At least 50 common, valid control windows are available across the matched file intervals, with the per-segment counts recorded.
 - Every compared window has the same duration, context length, Q range, frequency range, resolution, whitening PSD convention, and raw-energy normalization.
 - Results are emitted as machine-readable JSON and a background histogram.
-- Unit tests cover DQ rejection, invalid-window exclusion, fixed-PSD whitening, release-overlap comparison, and descriptive-rank semantics.
+- Unit tests cover DQ rejection, invalid-window exclusion, multi-segment selection, fixed-PSD whitening, release-overlap comparison, and descriptive-rank semantics.
 
 ## Interpretation limits
 
 - A sampled-window exceedance fraction is not a p-value, false-alarm probability, false-alarm rate, or detection significance.
-- The selected windows are not guaranteed to be statistically independent or stationary; 32-second spacing reduces overlap but does not establish independence.
+- The selected windows are not guaranteed to be statistically independent or stationary; 32-second spacing reduces overlap but does not establish independence. The much larger L1 control in the adjacent segment demonstrates that background variability matters.
 - The L1 continuous-wave injection condition remains present and is not removed.
 - The overlapping 32-second event excerpts agree to relative RMS differences of approximately 2.8e-12 but are not bitwise identical; the full 4096-second and 32-second files are not claimed to be identical.
 - This is not matched filtering, parameter estimation, an independent astrophysical detection, or a proof of source origin.
