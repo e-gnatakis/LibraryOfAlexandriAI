@@ -42,7 +42,7 @@ Data license: CC BY 4.0; retain the GWOSC attribution and acknowledgement requir
 6. Cross-correlate a 200 ms interval around the event, searching ±10 ms and allowing either correlation polarity.
 7. Repeat across three windows and three passbands; compare with four equal-duration off-source windows.
 
-The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The sixteen synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, invalid inputs, and CW notch behavior.
+The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The eighteen synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, invalid inputs, and CW notch behavior.
 
 ## Reproduction record
 
@@ -103,3 +103,10 @@ The off-source controls are sanity checks only. Four short control windows are n
 ## Time-frequency diagnostic
 
 The full-data artifact includes a whitened H1/L1 spectrogram over 20–300 Hz around the event epoch. Both detectors show a localized broadband power increase near the event. The overlaid maximum-power bin is discontinuous and jumps among unrelated frequency bins; it is an exploratory display of per-frame maxima, **not** a recovered chirp track. A synthetic chirp unit test confirms only that the helper follows a rising synthetic tone under controlled conditions. It does not validate the estimator on GW150914. The next step is a continuity-constrained ridge estimator with background/noise handling, tested against synthetic signals and off-source data. The current result remains a bounded timing reproduction, not matched-filter significance or independent astrophysical detection.
+
+
+## Exploratory ridge-tracking attempt (not accepted as a chirp result)
+
+A continuity-constrained dynamic-programming ridge was tested on both synthetic and official GWOSC full-data inputs in [EXP-003 run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358). All 18 GW150914 tests passed, including a noisy synthetic chirp with a persistent narrowband line. But the full-data paths were not predominantly rising and did not show convincing detector-to-detector frequency agreement: the positive-step fractions were 0.157 (H1) and 0.152 (L1), while the selected paths spanned 256 Hz and 208 Hz respectively over the 1.6-second plot interval. Event-centered median frequencies were 64 Hz (H1) and 96 Hz (L1). These results are not a recovered astrophysical chirp track.
+
+The candidate is retained as a tested but rejected diagnostic. We will not tune it to produce a visually appealing result. The next attempt will investigate a Q-transform or multi-resolution time-frequency representation, with pre-specified off-source controls and explicit detector-consistency checks. The bounded 30-sample timing reproduction remains the accepted EXP-003 result.
