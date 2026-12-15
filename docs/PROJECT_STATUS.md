@@ -10,10 +10,10 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | Phase | Completed | Progress | Current state |
 |---|---:|---|---|
 | 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator, and CI exist; source-by-source and license audits remain. |
-| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and five evidence-led case studies exist; broader scientific coverage remains. |
+| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 2 / 5 | `████░░░░░░` 40% | First exact factorization reproduction passes two in-house methods and an external Java verifier; the lower-bound Python/C++ checks pass CI; one archived AlphaTensor depth-18 certificate has also been reproduced. |
+| 5. Reproducibility and analysis | 3 / 5 | `██████░░░░` 60% | Exact factorization and certificate reproductions are recorded; EXP-003 independently recovers a stable H1/L1 timing lag from pinned public strain data. Formal proof integration and independent external review remain open. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
@@ -26,7 +26,7 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated tests | 20 |
+| Automated tests | 25 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
 
@@ -44,9 +44,9 @@ Counts describe checked-in records, not the number of fully audited or independe
 - A separate preprint proves local optimality to depth 18 for five rank-47 schemes and bounds the overlap of any rank-46 scheme with each at 28 terms. This constrains local search but is not a global lower bound. See [local-optimality case study](case-studies/alphatensor-rank47-local-optimality.md). Its v2.0 archive has been downloaded, hash-checked, ZIP-tested, and inspected; the Library reproduced one AlphaTensor depth-18 certificate in [EXP-002 CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483): 175,777,921 nodes, 175,252,609 rank computations, 288,336 terms peeled, one valid block, zero invalid blocks. This is not a reproduction of the full theorem or all five schemes.
 - The authors' companion exact Python/C++ checks for the lower-bound proof passed in [external verification CI run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689), using pinned code and hash-checked inputs. The C++ finite check rejected all 80,096,448 candidate unions across its three cases.
 
-## Next cross-disciplinary pilot
+## Cross-disciplinary reproduction — GW150914
 
-[EXP-003: GW150914 open-strain timing and chirp reconstruction](experiments/EXP-003-gw150914-open-strain.md) is in protocol-design status. It will use the official GWOSC v3 H1/L1 4 kHz strain files to estimate the inter-detector arrival-time difference and reproduce the visible chirp morphology. No data have yet been downloaded or analyzed; no result is claimed.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded timing reproduction. The official GWOSC v3 H1/L1 4 kHz files were downloaded and SHA-256 pinned; DATA, CBC_CAT1, and CBC_CAT2 passed in all analysis and control windows. Nine combinations of three event windows and three whitened passbands all returned **+7.32421875 ms** (H1 minus L1), with absolute correlation 0.7168–0.7405. Four off-source controls had lower peak absolute correlations (0.1223–0.2085). See the [GW150914 case study](case-studies/gw150914-open-strain-timing.md) and [successful CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). This is a timing diagnostic, not a matched-filter significance reproduction.
 
 ## Remaining work
 
