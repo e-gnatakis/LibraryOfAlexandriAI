@@ -1,0 +1,49 @@
+# Project Status
+
+**Last updated:** 2026-12-15  
+**Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the verified repository inventory below.
+
+This dashboard reports progress by phase. It deliberately does **not** combine phases into one overall percentage: the tasks differ substantially in size and importance.
+
+## Roadmap progress
+
+| Phase | Completed | Progress | Current state |
+|---|---:|---|---|
+| 1. Reliable foundation | 3 / 6 | `█████░░░░░` 50% | Core structure, evidence model, validator and CI exist; source-by-source audit remains. |
+| 2. Evidence-led catalogue | 2 / 6 | `███░░░░░░░` 33% | Initial 25-repository catalogue and three case studies exist; deeper coverage and audits remain. |
+| 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | Local CLI search/inspection, relation traversal, browser prototype and tests exist; registry contract stabilization remains. |
+| 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing typed entities and sourced relations are groundwork, not completion of this phase. |
+| 5. Reproducibility and analysis | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing verifier tooling is an initial component, not completion of the phase. |
+| 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Not started. |
+
+Percentages are simple completed-checklist-item counts within each phase, rounded to the nearest whole percent. They are planning indicators, not measures of scientific quality or project value. Phase 4–6 counts reflect the currently defined roadmap work items; add or split tasks only by updating the roadmap and this dashboard together.
+
+## Current inventory
+
+| Resource | Current count |
+|---|---:|
+| Repository records | 25 |
+| Scientific discovery records | 3 |
+| Typed entities | 35 |
+| Sourced relations | 14 |
+| Automated tests | 14 |
+
+Counts describe the current checked-in inventory, not the number of fully audited or independently verified records. Repository entries remain candidates unless their record status says otherwise.
+
+## Active work
+
+1. **AlphaTensor artifact verification:** obtain a safe, reviewable JSON export of the published 4×4 F₂ rank-47 factorization, record its upstream provenance and SHA-256, then run the Library's exact tensor checker against all 4,096 tensor coefficients.
+2. **Repository audit:** inspect candidate records against canonical upstream sources, especially license scope, artifact availability, and source versions.
+3. **v0.1 completion:** stabilize the registry contract and improve browser-side record inspection.
+
+## Definition of done
+
+A roadmap item is marked complete only when its stated deliverable exists in the repository and its relevant checks pass. A tool existing does not mean every external artifact has been verified with it. A paper being peer-reviewed does not mean the Library independently reproduced its result.
+
+## Updating this dashboard
+
+When a roadmap checkbox changes:
+1. Update the corresponding phase count and bar here.
+2. Update the inventory only from checked-in registry data or completed test runs.
+3. Keep unfinished, blocked, and externally unverified work visibly unfinished.
+4. Do not calculate a single overall percentage unless a future roadmap defines explicit task weights.
