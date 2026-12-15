@@ -40,6 +40,7 @@ Peer review, formal verification, empirical replication, and artifact availabili
 - `registry/relations.json` — sourced relationships between entities.
 - `registry/schema.json` — machine-readable JSON Schema.
 - `docs/case-studies/` — deeper evidence-led examinations of selected claims.
+- `docs/verification/` — reproducible verification tools, test boundaries, and artifact provenance.
 
 The registries are deliberately plain JSON so they can be inspected, versioned, reused, and processed without a database or paid service.
 
@@ -71,7 +72,7 @@ python scripts/search_registry.py --related claim-alphaevolve-4x4-48
 python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 ```
 
-The command-line tool searches the checked-in JSON registries, reports which fields matched, displays full records with evidence and limitations, and can display sourced relations for an entity. A lightweight browser explorer is also available; see [web/README.md](web/README.md) for local setup. Both interfaces read the versioned JSON files directly and require no paid service. This is an early prototype, not a hosted search service or public API.
+The command-line tool searches the checked-in JSON registries, reports which fields matched, displays full records with evidence and limitations, and can display sourced relations for an entity. A lightweight browser explorer is also available; see [web/README.md](web/README.md) for local setup. An exact-arithmetic F₂ tensor-decomposition checker is available at [docs/verification/EXACT_TENSOR_VERIFIER.md](docs/verification/EXACT_TENSOR_VERIFIER.md); its current tests use a 2×2 fixture and do not yet constitute verification of AlphaTensor's 4×4 rank-47 artifact. Both interfaces read the versioned JSON files directly and require no paid service. This is an early prototype, not a hosted search service or public API.
 
 ## Principles
 
