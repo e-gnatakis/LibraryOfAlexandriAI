@@ -74,13 +74,35 @@ The pilot is complete only if:
 - a second verification route agrees or any disagreement is resolved;
 - a report distinguishes exact correctness from optimality and runtime.
 
-## 8. Current state and blocker
+## 8. Retrieval investigation and current blocker
 
 The Library's verifier exists and its unit tests pass on a known 2×2 schoolbook decomposition and corrupted fixtures. That does not verify the AlphaTensor artifact.
 
-The independent Matrix Multiplication Catalog README identifies the data repository `solven-eu/matmulcatalog_schemes`, mounted as a submodule at `src/main/resources/catalog/` in the main project. Its data repository README says imported schemes live under `schemes/known/`. The specific AlphaTensor JSON file is documented by the main catalog, but the connected GitHub file API has not yet returned the file. The pinned submodule commit and file bytes therefore remain to be obtained.
+### 8.1 Primary AlphaTensor data
 
-**No rank-47 reproduction is claimed at this stage.**
+The official AlphaTensor repository identifies `algorithms/factorizations_f2.npz` as the source collection. The NPZ contains Python object data; the catalog's importer uses NumPy with `allow_pickle=True`. We will not execute or deserialize that untrusted pickle merely to obtain the factorization.
+
+### 8.2 Independent catalog lead
+
+The independent [Matrix Multiplication Catalog](https://github.com/solven-eu/matmulcatalog) has a separate data repository, [matmulcatalog_schemes](https://github.com/solven-eu/matmulcatalog_schemes), mounted as a submodule. Its data README describes imported schemes under `schemes/known/`.
+
+The catalog's importer source, [import_alphatensor_f2_npz.py](https://github.com/solven-eu/matmulcatalog/blob/1cb19604aceb5575d110688416f5857c7547a742/tools/import_alphatensor_f2_npz.py), documents a JSON naming pattern of `alphatensor-F2_{n}x{m}x{p}_r{rank}_aN.json`, a section directory based on the largest dimension, and an important W-matrix storage convention. Its import-time check samples five random input pairs; that is useful screening, not an exhaustive tensor-identity proof.
+
+The repository README's `schemes/known/` description and the importer script's `schemes/sectionN/` output path do not identify a currently retrievable exact file path by themselves. Attempts to fetch the likely paths through the GitHub file API returned 404. The pinned submodule commit and the target file's raw bytes remain unresolved.
+
+### 8.3 Community reproducibility package
+
+AlphaTensor issue [#21](https://github.com/google-deepmind/alphatensor/issues/21) advertises `alphatensor_rank47_add178_submission.zip`. Its stated contents include the released factorization in JSON, a 178-XOR circuit, an exact tensor verifier, a fixed-span enumeration certificate, and reproduction instructions.
+
+The attachment uses GitHub's legacy `user-attachments/files/` URL. The available attachment retrieval route rejected that URL format, and the archive has not been obtained or inspected. The issue's description is therefore a lead, not evidence that this Library has verified the package.
+
+A comment added on 2026-12-14 reports a separate 166-XOR implementation at the same 47 bilinear products, with a stated 4,096/4,096 coefficient check. This is a community-reported circuit-cost result, not a rank-46 result, not a global XOR-optimality claim, and not a runtime benchmark. We have not independently rerun it.
+
+### 8.4 Current status
+
+The artifact retrieval path is better specified, but the provenance gate is still unmet: no raw factorization bytes, SHA-256, or pinned source file have been recorded. No rank-47 reproduction is claimed.
+
+**Next action:** obtain the issue's JSON package through a supported attachment route or locate a plain-text export in a pinned repository commit; inspect its schema and hash before running any code.
 
 ## 9. Interpretation limits
 
