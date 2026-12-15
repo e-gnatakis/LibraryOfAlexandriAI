@@ -26,7 +26,7 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated tests | 34 |
+| Automated tests | 35 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
 
