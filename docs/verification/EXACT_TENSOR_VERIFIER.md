@@ -36,12 +36,17 @@ tensor coefficients.
 
 ## Current validation boundary
 
-The test suite includes:
+The Library now has two mathematically equivalent but algorithmically distinct exact checks:
+
+1. `scripts/verify_tensor_factorization.py` expands and checks each tensor coefficient.
+2. `scripts/verify_tensor_basis_products.py` evaluates every pair of matrix-unit inputs and compares the complete output bit-vector.
+
+The second method checks 256 basis-input pairs and all 16 output bits for each pair (4,096 bits total), using a different contraction order and output packing. Both methods are exercised against the AlphaTensor factors. The suite also includes:
 - a schoolbook 2×2 decomposition as a known positive fixture;
 - deliberately corrupted and malformed fixtures as negative tests; and
 - the retrieved AlphaTensor 4×4 F₂ rank-47 text artifact, with a SHA-256 assertion, documented W-coordinate transpose, exhaustive 4,096-coefficient check, and one-bit corruption control.
 
-The source parser is `scripts/convert_alphatensor_text.py`; the preserved source is `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. A second data representation from `solven-eu/matmulcatalog_schemes` is preserved at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`; its U/V/W arrays are compared element-by-element with the ProofXiv source in the test suite. The parser transposes W's 4×4 coordinate because the source paper specifies the scheme with transposed C. The regression test exercises the parser and this verifier directly. GitHub Actions run [#89](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968) passed on 2026-12-15 for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620`. It ran the SHA-256 assertion, parser, exhaustive Python verifier, and one-bit corruption control as part of the test suite. This verifies the supplied factorization's exact tensor identity over F₂; rank optimality and execution of an independent second verifier remain open. The second catalog representation agrees element-by-element, but that is a data-provenance cross-check, not a second verifier run.
+The source parser is `scripts/convert_alphatensor_text.py`; the preserved source is `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. A second data representation from `solven-eu/matmulcatalog_schemes` is preserved at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`; its U/V/W arrays are compared element-by-element with the ProofXiv source in the test suite. The parser transposes W's 4×4 coordinate because the source paper specifies the scheme with transposed C. The regression test exercises the parser and this verifier directly. GitHub Actions run [#89](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968) passed on 2026-12-15 for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620`. It ran the SHA-256 assertion, parser, exhaustive Python verifier, and one-bit corruption control as part of the test suite. This verifies the supplied factorization's exact tensor identity over F₂; rank optimality and execution of an external third-party verifier remain open. The second catalog representation agrees element-by-element. GitHub Actions run [#103](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494985316) passed with both exact verification methods, both source-format paths, and corruption controls. The Matrix Multiplication Catalog's Java verifier has been inspected but not yet executed by this Library.
 
 The official AlphaTensor repository distributes `factorizations_f2.npz`.
 Its accompanying notebook uses NumPy object loading with pickle enabled.
