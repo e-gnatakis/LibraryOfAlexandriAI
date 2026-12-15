@@ -32,6 +32,8 @@ jobs:
           curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/L1-4096.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5"
           curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/H1-4096-next.hdf5 "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126260736-4096.hdf5"
           curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/L1-4096-next.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126260736-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/H1-4096-far.hdf5 "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126309888-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp004/L1-4096-far.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126309888-4096.hdf5"
           test "$(stat -c%s data/exp004/H1-4096.hdf5)" = "130159479"
           test "$(stat -c%s data/exp004/L1-4096.hdf5)" = "120033701"
           curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 --output data/exp004/H1-v3-32.hdf5 "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5"
@@ -47,6 +49,8 @@ jobs:
             --l1 data/exp004/L1-4096.hdf5 \
             --extra-h1 data/exp004/H1-4096-next.hdf5 \
             --extra-l1 data/exp004/L1-4096-next.hdf5 \
+            --extra-h1 data/exp004/H1-4096-far.hdf5 \
+            --extra-l1 data/exp004/L1-4096-far.hdf5 \
             --reference-h1 data/exp004/H1-v3-32.hdf5 \
             --reference-l1 data/exp004/L1-v3-32.hdf5 \
             --output exp004-results.json \
