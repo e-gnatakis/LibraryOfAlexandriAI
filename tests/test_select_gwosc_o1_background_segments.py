@@ -104,6 +104,24 @@ class CandidateSelectionTests(unittest.TestCase):
         self.assertEqual(first["selected_pairs"], second["selected_pairs"])
         self.assertEqual(len(first["selected_pairs"]), 3)
 
+    def test_archive_endpoints_match_requested_interval(self):
+        h1 = payload([record("H1", 1126220000)])
+        l1 = payload([record("L1", 1126220000)])
+        result = select_candidates(
+            h1,
+            l1,
+            existing_starts=(),
+            archive_interval_gps=(1126051217, 1137254417),
+        )
+        self.assertEqual(
+            result["source"]["archive_endpoints"][0],
+            "https://gwosc.org/archive/links/O1/H1/1126051217/1137254417/json/",
+        )
+        self.assertEqual(
+            result["source"]["archive_endpoints"][1],
+            "https://gwosc.org/archive/links/O1/L1/1126051217/1137254417/json/",
+        )
+
     def test_invalid_selection_parameters_are_rejected(self):
         h1 = payload([record("H1", 1126220000)])
         l1 = payload([record("L1", 1126220000)])
