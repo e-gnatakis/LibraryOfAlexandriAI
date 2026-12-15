@@ -46,7 +46,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 
 ## Cross-disciplinary reproduction — GW150914
 
-[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded timing reproduction. The official GWOSC v3 H1/L1 4 kHz files were downloaded and SHA-256 pinned; DATA, CBC_CAT1, and CBC_CAT2 passed in all analysis and control windows. Nine combinations of three event windows and three whitened passbands all returned **+7.32421875 ms** (H1 minus L1), with absolute correlation 0.7168–0.7405. Four off-source controls had lower peak absolute correlations (0.1223–0.2085). See the [GW150914 case study](case-studies/gw150914-open-strain-timing.md) and [successful CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). This is a timing diagnostic, not a matched-filter significance reproduction.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded timing reproduction. The official GWOSC v3 H1/L1 4 kHz files were downloaded and SHA-256 pinned; DATA, CBC_CAT1, and CBC_CAT2 passed in all analysis and control windows. Nine combinations of three event windows and three whitened passbands all returned **+7.32421875 ms** (H1 minus L1), with absolute correlation 0.7168–0.7405. Four off-source controls had lower peak absolute correlations (0.1223–0.2085). See the [GW150914 case study](case-studies/gw150914-open-strain-timing.md) and [successful CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620). This is a timing diagnostic, not a matched-filter significance reproduction.
 
 ## Remaining work
 
@@ -55,7 +55,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 
-Latest repository-wide validation: [GitHub Actions run #187](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503266379) passed. The dedicated GW150914 reproduction also passed in [EXP-003 CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
+Latest repository-wide validation: [GitHub Actions run #198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503660495) passed. The dedicated GW150914 reproduction also passed in [EXP-003 CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620). See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
 ## Definition of done
 
