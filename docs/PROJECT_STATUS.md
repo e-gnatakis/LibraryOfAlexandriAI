@@ -44,6 +44,10 @@ Counts describe checked-in records, not the number of fully audited or independe
 - A separate preprint proves local optimality to depth 18 for five rank-47 schemes and bounds the overlap of any rank-46 scheme with each at 28 terms. This constrains local search but is not a global lower bound. See [local-optimality case study](case-studies/alphatensor-rank47-local-optimality.md). Its v2.0 archive has been downloaded, hash-checked, ZIP-tested, and inspected without executing its research code; the AlphaTensor depth-18 certificate is being checked in [EXP-002 CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483); its result is pending.
 - The authors' companion exact Python/C++ checks for the lower-bound proof passed in [external verification CI run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689), using pinned code and hash-checked inputs. The C++ finite check rejected all 80,096,448 candidate unions across its three cases.
 
+## Next cross-disciplinary pilot
+
+[EXP-003: GW150914 open-strain timing and chirp reconstruction](experiments/EXP-003-gw150914-open-strain.md) is in protocol-design status. It will use the official GWOSC v3 H1/L1 4 kHz strain files to estimate the inter-detector arrival-time difference and reproduce the visible chirp morphology. No data have yet been downloaded or analyzed; no result is claimed.
+
 ## Remaining work
 
 1. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
