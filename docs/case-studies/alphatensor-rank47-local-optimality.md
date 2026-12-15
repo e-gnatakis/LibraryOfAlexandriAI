@@ -1,7 +1,7 @@
 # Case study: Local optimality barriers around rank-47 schemes over F₂
 
 **Record:** `alphatensor-rank47-local-optimality-depth18`  
-**Status:** Candidate research claim from a preprint; Library has not reproduced its Lean development  
+**Status:** Preprint claim; Library has reproduced one AlphaTensor depth-18 certificate, but has not reproduced the full theorem or Lean development  
 **Author:** Tejasvi Singh Tomar  
 **Current version:** Hexagon v2, 29 November 2026  
 **Version archive:** [Zenodo version 4](https://doi.org/10.5281/zenodo.24645836)  
@@ -56,7 +56,7 @@ The formalization has important stated boundaries:
 2. The correspondence between the Lean data for AlphaTensor and Kauers–Moosbauer and the published schemes is not itself formalized.
 3. Some Lean evaluations use compiled decision procedures, so the trusted base includes the compiler for those checks.
 
-The Library has checked the v2.0 source ZIP MD5 and ZIP integrity and inspected the README, license files, build scripts, and checker specification, but has not yet executed the archived Lean development or its certificate checkers. The result remains a preprint claim in this registry.
+The Library checked the v2.0 source ZIP MD5 and ZIP integrity, inspected the README, license files, build scripts, and checker specification, and executed the archived C++ checker against the AlphaTensor depth-18 certificate. The reproduced run processed 175,777,921 nodes and 175,252,609 rank computations, peeled 288,336 terms, and reported one valid block with zero invalid blocks in 508.91 seconds ([Library CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483)). This is a reproduction of one certificate only; the Library has not reproduced the full theorem, all five schemes, or the Lean development.
 
 ## 5. Reproducibility archive
 
@@ -73,7 +73,7 @@ The archive README and license files were downloaded and inspected by a non-exec
 
 The archive description reports that every stored substitution certificate passes its checker and that the four difficult C3 DAG certificates pass the DAG checker with LRAT proofs checked by `lrat-check`. It also reports regeneration and checking of 14,229,154 post-processing certificates. These are source-reported outcomes; the Library has not yet rerun them.
 
-The archive lists the AlphaTensor depth-18 certificate `set2_at47.cert.zst` (22.0 MB compressed; Zenodo MD5 `a3fa8b0b0eae16f5ba5ce5bf77913f1a`). Its uncompressed certificate is about 4.26 GB and the reported checker run processes 175,777,921 nodes in 473 seconds on one core. The published uncompressed SHA-256 is `d2ac1a180375008a44788e3cc2555355a8f49e083f89775b23bbf9f8a7ff9179`. This provides a concrete first reproduction target, though it is resource-intensive.
+The archive lists the AlphaTensor depth-18 certificate `set2_at47.cert.zst` (22.0 MB compressed; Zenodo MD5 `a3fa8b0b0eae16f5ba5ce5bf77913f1a`). Its uncompressed certificate is about 4.26 GB and the source reports 175,777,921 nodes in 473 seconds on one core. The published uncompressed SHA-256 is `d2ac1a180375008a44788e3cc2555355a8f49e083f89775b23bbf9f8a7ff9179`. The Library reproduced this one certificate: 175,777,921 nodes, 175,252,609 rank computations, 288,336 terms peeled, 508.91 seconds, one valid block, zero invalid blocks. The differing elapsed times are not a benchmark because environments differ.
 
 ## 6. What it does not prove
 
