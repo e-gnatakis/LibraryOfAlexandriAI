@@ -34,6 +34,8 @@ def _decode(value):
     if isinstance(value, bytes):
         return value.decode()
     if isinstance(value, np.ndarray):
+        if value.ndim == 0:
+            return _decode(value.item())
         return [_decode(item) for item in value.tolist()]
     if isinstance(value, np.generic):
         return _decode(value.item())
@@ -272,6 +274,7 @@ def write_plot(h1_summary: dict, l1_summary: dict, output: Path) -> None:
         controls = [x["peak_energy_raw"] for x in summary["control_windows"]]
         event_value = summary["event"]["peak_energy_raw"]
         axis.hist(controls, bins=24)
+        axis.set_xlim(left=0.0, right=max(max(controls), event_value) * 1.10)
         axis.axvline(event_value, linestyle="--", linewidth=1.5, label="Event window")
         axis.set_title(f"{label}: event vs sampled controls")
         axis.set_xlabel("Maximum raw Q-transform energy")
