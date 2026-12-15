@@ -183,6 +183,29 @@
       ],
       "basis": "independent_lower_bound_and_published_upper_bound",
       "notes": "Together the lower bound 39 and the AlphaTensor upper bound 47 give 39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47. Neither result alone proves rank 47 optimal."
+    },
+    {
+      "id": "rel-tomar-paper-proves-local-optimality",
+      "subject": "paper-tomar-rank47-local-optimality-2026",
+      "predicate": "proves_local_optimality_for",
+      "object": "claim-alphatensor-rank47-local-optimality-depth18",
+      "source_urls": [
+        "https://hexagonmath.org/2611.00375v2",
+        "https://doi.org/10.5281/zenodo.24645836"
+      ],
+      "basis": "theorem_and_Lean_formalization_reported_in_preprint",
+      "notes": "The theorem concerns five specific rank-47 equivalence classes over F₂ and gives an overlap bound for rank-46 candidates. It is not a global rank-47 lower bound."
+    },
+    {
+      "id": "rel-local-optimality-constrains-rank46-search",
+      "subject": "claim-alphatensor-rank47-local-optimality-depth18",
+      "predicate": "constrains_search_near",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://hexagonmath.org/2611.00375v2"
+      ],
+      "basis": "rank46_overlap_corollary_in_preprint",
+      "notes": "A rank-46 decomposition shares at most 28 terms with each of the five listed rank-47 classes. Any search initialized from these schemes must therefore explore beyond small local term replacements."
     }
   ]
 }
