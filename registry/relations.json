@@ -148,6 +148,18 @@
       ],
       "basis": "community_submission_in_open_upstream_issue",
       "notes": "The issue reports a 178-XOR exact implementation; a Dec 14, 2026 comment reports a 166-XOR implementation after changing factor bases. Neither has been independently checked by this Library, and no global XOR-optimality or runtime claim is made."
+    },
+    {
+      "id": "rel-matmulcatalog-documents-alphatensor-rank47",
+      "subject": "repo-matmulcatalog",
+      "predicate": "documents_scheme_for",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://github.com/solven-eu/matmulcatalog",
+        "https://github.com/solven-eu/matmulcatalog_schemes"
+      ],
+      "basis": "repository_documentation",
+      "notes": "The catalog README names alphatensor_F2-4x4x4_m47_a340.json as an AlphaTensor F₂ scheme and describes its factor-matrix format and verifier. The Library has not retrieved the file; this relation records a documented catalog reference, not independent verification."
     }
   ]
 }
