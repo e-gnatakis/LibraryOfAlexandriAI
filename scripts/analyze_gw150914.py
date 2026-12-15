@@ -189,6 +189,34 @@ def summarize_injections(meta: dict, label: str) -> dict:
 
 
 
+
+def spectrogram_ridge(values: np.ndarray, fs: float, time_window: tuple[float, float],
+                      frequency_band: tuple[float, float] = (20.0, 300.0)) -> dict:
+    """Return a coarse per-frame maximum-power ridge for exploratory visualization only."""
+    if values.ndim != 1 or len(values) < 512:
+        raise ValueError("ridge input must be a one-dimensional series of at least 512 samples")
+    t0, t1 = time_window
+    f0, f1 = frequency_band
+    if not (0 <= t0 < t1 <= len(values) / fs and 0 < f0 < f1 < fs / 2):
+        raise ValueError("invalid ridge time or frequency bounds")
+    frequencies, times, power = spectrogram(
+        values, fs=fs, window="hann", nperseg=512, noverlap=480,
+        detrend="constant", scaling="density", mode="psd",
+    )
+    keep_f = (frequencies >= f0) & (frequencies <= f1)
+    keep_t = (times >= t0) & (times <= t1)
+    if not np.any(keep_f) or not np.any(keep_t):
+        raise ValueError("requested ridge region is not represented in spectrogram")
+    local_power = power[keep_f][:, keep_t]
+    peak_indices = np.argmax(local_power, axis=0)
+    ridge_hz = frequencies[keep_f][peak_indices]
+    return {
+        "time_seconds": times[keep_t].tolist(),
+        "frequency_hz": ridge_hz.tolist(),
+        "method": "maximum PSD bin per spectrogram frame; exploratory, not a signal track estimator",
+    }
+
+
 def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output: Path) -> None:
     """Save a two-detector whitened spectrogram around the GW150914 event."""
     import matplotlib
@@ -211,6 +239,8 @@ def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output:
         db = 10.0 * np.log10(np.maximum(power[keep_f][:, keep_t], np.finfo(float).tiny))
         low, high = np.percentile(db, (5, 99.5))
         mesh = axis.pcolormesh(times[keep_t], frequencies[keep_f], db, shading="auto", vmin=low, vmax=high)
+        ridge = spectrogram_ridge(values, fs, time_window, (20.0, 300.0))
+        axis.plot(ridge["time_seconds"], ridge["frequency_hz"], linewidth=0.8, label="Max-power bin (exploratory)")
         axis.axvline(EVENT_OFFSET, linestyle="--", linewidth=1.0, label="GW150914 GPS epoch")
         axis.set_ylabel("Frequency (Hz)")
         axis.set_title(f"{detector}: whitened strain spectrogram")
@@ -361,7 +391,8 @@ def main() -> None:
     h, _, fs, _ = read_strain(args.h1)
     l, _, _, _ = read_strain(args.l1)
     write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
-    result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": [EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8], "description": "Whitened H1/L1 spectrogram; visualization only, not a matched-filter or significance result."}
+    plot_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
+    result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": list(plot_window), "description": "Whitened H1/L1 spectrogram with exploratory maximum-power-bin overlays; not a matched-filter or significance result.", "ridge": {"H1": spectrogram_ridge(whiten(h, fs), fs, plot_window), "L1": spectrogram_ridge(whiten(l, fs), fs, plot_window)}}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
