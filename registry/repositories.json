@@ -771,6 +771,49 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "Official README inspected. The repository states that software is Apache-2.0 and other materials are CC-BY-4.0. It contains factorization data and notebooks as well as benchmarking and recombination code. This Library has not independently executed its notebooks or benchmarking code."
+    },
+    {
+      "id": "matmulcatalog",
+      "type": "repository",
+      "title": "Matrix Multiplication Catalog",
+      "canonical_url": "https://github.com/solven-eu/matmulcatalog",
+      "owner": "solven-eu",
+      "description": "Research-grade catalog and toolchain for fast matrix multiplication schemes, including literature provenance, factor-matrix JSON data, composition tools, and exact verification workflows. Its separate data repository contains the catalogued schemes.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "computational_science",
+        "formal_methods"
+      ],
+      "resource_type": "research_code_and_data_catalog",
+      "record_status": "candidate",
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "software",
+            "spdx": "MIT",
+            "source_url": "https://github.com/solven-eu/matmulcatalog"
+          },
+          {
+            "scope": "catalog data and documentation",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/solven-eu/matmulcatalog"
+          },
+          {
+            "scope": "paper",
+            "spdx": "CC-BY-NC-SA-4.0",
+            "source_url": "https://github.com/solven-eu/matmulcatalog"
+          }
+        ],
+        "note": "Imported schemes and third-party archives retain their respective upstream licenses; inspect each scheme's provenance and license before reuse."
+      },
+      "source_urls": [
+        "https://github.com/solven-eu/matmulcatalog",
+        "https://github.com/solven-eu/matmulcatalog_schemes"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "README documents an AlphaTensor F₂ 4×4 rank-47 JSON scheme in the separate matmulcatalog_schemes repository and describes exact verification tooling. The Library has not retrieved that JSON file or independently assessed this catalog's verification claims. Candidate entry; license scope is recorded from the repository README and must be checked at file level."
     }
   ]
 }
