@@ -55,15 +55,18 @@ Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw15091
 ## 7. Preserved reproducibility artifacts
 
 - Official H1/L1 data are retrieved by the workflow and pinned by SHA-256; raw files are not committed to the repository.
-- The workflow artifact preserves machine-readable JSON results (including decoded per-detector hardware-injection status) and the SHA-256 manifest. The injection-aware rerun passed in [EXP-003 CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380).
-- The analysis script and eleven synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, and invalid inputs.
-- The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, and limitations.
+- The successful full-data workflow [run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) downloaded both official GWOSC v3 files, ran all 16 GW150914 tests, completed metadata/timing analysis, and preserved the JSON result, PNG time-frequency plot, and SHA-256 manifest in artifact `exp003-gw150914-results`.
+- The analysis script and sixteen synthetic tests cover lag sign, polarity, whitening, DQ-mask acceptance/rejection, invalid inputs, CW-notch behavior, time-frequency output, and synthetic chirp-ridge behavior.
+- The [case study](../case-studies/gw150914-open-strain-timing.md) records the exact result, hashes, CI run, plot interpretation, and limitations.
 
-## 8. Remaining strengthening work
+## 8. Time-frequency diagnostic and remaining strengthening work
 
-- Complete the eight-track L1 notch sensitivity comparison; preserve baseline and notched values for all nine event configurations and four controls.
-- Add a time-frequency figure and inspect the chirp morphology directly as a separate validation objective.
-- Estimate sub-sample timing and a defensible uncertainty interval.
+The full-data workflow now writes a whitened H1/L1 spectrogram over 20–300 Hz, centered on the event, and overlays the maximum-power frequency bin in each frame. The PNG and ridge arrays are preserved in the successful [full-data CI run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126). The plot shows a localized broadband power increase near the event epoch in both detectors. However, the maximum-power-bin overlay jumps among unrelated frequency bins across the window; it is dominated by whichever bin is strongest in each frame and is **not** a coherent chirp estimator. The synthetic-chirp test verifies that the helper can follow a rising tone in a controlled fixture, but does not validate it on astrophysical data. Therefore the plot is a diagnostic visualization only, not evidence that the Library has independently traced the GW150914 chirp.
+
+Remaining strengthening work:
+
+- Replace the unconstrained maximum-bin overlay with a time-frequency ridge estimator that includes continuity constraints and explicit background/noise handling; validate it on synthetic chirps and off-source detector data before interpreting the event trace.
+- Estimate sub-sample timing and a defensible uncertainty interval; the current 7.324 ms estimate is quantized to the 4096 Hz sample grid.
 - Expand the off-source controls into a larger, pre-specified background study; the current four windows are sanity checks only.
 - Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 
@@ -101,3 +104,10 @@ The workflow artifact `exp003-gw150914-results` preserves the machine-readable b
 - GWOSC O1 instrumental spectral lines, https://gwosc.org/o1speclines/
 - GWOSC tutorials, https://gwosc.org/tutorials/
 - GWOSC v3 strain-file API, https://gwosc.org/api/v2/event-versions/GW150914-v3/strain-files
+
+
+## 11. Full-data workflow and time-frequency output
+
+The hardened download workflow completed successfully in [EXP-003 CI run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) on commit `2a48c601ff61257186e892805edc5b14169fcfd8`. All eight workflow steps succeeded, including official H1/L1 data download, all 16 GW150914 tests, metadata inspection, timing estimation, and artifact preservation. The `exp003-gw150914-results` artifact contains `exp003-results.json`, `gw150914-time-frequency.png`, and `data/exp003/SHA256SUMS`.
+
+The full-data result reproduced +7.32421875 ms in all nine baseline event configurations and preserved the earlier notch-sensitivity results. The spectrogram shows a localized broadband power increase near the event epoch in both detectors. Its unconstrained maximum-power-bin ridge is visibly discontinuous and must not be interpreted as the gravitational-wave frequency evolution. A continuity-constrained ridge/background estimator and sub-sample timing uncertainty remain open research tasks.
