@@ -1,51 +1,69 @@
 # Contributing
 
-Thank you for helping make scientific work easier to discover and verify.
+Thank you for helping make scientific work easier to discover, inspect, and reproduce.
 
 ## Before submitting
 
-- Search the registries to avoid duplicate entries.
-- Prefer primary sources and stable URLs.
-- Check that the project or result is within the library's interdisciplinary scope.
-- Do not describe a claim as proven, verified, or reproduced unless the corresponding evidence is linked and its scope is clear.
+- Search the registries to avoid duplicates.
+- Prefer primary sources and stable canonical URLs.
+- Check that the resource is within the Library's interdisciplinary scope.
+- Do not strengthen an author's claim or infer evidence that the source does not provide.
+- Preserve uncertainty, dissent, corrections, and negative results.
 
-## Repository submissions
+## Repository records
 
 Add repository records to `registry/repositories.json`. Include:
-- A stable ID (lowercase, hyphen-separated).
-- Canonical repository URL and owner.
-- Short description in English and Greek when possible.
-- Research areas and resource type.
-- License, if confirmed; otherwise use `unknown`.
-- Status and date last checked.
-- Primary project or paper links.
+- a stable lowercase, hyphen-separated ID;
+- canonical URL and owner;
+- concise English description;
+- research areas and resource type;
+- scoped license information, or `unknown`;
+- record status and `last_checked`;
+- primary source URLs and factual review notes.
 
-A candidate entry means only that the resource was found and merits inspection.
+A `candidate` means only that the resource was identified and merits inspection. It is not an endorsement or technical review.
 
-## Discovery submissions
+## Entity and relation records
 
-Add discovery records to `registry/discoveries.json` only for specific scientific claims. Include the exact statement, assumptions, primary sources, artifacts, evidence categories, current status, and known limitations.
+Add typed entities to `registry/entities.json` for papers, claims, repositories, artifacts, experiments, reviews, and other relevant objects. Use stable IDs.
 
-Separate:
+Add relations to `registry/relations.json` only when both endpoint IDs exist. Every relation must have a controlled predicate, at least one source URL, and a concise basis. A relationship must not imply more than its predicate states.
+
+## Scientific claim records
+
+Add specific claims to `registry/discoveries.json`. Include the exact statement, scope, assumptions, primary sources, artifacts, separate evidence dimensions, limitations, and dated status history.
+
+Keep separate:
 - what the authors claim;
-- what the artifacts demonstrate;
-- what independent reviewers have checked;
-- what remains uncertain.
+- what the publication says;
+- what an artifact makes available;
+- what has been formally checked;
+- what independent reviewers have assessed;
+- what has actually been reproduced.
+
+Do not label a result optimal unless optimality is established. Do not treat AI-generated content as validated merely because an AI system produced it.
 
 ## Quality and style
 
-- Keep language factual and neutral.
-- Preserve uncertainty and dissent.
-- Never fabricate citations, dates, licenses, review outcomes, or AI contribution.
+- Use clear, neutral English.
 - Use ISO dates (`YYYY-MM-DD`).
-- Keep English and Greek descriptions aligned in meaning, not necessarily word-for-word.
-- Do not upload copyrighted papers or datasets without permission; link to the lawful source instead.
+- Never fabricate citations, dates, licenses, review outcomes, or AI contributions.
+- Do not upload copyrighted papers, restricted datasets, or model weights without permission.
 - Never commit secrets, credentials, personal data, or unsafe executable payloads.
+- Keep descriptions concise; put detailed analysis in a case study or review document.
+
+## Validation
+
+Run:
+
+```bash
+python3 scripts/validate_registry.py
+```
+
+The same standard-library-only validation runs automatically on pull requests. Validation checks structure and internal references; it does not verify scientific truth, license accuracy, or the contents of external URLs.
 
 ## Corrections
 
-Open an issue or pull request with the source supporting the correction. Do not silently erase a material dispute or a withdrawn result; preserve its history.
+Open an issue or pull request with the source supporting the correction. Do not silently erase material disputes, failed replications, corrections, or withdrawn results. Preserve the history.
 
-## Review
-
-Submissions may be checked for source validity, schema consistency, duplication, and whether the stated status is supported. Inclusion is not endorsement.
+Inclusion in the Library is not endorsement.
