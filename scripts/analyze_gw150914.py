@@ -627,7 +627,7 @@ def main() -> None:
     parser.add_argument("--qplot", type=Path, default=Path("gw150914-q-transform.png"))
     args = parser.parse_args()
     result = analyze(args.h1, args.l1)
-    h, _, fs, _ = read_strain(args.h1)
+    h, h_start, fs, _ = read_strain(args.h1)
     l, _, _, _ = read_strain(args.l1)
     write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
     plot_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
