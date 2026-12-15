@@ -1,6 +1,6 @@
 # EXP-003 — Independent timing and chirp reconstruction from GW150914 open strain
 
-**Status:** protocol drafted; data retrieval and execution not yet performed  
+**Status:** analysis implementation and CI workflow added; first end-to-end data run pending  
 **Type:** observational-data reproduction / signal-processing study  
 **Domain:** gravitational-wave astrophysics  
 **Target event:** GW150914, using the public H1 and L1 calibrated strain series
@@ -27,10 +27,10 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 
 1. Download both official HDF5 files and record byte size, SHA-256, HDF5 metadata, GPS epoch, sample rate, channel names, and data-quality/injection masks.
 2. Confirm that H1 and L1 series cover the same GPS interval and have the expected 4096 Hz sampling.
-3. Reproduce the broad signal visualization with a documented 35–350 Hz band-pass, matching the discovery paper's stated visualization band as closely as practical.
-4. Estimate relative delay using normalized cross-correlation in a pre-registered short window around the event, searching only a physically motivated narrow lag interval. Evaluate both correlation polarities because detector orientation can invert the relative response.
-5. Repeat with several nearby window boundaries and reasonable filter variations. Report the full sensitivity range rather than selecting only the most favorable result.
-6. Estimate a background/null distribution using off-source windows or controlled time shifts. This is a robustness diagnostic, not a substitute for the collaboration's matched-filter false-alarm analysis.
+3. Apply a fourth-order, zero-phase Butterworth band-pass. The initial reproducible filter set is 35–350 Hz, 40–300 Hz, and 50–250 Hz.
+4. Estimate relative delay with normalized absolute cross-correlation in the fixed interval 14.9–15.7 seconds after the file GPS start (the event GPS time is 15.4 seconds after the file start). Search lags from −10 to +10 ms and evaluate both correlation polarities.
+5. Repeat across all three filter bands; report every estimate rather than selecting the most favorable one.
+6. Run four off-source control windows (3–5, 7–9, 20–22, and 25–27 seconds after file start) with the same 35–350 Hz filter and lag range.
 7. Compare the measured lag with the paper's reported value and uncertainty, while keeping the independent measurement and published reference clearly separate.
 
 ## 4. Acceptance criteria
@@ -46,7 +46,7 @@ The v3 release is selected deliberately: GWOSC documents that an earlier v1 4 kH
 
 This experiment does **not** attempt to reproduce the published matched-filter network SNR of 24, the false-alarm rate, Bayesian source parameters, sky localization, or the full general-relativistic parameter-estimation analysis. A cross-correlation of two filtered detector time series is a deliberately narrower check. Agreement in arrival time alone is not an independent proof of astrophysical origin.
 
-No numerical result is claimed until the Library has downloaded the pinned files, run the analysis, preserved the code and logs, and passed its checks.
+Implementation is in [scripts/analyze_gw150914.py](../../scripts/analyze_gw150914.py), with synthetic lag-sign, polarity, and input-validation tests in [tests/test_gw150914.py](../../tests/test_gw150914.py). The dedicated [GitHub Actions workflow](../../.github/workflows/reproduce-gw150914.yml) downloads the official files, records SHA-256 values, runs the tests and analysis, and preserves the machine-readable output as an artifact. No numerical result is claimed until that end-to-end workflow completes successfully and its output is inspected.
 
 ## 6. Reproducibility artifacts to add after execution
 
