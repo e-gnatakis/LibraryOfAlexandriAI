@@ -462,6 +462,17 @@
       "canonical_url": "https://github.com/google-deepmind/alphatensor/tree/main/algorithms",
       "artifact_type": "algorithm_factorization_data",
       "availability": "available_not_independently_checked"
+    },
+    {
+      "id": "artifact-alphatensor-community-rank47-verifier",
+      "type": "artifact",
+      "title": "Community-submitted exact verifier and XOR circuits for AlphaTensor rank-47 F₂ factorization",
+      "canonical_url": "https://github.com/google-deepmind/alphatensor/issues/21",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ]
     }
   ]
 }
