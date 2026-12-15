@@ -111,4 +111,12 @@ The third segment's maximum control was lower than the maxima in the first two s
 
 All three L1 files have the `NO_CW_HW_INJ` flag unset throughout, so the continuous-wave hardware-injection condition remains present across all three records. The third H1 file has a mixed `NO_BURST_HW_INJ` flag (set for 4094 of 4096 seconds); the other reported H1 injection flags are set throughout. The third L1 file has no NaN samples; the first two retain NaN fractions of 4.614% and 3.442%, with invalid contexts excluded. The six source-file SHA-256 values are preserved in the run artifact's `data/exp004/SHA256SUMS`.
 
+## Independent full-workflow reproduction — run #20
+
+The complete three-segment workflow was executed again from a fresh GitHub Actions runner in [run #20](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49637225669). All stages succeeded: dependency installation, dedicated numerical tests, download of all official GWOSC files, quality-aware Q-transform analysis, and artifact preservation.
+
+The new run independently downloaded the same six H1/L1 4096-second files and two 32-second v3 reference files. All eight SHA-256 values match the prior run #14 manifest. The new machine-readable exp004-results.json is byte-for-byte identical to run #14, with SHA-256 `1eae3a0f037e2fd45e908c612c9df3cac82651bf7f9509a35ec258ff2caac29d`. The SHA-256 manifest is also byte-for-byte identical. The new artifact is `exp004-gw150914-background`, artifact ID `16925692637`, archive SHA-256 `9f029e8cb0529bc5a2736a12ba63692902b95d72115b75433124b4fd89292839`.
+
+This establishes repeatability of this specific fixed-input analysis and software environment across two separate workflow executions. It does not strengthen the astrophysical interpretation, remove the persistent L1 injection condition, or convert the descriptive ranks into calibrated significance.
+
 **Updated conclusion:** adding a distant third segment further reduces H1's already modest event/control margin and leaves L1 below one sampled background peak. EXP-004 therefore does not demonstrate a strong two-detector Q-transform separation. The pooled 372-window exceedance counts (0/372 H1, 1/372 L1) remain descriptive only: the windows are not established as independent or stationary, and this analysis is not a p-value, false-alarm rate, matched-filter significance, parameter estimation, or independent detection.
