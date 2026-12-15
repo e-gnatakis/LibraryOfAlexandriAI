@@ -22,10 +22,10 @@ Percentages are simple completed-checklist-item counts within each phase, rounde
 
 | Resource | Current count |
 |---|---:|
-| Repository records | 25 |
+| Repository records | 26 |
 | Scientific discovery records | 3 |
-| Typed entities | 35 |
-| Sourced relations | 14 |
+| Typed entities | 36 |
+| Sourced relations | 15 |
 | Automated tests | 14 |
 
 Counts describe the current checked-in inventory, not the number of fully audited or independently verified records. Repository entries remain candidates unless their record status says otherwise.
