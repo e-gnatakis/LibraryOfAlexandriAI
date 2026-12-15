@@ -5,7 +5,7 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("EXP-003 numerical tests require NumPy; installed by the dedicated workflow") from exc
 
-from scripts.analyze_gw150914 import lag_estimate, require_quality, whiten
+from scripts.analyze_gw150914 import lag_estimate, require_quality, summarize_injections, whiten
 
 
 class LagEstimateTests(unittest.TestCase):
@@ -51,6 +51,31 @@ class LagEstimateTests(unittest.TestCase):
     def test_zero_energy_fails(self):
         with self.assertRaises(ValueError):
             lag_estimate(np.zeros(100), np.zeros(100), 4096)
+
+
+class InjectionMaskTests(unittest.TestCase):
+    def test_all_no_injection_bits_set(self):
+        meta = {"quality": {"inj_names": ["NO_CBC_HW_INJ", "NO_CW_HW_INJ"], "inj_mask": [3, 3, 3]}}
+        result = summarize_injections(meta, "H1")
+        self.assertEqual(result["distinct_mask_values"], [3])
+        self.assertEqual(result["flags"]["NO_CW_HW_INJ"]["state"], "no_injection_all")
+
+    def test_unset_cw_bit_is_reported_as_injection_present(self):
+        meta = {"quality": {"inj_names": ["NO_CBC_HW_INJ", "NO_CW_HW_INJ", "NO_STOCH_HW_INJ"], "inj_mask": [5, 5, 5]}}
+        result = summarize_injections(meta, "L1")
+        self.assertEqual(result["flags"]["NO_CBC_HW_INJ"]["state"], "no_injection_all")
+        self.assertEqual(result["flags"]["NO_CW_HW_INJ"]["state"], "injection_present_all")
+        self.assertEqual(result["flags"]["NO_STOCH_HW_INJ"]["state"], "no_injection_all")
+
+    def test_mixed_injection_interval_is_not_collapsed(self):
+        meta = {"quality": {"inj_names": ["NO_CW_HW_INJ"], "inj_mask": [1, 0, 1, 0]}}
+        result = summarize_injections(meta, "L1")
+        self.assertEqual(result["flags"]["NO_CW_HW_INJ"]["state"], "mixed")
+        self.assertEqual(result["flags"]["NO_CW_HW_INJ"]["pass_seconds"], 2)
+
+    def test_missing_injection_mask_fails(self):
+        with self.assertRaises(ValueError):
+            summarize_injections({"quality": {}}, "H1")
 
 
 if __name__ == "__main__":
