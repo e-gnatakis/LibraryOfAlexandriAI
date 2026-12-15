@@ -488,6 +488,33 @@
       "record_status": "candidate",
       "license_status": "mixed",
       "last_checked": "2026-12-15"
+    },
+    {
+      "id": "paper-wu-peng-binary-matmul-lower-bounds-2026",
+      "type": "paper",
+      "title": "Lower bounds of 32 and 39 for binary matrix multiplication",
+      "canonical_url": "https://hexagonmath.org/pdf/2612.00461v1",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "algorithmic_complexity"
+      ]
+    },
+    {
+      "id": "claim-alphatensor-f2-rank-lower-bound-39",
+      "type": "claim",
+      "title": "R_F₂(⟨4,4,4⟩) ≥ 39"
+    },
+    {
+      "id": "repo-binary-matmul-lower-bounds",
+      "type": "repository",
+      "title": "Binary matrix multiplication lower bounds",
+      "canonical_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ]
     }
   ]
 }
