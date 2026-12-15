@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-15",
+  "relations": [
+    {
+      "id": "rel-alphaevolve-paper-reports-claim",
+      "subject": "paper-alphaevolve-2025",
+      "predicate": "reports",
+      "object": "claim-alphaevolve-4x4-48",
+      "source_urls": [
+        "https://arxiv.org/abs/2506.13131"
+      ],
+      "basis": "primary_source",
+      "notes": "The manuscript explicitly reports the 4×4 complex matrix algorithm using 48 scalar multiplications."
+    },
+    {
+      "id": "rel-alphaevolve-repo-accompanies-paper",
+      "subject": "repo-alphaevolve",
+      "predicate": "accompanies",
+      "object": "paper-alphaevolve-2025",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphaevolve"
+      ],
+      "basis": "official_repository_statement"
+    },
+    {
+      "id": "rel-results-repo-accompanies-paper",
+      "subject": "repo-alphaevolve-results",
+      "predicate": "accompanies",
+      "object": "paper-alphaevolve-2025",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphaevolve_results"
+      ],
+      "basis": "official_repository_statement"
+    },
+    {
+      "id": "rel-notebook-provides-verification-material",
+      "subject": "artifact-alphaevolve-results-notebook",
+      "predicate": "provides_verification_material_for",
+      "object": "claim-alphaevolve-4x4-48",
+      "source_urls": [
+        "https://github.com/google-deepmind/alphaevolve_results/blob/master/mathematical_results.ipynb"
+      ],
+      "basis": "author_provided_artifact",
+      "notes": "The companion README says the notebook contains mathematical discoveries and corresponding code for verifying correctness. The Library has not run it."
+    },
+    {
+      "id": "rel-claim-supported-by-paper",
+      "subject": "claim-alphaevolve-4x4-48",
+      "predicate": "supported_by",
+      "object": "paper-alphaevolve-2025",
+      "source_urls": [
+        "https://arxiv.org/abs/2506.13131"
+      ],
+      "basis": "primary_source"
+    }
+  ]
+}
