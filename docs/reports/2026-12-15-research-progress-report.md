@@ -1,12 +1,12 @@
 # Research Progress Report — 15 December 2026
 
 **Project:** Library of AlexandriAI  
-**Reporting scope:** current repository state and the AlphaTensor F₂ reproducibility programme  
+**Reporting scope:** current repository state, AlphaTensor F₂ reproducibility, and a cross-disciplinary GW150914 strain-data reproduction  
 **Repository:** https://github.com/e-gnatakis/LibraryOfAlexandriAI
 
 ## Executive summary
 
-The Library has moved beyond a catalogue-only prototype. Its first mathematical pilot now contains a verified rank-47 construction for 4×4 matrix multiplication over F₂, two exact in-house verification implementations, a third-party Java symbolic verifier, and a reproduced set of finite computational checks supporting a separate published lower-bound argument.
+The Library has moved beyond a catalogue-only prototype. Its mathematical pilot contains a verified rank-47 construction for 4×4 matrix multiplication over F₂, two exact in-house verification implementations, a third-party Java symbolic verifier, and reproduced finite computational checks supporting a separate lower-bound argument. A second pilot now reproduces a stable H1/L1 arrival-time lag from pinned public GW150914 strain data.
 
 The current mathematical interval recorded by the project is:
 
@@ -14,7 +14,7 @@ The current mathematical interval recorded by the project is:
 
 The lower endpoint comes from the Wu–Peng preprint; the upper endpoint comes from the AlphaTensor rank-47 factorization. The interval is not closed. In particular, rank 47 has not been proved optimal.
 
-A further preprint by Tomar proves local optimality to depth 18 for five known rank-47 schemes, including AlphaTensor. The Library has downloaded and integrity-checked its v2.0 reproducibility archive, inspected its licenses and checker source, and started reproducing one concrete AlphaTensor depth-18 certificate. That final checker execution remains **in progress**, not passed.
+A further preprint by Tomar proves local optimality to depth 18 for five known rank-47 schemes, including AlphaTensor. The Library reproduced one concrete AlphaTensor depth-18 certificate from its v2.0 archive: 175,777,921 nodes, 175,252,609 rank computations, 288,336 terms peeled, one valid block, and zero invalid blocks. This is one certificate reproduction, not the full theorem or all five schemes.
 
 ## 1. Repository inventory
 
@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 20 | 9 registry-search tests + 11 tensor-factorization tests |
+| Automated unit tests | 27 | 9 registry-search tests + 11 tensor-factorization tests + 7 GW150914 tests |
 
-The registry validator and documentation workflow most recently passed in [GitHub Actions run #162](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49499411205).
+The repository-wide validation most recently passed in [GitHub Actions run #203](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503819070).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -80,20 +80,33 @@ The Library's non-executing archive inspection workflow:
 
 [Archive inspection CI run #4](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498589353) passed.
 
-### EXP-002 certificate reproduction in progress
+### EXP-002 certificate reproduction completed
 
 The project selected the archived AlphaTensor `set2_at47.cert.zst` certificate for one 18-term subset.
 
-- Compressed certificate MD5 verified.
-- Uncompressed SHA-256 verified.
+- Compressed certificate MD5 and uncompressed SHA-256 verified.
 - C++17 checker built successfully.
-- The checker execution is currently running in [EXP-002 CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483).
+- The checker processed 175,777,921 nodes and 175,252,609 rank computations, peeled 288,336 terms, and returned `blocks 1 valid 1 invalid 0` in 508.91 seconds.
+- [EXP-002 CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483) passed.
 
-**Current status: pending.** The checker has not yet returned its required summary of one valid block and zero invalid blocks. No successful reproduction is claimed.
+**Established:** one archived AlphaTensor depth-18 certificate is valid under the archived checker. This is not a reproduction of the full depth-18 theorem, all five schemes, or the Lean formalization.
 
-Even a successful run would reproduce this one certificate only. It would not by itself reproduce the full depth-18 theorem, all five schemes, or the Lean formalization.
+## 5. Cross-disciplinary physics reproduction — EXP-003
 
-## 5. Project maturity and progress
+The Library implemented and ran a separate open-data analysis using official GWOSC v3 H1/L1 4 kHz strain files for GW150914.
+
+- H1 file: 1,040,781 bytes; SHA-256 `c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9`.
+- L1 file: 1,007,262 bytes; SHA-256 `9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4`.
+- Both files contain 131,072 samples at 4096 Hz and share GPS start 1126259447.
+- DATA, CBC_CAT1, and CBC_CAT2 quality flags passed in every event and off-source window for both detectors.
+- Welch-PSD whitening followed by three passbands (20–300, 30–300, 40–300 Hz) and three nearby 200 ms event windows produced the same H1-minus-L1 lag in all 9 combinations: **+7.32421875 ms (30 samples)**.
+- Absolute event-window correlation ranged 0.7168–0.7405; four off-source controls ranged 0.1223–0.2085 and had inconsistent lag signs.
+- The pipeline now pins the source SHA-256 values and enforces the nine-case lag, polarity, and event-vs-control checks.
+- [EXP-003 CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620) passed; result JSON and SHA256 manifest were preserved as a workflow artifact.
+
+This is a bounded cross-correlation timing and polarity reproduction, not a matched-filter significance calculation, calibrated timing posterior, or independent proof of astrophysical origin. See the [EXP-003 case study](../case-studies/gw150914-open-strain-timing.md).
+
+## 6. Project maturity and progress
 
 The repository includes:
 
@@ -115,7 +128,7 @@ Progress is measured by checked roadmap deliverables, not by a single overall sc
 | Evidence-led catalogue | 3 / 6 | 50% |
 | Library v0.1 discovery workflow | 6 / 7 | 86% |
 | Research knowledge graph | 0 / 4 | 0% |
-| Reproducibility and analysis | 2 / 5 | 40% |
+| Reproducibility and analysis | 3 / 5 | 60% |
 | Open research infrastructure | 0 / 4 | 0% |
 
 These are planning indicators, not scientific-quality scores.
@@ -129,23 +142,26 @@ These are planning indicators, not scientific-quality scores.
 5. **Coverage:** 27 repository candidates are not 27 fully audited resources.
 6. **Product maturity:** the CLI and local browser explorer are prototypes; there is no hosted public API or deployed discovery service.
 7. **Formalization:** the full Lean development and all of the local-optimality certificates have not yet been rebuilt and checked by the Library.
+8. **GW150914 timing scope:** the cross-correlation lag is stable across the selected filters and windows, but is sample-grid quantized. Four off-source windows are sanity checks, not a calibrated noise-background distribution. Sub-sample timing and matched-filter analysis remain open.
 
-## 7. Next actions
+## 8. Next actions
 
-1. Finish EXP-002 and preserve the full logs, runtime, compiler version, checker binary hash, and result.
-2. If successful, independently inspect the certificate-to-scheme mapping and add a negative/corruption test where the format permits.
-3. Correctly distinguish certificate reproduction from reproduction of the complete theorem in the registry and case study.
-4. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
-5. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
+1. Strengthen EXP-003 with sub-sample timing and a larger, pre-specified off-source background study; add a direct time-frequency visualization of the chirp.
+2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
+3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
+4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
+5. Integrate formal proof artifacts where useful and pursue independent external review.
 6. Expand the catalogue only when records have traceable sources, scoped licenses, and explicit evidence boundaries.
 
-## 8. Primary references
+## 9. Primary references
 
 - Fawzi et al., *Discovering faster matrix multiplication algorithms with reinforcement learning*, Nature (2022), https://doi.org/10.1038/s41586-022-05172-4
 - Wu and Peng, *Lower bounds of 32 and 39 for binary matrix multiplication*, https://hexagonmath.org/pdf/2612.00461v1
 - Tomar, *Local optimality of rank-47 schemes for 4×4 matrix multiplication over F₂*, https://hexagonmath.org/2611.00375v2
 - Tomar reproducibility archive, Zenodo v2.0, https://zenodo.org/records/23652770
+- Abbott et al. (2016), *Observation of Gravitational Waves from a Binary Black Hole Merger*, https://doi.org/10.1103/PhysRevLett.116.061102
+- GWOSC GW150914 event data and tutorial, https://gwosc.org/events/GW150914/ and https://gwosc.org/s/events/GW150914/GW150914_tutorial.html
 
 ---
 
-**Bottom line:** Library of AlexandriAI has a real, reproducible exact-mathematics pilot and a growing evidence graph. The rank-47 construction is verified; the rank-39 lower-bound companion computations have been reproduced; the local-optimality archive is integrity-checked; and one deeper certificate check is running. The central mathematical question remains open: where in the interval [39,47] does the true rank lie?
+**Bottom line:** Library of AlexandriAI now has two concrete reproducibility pilots in different domains: exact finite-field matrix multiplication and a cross-correlation timing check using public gravitational-wave data. The AlphaTensor rank-47 construction is verified, the Wu–Peng companion finite checks have been reproduced, one Tomar depth-18 certificate has been reproduced, and the GW150914 H1/L1 timing lag is stable across nine processing configurations. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and the GW150914 analysis is not a matched-filter significance calculation.
