@@ -62,6 +62,10 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - No large web application before the underlying records are reliable.
 
 
+## Next cross-disciplinary pilot — GW150914 open strain
+
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) defines a bounded physics replication using the official GWOSC v3 H1/L1 4 kHz strain files. The planned target is an independent estimate of the Livingston-to-Hanford arrival-time delay and a reproducible view of the chirp. The protocol is drafted; data retrieval and analysis have not yet been performed.
+
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
 The first end-to-end pilot is an exact, finite mathematical reproduction rather than a broad scientific claim. It is selected because the target object is explicit, the coefficient field is finite, and correctness can be checked exhaustively.
