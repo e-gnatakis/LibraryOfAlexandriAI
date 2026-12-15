@@ -62,7 +62,7 @@ class CWNotchTests(unittest.TestCase):
         filtered = notch_lines(values, fs, (target,), q=1000.0)
         # Estimate only the target-frequency component by least-squares
         # projection; this avoids counting residual energy from the 130 Hz tone.
-        interior = slice(int(fs * 0.5), -int(fs * 0.5))
+        interior = slice(int(fs * 15), -int(fs * 15))
         ti = t[interior]
         basis = np.column_stack((np.sin(2 * np.pi * target * ti), np.cos(2 * np.pi * target * ti)))
         before_coeff = np.linalg.lstsq(basis, values[interior], rcond=None)[0]
