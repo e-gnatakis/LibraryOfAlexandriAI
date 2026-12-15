@@ -356,6 +356,13 @@
           "url": "https://zenodo.org/records/23652770",
           "source_date": "2026-12-15",
           "supports": "The v2.0 Zenodo archive contains the five rank-47 schemes, programs, certificate checkers, result tables, Lean 4 development archives, and large depth-18 substitution/DAG certificates. Its README and MANIFEST specify commands, versions, hashes, and verification outcomes. The Library has identified the archive but has not yet executed its checkers."
+        },
+        {
+          "id": "ev-tomar-local-optimality-source-archive-integrity",
+          "type": "library_archive_integrity_check",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498589353",
+          "source_date": "2026-12-15",
+          "supports": "The Library downloaded the v2.0 code archive, verified its published MD5, tested ZIP integrity, and successfully checked every file against the archive's internal SHA256SUMS manifest. The README, license scope, build scripts, checker specification, and C++/Python checker sources were inspected. No research code was executed in this inspection run."
         }
       ],
       "assessment": {
@@ -387,6 +394,11 @@
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Identified the v2.0 Zenodo reproducibility archive (source, Lean development, certificates, hashes and commands). The author’s explicit AI-contribution disclosure and the exact Lean trust boundaries have been added. Library execution remains pending."
+        },
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Archive integrity and source audit passed in CI run #4. The dedicated AlphaTensor set2_at47 certificate check has been started separately; its result is pending."
         }
       ]
     }
