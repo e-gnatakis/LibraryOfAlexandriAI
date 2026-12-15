@@ -23,7 +23,16 @@ The official GWOSC event strain-file API lists 4096-second, 4 kHz HDF5 records f
 - [GWOSC 24-hour archive listing for H1](https://gwosc.org/archive/links/O1/H1/1126224017/1126310417/html/) and [L1](https://gwosc.org/archive/links/O1/L1/1126224017/1126310417/html/).
 - Pinned 32-second v3 references used for the overlap check: H1 and L1, GPS start 1126259447; SHA-256 values are the same ones pinned in EXP-003.
 
-The two matched 4096-second file pairs begin at GPS 1126256640 and 1126260736, respectively, and are contiguous. The overlapping 32-second event segment is compared directly against the pinned v3 references; this avoids assuming that similarly timed files from different release labels are byte-identical. The official API reports file sizes of 130,159,479 bytes (H1) and 120,033,701 bytes (L1). The O1 release is distributed under CC BY 4.0; retain the GWOSC attribution and acknowledgement.
+The two matched 4096-second file pairs begin at GPS 1126256640 and 1126260736, respectively, and are contiguous. The overlapping 32-second event segment is compared directly against the pinned v3 references; this avoids assuming that similarly timed files from different release labels are byte-identical.
+
+| Detector | GPS start | Bytes | SHA-256 |
+|---|---:|---:|---|
+| H1 | 1126256640 | 130,159,479 | 30ad150a40c911e24652f2ffc2f8e7a92bb60d579531dde3160f475bb306c41a |
+| L1 | 1126256640 | 120,033,701 | b6896cb749931cfc0c35fb01e750f1c4e6847830122f9afa5640ebc78e97f384 |
+| H1 | 1126260736 | 130,163,634 | dbe78f86a93f8a6791deb531c1365b9ce134a752e56971204640c04260502177 |
+| L1 | 1126260736 | 122,190,791 | 56b209815a4019ea09e6a5259897bc131087477fa59a041c5bdd49f8432093c6 |
+
+The O1 release is distributed under CC BY 4.0; retain the GWOSC attribution and acknowledgement.
 
 The archive listing reports 100% DATA for H1 and 95.4% for L1 in the first pair; in the adjacent pair it reports 100% for H1 and 96.6% for L1. The downloaded L1 files contain NaN samples (4.614% in the first file and 3.442% in the adjacent file). These gaps must be excluded, not interpolated into apparently valid strain.
 
