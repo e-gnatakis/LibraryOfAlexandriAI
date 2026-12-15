@@ -34,8 +34,8 @@ jobs:
             --header "Authorization: Bearer ${GH_TOKEN}" \
             --header "Accept: application/vnd.github+json" \
             --output source/exp004-artifact.zip \
-            "https://api.github.com/repos/e-gnatakis/LibraryOfAlexandriAI/actions/artifacts/16867483399/zip"
-          echo "6188933871fbb3c30c2168c5cea54ce16794e53e9ae72226056fae0b88b394b0  source/exp004-artifact.zip" | sha256sum --check -
+            "https://api.github.com/repos/e-gnatakis/LibraryOfAlexandriAI/actions/artifacts/16925692637/zip"
+          echo "9f029e8cb0529bc5a2736a12ba63692902b95d72115b75433124b4fd89292839  source/exp004-artifact.zip" | sha256sum --check -
           unzip -q source/exp004-artifact.zip -d source/exp004
           test -s source/exp004/exp004-results.json
           sha256sum source/exp004/exp004-results.json | tee source/EXP004-RESULT-SHA256.txt
