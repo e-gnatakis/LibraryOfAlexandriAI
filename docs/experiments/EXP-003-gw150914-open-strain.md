@@ -116,7 +116,7 @@ The full-data result reproduced +7.32421875 ms in all nine baseline event config
 
 ## 12. Continuity-constrained ridge attempt — tested and not accepted
 
-A dynamic-programming ridge candidate was added in commit `6c19d7eae926fb99752c8cdca0844e1a049bb2b4`. It uses a 256-sample Hann window, 224-sample overlap, per-frequency robust standardization of log power against the full 32-second input, a 2500 Hz/s maximum step rate, and a smoothness penalty. The implementation and synthetic tests ran in [full-data EXP-003 CI run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358); all 18 GW150914 tests passed, official GWOSC files downloaded, and the analysis artifact was preserved. Repository validation passed in [CI run #250](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003410).
+A dynamic-programming ridge candidate was added in commit `6c19d7eae926fb99752c8cdca0844e1a049bb2b4`. It uses a 256-sample Hann window, 224-sample overlap, per-frequency robust standardization of log power against the full 32-second input, a 2500 Hz/s maximum step rate, and a smoothness penalty. The implementation first ran in [EXP-003 CI run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358), which passed the then-current 16 tests and completed the full-data analysis. A subsequent 18-test run exposed an overly strict synthetic-test assertion: counting positive steps penalized frequency-bin plateaus even though the recovered synthetic path had a strong positive time-frequency correlation. The test was corrected to check that correlation, and the complete 18-test full-data run passed in [EXP-003 CI run #30](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511381912); official GWOSC files downloaded and the analysis artifact was preserved. Repository validation passed in [CI run #250](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003410); subsequent source validation is tracked in the current repository CI.
 
 The synthetic test follows a rising chirp in noise with a persistent 80 Hz line. However, the full-data diagnostic did **not** recover a convincing astrophysical chirp track:
 
@@ -124,6 +124,7 @@ The synthetic test follows a rising chirp in noise with a persistent 80 Hz line.
 |---|---:|---:|
 | Frequency span over 1.6 s plot window | 256 Hz | 208 Hz |
 | Mean standardized excess along selected path | 0.994 | 1.010 |
+| Frequency/time Pearson correlation | −0.654 | −0.224 |
 | Fraction of positive frequency steps | 0.157 | 0.152 |
 | Fraction of negative frequency steps | 0.211 | 0.176 |
 | Median tracked frequency in event-centered 15.35–15.50 s interval | 64 Hz | 96 Hz |
