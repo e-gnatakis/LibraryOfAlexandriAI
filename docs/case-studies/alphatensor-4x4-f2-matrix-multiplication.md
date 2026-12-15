@@ -81,3 +81,10 @@ The Library has now added a separate standard-library Python verifier for JSON f
 - [Relations](../../registry/relations.json)
 - [Methodology](../METHODOLOGY.md)
 - [Exact F₂ tensor verifier](../verification/EXACT_TENSOR_VERIFIER.md)
+
+
+## 9. Additional independent catalog lead
+
+The [solven-eu/matmulcatalog](https://github.com/solven-eu/matmulcatalog) project documents a scheme named `alphatensor_F2-4x4x4_m47_a340.json` in its separate [matmulcatalog_schemes data repository](https://github.com/solven-eu/matmulcatalog_schemes). Its README describes dense factor matrices `u`, `v`, and `w`, the F₂ field marker, and an exact residual verifier for small schemes.
+
+This is a useful independent retrieval and cross-check lead. The Library has **not** retrieved the named JSON file, inspected its coefficients, or run either verifier on that file. The external catalog's description is therefore recorded as repository documentation, not as independent confirmation by this Library. Its README also states that imported schemes retain their upstream licenses; inspect the individual scheme metadata before reuse.
