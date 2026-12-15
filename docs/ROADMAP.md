@@ -14,9 +14,10 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Phase 2 — Evidence-led catalogue
 
-- [x] Add an initial cross-disciplinary set of 24 repository candidates, including formal mathematics, protein structure prediction, molecular simulation, and scientific AI discovery indexes.
+- [x] Add an initial cross-disciplinary set of 25 repository candidates, including formal mathematics, protein structure prediction, molecular simulation, scientific AI discovery indexes, and AlphaTensor.
 - Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
 - Prefer primary sources, artifacts, and reproducible work over popular projects.
+- [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
 - Add a small number of complete case studies rather than hundreds of shallow links.
 - Record negative results, corrections, disputes, and failed replications.
 
