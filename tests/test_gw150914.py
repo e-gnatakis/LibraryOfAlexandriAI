@@ -91,7 +91,7 @@ class CWNotchTests(unittest.TestCase):
             write_time_frequency_plot(chirp, -chirp, fs, output)
             self.assertTrue(output.is_file())
             self.assertGreater(output.stat().st_size, 1000)
-            self.assertEqual(output.read_bytes()[:8], b"\\x89PNG\\r\\n\\x1a\\n")
+            self.assertEqual(output.read_bytes()[:8], bytes.fromhex("89504e470d0a1a0a"))
 
 
 class InjectionMaskTests(unittest.TestCase):
