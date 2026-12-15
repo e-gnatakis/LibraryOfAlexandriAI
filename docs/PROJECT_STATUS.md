@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and five evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 2 / 5 | `████░░░░░░` 40% | First exact reproduction passes two in-house methods and an external Java verifier; the companion exact lower-bound Python/C++ checks also pass CI. |
+| 5. Reproducibility and analysis | 2 / 5 | `████░░░░░░` 40% | First exact factorization reproduction passes two in-house methods and an external Java verifier; the lower-bound Python/C++ checks pass CI; one archived AlphaTensor depth-18 certificate has also been reproduced. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
