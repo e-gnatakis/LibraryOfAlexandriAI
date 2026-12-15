@@ -75,6 +75,80 @@
           "note": "Initial evidence record created from the primary manuscript and official companion repositories. Independent execution and review are not claimed."
         }
       ]
+    },
+    {
+      "id": "alphafold2-casp14-structure-accuracy",
+      "title": "AlphaFold 2 achieved near-experimental accuracy on most CASP14 targets",
+      "claim": "In the blind CASP14 assessment, AlphaFold 2 produced protein-structure predictions with accuracy competitive with experimental structures for a majority of assessed cases and substantially outperformed the other participating methods. The authors report a median backbone accuracy of 0.96 Å r.m.s.d._95 across CASP domains, compared with 2.8 Å for the next-best method under the metric described in the paper.",
+      "scope": "Performance of the AlphaFold 2 system entered in CASP14 on the CASP14 target set and under the evaluation metrics reported by the primary paper. This is not a universal guarantee of accuracy for arbitrary proteins, conformational states, complexes, or downstream biological interpretations.",
+      "areas": [
+        "structural_biology",
+        "biology",
+        "bioinformatics",
+        "artificial_intelligence"
+      ],
+      "first_public_date": "2021-07-15",
+      "contributors": [
+        {
+          "name": "John Jumper et al.",
+          "role": "authors",
+          "ai_contribution": "The paper reports the AlphaFold system and its evaluation; this record does not independently allocate scientific credit among human and computational contributions."
+        }
+      ],
+      "publication_status": "peer_reviewed",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-af2-nature-2021",
+          "type": "primary_peer_reviewed_paper",
+          "url": "https://doi.org/10.1038/s41586-021-03819-2",
+          "source_date": "2021-07-15",
+          "supports": "The authors describe the AlphaFold 2 method, its blind CASP14 evaluation, the reported median backbone accuracy, comparison with the next-best method, and known limitations including reduced accuracy at low multiple-sequence-alignment depth and for certain inter-chain-contact-dependent targets."
+        },
+        {
+          "id": "ev-af2-casp14-assessment",
+          "type": "independent_assessment_report",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299164/",
+          "source_date": "2022-07-01",
+          "supports": "A CASP14 assessment report describes the AlphaFold2 entry's performance and reports a median domain GDT_TS of 92.4, compared with 90.8 summed z score for the next best group in the assessor ranking."
+        },
+        {
+          "id": "ev-af2-community-assessment",
+          "type": "independent_community_review",
+          "url": "https://www.nature.com/articles/s41594-022-00849-w",
+          "source_date": "2022-06-01",
+          "supports": "A structural-biology community assessment discusses independent validation and emphasizes remaining questions about coverage, limitations, and the suitability of predicted structures for specific biological applications."
+        },
+        {
+          "id": "ev-af2-ebi-validation",
+          "type": "institutional_evidence_synthesis",
+          "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/validation-and-impact/how-have-alphafolds-predictions-of-protein-structure-been-validated/",
+          "supports": "The EMBL-EBI training resource summarizes validation through CASP and experimental structural-biology evidence, including X-ray crystallography, cryo-EM, and cross-linking mass spectrometry."
+        }
+      ],
+      "assessment": {
+        "author_claim": "reported_in_peer_reviewed_paper",
+        "blind_benchmark": "CASP14 blind assessment",
+        "independent_assessment": "published_CASP_assessment_and_community_review_identified",
+        "formal_verification": "not_applicable",
+        "independent_reproduction": "not_performed_by_this_Library",
+        "generalization": "not_established_for_all_proteins_or_biological_contexts"
+      },
+      "limitations": [
+        "The headline accuracy figures apply to the CASP14 evaluation set and the metrics defined in the paper; they should not be generalized to every protein or biological setting.",
+        "The primary paper reports that accuracy decreases substantially when median multiple-sequence-alignment depth is below roughly 30 sequences.",
+        "The method is weaker for some proteins whose structure depends heavily on heterotypic contacts with other chains.",
+        "A predicted static structure is not equivalent to a complete description of protein dynamics, conformational ensembles, ligand effects, or cellular context.",
+        "The Library has not independently rerun the model or reproduced the CASP14 benchmark.",
+        "This record distinguishes model benchmark performance from downstream biological utility; each application requires task-specific validation."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Initial evidence record created from the peer-reviewed primary paper, CASP14 assessment literature, and an independent structural-biology community assessment. This Library has not rerun the model or reproduced the benchmark."
+        }
+      ]
     }
   ]
 }
