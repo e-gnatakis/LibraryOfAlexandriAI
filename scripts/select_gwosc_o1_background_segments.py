@@ -58,13 +58,30 @@ def select_candidates(
     l1 = _records_by_start(l1_payload, "L1")
     common = sorted(set(h1) & set(l1))
     candidates = []
+    matched_interval_screen = []
     for start in common:
-        if any(_overlaps(start, old) for old in existing_starts):
-            continue
         h1_duty = float(h1[start].get("duty_cycle", 0.0))
         l1_duty = float(l1[start].get("duty_cycle", 0.0))
         pair_duty = min(h1_duty, l1_duty)
+        overlaps_existing = any(
+            _overlaps(start, old) for old in existing_starts
+        )
+        exclusion_reasons = []
+        if overlaps_existing:
+            exclusion_reasons.append("overlaps_existing_EXP004_interval")
         if pair_duty < min_duty_cycle:
+            exclusion_reasons.append("minimum_detector_duty_cycle_below_threshold")
+        screen_record = {
+            "gps_start": start,
+            "H1_duty_cycle_percent": h1_duty,
+            "L1_duty_cycle_percent": l1_duty,
+            "minimum_detector_duty_cycle_percent": pair_duty,
+            "overlaps_existing_EXP004_interval": overlaps_existing,
+            "eligible": not exclusion_reasons,
+            "exclusion_reasons": exclusion_reasons,
+        }
+        matched_interval_screen.append(screen_record)
+        if exclusion_reasons:
             continue
         candidates.append({
             "gps_start": start,
@@ -139,6 +156,7 @@ def select_candidates(
             "selected_pairs": len(selected),
         },
         "existing_exp004_starts": list(existing_starts),
+        "matched_interval_screen": matched_interval_screen,
         "selected_pairs": selected,
         "limitations": [
             "Duty cycle is a coarse archive statistic, not a substitute for per-sample DATA, CBC_CAT1, and CBC_CAT2 checks.",
