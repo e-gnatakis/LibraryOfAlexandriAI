@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and five evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 3 / 6 | `█████░░░░░` 50% | First exact reproduction passes two in-house methods and an external Java verifier; the companion exact lower-bound Python/C++ checks also pass CI. |
+| 5. Reproducibility and analysis | 2 / 5 | `████░░░░░░` 40% | First exact reproduction passes two in-house methods and an external Java verifier; the companion exact lower-bound Python/C++ checks also pass CI. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
@@ -51,7 +51,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 
-Latest registry validation: [GitHub Actions run #132](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49496038035) passed after the consolidated experiment and case-study updates.
+Latest registry validation: [GitHub Actions run #162](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49499411205) passed. See the [15 December 2026 research progress report](reports/2026-12-15-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
 ## Definition of done
 
