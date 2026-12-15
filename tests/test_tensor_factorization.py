@@ -1,3 +1,4 @@
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_tensor_factorization as verifier
+import convert_alphatensor_text as alpha_parser
 
 
 def naive_factorization(n):
@@ -24,6 +26,31 @@ def naive_factorization(n):
 
 
 class TensorFactorizationVerifierTests(unittest.TestCase):
+    def test_alphatensor_4_by_4_f2_rank47_source_artifact(self):
+        source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
+        raw = source_path.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(),
+            "7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e",
+            "source artifact bytes must match the published content address",
+        )
+        data = alpha_parser.parse_source(raw.decode("utf-8"))
+        result = verifier.verify_factorization(data, expected_rank=47)
+        self.assertEqual(result, {
+            "dimension": 4,
+            "rank": 47,
+            "coefficients_checked": 4096,
+            "field": "F_2",
+            "result": "exact_match",
+        })
+
+    def test_alphatensor_rank47_fixture_rejects_one_bit_corruption(self):
+        source_path = ROOT / "experiments" / "fixtures" / "alphatensor-4x4-f2-rank47.txt"
+        data = alpha_parser.parse_source(source_path.read_text(encoding="utf-8"))
+        data["W"][0][0] ^= 1
+        with self.assertRaisesRegex(ValueError, "tensor mismatch"):
+            verifier.verify_factorization(data, expected_rank=47)
+
     def test_exact_schoolbook_2_by_2_decomposition(self):
         result = verifier.verify_factorization(naive_factorization(2), expected_rank=8)
         self.assertEqual(result["coefficients_checked"], 64)
