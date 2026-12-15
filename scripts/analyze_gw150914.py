@@ -13,7 +13,7 @@ from pathlib import Path
 
 import h5py
 import numpy as np
-from scipy.signal import butter, correlate, correlation_lags, filtfilt, iirnotch, sosfiltfilt, welch
+from scipy.signal import butter, correlate, correlation_lags, filtfilt, iirnotch, sosfiltfilt, spectrogram, welch
 
 EXPECTED_FS = 4096.0
 EXPECTED_START = 1126259447.0
@@ -188,6 +188,41 @@ def summarize_injections(meta: dict, label: str) -> dict:
     }
 
 
+
+def write_time_frequency_plot(h1: np.ndarray, l1: np.ndarray, fs: float, output: Path) -> None:
+    """Save a two-detector whitened spectrogram around the GW150914 event."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    if h1.shape != l1.shape or h1.ndim != 1 or len(h1) < int(fs):
+        raise ValueError("plot inputs must be equal-length one-dimensional strain arrays")
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True, constrained_layout=True)
+    time_window = (EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8)
+    for axis, values, detector in zip(axes, (h1, l1), ("H1", "L1")):
+        frequencies, times, power = spectrogram(
+            values, fs=fs, window="hann", nperseg=1024, noverlap=896,
+            detrend="constant", scaling="density", mode="psd",
+        )
+        keep_f = (frequencies >= 20.0) & (frequencies <= 300.0)
+        keep_t = (times >= time_window[0]) & (times <= time_window[1])
+        if not np.any(keep_f) or not np.any(keep_t):
+            raise ValueError("spectrogram does not cover the requested event window")
+        db = 10.0 * np.log10(np.maximum(power[keep_f][:, keep_t], np.finfo(float).tiny))
+        low, high = np.percentile(db, (5, 99.5))
+        mesh = axis.pcolormesh(times[keep_t], frequencies[keep_f], db, shading="auto", vmin=low, vmax=high)
+        axis.axvline(EVENT_OFFSET, linestyle="--", linewidth=1.0, label="GW150914 GPS epoch")
+        axis.set_ylabel("Frequency (Hz)")
+        axis.set_title(f"{detector}: whitened strain spectrogram")
+        axis.legend(loc="upper left")
+        fig.colorbar(mesh, ax=axis, label="Power (dB, relative)")
+    axes[-1].set_xlabel("Seconds from file GPS start")
+    fig.suptitle("GW150914 H1/L1 time-frequency view (20–300 Hz)")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+
+
 def analyze(h1_path: Path, l1_path: Path) -> dict:
     h, h_start, h_fs, h_meta = read_strain(h1_path)
     l, l_start, l_fs, l_meta = read_strain(l1_path)
@@ -320,8 +355,13 @@ def main() -> None:
     parser.add_argument("--h1", type=Path, required=True)
     parser.add_argument("--l1", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("exp003-results.json"))
+    parser.add_argument("--plot", type=Path, default=Path("gw150914-time-frequency.png"))
     args = parser.parse_args()
     result = analyze(args.h1, args.l1)
+    h, _, fs, _ = read_strain(args.h1)
+    l, _, _, _ = read_strain(args.l1)
+    write_time_frequency_plot(whiten(h, fs), whiten(l, fs), fs, args.plot)
+    result["time_frequency_plot"] = {"file": args.plot.name, "frequency_band_hz": [20.0, 300.0], "event_window_seconds_from_file_start": [EVENT_OFFSET - 0.8, EVENT_OFFSET + 0.8], "description": "Whitened H1/L1 spectrogram; visualization only, not a matched-filter or significance result."}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
 
