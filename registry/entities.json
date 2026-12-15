@@ -473,6 +473,21 @@
         "computer_science",
         "formal_methods"
       ]
+    },
+    {
+      "id": "repo-matmulcatalog",
+      "type": "repository",
+      "title": "Matrix Multiplication Catalog",
+      "canonical_url": "https://github.com/solven-eu/matmulcatalog",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "computational_science",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
     }
   ]
 }
