@@ -1,6 +1,6 @@
 # EXP-002 — Reproduce the AlphaTensor local-optimality depth-18 certificate
 
-**Status:** source archive downloaded; published MD5, ZIP integrity, license scope, build instructions, and checker specification inspected; checker implementation audit and certificate execution pending  
+**Status:** source archive MD5, ZIP integrity, and every internal SHA-256 verified; Apache-2.0/CC-BY-4.0 scope confirmed; C++ checker implementation inspected; AlphaTensor certificate verification is running in CI  
 **Type:** formal/computational certificate reproduction  
 **Target:** one 18-term subset of the AlphaTensor rank-47 scheme over F₂  
 **Claim being checked:** the rank of the sum of the selected 18 rank-one terms is at least 18
@@ -31,11 +31,11 @@ This is one component of the larger local-optimality proof, not a proof of local
 
 The paper's data manifest reports that this certificate passed the author's C++ `checker_peel`, with 175,777,921 nodes processed in 473 seconds on one core. This is the expected result to reproduce, not a result already obtained by this Library.
 
-## 3. Planned check
+## 3. Reproduction run
 
-The Library has already downloaded the v2.0 code archive in CI, verified its published MD5, tested ZIP integrity, inspected the README, license files, build scripts, and checker specification, and confirmed the scoped licenses: Apache-2.0 for programs/scripts and CC-BY-4.0 for schemes, certificates, result tables, specifications, and documentation. The checker implementation itself still needs review.
+The Library has already downloaded the v2.0 code archive in CI, verified its published MD5, tested ZIP integrity, inspected the README, license files, build scripts, and checker specification, and confirmed the scoped licenses: Apache-2.0 for programs/scripts and CC-BY-4.0 for schemes, certificates, result tables, specifications, and documentation. The C++ `checker_peel` implementation and the Python reference checker were inspected. The C++ checker reads the scheme and certificate files, performs F₂ rank calculations, and emits a validity summary; source inspection found no shell execution, network calls, or file mutation in the checker.
 
-After inspecting the checker implementation and its tests:
+The Library has started the pinned CI reproduction:
 
 1. Download the pinned Zenodo v2.0 code archive and verify its published MD5.
 2. Download `set2_at47.cert.zst` and verify its published MD5.
