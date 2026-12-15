@@ -2,100 +2,84 @@
 
 ## 1. Purpose
 
-The catalogue is an evidence index, not an authority that certifies truth. Its job is to preserve traceable information about research claims, artifacts, and the checks those artifacts have undergone.
+The Library is an evidence index and a navigable map of scientific knowledge, not an authority that certifies truth. It preserves traceable relationships among claims, publications, repositories, datasets, code, experiments, proofs, reviews, and corrections.
 
-## 2. Two distinct record types
+## 2. Record types
 
-### Repository records
-Describe a codebase, dataset, benchmark, laboratory, or research infrastructure. A repository may be useful without containing a novel scientific discovery.
+- Repository: a codebase, dataset, benchmark, laboratory, or research infrastructure.
+- Paper: a preprint, article, report, thesis, or other scholarly document.
+- Claim/discovery: one precise scientific statement with scope and assumptions.
+- Artifact: code, data, proof, notebook, model, or experimental material.
+- Experiment/replication: a documented procedure and its observed outcome.
+- Review: an assessment by an identified reviewer or group, with scope and date.
+- Relation: a sourced link between two registered entities.
 
-### Discovery records
-Describe a specific scientific claim or result. A discovery record must identify the claim precisely and link to the paper or primary announcement and, where available, its supporting artifacts.
+A repository can be useful without containing a novel discovery. Do not create a discovery record merely because a repository exists.
 
-Do not create a discovery record merely because a repository exists.
+## 3. Evidence dimensions
 
-## 3. Evidence categories
+Keep these dimensions independent:
+- Publication: announcement, preprint, peer-reviewed publication, correction, withdrawal.
+- Artifact availability: code/data/proof/notebook located and accessible.
+- Formal verification: a specific formal statement checked by a proof assistant; state the theorem and assumptions.
+- Independent review: a reviewer outside the originating team examined a defined scope.
+- Independent reproduction: another party reproduced a stated result under documented conditions.
+- Empirical validation: experimental or observational support, including methods and uncertainty.
+- Dispute/correction: a substantive challenge, correction, or withdrawal.
 
-Record evidence independently; do not collapse these categories into one score.
+Do not compress these into one verified flag or score. Peer review does not prove correctness; a formal proof does not validate whether the formal statement captures the intended real-world claim.
 
-- **Announcement:** an institution, team, or author publicly describes a result.
-- **Preprint/manuscript:** a scholarly manuscript is publicly available; publication status is separate.
-- **Artifact available:** code, data, proof, or experimental materials are accessible.
-- **Formalized:** a result has a machine-checkable formal representation. State exactly what theorem or component is formalized.
-- **Independently reviewed:** reviewers outside the originating team have examined the work. Record identity/affiliation when public, scope, date, and outcome.
-- **Reproduced:** an independent party has reproduced a stated result under documented conditions.
-- **Peer reviewed:** a journal or conference review process has accepted the work. This does not imply universal correctness.
-- **Disputed/corrected/withdrawn:** preserve the dispute, correction, or withdrawal and link to the source.
+## 4. Lifecycle status
 
-Formal verification does not by itself establish that the formal statement captures the intended real-world claim, that assumptions are appropriate, or that empirical evidence is sound.
+Use one primary status for the claim, then record evidence dimensions separately:
+- candidate — found, not yet assessed.
+- announced — a public claim exists.
+- preprint — a manuscript is publicly available; publication status is not established.
+- artifact_available — at least one supporting artifact is located.
+- under_review — a review is explicitly underway.
+- formally_verified — the stated formal result has been machine-checked within a described scope.
+- independently_reviewed — independent review completed and recorded.
+- reproduced — independent reproduction documented.
+- peer_reviewed — peer-reviewed publication confirmed.
+- disputed — a substantive unresolved dispute exists.
+- corrected — a correction has been issued.
+- withdrawn — the work or claim has been withdrawn.
+- unknown — current status cannot be established.
 
-## 4. Suggested lifecycle statuses
-
-Use one primary status, plus separate evidence fields:
-
-- `candidate` — discovered, not yet checked.
-- `announced` — a public claim exists; underlying evidence not yet assessed.
-- `preprint` — manuscript available, publication not established.
-- `artifact_available` — supporting artifact located.
-- `under_review` — a review is explicitly underway.
-- `formally_verified` — the relevant formal statement has been machine-checked; scope must be described.
-- `independently_reviewed` — independent review completed; include its conclusion.
-- `reproduced` — independent reproduction documented.
-- `peer_reviewed` — peer-reviewed publication confirmed.
-- `disputed` — substantive unresolved dispute exists.
-- `corrected` — a correction has been issued.
-- `withdrawn` — the work or claim has been withdrawn.
-- `unknown` — status cannot currently be established.
-
-These statuses are not a simple ladder. A result can be peer-reviewed and later corrected or disputed. Preserve dated status history rather than overwriting important events.
+These are not a simple ladder. A peer-reviewed result can later be corrected or disputed. Preserve dated status history.
 
 ## 5. Source hierarchy
 
-Prefer, in order where applicable:
+Prefer: (1) primary paper, author manuscript, or official project page; (2) original code, data, proof, notebook, or experiment artifact; (3) official journal/conference/institutional statements; (4) independent technical analyses and replications; (5) reputable secondary reporting for context, not as sole support for technical claims.
 
-1. The paper, author manuscript, or official project page.
-2. The original code, data, proof, or experiment artifact.
-3. Official review, journal, conference, or institutional statements.
-4. Independent technical analyses and replications.
-5. Reputable secondary reporting for context, not as sole support for a technical claim.
+A repository README is useful for discovery but is not independent validation.
 
-A GitHub README is useful for discovering a project but is not independent validation of its claims.
+## 6. Relationships and knowledge graph
 
-## 6. Minimum discovery entry
+Every relation must have a stable ID; subject and object that exist in entities.json; a controlled predicate such as reports, accompanies, implements, uses_dataset, provides_verification_material_for, supports, challenges, corrects, or supersedes; at least one source URL; and a basis explaining why the relationship is recorded.
 
-A discovery should include:
-- Stable ID and concise title.
-- Exact claim, with scope and assumptions.
-- Field(s) and date first made public.
-- Authors/team and their stated AI contribution, if known.
-- Primary sources and artifact links.
-- Current status and dated status history.
-- What has and has not been verified.
-- Known limitations, corrections, and disputes.
+A relation means only what its predicate says. provides_verification_material_for does not mean independently_reproduced.
 
-Use `unknown` rather than guessing. Distinguish the authors' description of AI involvement from independently established contribution.
+## 7. Repository review
 
-## 7. Repository review checklist
+For each candidate, check canonical URL, owner, public/private status, archived state, license at the correct scope (repository, code, data, documentation, model weights), recent activity, documentation, releases, code, datasets, reproduction instructions, primary sources, and execution/security risks.
 
-For each candidate, check:
-- URL resolves and repository identity matches.
-- Owner and project description.
-- License and reuse restrictions.
-- Recent activity and archived/deprecated state.
-- Documentation, releases, code, data, and reproducibility instructions.
-- Whether scientific claims are linked to papers or primary sources.
-- Security and execution risks before running code.
+Public availability is not proof of an open-source license. Use unknown until the license is confirmed. Record mixed or file-specific licenses explicitly. Never run untrusted research code merely to catalogue it.
 
-Never run untrusted research code merely to catalogue it.
+## 8. Minimum discovery entry
 
-## 8. Dates and maintenance
+Include a stable ID, bilingual title, exact claim, scope/assumptions, fields, first public date, contributors and stated AI role (if known), primary sources, artifacts, independent evidence dimensions, limitations, and dated status history.
 
-Use ISO 8601 dates (`YYYY-MM-DD`) and UTC timestamps where time matters. Record `last_checked` for mutable sources. Re-check stale entries before making current claims.
+Distinguish the authors' description of AI involvement from independently established contribution.
 
-## 9. Neutrality and corrections
+## 9. Dates, maintenance, and corrections
 
-Do not rank discoveries by hype, institution, model provider, or popularity. Include negative results and failed replications. If an entry is wrong, correct it transparently while preserving a dated note of the change.
+Use ISO dates (YYYY-MM-DD). Record last_checked for mutable sources. Re-check stale entries before making current claims. Preserve negative results, failed replications, corrections, and disputes with dated sources; do not silently erase material history.
 
-## 10. Scope of this initial release
+## 10. Privacy, security, and cost
 
-The initial repository list is a set of candidates for review. It is not a curated endorsement list. The discoveries registry is intentionally empty until individual claims have been checked against primary evidence.
+Do not commit secrets, credentials, personal data, private datasets, or unsafe executable payloads. Do not run external code in automated validation. The core catalogue must remain maintainable with free tools and without paid API keys or cloud services.
+
+## 11. Initial case study
+
+The AlphaEvolve 4×4 complex-matrix entry demonstrates the distinction between a paper claim, an official repository, an author-provided verification notebook, and independent reproduction. The notebook is linked but has not been run by the Library. See docs/case-studies/alphaevolve-4x4-matrix-multiplication.md.
