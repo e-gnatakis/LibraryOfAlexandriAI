@@ -9,7 +9,7 @@ This dashboard reports progress by phase. It deliberately does **not** combine p
 
 | Phase | Completed | Progress | Current state |
 |---|---:|---|---|
-| 1. Reliable foundation | 4 / 6 | `███████░░░` 67% | Core structure, evidence model, validator and CI exist; source-by-source audit remains. |
+| 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator and CI exist; source-by-source audit remains. |
 | 2. Evidence-led catalogue | 2 / 6 | `███░░░░░░░` 33% | Initial 25-repository catalogue and three case studies exist; deeper coverage and audits remain. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | Local CLI search/inspection, relation traversal, browser prototype and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Not started as a dedicated phase. Existing typed entities and sourced relations are groundwork, not completion of this phase. |
