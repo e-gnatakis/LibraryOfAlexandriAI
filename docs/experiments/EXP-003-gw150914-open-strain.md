@@ -172,3 +172,8 @@ The event Q maps show a clear, compact upward-curving time-frequency feature in 
 - The `exp003-gw150914-results` artifact (ID `16865541100`) contains the machine-readable JSON, the original spectrogram, the new `gw150914-q-transform.png`, and source SHA-256 manifest.
 
 **Decision:** accept the Q-transform as a reproducible qualitative time-frequency visualization for this event and preserve its fixed off-source comparisons. Do not promote the descriptive peak ratios to statistical significance. The next rigorous step is a calibrated background study (many valid off-source trials or time slides, with careful treatment of nonstationarity and the L1 CW injection), followed separately by sub-sample timing uncertainty.
+
+
+## 14. Long-baseline background follow-up
+
+The initial four-control Q-transform comparison is superseded for background interpretation by [EXP-004](EXP-004-gw150914-long-baseline-background.md), which uses two contiguous 4096-second O1 H1/L1 file pairs and 244 common valid controls. H1's event peak ranked first but was only 1.066× the largest sampled control; L1 ranked second, with one control exceeding the event. These are descriptive ranks, not calibrated significance. The event-time 32-second v3 data agree with the overlapping O1 archive segment to relative RMS differences of approximately 2.8e-12 in both detectors. See the [EXP-004 extended workflow run #13](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492387).
