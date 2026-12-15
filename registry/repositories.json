@@ -293,6 +293,48 @@
       ],
       "last_checked": "2026-12-15",
       "notes": "Public repository listed by the official Google DeepMind GitHub organization with Apache-2.0 license; candidate pending technical review."
+    },
+    {
+      "id": "google-deepmind-alphaevolve",
+      "name": "AlphaEvolve",
+      "url": "https://github.com/google-deepmind/alphaevolve",
+      "owner": "google-deepmind",
+      "description_en": "Code and verification artifacts accompanying the AlphaEvolve coding agent for scientific and algorithmic discovery.",
+      "description_el": "Κώδικας και τεκμήρια επαλήθευσης που συνοδεύουν το AlphaEvolve, agent προγραμματισμού για επιστημονική και αλγοριθμική ανακάλυψη.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphaevolve",
+        "https://arxiv.org/abs/2506.13131"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Official repository states that it includes a minimal implementation, evolved programs, and verification notebooks; it is not a complete reproduction of all internal infrastructure. Generated code is untrusted; README describes Docker sandboxing and a Gemini API key requirement."
+    },
+    {
+      "id": "alphaevolve-mathematical-problem-repository",
+      "name": "Mathematical Problem Repository for AlphaEvolve",
+      "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+      "owner": "google-deepmind",
+      "description_en": "Problem pages and Colab notebooks accompanying research on mathematical exploration and discovery at scale.",
+      "description_el": "Περιγραφές προβλημάτων και notebooks Colab που συνοδεύουν έρευνα για μαθηματική διερεύνηση και ανακάλυψη μεγάλης κλίμακας.",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence"
+      ],
+      "resource_type": "dataset",
+      "status": "candidate",
+      "license": "unknown",
+      "primary_sources": [
+        "https://github.com/google-deepmind/alphaevolve_repository_of_problems"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Official repository README describes 67 mathematical problems and associated notebooks; verify license and each problem's evidence independently."
     }
   ]
 }
