@@ -133,7 +133,7 @@ Progress is measured by checked roadmap deliverables, not by a single overall sc
 
 These are planning indicators, not scientific-quality scores.
 
-## 6. Risks and limitations
+## 7. Risks and limitations
 
 1. **Scientific scope:** all rank statements in this pilot concern exact bilinear tensor rank over F₂ unless a source explicitly states a valid extension.
 2. **Preprint status:** the rank-39 and local-optimality papers are recorded as preprints, not peer-reviewed results.
