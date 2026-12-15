@@ -135,11 +135,11 @@ GWpy references: [Q-transform example](https://gwpy.readthedocs.io/en/stable/exa
 
 ## Long-baseline Q-transform background check (EXP-004)
 
-The follow-up [EXP-004](../experiments/EXP-004-gw150914-long-baseline-background.md) uses two contiguous 4096-second O1 H1/L1 file pairs, with a detector-specific fixed PSD estimated across both records and 244 common valid 0.6-second control windows.
+The follow-up [EXP-004](../experiments/EXP-004-gw150914-long-baseline-background.md) now uses three matched 4096-second O1 H1/L1 file pairs, a detector-specific fixed PSD estimated across all three records, and 372 common valid 0.6-second control windows (121, 123, and 128 by segment).
 
-- H1's event maximum raw Q energy ranked first, but exceeded the largest sampled control by only 6.6% (ratio 1.066).
-- L1's event ranked second: one sampled control from the adjacent segment exceeded the event (event/max-control ratio 0.927).
-- The event Q maxima were at 73 Hz (H1) and 180 Hz (L1); their peak times are not inter-detector delay estimates.
-- The L1 continuous-wave hardware-injection flag remained present throughout both files.
+- H1's event maximum raw Q energy (73 Hz) ranks first, but exceeds the largest sampled control by only **3.7%** (ratio 1.037), down from 6.6% in the two-segment sample.
+- L1's event maximum (180 Hz) ranks second: one sampled control exceeds the event (event/max-control ratio 0.806).
+- The distant third segment has lower maximum control peaks in both detectors than the first two segments, indicating that the sampled upper-tail background varies over time.
+- The L1 continuous-wave hardware-injection condition remains present in all three files. The third H1 file has a mixed NO_BURST_HW_INJ flag.
 
-This is a descriptive time-frequency comparison, not a false-alarm probability, p-value, matched-filter significance, or independent detection. The extended full-data workflow passed in [EXP-004 run #13](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492387). The overlapping 32-second v3 excerpts agree with the 4096-second O1 files to relative RMS differences of about 2.8e-12, without being bitwise identical.
+This is a descriptive time-frequency comparison, not a false-alarm probability, p-value, matched-filter significance, or independent detection. The three-segment full-data workflow passed in [EXP-004 run #14](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49516122979).
