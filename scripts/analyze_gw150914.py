@@ -134,6 +134,35 @@ def require_quality(meta: dict, windows: list[tuple[float, float]], label: str) 
     return {"checked_windows": checked}
 
 
+
+def summarize_injections(meta: dict, label: str) -> dict:
+    """Decode the GWOSC 1 Hz injection-absence bitmask without hiding mixed intervals."""
+    quality = meta.get("quality", {})
+    names, masks = quality.get("inj_names"), quality.get("inj_mask")
+    if not names or not masks:
+        raise ValueError(f"{label}: missing GWOSC hardware-injection mask or bit names")
+    if len(names) > 32:
+        raise ValueError(f"{label}: injection mask defines more than 32 bits")
+    flags = {}
+    for bit, name in enumerate(names):
+        passed = [(int(value) & (1 << bit)) != 0 for value in masks]
+        if all(passed):
+            state = "no_injection_all"
+        elif not any(passed):
+            state = "injection_present_all"
+        else:
+            state = "mixed"
+        flags[name] = {
+            "state": state,
+            "pass_seconds": int(sum(passed)),
+            "total_seconds": len(passed),
+        }
+    return {
+        "distinct_mask_values": sorted({int(value) for value in masks}),
+        "flags": flags,
+    }
+
+
 def analyze(h1_path: Path, l1_path: Path) -> dict:
     h, h_start, h_fs, h_meta = read_strain(h1_path)
     l, l_start, l_fs, l_meta = read_strain(l1_path)
@@ -206,6 +235,10 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
             "L1": {"file": l1_path.name, "bytes": l1_path.stat().st_size, "sha256": l_sha, "gps_start": l_start, "sample_rate_hz": l_fs, "samples": len(l), "metadata": l_meta},
         },
         "data_quality": {"H1": h_quality, "L1": l_quality},
+        "hardware_injections": {
+            "H1": summarize_injections(h_meta, "H1"),
+            "L1": summarize_injections(l_meta, "L1"),
+        },
         "method": {
             "whitening": "frequency-domain whitening using a Welch PSD (1 s segments, 50% overlap) estimated from each full 32 s detector series",
             "filter": "4th-order Butterworth, zero-phase SOS bandpass after whitening",
