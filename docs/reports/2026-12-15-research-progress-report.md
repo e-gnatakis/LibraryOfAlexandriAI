@@ -1,7 +1,7 @@
 # Research Progress Report — 15 December 2026
 
 **Project:** Library of AlexandriAI  
-**Reporting scope:** current repository state, AlphaTensor F₂ reproducibility, and a cross-disciplinary GW150914 strain-data reproduction  
+**Reporting scope:** current repository state, AlphaTensor F₂ reproducibility, and GW150914 open-strain timing, long-baseline background, time-slide, and O1 archive-coverage experiments  
 **Repository:** https://github.com/e-gnatakis/LibraryOfAlexandriAI
 
 ## Executive summary
@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 31 | 9 registry-search tests + 11 tensor-factorization tests + 11 GW150914 tests |
+| Automated unit tests | 48 | Current repository-wide test inventory; includes the EXP-005 time-slide and EXP-006 archive-selection suites |
 
-The repository-wide validation most recently passed in [GitHub Actions run #215](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886449).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -106,6 +106,18 @@ The Library implemented and ran a separate open-data analysis using official GWO
 
 This is a bounded cross-correlation timing and polarity reproduction, not a matched-filter significance calculation, calibrated timing posterior, or independent proof of astrophysical origin. See the [EXP-003 case study](../case-studies/gw150914-open-strain-timing.md).
 
+## 5.2 Long-baseline Q-transform and time-slide experiments — EXP-004/005
+
+EXP-004 extended the GW150914 Q-transform comparison to three matched 4096-second O1 H1/L1 file pairs and 372 common valid off-source windows. H1's event peak was only 3.7% above the largest sampled control; L1's event ranked second, with one control exceeding it. All three L1 files retained the continuous-wave hardware-injection condition. These remain descriptive ranks, not calibrated significance.
+
+The full three-segment EXP-004 workflow was independently rerun in [run #20](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49637225669). All eight source-file hashes matched run #14, and the result JSON and SHA-256 manifest were byte-for-byte identical; result JSON SHA-256: `1eae3a0f037e2fd45e908c612c9df3cac82651bf7f9509a35ec258ff2caac29d`.
+
+EXP-005 constructed 5,720 exact-GPS, same-file, nonzero-lag H1/L1 pairs across 16 shifts from −256 to +256 seconds. The pooled detector-specific event coincidence statistic was 0.99731, above the maximum slide statistic of 0.98253; zero of 5,720 pairs reached the event statistic. Each of the 372 unique windows per detector was reused up to 16 times, so pairs are dependent and the zero-exceedance result is not a p-value or false-alarm estimate. A segment-conditioned rank sensitivity also placed the event at 1.000 in both detector-specific ranks, above a maximum slide statistic of 0.98047. The eleven-test implementation passed in [EXP-005 CI run #5](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49637873340), pinned to the fresh EXP-004 run #20 artifact.
+
+## 5.3 Full O1 archive candidate survey — EXP-006
+
+The event-centred 24-hour O1 archive contained six matched H1/L1 4 kHz intervals, three of which were already used in EXP-004; the other three failed the 90% minimum-detector duty-cycle screen. The full O1 run survey found 1,330 matched intervals, 766 meeting the metadata-only 90% screen, and ten widely separated candidates with 100% archive duty cycle in both detectors. This is only an archive metadata result: no candidate strain files have yet been downloaded or analyzed. Per-sample DQ/injection checks and segment-local PSD estimation are prerequisites because the selected files span months of detector operation. See [EXP-006 candidate survey](../experiments/EXP-006-gw150914-full-o1-background-candidate-survey.md) and [full-run survey CI run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189330).
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -128,7 +140,7 @@ Progress is measured by checked roadmap deliverables, not by a single overall sc
 | Evidence-led catalogue | 3 / 6 | 50% |
 | Library v0.1 discovery workflow | 6 / 7 | 86% |
 | Research knowledge graph | 0 / 4 | 0% |
-| Reproducibility and analysis | 3 / 5 | 60% |
+| Reproducibility and analysis | 5 / 7 | 71% |
 | Open research infrastructure | 0 / 4 | 0% |
 
 These are planning indicators, not scientific-quality scores.
@@ -146,7 +158,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Strengthen EXP-003 by quantifying the known L1 continuous-wave injection, then add sub-sample timing, a larger pre-specified off-source background study, and a direct time-frequency visualization of the chirp.
+1. Continue EXP-006 with a segment-local PSD method, per-sample DQ/injection verification, and a small pilot using selected full-O1 intervals before scaling up.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
@@ -164,4 +176,4 @@ These are planning indicators, not scientific-quality scores.
 
 ---
 
-**Bottom line:** Library of AlexandriAI now has two concrete reproducibility pilots in different domains: exact finite-field matrix multiplication and a cross-correlation timing check using public gravitational-wave data. The AlphaTensor rank-47 construction is verified, the Wu–Peng companion finite checks have been reproduced, one Tomar depth-18 certificate has been reproduced, and the GW150914 H1/L1 timing lag is stable across nine processing configurations. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and the GW150914 analysis is not a matched-filter significance calculation.
+**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis and a deterministic detector-coincidence time-slide diagnostic. The GW150914 event ranks above the constructed time-slide pairs under both pooled and segment-conditioned ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
