@@ -5,9 +5,7 @@ on:
   push:
     paths:
       - "scripts/analyze_gw150914_background.py"
-      - "scripts/analyze_gw150914_time_slides.py"
       - "tests/test_gw150914_background.py"
-      - "tests/test_gw150914_time_slides.py"
       - ".github/workflows/reproduce-gw150914-background.yml"
 
 permissions:
@@ -26,8 +24,6 @@ jobs:
         run: python -m pip install --upgrade numpy scipy h5py matplotlib gwpy==4.2.0
       - name: Run background-study unit tests
         run: python -m unittest discover -s tests -p "test_gw150914_background.py" -v
-      - name: Run EXP-005 time-slide synthetic tests
-        run: python -m unittest discover -s tests -p "test_gw150914_time_slides.py" -v
       - name: Download official GWOSC 4096-second H1/L1 strain
         run: |
           set -euo pipefail
@@ -59,18 +55,12 @@ jobs:
             --reference-l1 data/exp004/L1-v3-32.hdf5 \
             --output exp004-results.json \
             --plot gw150914-background.png
-      - name: Build EXP-005 time-slide coincidence background
-        run: |
-          python scripts/analyze_gw150914_time_slides.py \
-            --input exp004-results.json \
-            --output exp005-results.json
       - name: Preserve machine-readable results and plot
         uses: actions/upload-artifact@v4
         with:
           name: exp004-gw150914-background
           path: |
             exp004-results.json
-            exp005-results.json
             gw150914-background.png
             data/exp004/SHA256SUMS
           if-no-files-found: error
