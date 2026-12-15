@@ -1,0 +1,35 @@
+import unittest
+import numpy as np
+from scripts.analyze_gw150914 import lag_estimate
+
+
+class LagEstimateTests(unittest.TestCase):
+    def test_positive_lag_means_h1_later(self):
+        rng = np.random.default_rng(42)
+        l1 = rng.normal(size=4096)
+        delay = 28
+        h1 = np.concatenate([np.zeros(delay), l1[:-delay]])
+        result = lag_estimate(h1, l1, 4096)
+        self.assertEqual(result["lag_samples"], delay)
+        self.assertAlmostEqual(result["lag_ms_h1_minus_l1"], delay * 1000 / 4096)
+
+    def test_inverted_response_is_detected(self):
+        rng = np.random.default_rng(7)
+        l1 = rng.normal(size=4096)
+        delay = 12
+        h1 = -np.concatenate([np.zeros(delay), l1[:-delay]])
+        result = lag_estimate(h1, l1, 4096)
+        self.assertEqual(result["lag_samples"], delay)
+        self.assertEqual(result["polarity"], "inverted")
+
+    def test_mismatched_lengths_fail(self):
+        with self.assertRaises(ValueError):
+            lag_estimate(np.ones(100), np.ones(99), 4096)
+
+    def test_zero_energy_fails(self):
+        with self.assertRaises(ValueError):
+            lag_estimate(np.zeros(100), np.zeros(100), 4096)
+
+
+if __name__ == "__main__":
+    unittest.main()
