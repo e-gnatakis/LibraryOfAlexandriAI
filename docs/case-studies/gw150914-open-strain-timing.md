@@ -42,15 +42,16 @@ Data license: CC BY 4.0; retain the GWOSC attribution and acknowledgement requir
 6. Cross-correlate a 200 ms interval around the event, searching ±10 ms and allowing either correlation polarity.
 7. Repeat across three windows and three passbands; compare with four equal-duration off-source windows.
 
-The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The fourteen synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, invalid inputs, and CW notch behavior.
+The executable implementation is [`scripts/analyze_gw150914.py`](../../scripts/analyze_gw150914.py). The sixteen synthetic unit tests cover lag sign, inverted polarity, whitening output, DQ-mask acceptance/rejection, invalid inputs, and CW notch behavior.
 
 ## Reproduction record
 
 - Initial dedicated workflow: [EXP-003 CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620)
 - Injection-mask decoder and expanded tests: [EXP-003 CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380)
 - Result artifact: `exp003-gw150914-results` (includes JSON results and SHA256 manifest)
-- Both dedicated workflow runs completed successfully; run #11's artifact explicitly decodes H1 as injection-free for all five classes and L1 as containing a CW hardware injection throughout the 32-second excerpt.
-- Repository-wide validation: [CI run #198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503660495) (success).
+- Injection-mask decoder and expanded tests: [EXP-003 CI run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49504886380).
+- Full-data workflow: [EXP-003 CI run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126) completed successfully. It downloaded both official GWOSC v3 files, passed all 16 GW150914 tests, ran the full analysis, and preserved JSON, PNG, and SHA-256 manifest in artifact `exp003-gw150914-results`.
+- Repository-wide validation for the latest source change: [CI run #246](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092021) (success).
 
 ## Known injection condition
 
@@ -97,3 +98,8 @@ The off-source controls are sanity checks only. Four short control windows are n
 - GWOSC O1 hardware injections and pulsar parameters. https://gwosc.org/o1_inj/
 - LIGO/Virgo O1 all-sky periodic-wave search, Table IV. https://doi.org/10.1103/PhysRevD.96.062002
 - GWOSC O1 instrumental spectral lines. https://gwosc.org/o1speclines/
+
+
+## Time-frequency diagnostic
+
+The full-data artifact includes a whitened H1/L1 spectrogram over 20–300 Hz around the event epoch. Both detectors show a localized broadband power increase near the event. The overlaid maximum-power bin is discontinuous and jumps among unrelated frequency bins; it is an exploratory display of per-frame maxima, **not** a recovered chirp track. A synthetic chirp unit test confirms only that the helper follows a rising synthetic tone under controlled conditions. It does not validate the estimator on GW150914. The next step is a continuity-constrained ridge estimator with background/noise handling, tested against synthetic signals and off-source data. The current result remains a bounded timing reproduction, not matched-filter significance or independent astrophysical detection.
