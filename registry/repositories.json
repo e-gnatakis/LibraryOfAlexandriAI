@@ -814,6 +814,32 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "README documents an AlphaTensor F₂ 4×4 rank-47 JSON scheme in the separate matmulcatalog_schemes repository and describes exact verification tooling. The Library has not retrieved that JSON file or independently assessed this catalog's verification claims. Candidate entry; license scope is recorded from the repository README and must be checked at file level."
+    },
+    {
+      "id": "binary-matmul-lower-bounds",
+      "type": "repository",
+      "title": "Binary matrix multiplication lower bounds",
+      "canonical_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
+      "owner": "zxcipo753",
+      "description": "Companion code and hash-pinned inputs for exact computational checks supporting lower-bound results for binary matrix multiplication, including the 4×4×4 rank lower bound.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "algorithmic_complexity",
+        "formal_methods"
+      ],
+      "resource_type": "research_code_and_verification_data",
+      "record_status": "candidate",
+      "license": {
+        "status": "unknown",
+        "components": []
+      },
+      "source_urls": [
+        "https://github.com/zxcipo753/binary-matmul-lower-bounds",
+        "https://hexagonmath.org/pdf/2612.00461v1"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Identified by the paper as its reproducibility repository. The repository contents and license still require direct inspection; no license is inferred from public availability."
     }
   ]
 }
