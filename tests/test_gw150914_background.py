@@ -126,6 +126,27 @@ class BackgroundStudyTests(unittest.TestCase):
         self.assertFalse(result["exact_match"])
         self.assertGreater(result["relative_rms_difference"], 0.0)
 
+    def test_segment_local_rank_uses_only_event_record_controls(self):
+        event = {"peak_energy_raw": 10.0, "record_gps_start": GPS_START}
+        controls = [
+            {"peak_energy_raw": 9.0, "record_gps_start": GPS_START},
+            {"peak_energy_raw": 11.0, "record_gps_start": GPS_START},
+            {"peak_energy_raw": 100.0, "record_gps_start": GPS_START + 64.0},
+        ]
+        summary = summarize_detector(event, controls, ranking_scope="event-record")
+        self.assertEqual(summary["control_count"], 3)
+        self.assertEqual(summary["rank_reference_control_count"], 2)
+        self.assertEqual(summary["rank_reference_record_gps_start"], str(int(GPS_START)))
+        self.assertEqual(summary["controls_at_or_above_event"], 1)
+        self.assertEqual(summary["event_rank_1_is_loudest"], 2)
+        self.assertAlmostEqual(summary["event_to_max_control_ratio"], 10.0 / 11.0)
+
+    def test_segment_local_rank_requires_event_record_controls(self):
+        event = {"peak_energy_raw": 10.0, "record_gps_start": GPS_START}
+        controls = [{"peak_energy_raw": 9.0, "record_gps_start": GPS_START + 64.0}]
+        with self.assertRaisesRegex(ValueError, "event's source record"):
+            summarize_detector(event, controls, ranking_scope="event-record")
+
     def test_summary_reports_sample_rank_without_claiming_significance(self):
         event = {"peak_energy_raw": 10.0}
         controls = [

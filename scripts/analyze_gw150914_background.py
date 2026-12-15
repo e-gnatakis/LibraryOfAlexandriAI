@@ -317,11 +317,9 @@ def q_transform_peak(record: dict, psd: dict, center_gps: float) -> dict:
     }
 
 
-def summarize_detector(event: dict, controls: list[dict]) -> dict:
-    control_values = [item["peak_energy_raw"] for item in controls]
-    event_value = event["peak_energy_raw"]
-    exceedances = sum(value >= event_value for value in control_values)
-    maximum = max(control_values)
+def summarize_detector(
+    event: dict, controls: list[dict], *, ranking_scope: str = "all-records"
+) -> dict:
     by_record = {}
     for item in controls:
         key = str(int(item["record_gps_start"]))
@@ -333,13 +331,29 @@ def summarize_detector(event: dict, controls: list[dict]) -> dict:
         }
         for key, values in by_record.items()
     }
+    if ranking_scope == "event-record":
+        event_record = str(int(event["record_gps_start"]))
+        reference_values = by_record.get(event_record, [])
+        if not reference_values:
+            raise ValueError("no valid control windows in the event's source record")
+    elif ranking_scope == "all-records":
+        reference_values = [item["peak_energy_raw"] for item in controls]
+        event_record = None
+    else:
+        raise ValueError("ranking_scope must be 'all-records' or 'event-record'")
+    event_value = event["peak_energy_raw"]
+    exceedances = sum(value >= event_value for value in reference_values)
+    maximum = max(reference_values)
     return {
         "event": event,
         "control_segment_summary": segment_summary,
         "control_windows": controls,
         "control_count": len(controls),
+        "ranking_scope": ranking_scope,
+        "rank_reference_record_gps_start": event_record,
+        "rank_reference_control_count": len(reference_values),
         "controls_at_or_above_event": int(exceedances),
-        "empirical_exceedance_fraction": float(exceedances / len(controls)),
+        "empirical_exceedance_fraction": float(exceedances / len(reference_values)),
         "event_to_max_control_ratio": float(event_value / maximum) if maximum > 0 else None,
         "event_rank_1_is_loudest": int(1 + exceedances),
         "interpretation_warning": (
@@ -366,26 +380,48 @@ def injection_summary(record: dict) -> dict:
     return flags
 
 
-def write_plot(h1_summary: dict, l1_summary: dict, output: Path) -> None:
+def write_plot(
+    h1_summary: dict, l1_summary: dict, output: Path, *, psd_mode: str = "global"
+) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), constrained_layout=True)
-    for axis, label, summary in (
-        (axes[0], "H1", h1_summary),
-        (axes[1], "L1", l1_summary),
-    ):
-        controls = [x["peak_energy_raw"] for x in summary["control_windows"]]
-        event_value = summary["event"]["peak_energy_raw"]
-        axis.hist(controls, bins=24)
-        axis.set_xlim(left=0.0, right=max(max(controls), event_value) * 1.10)
-        axis.axvline(event_value, linestyle="--", linewidth=1.5, label="Event window")
-        axis.set_title(f"{label}: event vs sampled controls")
-        axis.set_xlabel("Maximum raw Q-transform energy")
-        axis.set_ylabel("Control-window count")
-        axis.legend()
-    fig.suptitle("GW150914 long-baseline Q-transform background comparison")
+    summaries = (("H1", h1_summary), ("L1", l1_summary))
+    if psd_mode == "per-record":
+        records = sorted(h1_summary["control_segment_summary"])
+        fig, axes = plt.subplots(2, len(records), figsize=(5 * len(records), 8),
+                                 constrained_layout=True, squeeze=False)
+        for row, (label, summary) in enumerate(summaries):
+            event = summary["event"]
+            for col, record_key in enumerate(records):
+                axis = axes[row][col]
+                values = [
+                    item["peak_energy_raw"] for item in summary["control_windows"]
+                    if str(int(item["record_gps_start"])) == record_key
+                ]
+                axis.hist(values, bins=20)
+                if record_key == str(int(event["record_gps_start"])):
+                    axis.axvline(event["peak_energy_raw"], linestyle="--",
+                                 linewidth=1.5, label="Event window")
+                    axis.legend()
+                axis.set_title(f"{label}, record {record_key}")
+                axis.set_xlabel("Maximum raw Q-transform energy")
+                axis.set_ylabel("Control-window count")
+        fig.suptitle("GW150914 segment-local PSD: within-record background distributions")
+    else:
+        fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), constrained_layout=True)
+        for axis, (label, summary) in zip(axes, summaries):
+            controls = [x["peak_energy_raw"] for x in summary["control_windows"]]
+            event_value = summary["event"]["peak_energy_raw"]
+            axis.hist(controls, bins=24)
+            axis.set_xlim(left=0.0, right=max(max(controls), event_value) * 1.10)
+            axis.axvline(event_value, linestyle="--", linewidth=1.5, label="Event window")
+            axis.set_title(f"{label}: event vs sampled controls")
+            axis.set_xlabel("Maximum raw Q-transform energy")
+            axis.set_ylabel("Control-window count")
+            axis.legend()
+        fig.suptitle("GW150914 long-baseline Q-transform background comparison")
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=160)
     plt.close(fig)
@@ -461,9 +497,10 @@ def analyze(
             l_record, l_psd_by_start[round(l_record["gps_start"], 6)], center
         ))
 
-    h_summary = summarize_detector(h_event, h_controls)
-    l_summary = summarize_detector(l_event, l_controls)
-    write_plot(h_summary, l_summary, output_plot)
+    ranking_scope = "event-record" if psd_mode == "per-record" else "all-records"
+    h_summary = summarize_detector(h_event, h_controls, ranking_scope=ranking_scope)
+    l_summary = summarize_detector(l_event, l_controls, ranking_scope=ranking_scope)
+    write_plot(h_summary, l_summary, output_plot, psd_mode=psd_mode)
 
     def record_summary(record):
         return {
@@ -550,7 +587,11 @@ def analyze(
                 else "All records share one detector-specific PSD estimated across the supplied records."
             ),
             "q_transform": "GWpy 4.2.0 multi-Q; Q=4–64; 20–300 Hz; 0.002 s time resolution; 1 Hz frequency resolution",
-            "normalization": "norm=False; compare raw Q energy after applying the same full-record-set PSD to every equal-duration window",
+            "normalization": (
+                "norm=False; raw Q energy is ranked only against controls from the same source record"
+                if psd_mode == "per-record"
+                else "norm=False; compare raw Q energy after applying the same full-record-set PSD to every equal-duration window"
+            ),
             "window": "0.6 s target interval with 8 s context",
             "background_sampling": "up to 128 deterministic candidate windows per matching file interval, nominally 32 s apart; invalid windows skipped",
         },
