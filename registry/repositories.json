@@ -206,6 +206,93 @@
       ],
       "last_checked": "2026-12-15",
       "notes": "Candidate only; verify benchmark design, data provenance, and license."
+    },
+    {
+      "id": "deepmind-formal-conjectures",
+      "name": "Formal Conjectures",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "owner": "google-deepmind",
+      "description_en": "A collection of formalized mathematical conjecture statements in Lean.",
+      "description_el": "Συλλογή τυπικοποιημένων διατυπώσεων μαθηματικών εικασιών στο Lean.",
+      "areas": [
+        "mathematics",
+        "formal_methods",
+        "artificial_intelligence"
+      ],
+      "resource_type": "formal_library",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "primary_sources": [
+        "https://github.com/google-deepmind/formal-conjectures"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Public repository and license identified on the official GitHub organization listing; candidate pending inspection of project contents and contribution/review process."
+    },
+    {
+      "id": "synthetic-sciences-openscience",
+      "name": "OpenScience (Synthetic Sciences)",
+      "url": "https://github.com/synthetic-sciences/openscience",
+      "owner": "synthetic-sciences",
+      "description_en": "Open-source AI workbench for scientific research with literature, code, experiments, and traceable workflows.",
+      "description_el": "Περιβάλλον εργασίας ανοικτού κώδικα για επιστημονική έρευνα με βιβλιογραφία, κώδικα, πειράματα και ιχνηλάσιμες ροές εργασίας.",
+      "areas": [
+        "scientific_discovery",
+        "artificial_intelligence",
+        "biology",
+        "chemistry",
+        "physics"
+      ],
+      "resource_type": "platform",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "primary_sources": [
+        "https://github.com/synthetic-sciences/openscience"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Official repository page identifies the project and Apache-2.0 license. Candidate; inspect execution controls, reproducibility guarantees, and model/provider requirements."
+    },
+    {
+      "id": "scienceevolve-openmoss",
+      "name": "ScienceEvolve",
+      "url": "https://github.com/OpenMOSS/ScienceEvolve",
+      "owner": "OpenMOSS",
+      "description_en": "Open research workflow framework connecting literature research, experiments, coding, and review in agent teams.",
+      "description_el": "Ανοικτό πλαίσιο ερευνητικών ροών εργασίας που συνδέει βιβλιογραφική έρευνα, πειράματα, προγραμματισμό και αξιολόγηση μέσω ομάδων agents.",
+      "areas": [
+        "scientific_discovery",
+        "artificial_intelligence",
+        "research_automation"
+      ],
+      "resource_type": "platform",
+      "status": "candidate",
+      "license": "MIT",
+      "primary_sources": [
+        "https://github.com/OpenMOSS/ScienceEvolve"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Official repository page identifies public project and MIT license. Candidate; evaluate workflow traceability and experimental validation."
+    },
+    {
+      "id": "mujoco-warp",
+      "name": "MuJoCo Warp",
+      "url": "https://github.com/google-deepmind/mujoco_warp",
+      "owner": "google-deepmind",
+      "description_en": "GPU-optimized MuJoCo physics simulation implementation for NVIDIA hardware.",
+      "description_el": "Υλοποίηση προσομοίωσης φυσικής MuJoCo βελτιστοποιημένη για GPU και υλικό NVIDIA.",
+      "areas": [
+        "physics",
+        "robotics",
+        "simulation",
+        "computational_science"
+      ],
+      "resource_type": "research_code",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "primary_sources": [
+        "https://github.com/google-deepmind/mujoco_warp"
+      ],
+      "last_checked": "2026-12-15",
+      "notes": "Public repository listed by the official Google DeepMind GitHub organization with Apache-2.0 license; candidate pending technical review."
     }
   ]
 }
