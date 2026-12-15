@@ -191,6 +191,13 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534758/",
           "source_date": "2022-10-05",
           "supports": "Open full-text version of the peer-reviewed paper, including the description of the 4×4 F₂ result and extended data figure."
+        },
+        {
+          "id": "ev-alphatensor-community-verifier-issue21",
+          "type": "community_submitted_verification_artifact_report",
+          "url": "https://github.com/google-deepmind/alphatensor/issues/21",
+          "source_date": "2026-12-14",
+          "supports": "An open issue contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation for the released rank-47 factorization. A later comment reports a 166-XOR circuit after changing the factor basis and says an independent coefficient check passed. These are contributor-reported results in an open issue; this Library has not downloaded, run, or independently reviewed the submitted package."
         }
       ],
       "assessment": {
@@ -200,7 +207,9 @@
         "formal_verification": "not_assessed_by_this_Library",
         "independent_review": "peer_reviewed_primary_publication_identified",
         "independent_reproduction": "not_performed_by_this_Library",
-        "optimality": "not_established"
+        "optimality": "not_established",
+        "community_verification_submission": "reported_in_open_upstream_issue",
+        "community_verification_independently_checked_by_library": false
       },
       "limitations": [
         "The 47-multiplication result is specifically over F₂ (arithmetic modulo 2); it must not be conflated with algorithms over the real or complex numbers.",
