@@ -24,6 +24,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
 - [ ] Stabilize the registry contract and search fields.
+- [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
 - [x] Add CLI record inspection for full evidence and limitations; browser views remain open.
 - [x] Add CLI traversal of sourced relations; a visual graph view remains open.
