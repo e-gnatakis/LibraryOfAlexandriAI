@@ -38,7 +38,7 @@ The API reports a 100% duty cycle for H1 and 95.3857421875% for L1. The L1 file 
 
 ## Executed result
 
-The full 4096-second H1/L1 workflow completed successfully in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and a repeat [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481). The pinned 32-second v3 overlap comparison, including checksum verification, passed in [run #8](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646710). Both downloaded the official files, passed the unit tests, completed the analysis, and preserved the JSON, histogram, and SHA-256 manifest. The repository-wide validation after the test-skip fix also passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529).
+The full 4096-second H1/L1 analysis completed successfully in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and repeat [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481). The pinned 32-second v3 overlap comparison, including checksum verification, passed in [run #8](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646710). All dedicated numerical tests passed, and the final run preserved the JSON, histogram, and SHA-256 manifest. Repository-wide validation passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529) and [run #283](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646582).
 
 - **121 common valid control windows** were retained for both detectors, with nominal 32-second spacing and identical 0.6-second target windows.
 - H1: event maximum raw Q energy 4.38117e-7 at 73 Hz; largest sampled control 4.27322e-7; event/control-maximum ratio **1.025**. No control equalled or exceeded the event, but the event is only about 2.5% above the largest sampled control.
@@ -61,7 +61,7 @@ The L1 injection mask is retained and reported. The O1 data release records a co
 - At least 50 common, valid control windows are available.
 - Every compared window has the same duration, context length, Q range, frequency range, resolution, whitening PSD convention, and raw-energy normalization.
 - Results are emitted as machine-readable JSON and a background histogram.
-- Unit tests cover DQ rejection, invalid-window exclusion, and fixed-PSD whitening.
+- Unit tests cover DQ rejection, invalid-window exclusion, fixed-PSD whitening, release-overlap comparison, and descriptive-rank semantics.
 
 ## Interpretation limits
 
