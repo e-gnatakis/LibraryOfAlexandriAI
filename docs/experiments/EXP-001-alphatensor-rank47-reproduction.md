@@ -1,6 +1,6 @@
 # EXP-001 — Independent verification of AlphaTensor F₂⟨4,4,4⟩ rank 47
 
-**Status:** source retrieved; exact identity independently checked in-session; repository CI pending  
+**Status:** exact tensor identity verified by Library CI; provenance audit and independent cross-check pending  
 **Type:** exact computational reproduction  
 **Domain:** algebraic complexity / bilinear algorithms  
 **Target:** 4×4 matrix multiplication over the finite field F₂  
@@ -74,7 +74,7 @@ The pilot is complete only if:
 - a second verification route agrees or any disagreement is resolved;
 - a report distinguishes exact correctness from optimality and runtime.
 
-## 8. Retrieval investigation and current blocker
+## 8. Retrieval investigation and verification status
 
 The Library's verifier exists and its unit tests pass on a known 2×2 schoolbook decomposition and corrupted fixtures. That does not verify the AlphaTensor artifact.
 
@@ -122,13 +122,17 @@ The repository now includes a Python regression test that:
 3. runs the Library's existing Python verifier at expected rank 47; and
 4. flips one W coefficient and requires the verifier to reject the corrupted factorization.
 
-The Python test and SHA-256 check have been committed, but their GitHub Actions run has not yet been observed. Until CI passes, the Library's own Python verification is pending. The in-session exact check is strong evidence, but it is not a substitute for the repository's reproducible test run.
+GitHub Actions **run #89** passed for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620` on 2026-12-15. The run completed the registry validator, all Python unit tests (including the new AlphaTensor fixture and corruption control), and the browser JavaScript syntax check. The SHA-256 assertion passed, so the committed fixture bytes match the published content-address identifier. The run is available at https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968.
 
-### 8.4 Current status
+**Result:** the Library's Python verifier has reproduced the exact rank-47 tensor identity for 4×4 matrix multiplication over F₂, checking all 4,096 coefficients. The deliberate one-bit corruption is rejected. This is an exact verification of the supplied factorization, not a proof that rank 47 is optimal.
 
-The exact plain-text candidate is now located and linked in §8.4, but the provenance gate is not yet complete: the runtime did not retrieve the bytes, and the content-address hash has not been independently recomputed. No rank-47 reproduction is claimed.
+The provenance chain is not yet complete: the artifact is an author-provided extraction hosted by ProofXiv, not the original DeepMind-hosted NPZ; we have not independently inspected the NPZ bytes, pinned the upstream source commit, or established a separate license statement for the extracted data. The paper's author reports element-by-element identity with the original AlphaTensor NPZ. We retain that as attributed provenance evidence, not as our own comparison.
 
-**Next action:** confirm the committed artifact's SHA-256 assertion and Python exact-verifier regression test in GitHub Actions; then record the run URL and preserve the output.
+### 8.5 Remaining work
+
+The exact tensor identity is now verified by the Library's own Python implementation and CI. The remaining work is a second independent verification route (for example, the Matrix Multiplication Catalog checker or the community verifier from AlphaTensor issue #21), a fuller upstream provenance/license audit, and a concise final report that distinguishes factorization correctness from rank optimality and implementation cost.
+
+**Next action:** retrieve and run a genuinely independent checker against the same source factors, then compare its conventions and result with the Library verifier.
 
 ## 9. Interpretation limits
 
