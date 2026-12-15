@@ -148,6 +148,75 @@
           "note": "Initial evidence record created from the peer-reviewed primary paper, CASP14 assessment literature, and an independent structural-biology community assessment. This Library has not rerun the model or reproduced the benchmark."
         }
       ]
+    },
+    {
+      "id": "alphatensor-4x4-f2-rank47",
+      "title": "A 47-multiplication algorithm for 4×4 matrix multiplication over F₂",
+      "claim": "The AlphaTensor paper reports a rank-47 tensor decomposition for multiplying two 4×4 matrices over the finite field F₂, improving on the 49 multiplications used by the two-level Strassen construction in that same arithmetic setting.",
+      "scope": "Exact bilinear matrix multiplication over the finite field F₂ (integers modulo 2). The claim concerns a 4×4 finite-dimensional matrix multiplication tensor and its rank upper bound. It is not a 47-multiplication algorithm over the real or complex numbers, and it does not by itself establish an improvement to the general asymptotic exponent ω over those fields.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "artificial_intelligence",
+        "algorithmic_discovery"
+      ],
+      "first_public_date": "2022-10-05",
+      "contributors": [
+        {
+          "name": "Alhussein Fawzi et al.",
+          "role": "authors",
+          "ai_contribution": "The paper reports that AlphaTensor, a deep reinforcement-learning agent, discovered the decomposition. This record follows the authors' attribution and does not independently allocate credit among human and computational contributions."
+        }
+      ],
+      "publication_status": "peer_reviewed",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-alphatensor-nature-2022",
+          "type": "primary_peer_reviewed_paper",
+          "url": "https://doi.org/10.1038/s41586-022-05172-4",
+          "source_date": "2022-10-05",
+          "supports": "The Nature paper reports that AlphaTensor found a 47-multiplication algorithm for 4×4 matrix multiplication over Z₂, compared with 49 for two levels of Strassen's algorithm. It describes the task as tensor decomposition and states that the resulting algorithms are provably correct."
+        },
+        {
+          "id": "ev-alphatensor-official-repo",
+          "type": "official_research_repository",
+          "url": "https://github.com/google-deepmind/alphatensor",
+          "source_date": "2026-12-15",
+          "supports": "The official companion repository publishes matrix-multiplication tensor factorizations, including algorithms in arithmetic modulo 2, along with notebooks for loading and inspecting them. It also provides nonequivalence-analysis and benchmarking materials."
+        },
+        {
+          "id": "ev-alphatensor-pmc",
+          "type": "open_full_text_copy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534758/",
+          "source_date": "2022-10-05",
+          "supports": "Open full-text version of the peer-reviewed paper, including the description of the 4×4 F₂ result and extended data figure."
+        }
+      ],
+      "assessment": {
+        "author_claim": "reported_in_peer_reviewed_paper",
+        "correctness_basis": "tensor_decomposition_described_as_provably_correct_by_authors",
+        "artifact_availability": "available",
+        "formal_verification": "not_assessed_by_this_Library",
+        "independent_review": "peer_reviewed_primary_publication_identified",
+        "independent_reproduction": "not_performed_by_this_Library",
+        "optimality": "not_established"
+      },
+      "limitations": [
+        "The 47-multiplication result is specifically over F₂ (arithmetic modulo 2); it must not be conflated with algorithms over the real or complex numbers.",
+        "This is a finite 4×4 tensor-rank construction and does not alone establish a new asymptotic matrix multiplication exponent over the real or complex fields.",
+        "The paper's description of provable correctness is based on the tensor-decomposition formulation; this Library has not independently checked the released factorization.",
+        "The existence of a rank-47 decomposition establishes an upper bound for this tensor rank, not that 47 is optimal.",
+        "The Library has not independently run the notebooks, checked the data files, or reproduced the hardware benchmarks.",
+        "The published paper reports other results in standard arithmetic and hardware-specific runtime optimization; those are distinct claims and are not covered by this record."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-15",
+          "record_status": "candidate",
+          "note": "Initial evidence record created from the peer-reviewed Nature paper and official companion repository. The Library has not independently checked the released factorization or reproduced the reported benchmarks."
+        }
+      ]
     }
   ]
 }
