@@ -41,14 +41,12 @@ The test suite includes:
 - deliberately corrupted and malformed fixtures as negative tests; and
 - the retrieved AlphaTensor 4×4 F₂ rank-47 text artifact, with a SHA-256 assertion, documented W-coordinate transpose, exhaustive 4,096-coefficient check, and one-bit corruption control.
 
-The source parser is `scripts/convert_alphatensor_text.py`; the preserved source is `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. The parser transposes W's 4×4 coordinate because the source paper specifies the scheme with transposed C. The regression test exercises the parser and this verifier directly. A successful local/in-session check has been obtained; the corresponding GitHub Actions run must still be confirmed before treating the repository CI result as passed.
+The source parser is `scripts/convert_alphatensor_text.py`; the preserved source is `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`. The parser transposes W's 4×4 coordinate because the source paper specifies the scheme with transposed C. The regression test exercises the parser and this verifier directly. GitHub Actions run [#89](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49494235968) passed on 2026-12-15 for commit `a71180bd2d6a50a4cfa58cdaed2060fceaf25620`. It ran the SHA-256 assertion, parser, exhaustive Python verifier, and one-bit corruption control as part of the test suite. This verifies the supplied factorization's exact tensor identity over F₂; rank optimality and independent second-implementation agreement remain open.
 
 The official AlphaTensor repository distributes `factorizations_f2.npz`.
 Its accompanying notebook uses NumPy object loading with pickle enabled.
 This project deliberately does not load that file with `allow_pickle=True`.
-Before making a verification claim about the rank-47 artifact, we must obtain
-the exact 4×4 factorization in a reviewable JSON representation, record its
-source commit and SHA-256, and run this checker against it.
+The exact 4×4 factorization is now preserved as reviewable plain text, with its published content-address identifier checked by CI. The original upstream NPZ has not been independently downloaded or compared by this Library.
 
 A contributor has separately posted a JSON factorization, an exact tensor
 verifier, and a 178-XOR circuit in
