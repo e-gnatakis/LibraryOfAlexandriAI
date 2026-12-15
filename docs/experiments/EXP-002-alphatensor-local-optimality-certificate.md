@@ -1,6 +1,6 @@
 # EXP-002 — Reproduce the AlphaTensor local-optimality depth-18 certificate
 
-**Status:** source archive identified and integrity/layout inspection passed; certificate execution pending  
+**Status:** source archive downloaded; published MD5, ZIP integrity, license scope, build instructions, and checker specification inspected; checker implementation audit and certificate execution pending  
 **Type:** formal/computational certificate reproduction  
 **Target:** one 18-term subset of the AlphaTensor rank-47 scheme over F₂  
 **Claim being checked:** the rank of the sum of the selected 18 rank-one terms is at least 18
@@ -33,7 +33,9 @@ The paper's data manifest reports that this certificate passed the author's C++ 
 
 ## 3. Planned check
 
-After inspecting the archive's license, source, build scripts, and checker implementation:
+The Library has already downloaded the v2.0 code archive in CI, verified its published MD5, tested ZIP integrity, inspected the README, license files, build scripts, and checker specification, and confirmed the scoped licenses: Apache-2.0 for programs/scripts and CC-BY-4.0 for schemes, certificates, result tables, specifications, and documentation. The checker implementation itself still needs review.
+
+After inspecting the checker implementation and its tests:
 
 1. Download the pinned Zenodo v2.0 code archive and verify its published MD5.
 2. Download `set2_at47.cert.zst` and verify its published MD5.
@@ -56,7 +58,7 @@ A failed run must be preserved as a discrepancy. Do not silently patch the check
 
 ## 5. Safety and reproducibility boundary
 
-The archive is public research code. The Library's first CI workflow only downloaded it, checked the published archive MD5, tested ZIP integrity, and inspected the README, license files, build scripts, and checker specifications. It did **not** execute the research code.
+The archive is public research code. The Library's inspection workflow downloaded it, checked the published archive MD5, tested ZIP integrity, and inspected the README, license files, build scripts, and checker specification. It did **not** execute the research code.
 
 Execution is a separate step and will use a pinned, ephemeral GitHub Actions runner. No paid infrastructure, external API key, or persistent service is required.
 
