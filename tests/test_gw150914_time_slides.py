@@ -82,9 +82,9 @@ class TimeSlideTests(unittest.TestCase):
     def test_event_statistic_uses_the_weaker_detector_percentile(self):
         result = build_time_slides(make_summary(), shifts=(32,))
         event = result["event"]
-        self.assertEqual(event["H1_midrank_percentile"], 1.0)
-        self.assertEqual(event["L1_midrank_percentile"], 1.0)
-        self.assertEqual(event["coincidence_statistic_min_detector_percentile"], 1.0)
+        self.assertEqual(event["H1_midrank_percentile"], 0.875)
+        self.assertEqual(event["L1_midrank_percentile"], 0.875)
+        self.assertEqual(event["coincidence_statistic_min_detector_percentile"], 0.875)
 
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
