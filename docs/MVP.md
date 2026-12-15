@@ -84,4 +84,4 @@ A v0.1 implementation is acceptable when:
 
 ## Current implementation status
 
-This document specifies the intended product boundary. The repository currently contains versioned JSON registries, case studies, a JSON Schema, and a standard-library validator with GitHub Actions validation. It does **not yet** contain the search interface, result browser, graph explorer, command-line search tool, or public API described above.
+This document specifies the intended product boundary. The repository currently contains versioned JSON registries, case studies, a JSON Schema, a standard-library validator, a local command-line search and record-inspection tool, sourced relation traversal, and an early static browser explorer. GitHub Actions checks registry validity, the Python search tests, and browser JavaScript syntax. A hosted search service, visual graph explorer, public API, and automated external-source discovery are not yet implemented.
