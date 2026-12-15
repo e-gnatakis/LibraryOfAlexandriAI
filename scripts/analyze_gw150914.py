@@ -96,9 +96,9 @@ def analyze(h1_path: Path, l1_path: Path) -> dict:
         raise ValueError("H1/L1 sample counts differ")
 
     fs = h_fs
-    # Fixed window centered on the event time supplied by the GWOSC event record.
+    # Fixed window spanning the inspiral, merger, and early ringdown around the event time supplied by the GWOSC event record.
     # This is intentionally a local timing check, not a discovery search.
-    window = (EVENT_OFFSET + 0.05, EVENT_OFFSET + 0.65)
+    window = (EVENT_OFFSET - 0.50, EVENT_OFFSET + 0.30)
     start, stop = (int(round(t * fs)) for t in window)
     results = []
     for low, high in ((35.0, 350.0), (40.0, 300.0), (50.0, 250.0)):
