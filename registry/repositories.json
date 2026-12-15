@@ -570,6 +570,170 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "Included strictly as a discovery index. Its entries must be independently checked against primary sources before being imported into this Library."
+    },
+    {
+      "id": "openmm",
+      "type": "repository",
+      "title": "OpenMM",
+      "owner": "openmm",
+      "canonical_url": "https://github.com/openmm/openmm",
+      "description": "High-performance molecular simulation toolkit usable as a standalone application or as a library, with multiple computational platforms.",
+      "areas": [
+        "chemistry",
+        "computational_chemistry",
+        "molecular_simulation",
+        "biophysics"
+      ],
+      "resource_type": "scientific_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "API, Reference Platform, CPU Platform",
+            "spdx": "MIT",
+            "source_url": "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt"
+          },
+          {
+            "scope": "CUDA and OpenCL platforms",
+            "spdx": "LGPL-3.0-or-later",
+            "source_url": "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/openmm/openmm",
+        "https://github.com/openmm/openmm/blob/master/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README and detailed license inventory inspected. The project is explicitly multi-licensed by component; check third-party bundled components and platform-specific obligations before redistribution."
+    },
+    {
+      "id": "biopython",
+      "type": "repository",
+      "title": "Biopython",
+      "owner": "biopython",
+      "canonical_url": "https://github.com/biopython/biopython",
+      "description": "Open-source tools for biological computation, including sequence analysis, biological file formats, and access to biological data resources.",
+      "areas": [
+        "biology",
+        "bioinformatics",
+        "computational_biology",
+        "genomics"
+      ],
+      "resource_type": "scientific_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository files unless individual file headers state otherwise",
+            "spdx": "LicenseRef-Biopython-License-Agreement",
+            "source_url": "https://github.com/biopython/biopython/blob/master/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/biopython/biopython",
+        "https://github.com/biopython/biopython/blob/master/LICENSE"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "The repository's own license file states the Biopython License Agreement applies unless individual file headers say otherwise; some files are dual-licensed under that agreement or BSD-3-Clause. This is a custom license, not a blanket SPDX BSD license."
+    },
+    {
+      "id": "scanpy",
+      "type": "repository",
+      "title": "Scanpy",
+      "owner": "scverse",
+      "canonical_url": "https://github.com/scverse/scanpy",
+      "description": "Scalable toolkit for analyzing single-cell gene expression data, including preprocessing, visualization, clustering, and downstream analysis.",
+      "areas": [
+        "biology",
+        "bioinformatics",
+        "genomics",
+        "single_cell_biology"
+      ],
+      "resource_type": "scientific_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository software",
+            "spdx": "BSD-3-Clause",
+            "source_url": "https://github.com/scverse/scanpy/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/scverse/scanpy",
+        "https://scanpy.readthedocs.io/"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official repository README and BSD 3-Clause license inspected. Scientific conclusions from analyses using Scanpy depend on datasets, preprocessing, parameters, and statistical assumptions; software inclusion is not validation of downstream results."
+    },
+    {
+      "id": "astropy",
+      "type": "repository",
+      "title": "Astropy",
+      "owner": "astropy",
+      "canonical_url": "https://github.com/astropy/astropy",
+      "description": "Core Python package and community ecosystem for astronomy, providing common data structures, units, coordinates, time handling, tables, and scientific utilities.",
+      "areas": [
+        "astronomy",
+        "astrophysics",
+        "scientific_computing",
+        "physics"
+      ],
+      "resource_type": "scientific_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "core repository",
+            "spdx": "BSD-3-Clause",
+            "source_url": "https://github.com/astropy/astropy/blob/main/LICENSE.rst"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/astropy/astropy",
+        "https://www.astropy.org/"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README.rst and LICENSE.rst inspected. This record covers the core Astropy repository; affiliated packages and data products may have separate terms."
+    },
+    {
+      "id": "qiskit",
+      "type": "repository",
+      "title": "Qiskit",
+      "owner": "Qiskit",
+      "canonical_url": "https://github.com/Qiskit/qiskit",
+      "description": "Open-source software development kit for quantum computing, including tools for constructing and manipulating quantum circuits and interfacing with quantum computing backends.",
+      "areas": [
+        "quantum_science",
+        "quantum_computing",
+        "computer_science"
+      ],
+      "resource_type": "scientific_software",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository code",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/Qiskit/qiskit/blob/main/LICENSE.txt"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/Qiskit/qiskit",
+        "https://github.com/Qiskit/qiskit/blob/main/README.md"
+      ],
+      "last_checked": "2026-12-15",
+      "review_notes": "Official README license badge and LICENSE.txt inspected. Qiskit is quantum-computing infrastructure; its presence does not imply experimental validation of algorithms or hardware claims."
     }
   ]
 }
