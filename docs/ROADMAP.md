@@ -44,6 +44,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Run the first exact reproduction and cross-check it with an independently maintained verifier.
 - [ ] Integrate formal proof artifacts where appropriate.
 - [x] Add a reproducibility record from a second scientific domain (GW150914 H1/L1 timing); independent external review remains open.
+- [x] Add a quality-screened long-baseline Q-transform background comparison for GW150914 using 4096-second H1/L1 records; this is descriptive, not calibrated significance.
 - [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
 
 ## Phase 6 — Open research infrastructure
@@ -64,7 +65,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Cross-disciplinary reproduction — GW150914 open strain
 
-[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded physics replication using official GWOSC v3 H1/L1 4 kHz strain. The nine whitened cross-correlation estimates (three nearby event windows × three passbands) all recover a +7.32421875 ms H1-minus-L1 lag. DQ flags passed in event and control windows. See the [case study](case-studies/gw150914-open-strain-timing.md) and [CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620). This is not a matched-filter detection-significance reproduction.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded physics replication using official GWOSC v3 H1/L1 4 kHz strain. The nine whitened cross-correlation estimates (three nearby event windows × three passbands) all recover a +7.32421875 ms H1-minus-L1 lag. DQ flags passed in event and control windows. See the [case study](case-studies/gw150914-open-strain-timing.md) and [CI run #9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503632620). This is not a matched-filter detection-significance reproduction. The follow-up [EXP-004 long-baseline comparison](experiments/EXP-004-gw150914-long-baseline-background.md) used 4096-second O1 records and 121 common valid controls. Event peaks ranked first in both detectors, but H1's peak was only 1.025× its largest sampled control and L1's was 1.940×. The sampled exceedance count is descriptive, not a p-value or false-alarm rate; L1's continuous-wave injection remains present.
 
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
