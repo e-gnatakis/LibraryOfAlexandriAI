@@ -447,10 +447,11 @@ def analyze(
 
     control_counts_by_start = {}
     for _, _, center in controls:
-        key = str(int((center - CONTROL_FIRST_CENTER) // 1 / CONTROL_SPACING) if False else int(round(center - CONTROL_FIRST_CENTER)))
         # Count by the containing source-file GPS start, not by an inferred cadence.
-        source_start = next(start for start in sorted({item["gps_start"] for item in h1_records})
-                            if start <= center < start + DURATION)
+        source_start = next(
+            start for start in sorted({item["gps_start"] for item in h1_records})
+            if start <= center < start + DURATION
+        )
         source_key = str(int(source_start))
         control_counts_by_start[source_key] = control_counts_by_start.get(source_key, 0) + 1
 
