@@ -65,14 +65,14 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 The first end-to-end pilot is an exact, finite mathematical reproduction rather than a broad scientific claim. It is selected because the target object is explicit, the coefficient field is finite, and correctness can be checked exhaustively.
 
-- [ ] Retrieve the exact JSON factorization from the pinned `matmulcatalog_schemes` submodule revision or another primary/traceable source.
+- [x] Retrieve and preserve the exact plain-text factorization from a traceable ProofXiv artifact; its published content-address hash is checked in CI.
 - [ ] Record source repository, commit, file path, license/provenance metadata, and SHA-256.
-- [ ] Independently inspect and document the factor-matrix orientation and flattening conventions.
-- [ ] Convert the source representation into the Library verifier input without changing the mathematical data.
-- [ ] Run the Library verifier over all 4,096 tensor coefficients in F₂ and require rank 47.
-- [ ] Add the source artifact (or a legally permissible reproducible retrieval recipe), conversion code, and regression fixture.
-- [ ] Add a deliberate corruption test proving that a changed coefficient is rejected.
+- [x] Independently inspect and document the factor-matrix orientation and flattening conventions, including the transposed-C/W mapping.
+- [x] Convert the source representation into the Library verifier input without changing the mathematical data.
+- [x] Run the Library verifier over all 4,096 tensor coefficients in F₂ and require rank 47 (GitHub Actions run #89 passed).
+- [x] Add the source artifact, conversion code, and regression fixture; license/provenance review remains open.
+- [x] Add a deliberate corruption test proving that a changed coefficient is rejected.
 - [ ] Compare the result with the catalog's own verification route and record any discrepancy.
-- [ ] Publish a short reproducibility report stating exactly what was and was not established.
+- [x] Publish a reproducibility report stating exactly what was and was not established.
 
-**Pilot boundary:** an exact tensor identity verifies that the supplied factor matrices implement 4×4 matrix multiplication over F₂. It does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ. The pilot is currently blocked at safe artifact retrieval; no reproduction is claimed yet.
+**Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂. The second independent checker and upstream provenance/license audit are still pending. This does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
