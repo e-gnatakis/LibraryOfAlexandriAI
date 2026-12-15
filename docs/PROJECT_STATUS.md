@@ -50,7 +50,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 
-Latest registry validation: [GitHub Actions run #128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495917027) passed after the lower-bound reproduction record was added.
+Latest registry validation: [GitHub Actions run #132](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49496038035) passed after the consolidated experiment and case-study updates.
 
 ## Definition of done
 
