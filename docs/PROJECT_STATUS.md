@@ -10,7 +10,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | Phase | Completed | Progress | Current state |
 |---|---:|---|---|
 | 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator, and CI exist; source-by-source and license audits remain. |
-| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and four evidence-led case studies exist; broader scientific coverage remains. |
+| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and five evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
 | 5. Reproducibility and analysis | 3 / 6 | `█████░░░░░` 50% | First exact reproduction passes two in-house methods and an external Java verifier; the companion exact lower-bound Python/C++ checks also pass CI. |
@@ -23,9 +23,9 @@ Percentages count completed checklist items within each phase; they are planning
 | Resource | Count |
 |---|---:|
 | Repository records | 27 |
-| Scientific discovery records | 4 |
-| Typed entities | 39 |
-| Sourced relations | 17 |
+| Scientific discovery records | 5 |
+| Typed entities | 41 |
+| Sourced relations | 19 |
 | Automated tests | 20 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
@@ -41,6 +41,7 @@ Counts describe checked-in records, not the number of fully audited or independe
 - Both in-house methods reject deliberately corrupted factors.
 - The independent Matrix Multiplication Catalog Java SymbolicVerifier returned `OK F2 : exact in F2` on the pinned catalog scheme and rejected a one-bit-corrupted copy. See [external verification CI run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892).
 - A separate December 2026 preprint proves a lower bound of 39. Together with the rank-47 construction, the recorded interval is **39 ≤ R_F₂(⟨4,4,4⟩) ≤ 47**. See the [rank-39 case study](case-studies/binary-matrix-multiplication-lower-bound-39.md).
+- A separate preprint proves local optimality to depth 18 for five rank-47 schemes and bounds the overlap of any rank-46 scheme with each at 28 terms. This constrains local search but is not a global lower bound. See [local-optimality case study](case-studies/alphatensor-rank47-local-optimality.md).
 - The authors' companion exact Python/C++ checks for the lower-bound proof passed in [external verification CI run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689), using pinned code and hash-checked inputs. The C++ finite check rejected all 80,096,448 candidate unions across its three cases.
 
 ## Remaining work
