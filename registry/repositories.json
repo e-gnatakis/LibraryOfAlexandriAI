@@ -47,28 +47,29 @@
       "name": "AlphaEvolve",
       "url": "https://github.com/google-deepmind/alphaevolve",
       "owner": "google-deepmind",
-      "description_en": "Repository associated with evolutionary coding and algorithm-discovery research.",
-      "description_el": "Αποθετήριο σχετικό με εξελικτική παραγωγή κώδικα και έρευνα ανακάλυψης αλγορίθμων.",
+      "description_en": "Code and verification artifacts accompanying the AlphaEvolve coding agent for scientific and algorithmic discovery.",
+      "description_el": "Κώδικας και τεκμήρια επαλήθευσης που συνοδεύουν το AlphaEvolve, agent προγραμματισμού για επιστημονική και αλγοριθμική ανακάλυψη.",
       "areas": [
         "computer_science",
         "artificial_intelligence"
       ],
       "resource_type": "research_code",
       "status": "candidate",
-      "license": "unknown",
+      "license": "Apache-2.0",
       "primary_sources": [
-        "https://github.com/google-deepmind/alphaevolve"
+        "https://github.com/google-deepmind/alphaevolve",
+        "https://arxiv.org/abs/2506.13131"
       ],
       "last_checked": "2026-12-15",
-      "notes": "Candidate only; verify exact public repository and scope before relying on this entry."
+      "notes": "Official repository states that it includes a minimal implementation, evolved programs, and verification notebooks; it is not a complete reproduction of all internal infrastructure. Generated code is untrusted; README describes Docker sandboxing and a Gemini API key requirement."
     },
     {
       "id": "alphaevolve-results",
       "name": "AlphaEvolve results",
       "url": "https://github.com/google-deepmind/alphaevolve_results",
       "owner": "google-deepmind",
-      "description_en": "Potential companion repository for AlphaEvolve results and artifacts.",
-      "description_el": "Πιθανό συνοδευτικό αποθετήριο αποτελεσμάτων και τεκμηρίων του AlphaEvolve.",
+      "description_en": "Companion repository with mathematical results from AlphaEvolve and notebooks/code for checking the reported constructions.",
+      "description_el": "Συνοδευτικό αποθετήριο με μαθηματικά αποτελέσματα του AlphaEvolve και notebooks/κώδικα για τον έλεγχο των κατασκευών.",
       "areas": [
         "computer_science",
         "mathematics",
@@ -76,12 +77,12 @@
       ],
       "resource_type": "research_code",
       "status": "candidate",
-      "license": "unknown",
+      "license": "Apache-2.0",
       "primary_sources": [
         "https://github.com/google-deepmind/alphaevolve_results"
       ],
       "last_checked": "2026-12-15",
-      "notes": "Candidate only; verify exact repository identity and contents."
+      "notes": "Official README says it contains a Colab notebook and code for checking selected results, but does not contain the AlphaEvolve system itself."
     },
     {
       "id": "materials-discovery",
@@ -138,12 +139,12 @@
       ],
       "resource_type": "formal_library",
       "status": "candidate",
-      "license": "unknown",
+      "license": "Apache-2.0",
       "primary_sources": [
         "https://github.com/leanprover-community/physlib"
       ],
       "last_checked": "2026-12-15",
-      "notes": "Candidate only; verify repository identity, activity, and scope."
+      "notes": "Official repository page identifies an open-source Lean 4 physics formalization project and Apache-2.0 license; candidate pending technical review."
     },
     {
       "id": "physicsnemo",
@@ -171,20 +172,20 @@
       "name": "ScienceEvolve",
       "url": "https://github.com/OpenMOSS/ScienceEvolve",
       "owner": "OpenMOSS",
-      "description_en": "Candidate open research project exploring AI-driven scientific discovery workflows.",
-      "description_el": "Υποψήφιο ανοικτό ερευνητικό project που διερευνά ροές επιστημονικής ανακάλυψης με AI.",
+      "description_en": "Open research workflow framework connecting literature research, experiments, coding, and review in agent teams.",
+      "description_el": "Ανοικτό πλαίσιο ερευνητικών ροών εργασίας που συνδέει βιβλιογραφική έρευνα, πειράματα, προγραμματισμό και αξιολόγηση μέσω ομάδων agents.",
       "areas": [
         "artificial_intelligence",
         "scientific_discovery"
       ],
       "resource_type": "research_code",
       "status": "candidate",
-      "license": "unknown",
+      "license": "MIT",
       "primary_sources": [
         "https://github.com/OpenMOSS/ScienceEvolve"
       ],
       "last_checked": "2026-12-15",
-      "notes": "Candidate only; verify project scope and primary publication."
+      "notes": "Official repository page identifies public project and MIT license. Candidate; evaluate workflow traceability and experimental validation."
     },
     {
       "id": "openphysics-bench",
@@ -252,27 +253,6 @@
       "notes": "Official repository page identifies the project and Apache-2.0 license. Candidate; inspect execution controls, reproducibility guarantees, and model/provider requirements."
     },
     {
-      "id": "scienceevolve-openmoss",
-      "name": "ScienceEvolve",
-      "url": "https://github.com/OpenMOSS/ScienceEvolve",
-      "owner": "OpenMOSS",
-      "description_en": "Open research workflow framework connecting literature research, experiments, coding, and review in agent teams.",
-      "description_el": "Ανοικτό πλαίσιο ερευνητικών ροών εργασίας που συνδέει βιβλιογραφική έρευνα, πειράματα, προγραμματισμό και αξιολόγηση μέσω ομάδων agents.",
-      "areas": [
-        "scientific_discovery",
-        "artificial_intelligence",
-        "research_automation"
-      ],
-      "resource_type": "platform",
-      "status": "candidate",
-      "license": "MIT",
-      "primary_sources": [
-        "https://github.com/OpenMOSS/ScienceEvolve"
-      ],
-      "last_checked": "2026-12-15",
-      "notes": "Official repository page identifies public project and MIT license. Candidate; evaluate workflow traceability and experimental validation."
-    },
-    {
       "id": "mujoco-warp",
       "name": "MuJoCo Warp",
       "url": "https://github.com/google-deepmind/mujoco_warp",
@@ -293,28 +273,6 @@
       ],
       "last_checked": "2026-12-15",
       "notes": "Public repository listed by the official Google DeepMind GitHub organization with Apache-2.0 license; candidate pending technical review."
-    },
-    {
-      "id": "google-deepmind-alphaevolve",
-      "name": "AlphaEvolve",
-      "url": "https://github.com/google-deepmind/alphaevolve",
-      "owner": "google-deepmind",
-      "description_en": "Code and verification artifacts accompanying the AlphaEvolve coding agent for scientific and algorithmic discovery.",
-      "description_el": "Κώδικας και τεκμήρια επαλήθευσης που συνοδεύουν το AlphaEvolve, agent προγραμματισμού για επιστημονική και αλγοριθμική ανακάλυψη.",
-      "areas": [
-        "mathematics",
-        "computer_science",
-        "artificial_intelligence"
-      ],
-      "resource_type": "research_code",
-      "status": "candidate",
-      "license": "Apache-2.0",
-      "primary_sources": [
-        "https://github.com/google-deepmind/alphaevolve",
-        "https://arxiv.org/abs/2506.13131"
-      ],
-      "last_checked": "2026-12-15",
-      "notes": "Official repository states that it includes a minimal implementation, evolved programs, and verification notebooks; it is not a complete reproduction of all internal infrastructure. Generated code is untrusted; README describes Docker sandboxing and a Gemini API key requirement."
     },
     {
       "id": "alphaevolve-mathematical-problem-repository",
