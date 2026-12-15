@@ -18,7 +18,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Add high-quality records across mathematics, physics, life sciences, chemistry, materials, Earth sciences, and AI for Science.
 - [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
-- [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, and rank-47 local optimality).
+- [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, rank-47 local optimality, and GW150914 open-strain timing).
 - [ ] Record negative results, corrections, disputes, and failed replications.
 
 ## Phase 3 — Library v0.1 discovery workflow
@@ -43,7 +43,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add reproducibility protocols and environment descriptions.
 - [x] Run the first exact reproduction and cross-check it with an independently maintained verifier.
 - [ ] Integrate formal proof artifacts where appropriate.
-- [ ] Add independent review and replication records.
+- [x] Add a reproducibility record from a second scientific domain (GW150914 H1/L1 timing); independent external review remains open.
 - [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
 
 ## Phase 6 — Open research infrastructure
@@ -62,9 +62,9 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - No large web application before the underlying records are reliable.
 
 
-## Next cross-disciplinary pilot — GW150914 open strain
+## Cross-disciplinary reproduction — GW150914 open strain
 
-[EXP-003](experiments/EXP-003-gw150914-open-strain.md) defines a bounded physics replication using the official GWOSC v3 H1/L1 4 kHz strain files. The planned target is an independent estimate of the Livingston-to-Hanford arrival-time delay and a reproducible view of the chirp. The protocol is drafted; data retrieval and analysis have not yet been performed.
+[EXP-003](experiments/EXP-003-gw150914-open-strain.md) is complete as a bounded physics replication using official GWOSC v3 H1/L1 4 kHz strain. The nine whitened cross-correlation estimates (three nearby event windows × three passbands) all recover a +7.32421875 ms H1-minus-L1 lag. DQ flags passed in event and control windows. See the [case study](case-studies/gw150914-open-strain-timing.md) and [CI run #7](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49503250621). This is not a matched-filter detection-significance reproduction.
 
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
