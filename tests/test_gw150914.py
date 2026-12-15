@@ -56,7 +56,7 @@ class LagEstimateTests(unittest.TestCase):
 class CWNotchTests(unittest.TestCase):
     def test_notch_suppresses_declared_tone_and_preserves_nearby_tone(self):
         fs = 4096.0
-        t = np.arange(int(fs * 4)) / fs
+        t = np.arange(int(fs * 60)) / fs
         target = 108.857159395
         values = np.sin(2 * np.pi * target * t) + 0.5 * np.sin(2 * np.pi * 130.0 * t)
         filtered = notch_lines(values, fs, (target,), q=1000.0)
