@@ -391,6 +391,32 @@
       "record_status": "candidate",
       "license_status": "confirmed",
       "last_checked": "2026-12-15"
+    },
+    {
+      "id": "claim-alphafold2-casp14-accuracy",
+      "type": "claim",
+      "title": "AlphaFold 2 achieved near-experimental accuracy on most CASP14 targets",
+      "canonical_url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "areas": [
+        "structural_biology",
+        "biology",
+        "bioinformatics",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate"
+    },
+    {
+      "id": "paper-casp14-alphafold-assessment",
+      "type": "paper",
+      "title": "Applying and improving AlphaFold at CASP14",
+      "canonical_url": "https://doi.org/10.1093/bioinformatics/btac286",
+      "areas": [
+        "structural_biology",
+        "bioinformatics",
+        "artificial_intelligence"
+      ],
+      "publication_status": "peer_reviewed",
+      "first_public_date": "2022-05-01"
     }
   ]
 }
