@@ -68,12 +68,12 @@ python scripts/search_registry.py "AlphaEvolve"
 python scripts/search_registry.py 2506.13131 --type paper
 python scripts/search_registry.py "protein structure" --json
 python scripts/search_registry.py --related claim-alphaevolve-4x4-48
+python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 ```
 
-The tool searches the checked-in JSON registries, reports which fields matched, and can display sourced relations for an entity. It uses only the Python standard library. This is an early local prototype, not yet a hosted search service or browser interface.
+The tool searches the checked-in JSON registries, reports which fields matched, displays full records including evidence and limitations, and can display sourced relations for an entity. It uses only the Python standard library. This is an early local prototype, not yet a hosted search service or browser interface.
 
-##
-Principles
+## Principles
 
 1. Provenance first: every important claim and relationship points to a source.
 2. Granular evidence: publication, formal proof, independent review, and reproduction remain separate.
