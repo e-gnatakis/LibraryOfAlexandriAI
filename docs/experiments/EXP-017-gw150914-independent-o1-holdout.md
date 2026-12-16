@@ -44,7 +44,7 @@ The ten selected records all have 100% archive duty cycle in both detectors. Thi
 | 6 | 1132937216 | 2015-11-30 16:46:39 | 93 |
 | 7 | 1134575616 | 2015-12-19 15:53:19 | 77 |
 | 8 | 1135489024 | 2015-12-30 05:36:47 | 74 |
-| 9 | 1136275456 | 2016-01-08 08:03:59 | 45 |
+| 9 | 1136275456 | 2016-01-08 08:03:59 | 46 |
 
 The complete candidate-selection procedure is implemented in `scripts/select_gwosc_o1_exp017_holdout.py`. It verifies the frozen candidate JSON digest, population counts, deterministic hash ranking, non-overlap, and exact selected starts.
 
