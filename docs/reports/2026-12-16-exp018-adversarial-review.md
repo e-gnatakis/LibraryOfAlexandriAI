@@ -1,0 +1,94 @@
+# EXP-018 Adversarial Methodological Review
+
+**Date:** 16 December 2026  
+**Status:** Interim static review; corrected verification workflow is running. This is not an external peer review or an independent regeneration of the GWOSC analysis.
+
+## Executive assessment
+
+The frozen sample design and finite-population interval are internally coherent on inspection. An independent exact-rational implementation reproduces the reported zero-exceedance interval: 0–25 of 746 records (0–3.351%) for the equal-tail 95% interval, and an upper limit of 20/746 (2.681%) for the one-sided exact 95% bound.
+
+The review found three verification/provenance defects. All three have been corrected in code and regression checks, and the EXP-018 workflow now runs the strengthened artifact verifier. The numerical result itself has not been falsified by this static review. The corrected full workflow must finish successfully before these repairs can be treated as validated.
+
+## Scope inspected
+
+- Frozen finite-frame and sample-selection implementation.
+- Selection lock and its commit chronology.
+- Outcome-blind eligibility preflight.
+- Fixed-K numerical analysis driver and inherited control-selection helper.
+- Hypergeometric interval implementation.
+- Result-artifact verifier and GitHub Actions workflow.
+- EXP-018 protocol and results report.
+
+## Findings
+
+### AR-01 — Stale 96-control metadata in the generated selection manifest
+
+**Severity:** Moderate  
+**Status:** Resolved in code; regression test added.
+
+The selection script's generated `analysis_contract` still declared 96 fixed controls per record, even though the final protocol, preflight, and numerical driver use 92. The actual numerical driver enforced 92, so this was a provenance/manifest inconsistency rather than evidence that the completed analysis used 96.
+
+The manifest now distinguishes the requested maximum of 96 from the final fixed count of 92, records the outcome-blind preflight rule, and describes the 92-control statistic. A test checks those fields.
+
+### AR-02 — Artifact verifier did not independently require all Q-map digests to be unique
+
+**Severity:** Moderate  
+**Status:** Resolved in code.
+
+The earlier verifier compared the number of unique digests to the artifact's own reported uniqueness count. A self-consistent but incorrect count could therefore pass. The verifier now requires exactly 18,400 distinct Q-map digests and checks all reported correlations for finiteness and the valid correlation range [-1, 1].
+
+### AR-03 — Interval verification reused the analysis implementation
+
+**Severity:** High for the claimed independence of verification  
+**Status:** Resolved in code; pending workflow execution.
+
+The earlier structural verifier imported the same hypergeometric helper used by the analysis driver. Recomputing the interval with the same implementation was not an independent arithmetic check.
+
+The verifier now performs its own hypergeometric-tail calculations using exact integer combinations and rational arithmetic (`fractions.Fraction`), without importing the analysis helper. The workflow invokes this verifier after the numerical analysis and preserves its report in the run artifact.
+
+### AR-04 — Raw Q-map arrays are not preserved for direct later inspection
+
+**Severity:** Open limitation  
+**Status:** Disclosed; independent regeneration remains necessary.
+
+The analysis streams source files one H1/L1 pair at a time, verifies their hashes against the frozen preflight, computes Q maps, records their digests, and deletes the temporary Q-map arrays. The result artifact therefore preserves Q-map hashes and derived values, not the arrays themselves.
+
+This is efficient and reproducible in principle, but a reviewer cannot inspect the exact Q-map arrays from the artifact alone. Independent reproduction must re-download the frozen GWOSC source records and regenerate the maps with the pinned code and dependencies.
+
+### AR-05 — Random-seed entropy provenance is asserted, not cryptographically attested
+
+**Severity:** Open limitation  
+**Status:** Disclosed.
+
+The selection lock was committed at 11:14:29 UTC; the selection implementation followed at 11:14:31 UTC. The numerical eligibility preflight and full strain analysis occurred later. This chronology is consistent with freezing the sample before inspecting the new strain outcomes.
+
+The repository cannot independently prove that the 256-bit seed was generated from operating-system entropy. The SHA-256 rank procedure is a reproducible pseudorandom implementation of sampling without replacement, conditional on the seed having been generated independently and uniformly. The exact hypergeometric interval relies on that sampling-design premise.
+
+### AR-06 — The benchmark and primary band are informed by prior exploration
+
+**Severity:** Known design limitation  
+**Status:** Disclosed in the protocol and results.
+
+The 20–300 Hz band and 0.8607 benchmark were informed by earlier EXP-008–017 work. EXP-018 is therefore not a blind discovery. Its zero-lag H1/L1 band-trace correlation is a fixed descriptive morphology statistic, not a matched-filter statistic, coherent network detection statistic, event p-value, false-alarm probability, or false-alarm rate per unit time.
+
+## Independent statistical cross-check
+
+A separate exact-rational calculation of the hypergeometric tails reproduces:
+
+- Finite frame: 746 records.
+- Sample: 100 records without replacement.
+- Observed exceedances: 0.
+- Equal-tail exact 95% interval: 0–25 population records, or 0–3.351%.
+- One-sided exact 95% upper bound: 20/746, or 2.681%.
+
+The same interval-inversion construction was exhaustively checked over small finite populations (N from 5 through 30, all sample sizes and all possible population-success counts); its minimum achieved coverage in that check was approximately 95.02%. This checks the interval inversion logic, not the scientific validity of the GWOSC inputs or the sampling-frame construction.
+
+## Remaining review gates
+
+1. Confirm the corrected EXP-018 GitHub Actions run completes, including the independent rational-arithmetic artifact verifier.
+2. Inspect the preserved verification report and independently recompute the primary result from the frozen source records.
+3. Have an external gravitational-wave data analyst review the frame construction, data-quality masks, Q-transform choices, and interpretation before making stronger scientific claims.
+
+## Bottom line
+
+No numerical or statistical error has been identified in the reported 0/100 result or its finite-frame interval by this static review. Three defects in the manifest/verifier chain were found and corrected. The result remains a narrow, exploratory calibration within the specified 746-record O1 frame; it is not evidence for or against the astrophysical origin of GW150914.
