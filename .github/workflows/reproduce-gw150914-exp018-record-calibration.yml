@@ -15,6 +15,7 @@ on:
       - "scripts/prepare_gw150914_exp015_controls.py"
       - "scripts/prepare_gw150914_exp018_calibration.py"
       - "scripts/select_gwosc_o1_exp018_calibration.py"
+      - "scripts/verify_gw150914_exp018_results.py"
       - "tests/test_gwosc_o1_exp018_calibration.py"
 
 concurrency:
@@ -87,12 +88,20 @@ jobs:
             --checksums-output data/exp018/SHA256SUMS \
             --output exp018-results.json \
             --work-dir /tmp/exp018-qmaps
-      - name: Preserve EXP-018 results, selection provenance, and source checksums
+      - name: Independently verify result-artifact structure and exact interval arithmetic
+        run: |
+          python scripts/verify_gw150914_exp018_results.py \\
+            --results exp018-results.json \\
+            --checksums data/exp018/SHA256SUMS \\
+            --selection-lock data/exp018/selection-manifest-lock.json \\
+            --output exp018-verification.json
+      - name: Preserve EXP-018 results, verification, selection provenance, and source checksums
         uses: actions/upload-artifact@v4
         with:
           name: exp018-gw150914-record-level-o1-calibration
           path: |
             exp018-results.json
+            exp018-verification.json
             data/exp018/SHA256SUMS
             data/exp018/selection-manifest-lock.json
             data/exp018/selection-manifest-full.json
