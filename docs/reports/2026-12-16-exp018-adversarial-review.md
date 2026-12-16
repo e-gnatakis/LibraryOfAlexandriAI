@@ -109,3 +109,18 @@ Implementation commits:
 - `b071758328f2529711fe173b9d7e5fb8e9071681` — reject and retry invalid/truncated HDF5 downloads.
 
 Validation status at report update: the new full run #18 (`49864932529`) has started. Its scientific regression tests and full numerical rerun are not yet confirmed successful. The progress-artifact upload and retry behavior must be checked in that run before calling this operational fix validated.
+
+## Follow-up: GWOSC connection resets and retry hardening
+
+The first heartbeat-enabled run (#18, `49864932529`) confirmed that observability works: the workflow uploaded artifact `exp018-progress-heartbeats` (ID `17032308743`) after numerical processing failed. The heartbeat log records two fully completed source records (184/9,200 paired windows; 368/18,400 detector Q-map digests) and identifies the third record as the failure point.
+
+The second failure was distinct from the earlier truncated HDF5 file. GWOSC repeatedly reset the TLS connection while downloading the H1 source for GPS start `1126559744`; the previous eight-attempt retry budget was exhausted. The numerical regression tests and provenance/preflight steps had passed before this network failure.
+
+Commit `40052816c802592636c0301389393f64af606320` hardens acquisition:
+- increases the per-file retry budget from 8 to 12;
+- increases the connection timeout from 180 to 300 seconds;
+- uses a capped exponential backoff (5 seconds up to 60 seconds);
+- downloads H1 and L1 sequentially rather than concurrently to reduce simultaneous pressure on the public GWOSC endpoint;
+- logs each download attempt, retry reason, and successful HDF5 validation into both the live log and the progress JSONL artifact.
+
+Full EXP-018 workflow run #19 (`49936416732`) has started on this commit. At the time of this report update, dependency installation is in progress; the new download policy and full 100-record analysis have not yet been validated. No new scientific result is claimed.
