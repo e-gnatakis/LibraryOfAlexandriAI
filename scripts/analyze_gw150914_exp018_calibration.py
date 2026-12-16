@@ -23,7 +23,7 @@ except ImportError:
  from prepare_gw150914_exp015_controls import classify_injection_flags,select_evenly_spaced_centres
  from prepare_gw150914_exp018_calibration import exact_hypergeometric_interval,one_sided_exact_upper,summarize
 
-N_FRAME,N_SAMPLE,N_CONTROLS=746,100,96
+N_FRAME,N_SAMPLE,N_CONTROLS=746,100,92
 PRIMARY_BAND,BENCHMARK="20-300Hz",0.8607
 EXPECTED_STARTS=(
 1126080512,1126404096,1126559744,1126580224,1126653952,1127014400,1127038976,1127059456,1127063552,1127096320,
@@ -64,11 +64,24 @@ def download_pair(spec,paths):
   futures=[pool.submit(download_file,spec[f"{d}_hdf5_url"],paths[d]) for d in ("H1","L1")]
   return {d:f.result() for d,f in zip(("H1","L1"),futures)}
 
-def analyse(manifest_path,data_dir,checksums_output,output_path,work_dir):
+def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,output_path,work_dir):
  frozen=json.loads(Path(manifest_path).read_text());specs=frozen["selected_records"]
  starts=tuple(int(x["gps_start"]) for x in specs)
  if len(specs)!=N_SAMPLE or starts!=EXPECTED_STARTS:raise ValueError("frozen sample mismatch")
  if frozen["candidate_frame"]["eligible_non_overlapping_records"]!=N_FRAME:raise ValueError("frame size mismatch")
+ preflight=json.loads(Path(eligibility_manifest_path).read_text())
+ if preflight.get("experiment")!="EXP-018" or preflight.get("stage")!="eligibility_only_preflight":raise ValueError("invalid EXP-018 eligibility preflight")
+ if preflight.get("outcome_blind") is not True or any(preflight.get(k)!=0 for k in ("qmaps_computed","psds_computed","correlations_computed")):raise ValueError("preflight is not outcome-blind")
+ if preflight.get("partial_failed_run_results_reused") is not False:raise ValueError("preflight must not reuse partial failed-run results")
+ if preflight.get("sample_size")!=N_SAMPLE or preflight.get("fixed_controls_per_record")!=N_CONTROLS:raise ValueError("preflight sample/K mismatch")
+ preflight_rows={int(r["gps_start"]):r for r in preflight.get("records",[])}
+ if set(preflight_rows)!=set(EXPECTED_STARTS) or len(preflight_rows)!=N_SAMPLE:raise ValueError("preflight record set mismatch")
+ checksum_map={}
+ for line in preflight.get("source_checksums",[]):
+  digest,filename=line.split("  ",1);detector,gps_text=filename.split("-",1);gps=int(gps_text.split(".",1)[0])
+  checksum_map.setdefault(gps,{})[detector]=digest
+ if len(checksum_map)!=N_SAMPLE or any(set(v)!={"H1","L1"} for v in checksum_map.values()):raise ValueError("preflight source checksum manifest is incomplete")
+ if preflight.get("minimum_eligible_centres")!=N_CONTROLS:raise ValueError("K is not the observed minimum eligibility count")
  data_dir=Path(data_dir);data_dir.mkdir(parents=True,exist_ok=True)
  work_dir=Path(work_dir);work_dir.mkdir(parents=True,exist_ok=True)
  records=[];windows=[];provenance={};digests=[];injection_counts={};checksum_lines=[]
@@ -82,12 +95,16 @@ def analyse(manifest_path,data_dir,checksums_output,output_path,work_dir):
     r=data[d]
     if r["metadata"].get("Detector")!=d or int(round(float(r["gps_start"])))!=start:raise ValueError(f"{label}: {d} metadata/GPS mismatch")
     if sha256_file(paths[d])!=r["sha256"]:raise ValueError(f"{label}: {d} source checksum mismatch")
+    if r["sha256"]!=checksum_map[start].get(d):raise ValueError(f"{label}: {d} source differs from the frozen eligibility preflight")
     checksum_lines.append(f"{r['sha256']}  {paths[d].name}")
    if round(float(data["H1"]["gps_start"]),6)!=round(float(data["L1"]["gps_start"]),6):raise ValueError(f"{label}: detector starts differ")
    common=select_common_controls([data["H1"]],[data["L1"]],max_controls_per_record=128)
    eligible=sorted(float(x[2]) for x in common)
+   preflight_row=preflight_rows[start]
+   frozen_eligible=sorted(float(x) for x in preflight_row["eligible_centres_gps"])
+   if len(eligible)!=preflight_row["eligible_common_centres"] or eligible!=frozen_eligible:raise ValueError(f"{label}: recomputed eligibility differs from frozen preflight")
    chosen=select_evenly_spaced_centres(eligible,N_CONTROLS)
-   if len(chosen)!=N_CONTROLS:raise ValueError(f"{label}: fewer than 96 eligible centres")
+   if len(chosen)!=N_CONTROLS:raise ValueError(f"{label}: fewer than {N_CONTROLS} eligible centres")
    start_key=round(float(data["H1"]["gps_start"]),6)
    psds={d:estimate_per_record_psds([data[d]])[start_key] for d in ("H1","L1")}
    inj_payload={d:_injection_payload(data[d]) for d in ("H1","L1")}
@@ -140,25 +157,26 @@ def analyse(manifest_path,data_dir,checksums_output,output_path,work_dir):
    "population_records_per_gps_stratum":frozen["candidate_frame"]["population_records_per_gps_stratum"],
    "sample_records_per_gps_stratum":frozen["candidate_frame"]["sample_records_per_gps_stratum"],
    "fixed_controls_per_record":N_CONTROLS,"selection_outcome_independent":True},
+  "eligibility_preflight":{"workflow_run_id":preflight["preflight_workflow_run_id"],"artifact_id":preflight["preflight_artifact_id"],"artifact_sha256":preflight["preflight_artifact_sha256"],"minimum_eligible_centres":preflight["minimum_eligible_centres"],"maximum_eligible_centres":preflight["maximum_eligible_centres"],"fixed_controls_per_record":N_CONTROLS,"outcome_blind":True},
   "primary_endpoint":{"band":PRIMARY_BAND,"event_reference_benchmark":BENCHMARK,
-   "record_statistic":"maximum zero-lag H1/L1 band-trace correlation across 96 fixed controls",
+   "record_statistic":f"maximum zero-lag H1/L1 band-trace correlation across {N_CONTROLS} fixed controls",
    "record_exceedance_rule":"record maximum >= 0.8607","sample_record_exceedances":exceed,
    "sample_record_exceedance_fraction":exceed/N_SAMPLE,"record_maximum_summary":summarize(vals),
    "exact_finite_population_interval_95":ci,"one_sided_exact_finite_population_upper_95":upper,
-   "interpretation":"finite-frame prevalence of records whose 96-control maximum reaches the fixed event benchmark; not a p-value or false-alarm rate"},
+   "interpretation":f"finite-frame prevalence of records whose {N_CONTROLS}-control maximum reaches the fixed event benchmark; not a p-value or false-alarm rate"},
   "secondary_band_record_maxima_descriptive_only":{b:summarize([r["band_record_maxima"][b]["maximum"] for r in records]) for b in BANDS if b!=PRIMARY_BAND},
   "injection_strata_at_window_level":injection_counts,"source_provenance":provenance,
   "record_results":records,"window_results":windows,
   "integrity":{"source_files_expected":200,"source_files_checksum_verified":len(checksum_lines),
-   "paired_windows_expected":9600,"paired_windows_processed":len(windows),
-   "detector_qmaps_expected":19200,"detector_qmaps_hashed":len(digests),
+   "paired_windows_expected":N_SAMPLE*N_CONTROLS,"paired_windows_processed":len(windows),
+   "detector_qmaps_expected":2*N_SAMPLE*N_CONTROLS,"detector_qmaps_hashed":len(digests),
    "unique_detector_qmap_digests":len(set(digests)),"qmap_arrays_retained":False,
    "source_files_streamed_one_pair_at_a_time":True},
   "limitations":[
    "The finite sampling frame contains 746 metadata-qualified non-overlapping 4096-second O1 records after excluding 21 previously analyzed records; it is not all possible O1 time.",
    "The sample uses the same O1 observing run and H1/L1 detectors; it is not an independent event or observing-run replication.",
-   "The primary statistic is a record maximum over 96 windows, not a per-window event probability.",
-   "The 96 windows within a record are not treated as independent; the record is the sampling unit.",
+   f"The primary statistic is a record maximum over {N_CONTROLS} windows, not a per-window event probability.",
+   f"The {N_CONTROLS} windows within a record are not treated as independent; the record is the sampling unit.",
    "The frequency band and benchmark were informed by earlier experiments; this is not a blind discovery.",
    "The exact interval estimates prevalence only in the defined finite frame; it is not an astrophysical false-alarm rate per unit time or detection significance.",
    "Injection flags describe operating conditions and do not establish causal origins of morphology."]}
@@ -168,10 +186,10 @@ def analyse(manifest_path,data_dir,checksums_output,output_path,work_dir):
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument("--manifest",type=Path,required=True);p.add_argument("--data-dir",type=Path,required=True)
+ p.add_argument("--manifest",type=Path,required=True);p.add_argument("--eligibility-manifest",type=Path,required=True);p.add_argument("--data-dir",type=Path,required=True)
  p.add_argument("--checksums-output",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
  p.add_argument("--work-dir",type=Path,required=True);a=p.parse_args()
- r=analyse(a.manifest,a.data_dir,a.checksums_output,a.output,a.work_dir)
+ r=analyse(a.manifest,a.eligibility_manifest,a.data_dir,a.checksums_output,a.output,a.work_dir)
  print(json.dumps({"records":len(r["record_results"]),"windows":r["integrity"]["paired_windows_processed"],
   "qmaps":r["integrity"]["detector_qmaps_hashed"],"primary_exceedances":r["primary_endpoint"]["sample_record_exceedances"],
   "primary_summary":r["primary_endpoint"]["record_maximum_summary"],
