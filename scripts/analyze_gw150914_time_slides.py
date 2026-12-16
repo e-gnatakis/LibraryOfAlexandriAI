@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build an exploratory H1/L1 time-slide background from EXP-004/007 Q peaks.
+"""Build an exploratory H1/L1 time-slide background from per-record Q-peak inputs.
 
-This reuses detector-specific Q-transform peaks; it does not rerun transforms.
+This reuses detector-specific Q-transform peaks from EXP-004/007/010-style inputs; it does not rerun transforms.
 It is a coincidence diagnostic, not a calibrated false-alarm calculation.
 """
 from __future__ import annotations
@@ -274,7 +274,7 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS, e
     return {
         "experiment": experiment_label,
         "title": f"GW150914 exploratory H1/L1 time-slide coincidence background ({experiment_label})",
-        "status": "computed_from_EXP-004_control_peak_records",
+        "status": "computed_from_input_control_peak_records",
         "event": {
             "event_gps": summary["event_gps"],
             "H1_peak_energy_raw": h_event["peak_energy_raw"],
@@ -350,7 +350,7 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS, e
         },
         "limitations": [
             "The number of pairs is not the number of independent trials: windows are reused across shifts.",
-            "The 32-second control cadence and finite three-segment sample limit the background resolution.",
+            "The 32-second control cadence and finite number of source intervals limit the background resolution.",
             "Pairing is restricted to the same source-file interval; no circular wrap or cross-file pairing is performed.",
             "The detector-specific marginal distributions are estimated from the same finite control sample used to construct slides.",
             "The L1 continuous-wave hardware-injection condition remains present in the source records.",
@@ -363,7 +363,7 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS, e
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True, help="EXP-004 global-PSD or EXP-007 per-record-PSD JSON result")
+    parser.add_argument("--input", type=Path, required=True, help="Input JSON containing detector-specific Q-transform control-peak records (e.g. EXP-004, EXP-007, or EXP-010)")
     parser.add_argument("--output", type=Path, default=Path("exp005-results.json"))
     parser.add_argument("--shifts", type=int, nargs="+", default=list(DEFAULT_SHIFTS))
     parser.add_argument("--experiment-label", default="EXP-005", help="Experiment identifier for this time-slide result.")
