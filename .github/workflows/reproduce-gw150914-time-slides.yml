@@ -44,13 +44,38 @@ jobs:
           python scripts/analyze_gw150914_time_slides.py \
             --input source/exp004/exp004-results.json \
             --output exp005-results.json
-      - name: Preserve EXP-005 result and source provenance
+      - name: Download pinned EXP-007 per-record PSD artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p source/exp007
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 3 \
+            --connect-timeout 20 --max-time 180 \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "Accept: application/vnd.github+json" \
+            --output source/exp007-artifact.zip \
+            "https://api.github.com/repos/e-gnatakis/LibraryOfAlexandriAI/actions/artifacts/16929787658/zip"
+          echo "4e70eadd73a54baf8a33da177b4ba785fea9b2dc30659b7cea81cca295d6d950  source/exp007-artifact.zip" | sha256sum --check -
+          unzip -q source/exp007-artifact.zip -d source/exp007
+          test -s source/exp007/exp007-results.json
+          sha256sum source/exp007/exp007-results.json | tee source/EXP007-RESULT-SHA256.txt
+      - name: Build within-record EXP-007 time-slide sensitivity
+        run: |
+          python scripts/analyze_gw150914_time_slides.py \
+            --input source/exp007/exp007-results.json \
+            --output exp007-time-slide-results.json
+      - name: Preserve EXP-005 and EXP-007 time-slide results
         uses: actions/upload-artifact@v4
         with:
-          name: exp005-gw150914-time-slides
+          name: exp005-exp007-gw150914-time-slides
           path: |
             exp005-results.json
+            exp007-time-slide-results.json
             source/EXP004-RESULT-SHA256.txt
+            source/EXP007-RESULT-SHA256.txt
             source/exp004/gw150914-background.png
             source/exp004/data/exp004/SHA256SUMS
+            source/exp007/exp007-results.json
+            source/exp007/gw150914-segment-local-background.png
           if-no-files-found: error
