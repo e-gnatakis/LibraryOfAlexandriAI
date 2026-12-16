@@ -46,7 +46,7 @@ class Exp012LineCatalogTests(unittest.TestCase):
         self.assertAlmostEqual(result["line"]["local_peak_offset_hz"], 0.025)
 
     def test_sliding_envelope_tracks_localized_amplitude_change(self):
-        fs = 64
+        fs = 256
         times = np.arange(8 * fs) / fs
         values = np.sin(2 * np.pi * 54 * times)
         values[:2 * fs] *= 5.0
