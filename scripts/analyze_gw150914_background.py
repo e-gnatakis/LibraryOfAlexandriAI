@@ -643,7 +643,7 @@ def main() -> None:
             "ratio": result["results"]["L1"]["event_to_max_control_ratio"],
         },
         "output": str(args.output),
-        "plot": str(args.plot),
+        "plot": None if args.no_plot else str(args.plot),
     }, indent=2))
 
 
