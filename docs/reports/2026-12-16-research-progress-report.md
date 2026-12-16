@@ -167,6 +167,18 @@ The dedicated [EXP-009 time-slide workflow](https://github.com/e-gnatakis/Librar
 
 Per-record time-slide joint-statistic maxima are 0.96281 / 0.98047 / 0.97222 / 0.96983 / 0.98031 across the five source intervals. This supports retaining separate per-record distributions rather than pooling raw Q-energy values. It does not resolve temporal dependence, nonstationarity, or the effect of persistent CW injections. See the [EXP-009 protocol and results](../experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
 
+## 5.7 Remaining full-O1 candidate batch — EXP-010 (protocol)
+
+EXP-010 is prepared to analyze the five remaining EXP-006 high-duty-cycle candidate intervals not yet covered by EXP-008/009: GPS 1129730048, 1130475520, 1131765760, 1134497792, and 1135869952. Each passed the EXP-006 metadata-only screen at 100% archive duty cycle in both detectors. This does not establish sample-level data quality or injection absence.
+
+The protocol preserves the existing event reference, per-record PSD method, sample-level DATA/CBC_CAT1/CBC_CAT2 checks, injection-mask reporting, same-record control selection, and 16 nonzero exact-GPS time slides. The implementation uses the existing analysis code and has a dedicated workflow that saves machine-readable JSON and source hashes. A new `--no-plot` option prevents image/plot generation for this run.
+
+- Protocol: [EXP-010 remaining O1 candidates](../experiments/EXP-010-gw150914-o1-remaining-candidates.md).
+- Workflow: [EXP-010 GitHub Actions workflow](../../.github/workflows/reproduce-gw150914-exp010-remaining-o1-candidates.yml).
+- Status: protocol and workflow committed; execution and artifact inspection are pending.
+
+No EXP-010 numerical result is claimed until the workflow completes and the output artifact is reviewed.
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -207,7 +219,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Continue EXP-009 in controlled batches with the remaining EXP-006 candidates. Keep per-record PSDs, sample-level DQ/injection checks, and injection-condition strata; expand only while the background diagnostics remain reproducible.
+1. Execute EXP-010 on the five remaining EXP-006 candidates; inspect source hashes, sample-level DQ/injection masks, per-record control counts, and time-slide dependence before drawing any conclusion.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
@@ -225,4 +237,4 @@ These are planning indicators, not scientific-quality scores.
 
 ---
 
-**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a five-record segment-local PSD/time-slide pilot. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is a controlled extension to the remaining candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
+**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a five-record segment-local PSD/time-slide pilot. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is to execute the pre-registered EXP-010 batch on the five remaining candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
