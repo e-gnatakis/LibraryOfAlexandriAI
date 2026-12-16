@@ -26,7 +26,7 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated tests | 71 |
+| Automated tests | 72 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources.
 
@@ -54,6 +54,14 @@ EXP-007 adds detector- and record-specific PSD estimation to the three 4096-seco
 
 The time-slide postprocessor was corrected so per-record PSD inputs use within-source-record ranks as the primary statistic rather than pooling raw Q energies across differently normalized records. The successful [time-slide reproduction run #49703353301](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703353301) produced 5,720 exact-GPS, same-file pairs across 16 shifts. The event's within-record H1 and L1 percentiles are both 1.0000; the maximum slide statistic is 0.98047, with 0/5,720 pairs at or above the event. Windows are reused up to 16 times, so the pairs are dependent and the zero-exceedance result is not a p-value or false-alarm estimate. The L1 CW hardware-injection condition remains present. See [EXP-007 protocol and results](experiments/EXP-007-gw150914-segment-local-psd.md).
 
+### EXP-008 — Full-O1 segment-local PSD candidate pilot
+
+The [EXP-008 full-data run #49703781533](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703781533) successfully processed the event-containing interval and two widely separated EXP-006 candidates (GPS 1127002112 and 1137242112). The three intervals yielded 121, 128, and 128 common valid H1/L1 control windows. Candidate-file NaN fractions were zero; the event L1 file retained 4.614% NaNs, with invalid contexts excluded. Per-record PSD-valid seconds were H1 4095/4094/4096 and L1 3907/4096/4092.
+
+Injection masks distinguish the candidates: all five inspected NO_* flags were set throughout both detectors in the early candidate; the late candidate has NO_CW_HW_INJ unset throughout in both detectors. The event interval retains the known L1 CW injection condition. The late candidate is therefore kept separately labelled rather than treated as interchangeable with the early candidate.
+
+The downstream [per-record time-slide run #49704412587](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412587) passed 13 deterministic tests and produced 5,800 exact-GPS, same-file pairs across the three intervals. Its per-record pair counts are 1,848 / 1,976 / 1,976; the maximum joint rank statistic is 0.96281 / 0.98047 / 0.98047. The event's within-record joint statistic is 1.0000 and no constructed pair reaches it. Each window is reused up to 16 times, so the pairs are dependent and the zero-exceedance observation is not calibrated significance. The latest repository validation passed in [run #49704412272](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412272). See [EXP-008 protocol and results](experiments/EXP-008-gw150914-o1-candidate-pilot.md).
+
 ## Remaining work
 
 1. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
@@ -61,7 +69,7 @@ The time-slide postprocessor was corrected so per-record PSD inputs use within-s
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 5. Extend the time-slide analysis with shift-grid sensitivity and a defensible treatment of temporal dependence and the persistent L1 continuous-wave injection before considering any calibrated significance estimate.
-6. Continue the GW150914 background extension using [EXP-006](experiments/EXP-006-gw150914-full-o1-background-candidate-survey.md) candidates: EXP-007 validates the segment-local PSD method on the event-containing interval and two existing background intervals. Next, pilot two widely separated full-O1 candidates with per-sample quality/injection checks and segment-local PSD before scaling up.
+6. Continue the GW150914 background extension using [EXP-006](experiments/EXP-006-gw150914-full-o1-background-candidate-survey.md) candidates: EXP-008 has now validated the segment-local PSD, sample-level quality, injection-mask, and per-record time-slide workflow on two additional widely separated intervals. Extend in controlled batches while preserving injection-condition strata and temporal-dependence caveats.
 
 Registry validation and the full automated test suite passed in [GitHub Actions run #250](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003410). The updated EXP-003 full-data workflow, including 19 GW tests, the rejected ridge diagnostic, and the GWpy multi-Q transform, passed in [run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358). EXP-004's long-baseline analysis and repeat run passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481); repository validation after the numerical-test skip fix passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529), [run #283](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646582), and [run #292](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492778). The extended two-segment EXP-004 run #13 also passed its six dedicated numerical tests and full-data workflow; the subsequent provenance metadata update passed [run #293](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515869526). The dedicated GW150914 notch-sensitivity reproduction passed in [EXP-003 CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245), and the complete full-data timing workflow passed in [EXP-003 run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126). See the [16 December 2026 research progress report](reports/2026-12-16-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
