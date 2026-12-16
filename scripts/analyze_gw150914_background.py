@@ -430,7 +430,7 @@ def write_plot(
 def analyze(
     h1_path: Path,
     l1_path: Path,
-    output_plot: Path,
+    output_plot: Path | None,
     reference_h1_path: Path | None = None,
     reference_l1_path: Path | None = None,
     extra_h1_paths: list[Path] | None = None,
@@ -500,7 +500,8 @@ def analyze(
     ranking_scope = "event-record" if psd_mode == "per-record" else "all-records"
     h_summary = summarize_detector(h_event, h_controls, ranking_scope=ranking_scope)
     l_summary = summarize_detector(l_event, l_controls, ranking_scope=ranking_scope)
-    write_plot(h_summary, l_summary, output_plot, psd_mode=psd_mode)
+    if output_plot is not None:
+        write_plot(h_summary, l_summary, output_plot, psd_mode=psd_mode)
 
     def record_summary(record):
         return {
@@ -596,7 +597,7 @@ def analyze(
             "background_sampling": "up to 128 deterministic candidate windows per matching file interval, nominally 32 s apart; invalid windows skipped",
         },
         "results": {"H1": h_summary, "L1": l_summary},
-        "plot": output_plot.name,
+        "plot": output_plot.name if output_plot is not None else None,
         "limitations": [
             "The sampled windows are a descriptive background subset, not a calibrated noise population.",
             "Temporal nonstationarity and residual correlations are not fully modelled.",
@@ -613,6 +614,7 @@ def main() -> None:
     parser.add_argument("--l1", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("exp004-results.json"))
     parser.add_argument("--plot", type=Path, default=Path("gw150914-background.png"))
+    parser.add_argument("--no-plot", action="store_true", help="Do not generate a plot; preserve a text/JSON-only run.")
     parser.add_argument("--reference-h1", type=Path)
     parser.add_argument("--reference-l1", type=Path)
     parser.add_argument("--extra-h1", type=Path, action="append", default=[])
@@ -623,7 +625,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     result = analyze(
-        args.h1, args.l1, args.plot, args.reference_h1, args.reference_l1,
+        args.h1, args.l1, None if args.no_plot else args.plot, args.reference_h1, args.reference_l1,
         args.extra_h1, args.extra_l1, psd_mode=args.psd_mode
     )
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
