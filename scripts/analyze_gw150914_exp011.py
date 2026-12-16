@@ -14,17 +14,18 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import maximum_filter
 
-from scripts.analyze_gw150914_background import (
-    CONTEXT_HALF_WIDTH,
-    EVENT_GPS,
-    FREQUENCY_RANGE,
-    Q_RANGE,
-    WINDOW_HALF_WIDTH,
-    estimate_per_record_psds,
-    read_long_strain,
-    whiten_window,
-    window_is_valid,
-)
+try:
+    from .analyze_gw150914_background import (
+        CONTEXT_HALF_WIDTH, EVENT_GPS, FREQUENCY_RANGE, Q_RANGE,
+        WINDOW_HALF_WIDTH, estimate_per_record_psds, read_long_strain,
+        whiten_window, window_is_valid,
+    )
+except ImportError:
+    from analyze_gw150914_background import (
+        CONTEXT_HALF_WIDTH, EVENT_GPS, FREQUENCY_RANGE, Q_RANGE,
+        WINDOW_HALF_WIDTH, estimate_per_record_psds, read_long_strain,
+        whiten_window, window_is_valid,
+    )
 
 TARGETS = {
     "event": EVENT_GPS,
