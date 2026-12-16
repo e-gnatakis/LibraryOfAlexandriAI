@@ -25,11 +25,11 @@ def make_summary():
         "event_gps": 1050.0,
         "results": {
             "H1": {
-                "event": {"peak_energy_raw": 5.0},
+                "event": {"peak_energy_raw": 4.0},
                 "control_windows": h1,
             },
             "L1": {
-                "event": {"peak_energy_raw": 50.0},
+                "event": {"peak_energy_raw": 40.0},
                 "control_windows": l1,
             },
         },
@@ -116,6 +116,8 @@ class TimeSlideTests(unittest.TestCase):
     def test_per_record_psd_uses_within_record_ranks_as_primary(self):
         summary = make_summary()
         summary["method"] = {"psd_mode": "per-record"}
+        summary["results"]["H1"]["event"]["peak_energy_raw"] = 5.0
+        summary["results"]["L1"]["event"]["peak_energy_raw"] = 50.0
         for index, center in enumerate([5100.0, 5132.0, 5164.0, 5196.0]):
             summary["results"]["H1"]["control_windows"].append({
                 "center_gps": center,
