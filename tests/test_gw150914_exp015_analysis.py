@@ -62,7 +62,7 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
 
     def test_paired_summary_rejects_mismatched_time_grid(self):
         changed_times = self.times.copy()
-        changed_times[-1] += 1e-4
+        changed_times += 1e-4
         with self.assertRaisesRegex(ValueError, "grids differ"):
             paired_morphology_summary(
                 self.power, self.power,
@@ -73,7 +73,7 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
 
     def test_paired_summary_rejects_mismatched_frequency_grid(self):
         changed_frequencies = self.frequencies.copy()
-        changed_frequencies[-1] += 0.1
+        changed_frequencies += 0.1
         with self.assertRaisesRegex(ValueError, "grids differ"):
             paired_morphology_summary(
                 self.power, self.power,
@@ -81,6 +81,20 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
                 self.frequencies, changed_frequencies,
                 10.3,
             )
+
+    def test_paired_summary_matches_common_coordinates_without_interpolation(self):
+        l1_times = self.times[1:]
+        l1_power = self.power[:, 1:]
+        result = paired_morphology_summary(
+            self.power, l1_power,
+            self.times, l1_times,
+            self.frequencies, self.frequencies,
+            10.3,
+        )
+        self.assertEqual(result["grid_comparison"]["matched_time_bins"], 299)
+        self.assertEqual(result["grid_comparison"]["time_bins_discarded_h1"], 1)
+        self.assertEqual(result["grid_comparison"]["time_bins_discarded_l1"], 0)
+        self.assertFalse(result["grid_comparison"]["resampling_performed"])
 
     def test_detector_summary_rejects_nonfinite_power(self):
         broken = self.power.copy()
