@@ -229,7 +229,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Investigate EXP-010 injection-conditioned control strata and the unusually large L1 candidate windows; retain the primary protocol results and dependent-time-slide caveats.
+1. Complete EXP-011 targeted Q-map morphology inspection of the two L1 extreme windows, retaining injection flags and local-control dependence.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
@@ -247,4 +247,4 @@ These are planning indicators, not scientific-quality scores.
 
 ---
 
-**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a five-record segment-local PSD/time-slide pilot. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is to execute the pre-registered EXP-010 batch on the five remaining candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
+**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a six-interval EXP-010 segment-local PSD/time-slide pilot. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is the targeted EXP-011 time-frequency inspection of the two strongest L1 control-window anomalies, without modifying EXP-010. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
