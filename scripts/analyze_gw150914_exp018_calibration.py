@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """EXP-018: record-level calibration on a frozen SRS of O1 source records."""
 from __future__ import annotations
-import argparse,hashlib,json
+import argparse,hashlib,json,shutil,time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.request import Request,urlopen
 import numpy as np
 try:
  from .analyze_gw150914_background import estimate_per_record_psds,read_long_strain,select_common_controls,window_is_valid
@@ -25,7 +27,7 @@ N_FRAME,N_SAMPLE,N_CONTROLS=746,100,96
 PRIMARY_BAND,BENCHMARK="20-300Hz",0.8607
 EXPECTED_STARTS=(
 1126080512,1126404096,1126559744,1126580224,1126653952,1127014400,1127038976,1127059456,1127063552,1127096320,
-1127202816,1127235584,1127399424,1127518208,1127526400,1127608320,1127620608,1127641088,1127702528,
+1127202816,1127235584,1127399424,1127518208,1127526400,1127534592,1127608320,1127620608,1127641088,1127702528,
 1127731200,1127981056,1127989248,1128054784,1128157184,1128329216,1128398848,1128652800,1128677376,1128742912,
 1128759296,1128816640,1129046016,1129521152,1129533440,1129537536,1129545728,1130049536,1130131456,1130156032,
 1130160128,1130196992,1130233856,1130500096,1130512384,1130516480,1130811392,1130844160,1130905600,1131167744,
@@ -41,77 +43,94 @@ def sha256_file(path):
   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
  return h.hexdigest()
 
-def read_checksums(path):
- out={}
- for line in Path(path).read_text().splitlines():
-  bits=line.strip().split(maxsplit=1)
-  if len(bits)!=2 or len(bits[0])!=64:raise ValueError("malformed SHA256SUMS")
-  out[Path(bits[1].lstrip("* ")).name]=bits[0]
- return out
+def download_file(url,destination,max_attempts=8):
+ destination=Path(destination);destination.parent.mkdir(parents=True,exist_ok=True)
+ last_error=None
+ for attempt in range(max_attempts):
+  try:
+   request=Request(url,headers={"User-Agent":"LibraryOfAlexandriAI-EXP018/1.0"})
+   with urlopen(request,timeout=180) as response,destination.open("wb") as output:
+    shutil.copyfileobj(response,output,length=1024*1024)
+   size=destination.stat().st_size
+   if size<=0:raise IOError("downloaded source file is empty")
+   return size
+  except Exception as exc:
+   last_error=exc;destination.unlink(missing_ok=True)
+   if attempt+1<max_attempts:time.sleep(min(2**attempt,30))
+ raise RuntimeError(f"failed to download {url} after {max_attempts} attempts") from last_error
 
-def analyse(manifest_path,data_dir,checksums_path,output_path,work_dir):
+def download_pair(spec,paths):
+ with ThreadPoolExecutor(max_workers=2) as pool:
+  futures=[pool.submit(download_file,spec[f"{d}_hdf5_url"],paths[d]) for d in ("H1","L1")]
+  return {d:f.result() for d,f in zip(("H1","L1"),futures)}
+
+def analyse(manifest_path,data_dir,checksums_output,output_path,work_dir):
  frozen=json.loads(Path(manifest_path).read_text());specs=frozen["selected_records"]
  starts=tuple(int(x["gps_start"]) for x in specs)
  if len(specs)!=N_SAMPLE or starts!=EXPECTED_STARTS:raise ValueError("frozen sample mismatch")
  if frozen["candidate_frame"]["eligible_non_overlapping_records"]!=N_FRAME:raise ValueError("frame size mismatch")
- expected={f"{d}-{s}.hdf5" for s in starts for d in ("H1","L1")}
- sums=read_checksums(checksums_path)
- if set(sums)!=expected:raise ValueError("checksum manifest must contain exactly 200 frozen files")
+ data_dir=Path(data_dir);data_dir.mkdir(parents=True,exist_ok=True)
  work_dir=Path(work_dir);work_dir.mkdir(parents=True,exist_ok=True)
- records=[];windows=[];provenance={};digests=[];injection_counts={}
+ records=[];windows=[];provenance={};digests=[];injection_counts={};checksum_lines=[]
  for ri,item in enumerate(specs,1):
   start=int(item["gps_start"]);label=f"exp018-{start}"
-  paths={d:Path(data_dir)/f"{d}-{start}.hdf5" for d in ("H1","L1")}
-  if not all(p.is_file() for p in paths.values()):raise FileNotFoundError(f"{label}: missing source pair")
-  data={d:read_long_strain(p) for d,p in paths.items()}
-  for d in ("H1","L1"):
-   r=data[d]
-   if r["metadata"].get("Detector")!=d or int(round(float(r["gps_start"])))!=start:raise ValueError(f"{label}: {d} metadata/GPS mismatch")
-   if r["sha256"]!=sums[paths[d].name]:raise ValueError(f"{label}: {d} checksum mismatch")
-  if round(float(data["H1"]["gps_start"]),6)!=round(float(data["L1"]["gps_start"]),6):raise ValueError(f"{label}: detector starts differ")
-  common=select_common_controls([data["H1"]],[data["L1"]],max_controls_per_record=128)
-  eligible=sorted(float(x[2]) for x in common)
-  chosen=select_evenly_spaced_centres(eligible,N_CONTROLS)
-  if len(chosen)!=N_CONTROLS:raise ValueError(f"{label}: fewer than 96 eligible centres")
-  start_key=round(float(data["H1"]["gps_start"]),6)
-  psds={d:estimate_per_record_psds([data[d]])[start_key] for d in ("H1","L1")}
-  inj_payload={d:_injection_payload(data[d]) for d in ("H1","L1")}
-  provenance[str(start)]={"gps_stratum":item["gps_stratum"],"eligible_centres_on_128_grid":len(eligible),
-   "fixed_controls":len(chosen),
-   "H1":{"sha256":data["H1"]["sha256"],"bytes":data["H1"]["bytes"],"nan_fraction":data["H1"]["nan_fraction"],"psd_valid_seconds":psds["H1"]["valid_seconds"]},
-   "L1":{"sha256":data["L1"]["sha256"],"bytes":data["L1"]["bytes"],"nan_fraction":data["L1"]["nan_fraction"],"psd_valid_seconds":psds["L1"]["valid_seconds"]}}
-  rows=[]
-  for ci,centre in enumerate(chosen,1):
-   gps=float(centre["center_gps"]);wid=f"{label}-{ci:03d}"
-   if not all(window_is_valid(data[d],gps) for d in ("H1","L1")):raise ValueError(f"{wid}: selected window failed validity")
-   maps={};map_hash={};inj={}
+  paths={d:data_dir/f"{d}-{start}.hdf5" for d in ("H1","L1")}
+  try:
+   download_pair(item,paths)
+   data={d:read_long_strain(paths[d]) for d in ("H1","L1")}
    for d in ("H1","L1"):
-    power,times,freqs=q_transform_map(data[d],psds[d],gps)
-    if not np.isfinite(power).all():raise ValueError(f"{wid}: non-finite {d} Q map")
-    p=work_dir/f"{wid}-{d}.npz";np.savez_compressed(p,power=power,times=times,frequencies=freqs)
-    map_hash[d]=sha256_file(p);p.unlink();digests.append(map_hash[d])
-    maps[d]=(power,times,freqs);inj[d]=classify_injection_flags(inj_payload[d],gps)
-   morph=paired_zero_lag_morphology_from_maps(maps)
-   corr={b:float(morph["band_trace_correlations"][b]["zero_lag"]) for b in BANDS}
-   cw=f"H1_{inj['H1'].get('status','unknown')}__L1_{inj['L1'].get('status','unknown')}"
-   injection_counts[cw]=injection_counts.get(cw,0)+1
-   row={"window_id":wid,"center_gps":gps,"zero_lag_correlations":corr,
-    "H1_qmap_sha256":map_hash["H1"],"L1_qmap_sha256":map_hash["L1"],
-    "CW_injection_stratum":cw,"lag_search_performed":False}
-   rows.append(row);windows.append({"record_gps_start":start,**row})
-  maxima={}
-  for band in BANDS:
-   best=max(rows,key=lambda x:x["zero_lag_correlations"][band])
-   maxima[band]={"maximum":best["zero_lag_correlations"][band],"center_gps":best["center_gps"],"CW_injection_stratum":best["CW_injection_stratum"]}
-  primary=maxima[PRIMARY_BAND]["maximum"]
-  records.append({"record_gps_start":start,"gps_stratum":item["gps_stratum"],
-   "eligible_centres_on_128_grid":len(eligible),"fixed_controls":len(rows),
-   "primary_record_maximum":primary,"primary_exceedance":primary>=BENCHMARK,
-   "band_record_maxima":maxima,
-   "window_exceedances_primary":sum(r["zero_lag_correlations"][PRIMARY_BAND]>=BENCHMARK for r in rows)})
-  del data
-  print(f"Processed {ri}/100: GPS {start}, eligible {len(eligible)}, primary max {primary:.6f}",flush=True)
+    r=data[d]
+    if r["metadata"].get("Detector")!=d or int(round(float(r["gps_start"])))!=start:raise ValueError(f"{label}: {d} metadata/GPS mismatch")
+    if sha256_file(paths[d])!=r["sha256"]:raise ValueError(f"{label}: {d} source checksum mismatch")
+    checksum_lines.append(f"{r['sha256']}  {paths[d].name}")
+   if round(float(data["H1"]["gps_start"]),6)!=round(float(data["L1"]["gps_start"]),6):raise ValueError(f"{label}: detector starts differ")
+   common=select_common_controls([data["H1"]],[data["L1"]],max_controls_per_record=128)
+   eligible=sorted(float(x[2]) for x in common)
+   chosen=select_evenly_spaced_centres(eligible,N_CONTROLS)
+   if len(chosen)!=N_CONTROLS:raise ValueError(f"{label}: fewer than 96 eligible centres")
+   start_key=round(float(data["H1"]["gps_start"]),6)
+   psds={d:estimate_per_record_psds([data[d]])[start_key] for d in ("H1","L1")}
+   inj_payload={d:_injection_payload(data[d]) for d in ("H1","L1")}
+   provenance[str(start)]={"gps_stratum":item["gps_stratum"],"eligible_centres_on_128_grid":len(eligible),
+    "fixed_controls":len(chosen),
+    "H1":{"sha256":data["H1"]["sha256"],"bytes":data["H1"]["bytes"],"nan_fraction":data["H1"]["nan_fraction"],"psd_valid_seconds":psds["H1"]["valid_seconds"]},
+    "L1":{"sha256":data["L1"]["sha256"],"bytes":data["L1"]["bytes"],"nan_fraction":data["L1"]["nan_fraction"],"psd_valid_seconds":psds["L1"]["valid_seconds"]}}
+   rows=[]
+   for ci,centre in enumerate(chosen,1):
+    gps=float(centre["center_gps"]);wid=f"{label}-{ci:03d}"
+    if not all(window_is_valid(data[d],gps) for d in ("H1","L1")):raise ValueError(f"{wid}: selected window failed validity")
+    maps={};map_hash={};inj={}
+    for d in ("H1","L1"):
+     power,times,freqs=q_transform_map(data[d],psds[d],gps)
+     if not np.isfinite(power).all():raise ValueError(f"{wid}: non-finite {d} Q map")
+     p=work_dir/f"{wid}-{d}.npz";np.savez_compressed(p,power=power,times=times,frequencies=freqs)
+     map_hash[d]=sha256_file(p);p.unlink();digests.append(map_hash[d])
+     maps[d]=(power,times,freqs);inj[d]=classify_injection_flags(inj_payload[d],gps)
+    morph=paired_zero_lag_morphology_from_maps(maps)
+    corr={b:float(morph["band_trace_correlations"][b]["zero_lag"]) for b in BANDS}
+    cw=f"H1_{inj['H1'].get('status','unknown')}__L1_{inj['L1'].get('status','unknown')}"
+    injection_counts[cw]=injection_counts.get(cw,0)+1
+    row={"window_id":wid,"center_gps":gps,"zero_lag_correlations":corr,
+     "H1_qmap_sha256":map_hash["H1"],"L1_qmap_sha256":map_hash["L1"],
+     "CW_injection_stratum":cw,"lag_search_performed":False}
+    rows.append(row);windows.append({"record_gps_start":start,**row})
+   maxima={}
+   for band in BANDS:
+    best=max(rows,key=lambda x:x["zero_lag_correlations"][band])
+    maxima[band]={"maximum":best["zero_lag_correlations"][band],"center_gps":best["center_gps"],"CW_injection_stratum":best["CW_injection_stratum"]}
+   primary=maxima[PRIMARY_BAND]["maximum"]
+   records.append({"record_gps_start":start,"gps_stratum":item["gps_stratum"],
+    "eligible_centres_on_128_grid":len(eligible),"fixed_controls":len(rows),
+    "primary_record_maximum":primary,"primary_exceedance":primary>=BENCHMARK,
+    "band_record_maxima":maxima,
+    "window_exceedances_primary":sum(r["zero_lag_correlations"][PRIMARY_BAND]>=BENCHMARK for r in rows)})
+   print(f"Processed {ri}/100: GPS {start}, eligible {len(eligible)}, primary max {primary:.6f}",flush=True)
+  finally:
+   for path in paths.values():path.unlink(missing_ok=True)
  if len(records)!=N_SAMPLE or len(windows)!=N_SAMPLE*N_CONTROLS or len(digests)!=2*len(windows):raise ValueError("processed counts differ from frozen design")
+ if len(checksum_lines)!=2*N_SAMPLE:raise ValueError("source checksum count differs from 200")
+ Path(checksums_output).parent.mkdir(parents=True,exist_ok=True)
+ Path(checksums_output).write_text("\n".join(checksum_lines)+"\n",encoding="utf-8")
  vals=[r["primary_record_maximum"] for r in records];exceed=sum(v>=BENCHMARK for v in vals)
  ci=exact_hypergeometric_interval(N_FRAME,N_SAMPLE,exceed,.95)
  upper=one_sided_exact_upper(N_FRAME,N_SAMPLE,exceed,.95)
@@ -130,10 +149,11 @@ def analyse(manifest_path,data_dir,checksums_path,output_path,work_dir):
   "secondary_band_record_maxima_descriptive_only":{b:summarize([r["band_record_maxima"][b]["maximum"] for r in records]) for b in BANDS if b!=PRIMARY_BAND},
   "injection_strata_at_window_level":injection_counts,"source_provenance":provenance,
   "record_results":records,"window_results":windows,
-  "integrity":{"source_files_expected":200,"source_files_checksum_verified":len(sums),
+  "integrity":{"source_files_expected":200,"source_files_checksum_verified":len(checksum_lines),
    "paired_windows_expected":9600,"paired_windows_processed":len(windows),
    "detector_qmaps_expected":19200,"detector_qmaps_hashed":len(digests),
-   "unique_detector_qmap_digests":len(set(digests)),"qmap_arrays_retained":False},
+   "unique_detector_qmap_digests":len(set(digests)),"qmap_arrays_retained":False,
+   "source_files_streamed_one_pair_at_a_time":True},
   "limitations":[
    "The finite sampling frame contains 746 metadata-qualified non-overlapping 4096-second O1 records after excluding 21 previously analyzed records; it is not all possible O1 time.",
    "The sample uses the same O1 observing run and H1/L1 detectors; it is not an independent event or observing-run replication.",
@@ -142,15 +162,16 @@ def analyse(manifest_path,data_dir,checksums_path,output_path,work_dir):
    "The frequency band and benchmark were informed by earlier experiments; this is not a blind discovery.",
    "The exact interval estimates prevalence only in the defined finite frame; it is not an astrophysical false-alarm rate per unit time or detection significance.",
    "Injection flags describe operating conditions and do not establish causal origins of morphology."]}
+ Path(output_path).parent.mkdir(parents=True,exist_ok=True)
  Path(output_path).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
  return result
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument("--manifest",type=Path,required=True);p.add_argument("--data-dir",type=Path,required=True)
- p.add_argument("--checksums",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
+ p.add_argument("--checksums-output",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
  p.add_argument("--work-dir",type=Path,required=True);a=p.parse_args()
- r=analyse(a.manifest,a.data_dir,a.checksums,a.output,a.work_dir)
+ r=analyse(a.manifest,a.data_dir,a.checksums_output,a.output,a.work_dir)
  print(json.dumps({"records":len(r["record_results"]),"windows":r["integrity"]["paired_windows_processed"],
   "qmaps":r["integrity"]["detector_qmaps_hashed"],"primary_exceedances":r["primary_endpoint"]["sample_record_exceedances"],
   "primary_summary":r["primary_endpoint"]["record_maximum_summary"],
