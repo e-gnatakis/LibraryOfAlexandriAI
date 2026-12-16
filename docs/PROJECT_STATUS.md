@@ -26,13 +26,13 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated test methods | 82 |
+| Automated test methods | 86 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 82 test methods are split across the lightweight registry-validation job and specialized numerical workflows; the general job currently executes 41 tests and skips the four NumPy-dependent numerical modules.
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 86 test methods are split across the lightweight registry-validation job and specialized numerical workflows; the general job currently executes 41 tests and skips the five NumPy-dependent numerical modules.
 
 ## Repository audit — 16 December 2026
 
-A source-level repository audit is recorded in [the 16 December project audit](reports/2026-12-16-project-audit.md). The audit snapshot recorded 74 test methods across six suites and 13 workflows; subsequent EXP-011 and EXP-012 work has increased the current total to 82 across eight suites. It also records the remaining governance and maturity gaps: no project-wide license, no direct JSON Schema enforcement in CI, incomplete source-by-source/license review, no browser end-to-end/accessibility suite, and all repository source checks dated 2026-12-15. The general CI run executes 41 tests and skips the four numerical modules that require NumPy; dedicated scientific workflows exercise those numerical suites.
+A source-level repository audit is recorded in [the 16 December project audit](reports/2026-12-16-project-audit.md). The audit snapshot recorded 74 test methods across six suites and 13 workflows; subsequent EXP-011, EXP-012, and EXP-013 work has increased the current total to 86 across nine suites. It also records the remaining governance and maturity gaps: no project-wide license, no direct JSON Schema enforcement in CI, incomplete source-by-source/license review, no browser end-to-end/accessibility suite, and all repository source checks dated 2026-12-15. The general CI run executes 41 tests and skips the five numerical modules that require NumPy; dedicated scientific workflows exercise those numerical suites.
 
 The audit repaired a browser explorer defect where repository-type graph entities were rendered as full repository records. The interface now distinguishes record origin from entity type, includes six scientific-domain illustrations, a compact brand mark and favicon, and adds keyboard focus and reduced-motion styling. The README now links to the current 16 December progress report and the audit.
 
@@ -75,6 +75,10 @@ The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/acti
 The event is ranked only against the 121 controls in its own record. H1's event peak is 1.0253× its largest same-record control; L1's is 1.9398×. Both rank first among those controls, but the H1 margin is only 2.5%. Injection masks remain stratified: L1 CW injection is present in the event and GPS 1129037824 records; CW injection is present in both detectors at GPS 1133129728; the early two candidates are clear of the five inspected injection classes.
 
 The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is 0.98047, with zero pairs at or above the event. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Windows are reused up to 16 times; empirical ranks are based on only 116–128 controls per detector per record. These are exploratory dependent-pair diagnostics, not calibrated significance. The workflow preserves the [EXP-009 result artifacts](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193/artifacts/16958422476). See [EXP-009 protocol and results](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
+
+### EXP-013 — Same-window fixed-frequency projection cross-check
+
+[EXP-013 protocol](experiments/EXP-013-gw150914-fixed-frequency-projection.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp013-fixed-frequency.yml) are committed. The analysis projects the exact 0.6-second EXP-011 target windows onto the official L1 line-catalog frequencies (54.1, 178.7, 179.2 Hz) and the 52.8083 Hz CW comparison frequency, then compares each target with four same-record local controls. It explicitly reports the high template overlap between 178.7 and 179.2 Hz over 0.6 seconds. Execution and artifact inspection are pending.
 
 ### EXP-012 — Time-resolved O1 line-catalog cross-check
 
