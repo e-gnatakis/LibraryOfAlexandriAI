@@ -152,6 +152,21 @@ The early and late intervals are not interchangeable. The late interval is retai
 
 The downstream [per-record time-slide workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412587) passed 13 deterministic tests. Across the three records it produced 5,800 exact-GPS, same-file pairs: 1,848 in the event interval and 1,976 in each candidate interval. Per-record joint-statistic maxima are 0.96281, 0.98047, and 0.98047; corresponding medians are 0.29339, 0.29297, and 0.30859. The event's H1 and L1 within-record percentiles are both 1.0000, and no constructed pair reaches its joint statistic. Each window is reused up to 16 times, so the pairs are dependent; zero exceedances are not a p-value, false-alarm probability, or calibrated significance estimate. The final [repository validation](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412272) passed. See the [EXP-008 protocol and results](../experiments/EXP-008-gw150914-o1-candidate-pilot.md).
 
+## 5.6 Expanded full-O1 segment-local PSD and time-slide pilot — EXP-009
+
+EXP-009 extends the validated EXP-007/008 pipeline to five matched 4096-second, 4 kHz O1 H1/L1 intervals: the event record and four candidates at GPS 1127002112, 1127690240, 1129037824, and 1133129728. The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520) completed successfully and preserved a pinned result artifact (ID 16956103573; ZIP SHA-256 `6763e801d2555455296a42bd08638c8f16cfcb1365f1de41681954b30a158bc0`; result JSON SHA-256 `ee2b4db0e7b372795ef89a86b4a9eb13d689347c2deadbf7fad1b7112e05038e`).
+
+- The five intervals yielded **618 common valid control windows**: 121 / 128 / 126 / 116 / 127.
+- All H1 files and all candidate L1 files had zero NaN fractions; the event L1 file retained 4.614% NaNs, and invalid contexts were excluded.
+- Per-record PSD-valid seconds were H1 4095 / 4094 / 4095 / 3736 / 4094 and L1 3907 / 4096 / 4095 / 4096 / 4096.
+- Each detector/record PSD was estimated separately from valid one-second Hann periodograms. Raw Q energies were not pooled across source records.
+- The event is ranked against the 121 controls in its own source record. H1 event/max-control ratio is **1.0253×** (only a 2.5% margin); L1 is **1.9398×**. Both event peaks rank first among those 121 controls.
+- Injection masks remain explicit: L1 CW injection is present in the event record and GPS 1129037824; both detectors have CW injection present at GPS 1133129728. The early two candidates are clear of all five inspected injection classes.
+
+The dedicated [EXP-009 time-slide workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed **13 deterministic tests**, verified the pinned source artifact ZIP and result JSON hashes, and generated 9,310 exact-GPS, same-file pairs over 16 nonzero shifts. The event's within-record H1 and L1 percentiles are both 1.0000; the maximum constructed joint time-slide statistic is 0.98047, and 0/9,310 pairs reach the event statistic. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Each window is reused up to 16 times, and each record supplies only 116–128 controls per detector; the pairs are therefore dependent and ranks are coarse. Zero exceedances are **not** a p-value, false-alarm probability, false-alarm rate, or calibrated significance estimate. The time-slide artifact ID is 16958422476 (ZIP SHA-256 `61a9b3448734a5acb782f9bd84e525f4f73b5d44da85093f25f447a52d49dfd3`; result JSON SHA-256 `2af5b9c8b5c48ebd6ec855a80500463c4fed3f9a2235250fd33a85a2582cc9b3`). [Repository validation](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768163) passed.
+
+Per-record time-slide joint-statistic maxima are 0.96281 / 0.98047 / 0.97222 / 0.96983 / 0.98031 across the five source intervals. This supports retaining separate per-record distributions rather than pooling raw Q-energy values. It does not resolve temporal dependence, nonstationarity, or the effect of persistent CW injections. See the [EXP-009 protocol and results](../experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -174,7 +189,7 @@ Progress is measured by checked roadmap deliverables, not by a single overall sc
 | Evidence-led catalogue | 3 / 6 | 50% |
 | Library v0.1 discovery workflow | 6 / 7 | 86% |
 | Research knowledge graph | 0 / 4 | 0% |
-| Reproducibility and analysis | 5 / 7 | 71% |
+| Reproducibility and analysis | 6 / 7 | 86% |
 | Open research infrastructure | 0 / 4 | 0% |
 
 These are planning indicators, not scientific-quality scores.
@@ -192,7 +207,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Extend EXP-008 in controlled batches to additional full-O1 candidates. Keep per-record PSDs, sample-level DQ/injection checks, and injection-condition strata; expand only while the background diagnostics remain reproducible.
+1. Continue EXP-009 in controlled batches with the remaining EXP-006 candidates. Keep per-record PSDs, sample-level DQ/injection checks, and injection-condition strata; expand only while the background diagnostics remain reproducible.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
@@ -210,4 +225,4 @@ These are planning indicators, not scientific-quality scores.
 
 ---
 
-**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a segment-local PSD/time-slide sensitivity reproduction. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is a controlled extension to additional candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
+**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a five-record segment-local PSD/time-slide pilot. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is a controlled extension to the remaining candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
