@@ -234,7 +234,7 @@ def _injection_payload(record: dict) -> dict:
     }
 
 
-def analyse(records: list[tuple[str, Path, Path]], output_dir: Path, *, controls_per_record: int | None = 16, experiment: str = "EXP-015", save_qmaps: bool = True) -> dict:
+def analyse(records: list[tuple[str, Path, Path]], output_dir: Path, *, controls_per_record: int | None = None, experiment: str = "EXP-016", save_qmaps: bool = False) -> dict:
     if len(records) != 11:
         raise ValueError(f"expected exactly 11 frozen source records; received {len(records)}")
     labels = [label for label, _, _ in records]
@@ -301,6 +301,9 @@ def analyse(records: list[tuple[str, Path, Path]], output_dir: Path, *, controls
                 power, times, frequencies = q_transform_map(record, psd, center)
                 map_path = output_dir / f"{window_id}__{detector}.npz"
                 np.savez_compressed(map_path, power=power, times=times, frequencies=frequencies)
+                map_digest = sha256(map_path)
+                if not save_qmaps:
+                    map_path.unlink()
                 maps[detector] = (power, times, frequencies)
                 detector_summaries[detector] = {
                     "source_file": record["file"],
@@ -384,8 +387,8 @@ def analyse(records: list[tuple[str, Path, Path]], output_dir: Path, *, controls
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", nargs=3, action="append", metavar=("LABEL", "H1_HDF5", "L1_HDF5"), required=True)
-    parser.add_argument("--output-dir", type=Path, default=Path("exp015-qmaps"))
-    parser.add_argument("--output", type=Path, default=Path("exp015-results.json"))
+    parser.add_argument("--output-dir", type=Path, default=Path("exp016-qmaps"))
+    parser.add_argument("--output", type=Path, default=Path("exp016-results.json"))
     args = parser.parse_args()
     result = analyse([(label, Path(h1), Path(l1)) for label, h1, l1 in args.record], args.output_dir)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
