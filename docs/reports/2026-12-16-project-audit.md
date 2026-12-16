@@ -196,7 +196,7 @@ These are exploratory empirical ranks, not calibrated p-values, false-alarm prob
 
 ## 9. Verification references
 
-- [Latest repository validation run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49709579725)
+- [Latest repository validation run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49709675045)
 - [EXP-009 full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520)
 - [EXP-009 time-slide workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193)
 - [Project methodology](../METHODOLOGY.md)
