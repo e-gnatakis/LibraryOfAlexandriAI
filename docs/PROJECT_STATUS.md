@@ -86,7 +86,7 @@ The [EXP-010 workflow run #49714410375](https://github.com/e-gnatakis/LibraryOfA
 - 10,940 same-file nonzero time-slide pairs across 16 shifts; maximum joint slide statistic 0.99609375; zero observed pairs at or above the event. Windows are reused up to 16 times, so pairs are dependent and this is not calibrated significance.
 - Injection caveat: event H1 has `NO_CW_HW_INJ` set throughout; event L1 and all five candidate intervals in both detectors have it unset throughout. Those L1 and candidate H1 records retain a continuous-wave hardware-injection condition.
 
-EXP-010 is a completed exploratory candidate analysis, not a clean-background or independent-detection result. The next step is injection-conditioned investigation and review of extreme L1 candidate windows. See the [EXP-010 protocol and results](experiments/EXP-010-gw150914-o1-remaining-candidates.md).
+The largest within-record L1 control peaks are at GPS 1129730048 (4.3991e-6 at 54 Hz) and 1135869952 (5.3913e-6 at 178 Hz); the latter is near the event L1 peak at 179 Hz. The largest H1 candidate-record control is at GPS 1131765760 (7.3071e-7 at 52 Hz). These raw energies are not comparable across records because each uses its own PSD. Frequency proximity alone does not establish a shared physical origin. EXP-010 is a completed exploratory candidate analysis, not a clean-background or independent-detection result. The next step is injection-conditioned investigation of these windows. See the [EXP-010 protocol and results](experiments/EXP-010-gw150914-o1-remaining-candidates.md).
 
 ## Remaining work
 
