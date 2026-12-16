@@ -72,6 +72,19 @@ The eight-second context injection flags confirm the key limitation:
 
 Thus the two candidate target contexts and event L1 context all retain the continuous-wave hardware-injection condition. EXP-011 did not remove or model it.
 
+### Independent O1 line-catalog cross-check
+
+A source-level cross-check materially sharpens the interpretation. The official GWOSC **L1 O1 instrumental-line cleaning catalog** lists **54.1 Hz**, **178.7 Hz**, and **179.2 Hz** as entries marked “Line in the weird comb”. These entries sit under the catalog section headed as a set of lines formed from admixtures of 22.7 Hz and 25.6 Hz lines, attributed there to OMC length dither. See the [L1 catalog entries around 54.1 Hz](https://gwosc.org/static/speclines/o1/O1LinesToBeCleaned_L1_v3.txt) and the [entries around 178.7/179.2 Hz](https://gwosc.org/static/speclines/o1/O1LinesToBeCleaned_L1_v3.txt), plus the [GWOSC O1 instrumental-lines overview](https://gwosc.org/o1speclines/).
+
+This is a strong frequency-level match:
+- The EXP-011 L1 maximum at 54 Hz is within 0.1 Hz of the catalogued 54.1 Hz line.
+- The EXP-011 candidate maximum at 178 Hz is within 0.7 Hz of the catalogued 178.7 Hz line; the event L1 maximum at 179 Hz is within 0.2 Hz of the catalogued 179.2 Hz line.
+- The Q-transform uses 1 Hz frequency resolution, so it cannot resolve the 178.7 and 179.2 Hz catalogued entries separately.
+
+The catalog's section heading attributes the listed “weird comb” to OMC length dither. This makes an instrumental-comb interpretation substantially more plausible than an astrophysical interpretation for these narrow L1 peaks. It does **not** prove that the unusually large, time-local Q energy at these GPS centres was caused by the comb or by a particular mechanism; the catalog is a frequency inventory, not a time-resolved diagnosis of these exact windows.
+
+The O1 CW injection table separately lists a pulsar injection at approximately 52.8083 Hz, which is not the same frequency as the catalogued 54.1 Hz line. The `NO_CW_HW_INJ` flag still records that the CW injection condition is present in the relevant candidate contexts; that flag alone does not identify the source of either observed peak. See the [O1 CW injection parameters](https://gwosc.org/static/injections/o1/cw_injections.html) and the [GWOSC O1 injection documentation](https://gwosc.org/o1_inj/).
+
 ### Interpretation
 
 EXP-011 resolves the morphology question descriptively: the 54–55 Hz feature is present in nearby L1 controls but is much stronger in the selected target window; the 178 Hz feature is a much more isolated, high-amplitude L1 peak, displaced in time from its window centre. Neither target has a corresponding same-frequency, same-time maximum in H1. These observations prioritize injection-aware instrumental investigation; they do not establish the physical origin of either feature, do not show that the two peaks share an origin, and do not support an astrophysical or significance claim.
