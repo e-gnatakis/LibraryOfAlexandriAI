@@ -81,12 +81,12 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Freeze a metadata-only holdout selection from the 756 eligible matched O1 intervals not used in the eleven earlier records.
 - [x] Select ten non-overlapping records across ten equal-width GPS-time strata using the fixed `EXP-017-v1` SHA-256 ranking seed.
 - [x] Freeze the primary 20–300 Hz zero-lag comparison and the EXP-016 event benchmark before inspecting new strain data.
-- [ ] Download and checksum all twenty official H1/L1 HDF5 source files.
-- [ ] Validate sample-level DATA/CBC_CAT1/CBC_CAT2 masks and preserve injection-status strata.
-- [ ] Process every eligible common centre on the inherited 128-position grid using record-local PSDs and the pinned Q-transform.
-- [ ] Report pooled and per-record holdout distributions, benchmark exceedance counts, hashes, and limitations without converting them into inferential probabilities.
+- [x] Download and checksum all twenty official H1/L1 HDF5 source files; all source hashes match the result provenance.
+- [x] Validate sample-level DATA/CBC_CAT1/CBC_CAT2 masks and preserve injection-status strata.
+- [x] Process all 1,248 eligible common centres on the inherited 128-position grid using record-local PSDs and the pinned Q-transform; preserve 2,496 unique map digests.
+- [x] Report pooled and per-record holdout distributions, benchmark exceedance counts, hashes, and limitations without converting them into inferential probabilities ([EXP-017 results report](experiments/EXP-017-results-2026-12-16.md); [successful workflow run #49763882712](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49763882712)).
 
-See the [EXP-017 pre-registered protocol](experiments/EXP-017-gw150914-independent-o1-holdout.md) and [frozen selection manifest](../data/exp017/selection-manifest.json).
+See the [EXP-017 pre-registered protocol](experiments/EXP-017-gw150914-independent-o1-holdout.md), [frozen selection manifest](../data/exp017/selection-manifest.json), and [completed results report](experiments/EXP-017-results-2026-12-16.md). The primary event-reference benchmark is 0.8607; none of 1,248 eligible holdout controls reached it. This is descriptive only, not a calibrated significance or detection result.
 
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
