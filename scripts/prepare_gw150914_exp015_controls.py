@@ -23,17 +23,19 @@ def _finite_number(value: Any, label: str) -> float:
     return number
 
 
-def select_evenly_spaced_centres(centres_gps: list[float], count: int = 16) -> list[dict]:
-    """Select fixed GPS-order quantiles; Python round uses ties-to-even."""
-    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
-        raise ValueError("count must be a positive integer")
+def select_evenly_spaced_centres(centres_gps: list[float], count: int | None = 16) -> list[dict]:
+    """Select fixed GPS-order quantiles, or every eligible centre when count is None."""
+    if count is not None and (not isinstance(count, int) or isinstance(count, bool) or count < 1):
+        raise ValueError("count must be a positive integer or None")
     values = [_finite_number(value, "GPS centre") for value in centres_gps]
-    if len(values) < count:
-        raise ValueError(f"need at least {count} eligible centres; found {len(values)}")
     if len(set(values)) != len(values):
         raise ValueError("eligible GPS centres must be unique")
     ordered = sorted(values)
-    if count == 1:
+    if count is None:
+        indices = list(range(len(ordered)))
+    elif len(values) < count:
+        raise ValueError(f"need at least {count} eligible centres; found {len(values)}")
+    elif count == 1:
         indices = [(len(ordered) - 1) // 2]
     else:
         indices = [int(round(i * (len(ordered) - 1) / (count - 1))) for i in range(count)]
@@ -120,8 +122,8 @@ def classify_injection_flags(
     }
 
 
-def build_selection_manifest(records: list[dict], count_per_record: int = 16) -> dict:
-    """Build the frozen selection manifest from already validated common centres."""
+def build_selection_manifest(records: list[dict], count_per_record: int | None = 16, experiment: str = "EXP-015") -> dict:
+    """Build a frozen manifest from validated common centres; None selects the full census."""
     if not isinstance(records, list) or not records:
         raise ValueError("records must be a non-empty list")
     starts = [_finite_number(record.get("gps_start"), "record gps_start") for record in records]
@@ -155,14 +157,14 @@ def build_selection_manifest(records: list[dict], count_per_record: int = 16) ->
         total_controls += len(selected)
 
     return {
-        "experiment": "EXP-015",
-        "selection_method": "evenly_spaced_gps_order_indices_with_python_round_ties_to_even",
+        "experiment": experiment,
+        "selection_method": ("all_eligible_common_centres_sorted_by_gps" if count_per_record is None else "evenly_spaced_gps_order_indices_with_python_round_ties_to_even"),
         "count_per_record": count_per_record,
         "source_record_count": len(output_records),
         "paired_control_window_count": total_controls,
         "records": output_records,
         "interpretation_warning": (
-            "Systematic controls from preselected O1 records; not a random O1 sample "
+            "Controls from preselected O1 records; not a random O1 sample "
             "and not a set of statistically independent trials."
         ),
     }
