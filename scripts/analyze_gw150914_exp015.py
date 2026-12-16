@@ -211,6 +211,20 @@ def paired_morphology_summary(
         "absolute_global_peak_time_difference_ms": abs(h_peak["gps"] - l_peak["gps"]) * 1000.0,
     }
 
+
+def paired_morphology_from_maps(maps: dict, center_gps: float) -> dict:
+    """Pair detector maps without relying on tuple unpacking argument order."""
+    return paired_morphology_summary(
+        h1_power=maps["H1"][0],
+        l1_power=maps["L1"][0],
+        h1_times=maps["H1"][1],
+        l1_times=maps["L1"][1],
+        h1_frequencies=maps["H1"][2],
+        l1_frequencies=maps["L1"][2],
+        center_gps=center_gps,
+    )
+
+
 def _injection_payload(record: dict) -> dict:
     quality = record["metadata"]["quality"]
     return {
@@ -299,15 +313,7 @@ def analyse(records: list[tuple[str, Path, Path]], output_dir: Path) -> dict:
                     "summary": detector_map_summary(power, times, frequencies, center),
                 }
                 qmap_count += 1
-            paired = paired_morphology_summary(
-                h1_power=maps["H1"][0],
-                l1_power=maps["L1"][0],
-                h1_times=maps["H1"][1],
-                l1_times=maps["L1"][1],
-                h1_frequencies=maps["H1"][2],
-                l1_frequencies=maps["L1"][2],
-                center_gps=center,
-            )
+            paired = paired_morphology_from_maps(maps, center)
             paired_windows.append({
                 "window_id": window_id,
                 "role": role,
