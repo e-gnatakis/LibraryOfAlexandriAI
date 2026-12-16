@@ -1,7 +1,7 @@
 # EXP-018 — Record-Level O1 Background Calibration
 
 **Date:** 16 December 2026  
-**Status:** Protocol, sampling frame, and sample frozen; strain analysis not yet run  
+**Status:** Eligibility preflight completed; amended K=92 protocol frozen; full strain analysis pending  
 **Parent:** [EXP-017 independent O1 record holdout](EXP-017-gw150914-independent-o1-holdout.md) and [results](EXP-017-results-2026-12-16.md)  
 **Selection lock:** [data/exp018/selection-manifest-lock.json](../../data/exp018/selection-manifest-lock.json)  
 **Candidate source:** EXP-006 full O1 metadata survey, [workflow run #49639189330](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189330), artifact 16927220862.
@@ -37,27 +37,31 @@ The selection excludes all 21 prior records. No selection decision uses strain v
 
 ## 4. Fixed within-record opportunity count
 
-Each selected record contributes exactly **96** paired H1/L1 control windows:
+Each selected record contributes exactly **92** paired H1/L1 control windows. The original 96-control design was rejected before full analysis because one selected record had only 94 eligible centres after the established masks. The failed run's 49 partially processed records are excluded completely; no partial numerical result is reused.
+
+An outcome-blind eligibility-only preflight was run over all 100 frozen records ([successful workflow run #49791093128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49791093128), artifact 16996369029). It downloaded and SHA-256 checked all 200 H1/L1 source files, recomputed the inherited 128-position candidate grid, and applied the established finite-sample and DATA/CBC_CAT1/CBC_CAT2 common H1/L1 validity masks. It computed no PSDs, Q maps, or correlations. The census found a minimum of **92** and maximum of **128** eligible common centres; counts: 92 (1 record), 94 (2), 104 (1), 111 (1), 113 (1), 116 (1), 117 (2), 119 (2), 120 (1), 121 (1), 122 (2), 123 (1), 125 (1), 126 (7), 127 (17), and 128 (59).
+
+The common count is therefore fixed mechanically at min(96, minimum eligible count) = **92**, without inspecting scientific outcomes. The full preflight artifact is pinned by SHA-256 `adbdfd7237fba5040c20664da613114e2b3757586580d01728d442b2075f8560`. The numerical workflow retrieves this immutable artifact, verifies each source-file hash and the complete eligible-centre list against a fresh recomputation, and selects the same 92 evenly spaced GPS-order centres using the frozen EXP-015 helper.
 
 1. Recompute the inherited 128-position GPS candidate grid from the downloaded source data.
 2. Apply the established finite-sample and DATA/CBC_CAT1/CBC_CAT2 common H1/L1 quality masks.
 3. Sort all eligible common centres by GPS time.
-4. Select exactly 96 evenly spaced centres from the eligible list using the frozen EXP-015 helper.
-5. If any selected record has fewer than 96 eligible common centres, fail the workflow. Do not replace it after inspecting strain data or Q maps.
+4. Select exactly 92 evenly spaced centres from the eligible list using the frozen EXP-015 helper.
+5. If any selected record has fewer than 92 eligible common centres, fail the workflow. Do not replace it after inspecting strain data or Q maps.
 
-This standardizes the number of within-record opportunities. The 96 windows are not treated as independent observations. The source record remains the sampling unit.
+This standardizes the number of within-record opportunities. The 92 windows are not treated as independent observations. The source record remains the sampling unit.
 
-The planned workload is 100 source-record pairs, 9,600 paired control windows, and 19,200 detector Q maps.
+The amended workload is 100 source-record pairs, **9,200 paired control windows**, and **18,400 detector Q maps**.
 
 ## 5. Frozen primary endpoint
 
 The primary band is **20–300 Hz**. The event-reference benchmark is fixed at **0.8607**, the EXP-016 GW150914 event-reference zero-lag H1/L1 band-trace correlation. No new threshold is fitted to EXP-018 data.
 
-For each source record, compute the zero-lag H1/L1 band-trace correlation for each of its 96 selected windows. No lag search, frequency search, or threshold optimization is performed. The record-level statistic is the maximum of those 96 zero-lag correlations.
+For each source record, compute the zero-lag H1/L1 band-trace correlation for each of its 92 selected windows. No lag search, frequency search, or threshold optimization is performed. The record-level statistic is the maximum of those 92 zero-lag correlations.
 
 A source record is a primary exceedance if its record maximum is greater than or equal to 0.8607. The primary outcome is the number of exceedance records among the 100 sampled records.
 
-The maximum over 96 windows deliberately incorporates the within-record multiple-opportunity effect. It asks whether a 4096-second record contains at least one control window reaching the event-reference benchmark under the fixed 96-window protocol.
+The maximum over 92 windows deliberately incorporates the within-record multiple-opportunity effect. It asks whether a 4096-second record contains at least one control window reaching the event-reference benchmark under the fixed 96-window protocol.
 
 ## 6. Finite-population estimation
 
@@ -77,7 +81,7 @@ The confidence interval is **not** a p-value, event false-alarm probability, fal
 ## 7. Secondary and diagnostic outputs
 
 - Record-level maxima in 178–180 Hz and 54–55 Hz are descriptive secondary outputs only; no separate confirmatory inference is attached to them.
-- Preserve all 9,600 window-level zero-lag correlations, centre GPS values, detector Q-map digests, and CW injection-condition classifications.
+- Preserve all 9,200 window-level zero-lag correlations, centre GPS values, detector Q-map digests, and CW injection-condition classifications.
 - Report the injection-condition stratum at each record's primary maximum and pooled window-level injection-condition counts.
 - Preserve source HDF5 SHA-256 hashes, Q-map digests, eligibility counts, per-record maxima, and the complete finite-population interval calculation.
 - Do not interpret injection flags as causal explanations.
@@ -90,7 +94,7 @@ The confidence interval is **not** a p-value, event false-alarm probability, fal
 - Selection/statistics tests: [tests/test_gwosc_o1_exp018_calibration.py](../../tests/test_gwosc_o1_exp018_calibration.py)
 - Workflow: [.github/workflows/reproduce-gw150914-exp018-record-calibration.yml](../../.github/workflows/reproduce-gw150914-exp018-record-calibration.yml)
 
-The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JSON hash, reproduces the frozen sample lock, and runs inherited numerical regression tests. The analysis then downloads and processes one H1/L1 source pair at a time, independently verifies its SHA-256 values, and deletes the temporary source pair after its 96 controls are complete. This keeps peak source-data storage to one pair rather than requiring all 200 HDF5 files simultaneously. It computes all 9,600 paired controls and uploads the result JSON and complete source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
+The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JSON hash, reproduces the frozen sample lock, and runs inherited numerical regression tests. The analysis then downloads and processes one H1/L1 source pair at a time, independently verifies its SHA-256 values, and deletes the temporary source pair after its 92 controls are complete. This keeps peak source-data storage to one pair rather than requiring all 200 HDF5 files simultaneously. It computes all 9,200 paired controls and uploads the result JSON and complete source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
 
 ## 9. Interpretation limits
 
@@ -104,4 +108,4 @@ The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JS
 
 ## 10. Definition of done
 
-EXP-018 is complete when the frozen 100-record sample is reproduced; all 200 source files pass checksum and metadata checks; all 100 records contribute exactly 96 valid paired controls; all 19,200 detector Q maps are finite and hashed; the record-level maxima and exact hypergeometric interval are computed; selection/statistical/regression tests pass; the full workflow succeeds; and the results report documents all deviations and limitations.
+EXP-018 is complete when the frozen 100-record sample is reproduced; all 200 source files pass checksum and metadata checks; all 100 records contribute exactly 92 valid paired controls; all 18,400 detector Q maps are finite and hashed; the record-level maxima and exact hypergeometric interval are computed; selection/statistical/regression tests pass; the full workflow succeeds; and the results report documents all deviations and limitations.
