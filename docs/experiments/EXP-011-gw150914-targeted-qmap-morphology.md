@@ -1,6 +1,6 @@
 # EXP-011 — Targeted Injection-Aware Q-Map Morphology
 
-**Status:** protocol committed; dedicated workflow pending execution  
+**Status:** executed successfully; Q-map artifact inspected  
 **Date:** 2026-12-16  
 **Parent experiment:** [EXP-010](EXP-010-gw150914-o1-remaining-candidates.md)
 
@@ -43,10 +43,45 @@ Nearby controls are intentionally local and may be temporally correlated. They a
 - No p-value, false-alarm probability, false-alarm rate, or calibrated detection significance is calculated.
 - The primary EXP-010 results remain unchanged regardless of what EXP-011 reveals.
 
+## Execution results — 16 December 2026
+
+The corrected [EXP-011 workflow run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850) completed successfully. It passed all four deterministic tests, downloaded all six H1/L1 source records, computed and preserved **30 full Q maps** (15 paired H1/L1 windows), and reported **zero excluded local controls**. The [machine-readable results and Q-map artifact #16963606637](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850/artifacts/16963606637) were downloaded and inspected.
+
+### Target A — 54–55 Hz L1 feature at GPS 1129732720
+
+- L1 target maximum: **4.3991e-6 at 54 Hz**, approximately **+0.014 ms** from the window centre.
+- All four local L1 controls also peak in the 54–55 Hz band. Their band maxima are 9.9980e-8, 2.4193e-7, 4.9031e-7, and 1.4226e-7. The target is **8.97×** the largest of these four local-control band maxima.
+- Thus the frequency band is present in the surrounding L1 windows, but the target window contains a pronounced local amplification. The summaries do not identify whether it is a hardware-injection feature, an instrumental transient, or another cause.
+- At the same target centre, H1's strongest Q-map peak is **235 Hz**, 3.2512e-8, approximately **+162 ms** from centre. H1's 54–55 Hz band maximum is 2.6371e-8. The strongest H1 and L1 peaks differ by 181 Hz and about 162 ms.
+
+### Target B — 178 Hz L1 feature at GPS 1135873488
+
+- L1 target maximum: **5.3913e-6 at 178 Hz**, approximately **−234 ms** from the window centre.
+- The four local L1 controls have 178–180 Hz band maxima of 5.8196e-8, 3.5474e-8, 5.5564e-8, and 7.2916e-8. The target is approximately **73.9×** the largest local-control band maximum.
+- The −32-second local control has a 176 Hz global peak, but its energy is only 3.5514e-8 and it occurs approximately +40 ms from that control's centre. It does not reproduce the target's large, early 178 Hz peak.
+- At the target centre, H1's strongest peak is **52 Hz**, 1.1919e-7, at approximately the centre. Its 178–180 Hz band maximum is 2.0853e-8. The strongest H1 and L1 peaks differ by 126 Hz and about 234 ms.
+
+### Event reference and injection flags
+
+The event reference reproduces the EXP-010 peaks: H1 at 73 Hz and −15.987 ms; L1 at 179 Hz and −3.986 ms. Their strongest-peak times differ by approximately 12 ms, but their peak frequencies differ by 106 Hz. The Q-map peak summary is not a matched-filter or coherent multi-detector analysis.
+
+The eight-second context injection flags confirm the key limitation:
+- Event H1: `NO_CW_HW_INJ` set in 9/9 seconds.
+- Event L1: `NO_CW_HW_INJ` set in 0/9 seconds.
+- Both candidate H1 and L1 target contexts: `NO_CW_HW_INJ` set in 0/8 seconds.
+
+Thus the two candidate target contexts and event L1 context all retain the continuous-wave hardware-injection condition. EXP-011 did not remove or model it.
+
+### Interpretation
+
+EXP-011 resolves the morphology question descriptively: the 54–55 Hz feature is present in nearby L1 controls but is much stronger in the selected target window; the 178 Hz feature is a much more isolated, high-amplitude L1 peak, displaced in time from its window centre. Neither target has a corresponding same-frequency, same-time maximum in H1. These observations prioritize injection-aware instrumental investigation; they do not establish the physical origin of either feature, do not show that the two peaks share an origin, and do not support an astrophysical or significance claim.
+
+All 30 full Q maps, source hashes, local-control summaries, and injection-context summaries are preserved in artifact #16963606637. EXP-010 remains unchanged.
+
 ## Reproducibility
 
 - Workflow: [EXP-011 targeted Q-map workflow](../../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml)
 - Analysis: `scripts/analyze_gw150914_exp011.py`
 - Tests: `tests/test_gw150914_exp011.py`
-- Workflow artifacts will contain the JSON summary, full compressed Q maps, and source SHA-256 manifest.
+- Workflow artifact #16963606637 contains the JSON summary, 30 full compressed Q maps, and source SHA-256 manifest.
 - Data source: GWOSC, CC BY 4.0; retain GWOSC attribution and acknowledgement.
