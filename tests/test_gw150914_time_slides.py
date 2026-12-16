@@ -113,6 +113,34 @@ class TimeSlideTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_time_slides(summary, shifts=(32,))
 
+    def test_per_record_psd_uses_within_record_ranks_as_primary(self):
+        summary = make_summary()
+        summary["method"] = {"psd_mode": "per-record"}
+        for index, center in enumerate([5100.0, 5132.0, 5164.0, 5196.0]):
+            summary["results"]["H1"]["control_windows"].append({
+                "center_gps": center,
+                "record_gps_start": 5000.0,
+                "peak_energy_raw": float(100 + index),
+            })
+            summary["results"]["L1"]["control_windows"].append({
+                "center_gps": center,
+                "record_gps_start": 5000.0,
+                "peak_energy_raw": float(1000 + index * 10),
+            })
+
+        result = build_time_slides(summary, shifts=(32,))
+        self.assertEqual(result["method"]["ranking_scope"], "within-source-record")
+        self.assertEqual(result["event"]["ranking_scope"], "within-source-record")
+        self.assertEqual(result["event"]["H1_midrank_percentile"], 1.0)
+        self.assertEqual(result["event"]["L1_midrank_percentile"], 1.0)
+        self.assertEqual(result["event"]["coincidence_statistic_min_detector_percentile"], 1.0)
+        self.assertEqual(result["background"]["ranking_scope"], "within-source-record")
+        self.assertTrue(result["segment_conditioned_sensitivity"]["is_primary_ranking_for_input"])
+        self.assertEqual(
+            result["background"]["slide_coincidence_statistics"],
+            [pair["coincidence_statistic"] for pair in result["background"]["pairs"]],
+        )
+
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
         background = result["background"]
