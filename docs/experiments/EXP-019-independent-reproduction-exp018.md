@@ -1,0 +1,129 @@
+# EXP-019 — Independent Reproduction of the EXP-018 O1 Calibration Pipeline
+
+**Date opened:** 16 December 2026  
+**Status:** Protocol drafted; not yet executed  
+**Parent:** [EXP-018 record-level O1 calibration](EXP-018-gw150914-record-level-o1-calibration.md)  
+**Primary question:** Can an independently implemented signal-processing path reproduce the fixed EXP-018 statistic from the same frozen O1 H1/L1 strain inputs, without relying on EXP-018's Q-map implementation?
+
+## 1. Why this experiment exists
+
+EXP-018's result artifact records the 9,200 paired-window correlations and 18,400 Q-map SHA-256 digests, but it does not retain the Q-map arrays. Its verifier establishes internal consistency of the result artifact, not independent regeneration of the Q maps from raw strain.
+
+EXP-019 addresses that gap. It is a computational-method reproduction, not a new event search and not a new statistical test of GW150914.
+
+The experiment must distinguish:
+1. **Pipeline replay:** rerun the frozen EXP-018 implementation on the frozen inputs.
+2. **Independent implementation:** implement the relevant PSD/whitening/Q-transform operations separately and compare numerical outputs.
+3. **Scientific interpretation:** assess whether agreement supports the computational result; it does not establish astrophysical significance.
+
+## 2. Frozen inputs and target
+
+The target is the EXP-018 frozen sample of 100 non-overlapping 4096-second O1 H1/L1 record pairs, drawn from the 746-record finite frame. The 100 GPS starts, seed, source URLs, and selection metadata must be read from the committed selection manifest and lock; no replacement records are permitted.
+
+The 200 HDF5 source files must match the SHA-256 digests in the outcome-blind eligibility preflight. The preflight JSON itself is pinned by SHA-256:
+
+`c3a71772286d6548358e281a09215ba30f12711deb80c4c88afb2fb4fd17c68b`
+
+The source archive is the official GWOSC O1 4 kHz HDF5 release. Preserve the GWOSC data-use acknowledgement and cite the O1 release documentation in all resulting reports.
+
+## 3. Frozen analysis target
+
+The primary EXP-018 endpoint is fixed and must not be tuned during EXP-019:
+
+- Band: 20–300 Hz.
+- Event-reference benchmark: 0.8607.
+- Per-record statistic: maximum zero-lag H1/L1 band-trace correlation over exactly 92 paired control windows.
+- Sampling unit: source-record pair, not individual window.
+- Number of records: 100.
+- Number of paired windows: 9,200.
+- Number of detector Q maps: 18,400.
+- No lag maximization, frequency-band search, record replacement, or threshold optimization.
+
+The inherited geometry is also fixed: 4,096 Hz sample rate; 8-second context centred on each selected GPS centre; target Q-map interval of ±0.30 seconds; Q range 4–64; frequency range 20–300 Hz; GWpy reference call uses mismatch 0.2, time resolution 0.002 seconds, frequency resolution 1 Hz, `whiten=False`, and `norm=False` after the project's frozen whitening step. These settings are transcribed from the committed EXP-018 implementation and are not proposed as universally optimal settings.
+
+## 4. Work packages and acceptance gates
+
+### WP-A — Close the EXP-018 provenance chain
+
+- Require the corrected EXP-018 verifier to compare the 200 analysis source hashes with the 200 hashes in the frozen preflight manifest.
+- Require the verifier to check the preflight JSON's pinned SHA-256, sample seed, selected GPS starts, outcome-blind status, and zero PSD/Q-map/correlation computations.
+- Preserve the exact preflight JSON in the result artifact.
+- Require the full EXP-018 workflow to complete successfully after these changes.
+
+**Acceptance:** a successful full workflow on the corrected verifier, with an artifact containing results, verification report, selection lock, full manifest, source checksums, and preflight JSON. This gate establishes provenance consistency, not independent signal-processing reproduction.
+
+### WP-B — Exact pipeline replay
+
+- Rerun the frozen EXP-018 analysis from the same 200 hash-verified source files and frozen sample.
+- Independently recompute the 9,200 correlations, per-record maxima, exceedance count, and exact finite-population intervals.
+- Preserve deterministic per-window outputs and the numerical environment (Python and package versions).
+- Compare with the published EXP-018 artifact using predeclared tolerances. Exact equality is expected only for byte-identical operations in the same pinned environment; cross-platform floating-point differences must be reported, not silently rounded away.
+
+**Acceptance:** all 100 record identities and 9,200 window identities match; all 18,400 maps are finite; every record maximum is recomputed from its 92 windows; the primary exceedance count and exact interval endpoints match. Any numerical discrepancy is investigated before proceeding.
+
+### WP-C — Independent Q-transform implementation
+
+Implement a separate reference path that does not call the EXP-018 `q_transform_map` function or GWpy's `TimeSeries.q_transform` at runtime. The implementation must document the mathematics and numerical conventions for:
+- PSD estimation and interpolation;
+- whitening and edge treatment;
+- Q-plane tiling and tile normalization;
+- time/frequency coordinate generation;
+- interpolation or resampling onto the fixed comparison grid;
+- band-trace extraction and zero-lag correlation.
+
+Before looking at the EXP-018 sample results, validate the independent implementation on synthetic fixtures with known sinusoidal components, chirps, impulses, and stationary coloured noise. Freeze those tests and tolerances first. Compare maps on a predeclared, deterministic subset of records and windows; only expand to all 18,400 maps after the subset passes.
+
+If a second implementation cannot reproduce the same Q-transform definition (rather than merely produce a visually similar spectrogram), label it an independent diagnostic, not an independent reproduction. A different transform is not an interchangeable Q-transform.
+
+**Acceptance:** documented mathematical equivalence of the transform definition, passing synthetic fixtures, and agreement on the predeclared raw-data subset within tolerances justified by the implementation. Otherwise report the precise source of disagreement and do not claim independent reproduction.
+
+### WP-D — Mask and data-quality audit
+
+- Recompute the inherited 128-position candidate grid and exact eligible-centre list from each source pair.
+- Compare DATA, CBC_CAT1, and CBC_CAT2 masks sample-by-sample with the preflight manifest.
+- Separately report CW, CBC, BURST, and detector-characterization injection flags; never infer causation from a flag.
+- Confirm that no invalid or masked samples enter the 8-second Q-transform context or the 0.6-second target window contrary to the frozen validity rules.
+- Preserve per-record eligible counts and per-window mask summaries.
+
+**Acceptance:** exact eligible-centre identity with the preflight for all 100 records; any mask disagreement fails the affected record and blocks the final reproduction claim.
+
+## 5. Numerical comparison policy
+
+The primary comparison is the full Q-map array after aligning the documented time and frequency axes. Report, per detector and map:
+- shape and coordinate agreement;
+- maximum absolute and relative error;
+- normalized root-mean-square error;
+- Pearson correlation of flattened map values (diagnostic only);
+- agreement of the final band-trace correlations and record maxima.
+
+Do not use a high map correlation alone as proof of equivalence. The final scalar endpoint must be independently recomputed from the maps. Tolerances must be established on synthetic fixtures before evaluating the real-data subset, and all failed comparisons must be retained in the report.
+
+## 6. Required artifacts
+
+- Frozen environment and dependency/version manifest.
+- Independent implementation source and unit tests.
+- Synthetic fixture definitions and expected outputs.
+- Per-map comparison table for the predeclared subset, then full sample if accepted.
+- Per-record mask/eligibility audit.
+- Machine-readable reproduction summary.
+- Human-readable report stating whether each work package passed, failed, or remains unresolved.
+
+## 7. Explicit non-claims
+
+Even a complete EXP-019 pass would establish computational reproducibility of the EXP-018 descriptive statistic on the specified O1 records. It would not:
+- establish an astrophysical false-alarm rate or p-value;
+- establish detection significance;
+- prove or disprove the astrophysical origin of GW150914;
+- provide an independent event, detector, or observing-run replication;
+- remove the fact that the frequency band and benchmark were informed by earlier exploratory work.
+
+## 8. Official references
+
+- [GWOSC O1 Data Release](https://gwosc.org/O1/) — source data, 4 kHz release, checksums, data-quality and injection resources.
+- [GWOSC O1 technical details](https://gwosc.org/o1_details/) — HDF5 packaging, 4096 Hz resampling, DQ and injection-mask conventions.
+- [GWpy Q-transform example](https://gwpy.readthedocs.io/en/stable/examples/timeseries/qscan/) — reference Q-transform workflow.
+- [GWpy whitening example](https://gwpy.readthedocs.io/en/stable/examples/timeseries/whiten/) — reference whitening workflow.
+
+## 9. Execution discipline
+
+No WP-C result may be described as independent until the implementation has passed synthetic tests frozen before real-data comparison. Do not change the benchmark, frequency band, sample, masks, or 92-control rule in response to observed results. If a flaw requires a change, version the protocol, document the reason, and treat the changed analysis as a new exploratory branch rather than silently overwriting this one.
