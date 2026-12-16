@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 86 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
+| Automated unit tests | 90 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
 
-The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 86 test methods span nine suites; the lightweight registry workflow skips the five NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 90 test methods span ten suites; the lightweight registry workflow skips the six NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -222,6 +222,12 @@ Thus the 54 Hz Q-map maximum in the first candidate is not reproduced as a coher
 
 The strongest current interpretation is that the selected windows contain catalogued narrowband structure plus additional time-local or broadband features whose origin remains unresolved. The line-catalog frequency match is real, but it does not explain the Q-map peak amplitudes by itself. The 178.7/179.2 Hz templates cannot be separated over 0.6 seconds. No astrophysical interpretation, matched-filter significance, p-value, FAR, or detection claim is supported. EXP-010 through EXP-012 remain unchanged. See [EXP-013 protocol and results](../experiments/EXP-013-gw150914-fixed-frequency-projection.md).
 
+
+## 5.11 Q-map morphology and paired-detector coincidence audit — EXP-014 (protocol committed)
+
+EXP-013 established that fixed-frequency sinusoid projections do not generally reproduce the largest Q-map maxima in the exact 0.6-second windows. EXP-014 is pre-registered to inspect the full EXP-011 Q maps directly: temporal concentration in the 54–55 Hz and 178–180 Hz bands, the duration of peaks above half-maximum, the counterpart detector's power within ±1 Hz and ±10 ms of each global peak, and descriptive H1/L1 band-trace correlations over ±10 ms. The analysis verifies all input Q-map hashes and fails if paired detector grids differ.
+
+The workflow uses the immutable EXP-011 artifact from run #3; no new strain processing or alteration of prior experiments is involved. The protocol is documented at [EXP-014](../experiments/EXP-014-gw150914-qmap-coincidence-audit.md). Execution and artifact inspection are pending. This is a short-window descriptive audit, not a significance or detection test.
 
 ## 6. Project maturity and progress
 
