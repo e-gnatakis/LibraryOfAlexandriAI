@@ -95,6 +95,36 @@ def detector_map_summary(power: np.ndarray, times: np.ndarray, frequencies: np.n
     }
 
 
+def _matched_axis_indices(
+    h1_axis: np.ndarray, l1_axis: np.ndarray, tolerance: float, axis_name: str
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Match monotonically increasing coordinates without interpolation."""
+    h1_axis = np.asarray(h1_axis, dtype=np.float64)
+    l1_axis = np.asarray(l1_axis, dtype=np.float64)
+    if h1_axis.ndim != 1 or l1_axis.ndim != 1 or not len(h1_axis) or not len(l1_axis):
+        raise ValueError(f"{axis_name} coordinates must be non-empty 1-D arrays")
+    if np.any(np.diff(h1_axis) <= 0) or np.any(np.diff(l1_axis) <= 0):
+        raise ValueError(f"{axis_name} coordinates must be strictly increasing")
+    h_indices, l_indices, differences = [], [], []
+    j = 0
+    for i, value in enumerate(h1_axis):
+        while j < len(l1_axis) and l1_axis[j] < value - tolerance:
+            j += 1
+        candidates = [k for k in (j - 1, j) if 0 <= k < len(l1_axis)]
+        if not candidates:
+            continue
+        best = min(candidates, key=lambda k: abs(float(l1_axis[k] - value)))
+        delta = abs(float(l1_axis[best] - value))
+        if delta <= tolerance:
+            h_indices.append(i)
+            l_indices.append(best)
+            differences.append(delta)
+            j = best + 1
+    if not h_indices:
+        raise ValueError(f"no common {axis_name} coordinates within tolerance {tolerance:g}")
+    return np.asarray(h_indices, dtype=int), np.asarray(l_indices, dtype=int), float(max(differences))
+
+
 def paired_morphology_summary(
     h1_power: np.ndarray,
     l1_power: np.ndarray,
@@ -104,25 +134,36 @@ def paired_morphology_summary(
     l1_frequencies: np.ndarray,
     center_gps: float,
 ) -> dict:
-    if h1_power.shape != l1_power.shape or h1_times.shape != l1_times.shape or h1_frequencies.shape != l1_frequencies.shape:
-        raise ValueError("paired H1/L1 Q-map grid shapes differ")
-    time_grid_max_abs_diff = float(np.max(np.abs(h1_times - l1_times)))
-    frequency_grid_max_abs_diff = float(np.max(np.abs(h1_frequencies - l1_frequencies)))
-    if time_grid_max_abs_diff > GRID_TIME_ATOL_SECONDS or frequency_grid_max_abs_diff > GRID_FREQUENCY_ATOL_HZ:
+    h1_power = np.asarray(h1_power, dtype=np.float64)
+    l1_power = np.asarray(l1_power, dtype=np.float64)
+    if h1_power.shape != (len(h1_frequencies), len(h1_times)):
+        raise ValueError("H1 Q-map dimensions do not match its coordinate arrays")
+    if l1_power.shape != (len(l1_frequencies), len(l1_times)):
+        raise ValueError("L1 Q-map dimensions do not match its coordinate arrays")
+    h_time_idx, l_time_idx, time_grid_max_abs_diff = _matched_axis_indices(
+        h1_times, l1_times, GRID_TIME_ATOL_SECONDS, "time"
+    )
+    h_freq_idx, l_freq_idx, frequency_grid_max_abs_diff = _matched_axis_indices(
+        h1_frequencies, l1_frequencies, GRID_FREQUENCY_ATOL_HZ, "frequency"
+    )
+    time_coverage = len(h_time_idx) / min(len(h1_times), len(l1_times))
+    frequency_coverage = len(h_freq_idx) / min(len(h1_frequencies), len(l1_frequencies))
+    if time_coverage < 0.95 or frequency_coverage < 0.95:
         raise ValueError(
-            "paired H1/L1 Q-map grids differ beyond declared tolerances: "
-            f"time max abs diff={time_grid_max_abs_diff:.12g} s "
-            f"(tolerance {GRID_TIME_ATOL_SECONDS:g} s); "
-            f"frequency max abs diff={frequency_grid_max_abs_diff:.12g} Hz "
-            f"(tolerance {GRID_FREQUENCY_ATOL_HZ:g} Hz)"
+            "insufficient common H1/L1 Q-map grid coverage: "
+            f"time={time_coverage:.3%}, frequency={frequency_coverage:.3%}"
         )
-    # No interpolation or resampling is performed. The H1 coordinates are used
-    # for index-aligned comparisons after the explicit numerical-tolerance check.
-    dt = float(np.median(np.diff(h1_times)))
+    # Align only bins whose physical coordinates agree within the stated
+    # tolerance. Unmatched edge bins are dropped; no interpolation is used.
+    h1_power = h1_power[np.ix_(h_freq_idx, h_time_idx)]
+    l1_power = l1_power[np.ix_(l_freq_idx, l_time_idx)]
+    common_times = h1_times[h_time_idx]
+    common_frequencies = h1_frequencies[h_freq_idx]
+    dt = float(np.median(np.diff(common_times)))
     correlations = {}
     for label, (low, high) in BANDS.items():
-        h_trace = band_trace(h1_power, h1_frequencies, low, high)
-        l_trace = band_trace(l1_power, l1_frequencies, low, high)
+        h_trace = band_trace(h1_power, common_frequencies, low, high)
+        l_trace = band_trace(l1_power, common_frequencies, low, high)
         correlations[label] = {
             "zero_lag": best_lag_correlation(h_trace, l_trace, dt, max_lag_ms=0.0)["best"],
             "max_over_plus_minus_10ms": best_lag_correlation(
@@ -132,12 +173,12 @@ def paired_morphology_summary(
     h_index = np.unravel_index(int(np.argmax(h1_power)), h1_power.shape)
     l_index = np.unravel_index(int(np.argmax(l1_power)), l1_power.shape)
     h_peak = {
-        "gps": float(h1_times[h_index[1]]),
-        "frequency_hz": float(h1_frequencies[h_index[0]]),
+        "gps": float(common_times[h_index[1]]),
+        "frequency_hz": float(common_frequencies[h_index[0]]),
     }
     l_peak = {
-        "gps": float(l1_times[l_index[1]]),
-        "frequency_hz": float(l1_frequencies[l_index[0]]),
+        "gps": float(common_times[l_index[1]]),
+        "frequency_hz": float(common_frequencies[l_index[0]]),
     }
     return {
         "zero_lag_is_primary": True,
@@ -146,21 +187,29 @@ def paired_morphology_summary(
             "frequency_max_abs_difference_hz": frequency_grid_max_abs_diff,
             "time_tolerance_seconds": GRID_TIME_ATOL_SECONDS,
             "frequency_tolerance_hz": GRID_FREQUENCY_ATOL_HZ,
+            "matched_time_bins": int(len(h_time_idx)),
+            "matched_frequency_bins": int(len(h_freq_idx)),
+            "time_bins_discarded_h1": int(len(h1_times) - len(h_time_idx)),
+            "time_bins_discarded_l1": int(len(l1_times) - len(l_time_idx)),
+            "frequency_bins_discarded_h1": int(len(h1_frequencies) - len(h_freq_idx)),
+            "frequency_bins_discarded_l1": int(len(l1_frequencies) - len(l_freq_idx)),
+            "time_coverage_fraction_of_smaller_grid": float(time_coverage),
+            "frequency_coverage_fraction_of_smaller_grid": float(frequency_coverage),
             "resampling_performed": False,
+            "alignment_method": "monotonic coordinate intersection within tolerance; unmatched edge bins dropped; no interpolation",
         },
         "band_trace_correlations": correlations,
         "L1_peak_neighbourhood_in_H1": counterpart_peak_neighbourhood(
-            h1_power, h1_times, h1_frequencies, l_peak
+            h1_power, common_times, common_frequencies, l_peak
         ),
         "H1_peak_neighbourhood_in_L1": counterpart_peak_neighbourhood(
-            l1_power, l1_times, l1_frequencies, h_peak
+            l1_power, common_times, common_frequencies, h_peak
         ),
         "absolute_global_peak_frequency_difference_hz": abs(
             h_peak["frequency_hz"] - l_peak["frequency_hz"]
         ),
         "absolute_global_peak_time_difference_ms": abs(h_peak["gps"] - l_peak["gps"]) * 1000.0,
     }
-
 
 def _injection_payload(record: dict) -> dict:
     quality = record["metadata"]["quality"]
