@@ -12,17 +12,17 @@ This experiment tests whether the descriptive cross-detector Q-map morphology ob
 
 ## Frozen source population and expected scale
 
-The source records and their GPS starts are identical to EXP-015:
+The source records and their GPS starts are identical to EXP-015. Each record contributes at most 128 predeclared candidate centres on the inherited GPS grid:
 
 - Event record: 1126256640.
 - Candidate records: 1127002112, 1127690240, 1129037824, 1129730048, 1130475520, 1131765760, 1133129728, 1134497792, 1135869952, and 1137242112.
 
-EXP-015's validated common-control selection identified 1,358 eligible paired centres across these records, with per-record counts 121, 128, 126, 116, 128, 128, 101, 127, 128, 127, and 128. EXP-016 will recompute eligibility from the downloaded source data rather than trust these counts as inputs. The expected result is 1,358 paired controls plus one separate event-reference window, or 1,359 paired windows and 2,718 detector Q maps. Any discrepancy must fail the workflow or be explained before interpretation.
+EXP-015's validated common-control selection identified 1,358 eligible paired centres across these records, with per-record counts 121, 128, 126, 116, 128, 128, 101, 127, 128, 127, and 128. These are all eligible centres on the existing finite candidate grid (128 GPS-spaced candidate centres per 4096-second record, subject to the inherited event exclusion and DATA/CBC_CAT1/CBC_CAT2 quality masks); they are not every mathematically possible sliding 0.6-second window. EXP-016 will recompute eligibility from the downloaded source data rather than trust these counts as inputs. The expected result is 1,358 paired controls plus one separate event-reference window, or 1,359 paired windows and 2,718 detector Q maps. Any discrepancy must fail the workflow or be explained before interpretation.
 
 ## Methods
 
 - Reuse the EXP-015 finite-sample and DATA/CBC_CAT1/CBC_CAT2 common H1/L1 quality-selection rules.
-- Sort eligible centres by GPS and retain every eligible centre. No quantile subsampling is performed.
+- Reuse the inherited 128-position GPS candidate grid per 4096-second source record, including its fixed spacing and event-exclusion rule; retain every centre on that grid that passes the paired quality masks. No quantile subsampling is performed. This is a census of the predeclared candidate grid, not a continuous-time scan.
 - Reuse the same detector-specific, per-record PSD estimation and GWpy Q-transform settings as EXP-015.
 - Preserve exact H1/L1 coordinate matching without interpolation or resampling.
 - Keep the predeclared 178–180 Hz, 20–300 Hz, and 54–55 Hz band-trace comparisons, with zero-lag correlation primary and the ±10 ms maximum secondary.
