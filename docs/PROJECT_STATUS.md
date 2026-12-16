@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has six-interval segment-local PSD and time-slide pilots through EXP-010. Calibrated background modelling, formal proof integration, and independent external review remain open. |
+| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has segment-local PSD and time-slide pilots through EXP-010, followed by paired cross-detector morphology studies in EXP-011–016. Calibrated background modelling, formal proof integration, and independent external review remain open. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
@@ -167,7 +167,7 @@ These are descriptive results only. The control centres were deterministically s
 
 ### EXP-016 — full eligible O1 control census (in progress, 16 December 2026)
 
-The [EXP-016 protocol](experiments/EXP-016-gw150914-full-o1-control-census.md), [dedicated analysis driver](../scripts/analyze_gw150914_exp016.py), and [GitHub Actions workflow](../.github/workflows/reproduce-gw150914-exp016-full-census.yml) are now checked in. EXP-016 reuses the validated EXP-015 selection and Q-map methodology but selects every eligible common H1/L1 centre in the same eleven frozen O1 source records rather than 16 evenly spaced centres per record.
+The [EXP-016 protocol](experiments/EXP-016-gw150914-full-o1-control-census.md), [results report](experiments/EXP-016-results-2026-12-16.md), [dedicated analysis driver](../scripts/analyze_gw150914_exp016.py), and [GitHub Actions workflow](../.github/workflows/reproduce-gw150914-exp016-full-census.yml) are checked in. EXP-016 reused the validated EXP-015 selection and Q-map methodology but selected every eligible common H1/L1 centre in the same eleven frozen O1 source records rather than 16 evenly spaced centres per record.
 
 - The full-census selection mode and manifest have dedicated regression tests; the selection test workflow passed in [run #4](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49753289263).
 - The full numerical workflow [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49753341459) passed its regression-test stage and is downloading the 22 frozen source files. The Q-map computation and final results are pending.
