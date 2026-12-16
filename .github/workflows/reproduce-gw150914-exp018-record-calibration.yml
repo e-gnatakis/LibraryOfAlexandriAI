@@ -1,0 +1,117 @@
+name: Reproduce GW150914 EXP-018 record-level O1 calibration
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-gw150914-exp018-record-calibration.yml"
+      - "data/exp018/selection-manifest-lock.json"
+      - "scripts/analyze_gw150914_exp018_calibration.py"
+      - "scripts/analyze_gw150914_exp017.py"
+      - "scripts/analyze_gw150914_exp016.py"
+      - "scripts/analyze_gw150914_background.py"
+      - "scripts/analyze_gw150914_exp011.py"
+      - "scripts/analyze_gw150914_exp014_qmap_coincidence.py"
+      - "scripts/prepare_gw150914_exp015_controls.py"
+      - "scripts/prepare_gw150914_exp018_calibration.py"
+      - "scripts/select_gwosc_o1_exp018_calibration.py"
+      - "tests/test_gwosc_o1_exp018_calibration.py"
+
+concurrency:
+  group: exp018-o1-record-calibration
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free scientific Python dependencies
+        run: python -m pip install --upgrade numpy scipy h5py gwpy==4.2.0
+      - name: Retrieve immutable EXP-006 candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: exp006-o1-fullrun-background-candidates
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49639189330
+          github-token: ${{ github.token }}
+          path: /tmp/exp006-candidates
+      - name: Reproduce frozen sample and run numerical regression tests
+        run: |
+          set -euo pipefail
+          cp /tmp/exp006-candidates/exp006-fullrun-candidates.json data/exp018/exp006-fullrun-candidates.json
+          python scripts/select_gwosc_o1_exp018_calibration.py data/exp018/exp006-fullrun-candidates.json --output data/exp018/selection-manifest-full.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          lock=json.loads(Path("data/exp018/selection-manifest-lock.json").read_text())
+          full=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
+          assert lock["selection_seed_hex"]==full["selection_seed_hex"]
+          assert lock["candidate_source_json_sha256"]==full["candidate_source_json_sha256"]
+          assert lock["candidate_frame_size"]==full["candidate_frame"]["eligible_non_overlapping_records"]
+          assert lock["selected_gps_starts"]==[x["gps_start"] for x in full["selected_records"]]
+          assert lock["population_records_per_gps_stratum"]==full["candidate_frame"]["population_records_per_gps_stratum"]
+          assert lock["sample_records_per_gps_stratum"]==full["candidate_frame"]["sample_records_per_gps_stratum"]
+          print("EXP-018 sample lock reproduced exactly")
+          PY
+          python -m unittest tests.test_gwosc_o1_exp018_calibration -v
+          python -m unittest tests.test_gw150914_exp015_controls -v
+          python -m unittest tests.test_gw150914_exp015_analysis -v
+          python -m unittest tests.test_gw150914_background -v
+          python -m unittest tests.test_gw150914_exp011 -v
+          python -m unittest tests.test_gw150914_exp014 -v
+          python -m unittest tests.test_gwosc_o1_exp017_holdout -v
+      - name: Prepare frozen H1/L1 download manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
+          lines=[]
+          for x in m["selected_records"]:
+              s=x["gps_start"]
+              lines.extend([f"{x['H1_hdf5_url']}\tdata/exp018/H1-{s}.hdf5",
+                            f"{x['L1_hdf5_url']}\tdata/exp018/L1-{s}.hdf5"])
+          Path("/tmp/exp018-downloads.tsv").write_text("\n".join(lines)+"\n")
+          print(f"Prepared {len(lines)} official source downloads")
+          PY
+      - name: Download all 200 frozen official GWOSC O1 H1/L1 records
+        run: |
+          set -euo pipefail
+          mkdir -p data/exp018
+          xargs -P 8 -n 2 bash -c '
+            set -euo pipefail
+            url="$1"; out="$2"
+            curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 \
+              --connect-timeout 30 --max-time 1200 --output "$out" "$url"
+            test -s "$out"
+          ' _ < /tmp/exp018-downloads.tsv
+          sha256sum data/exp018/*.hdf5 | tee data/exp018/SHA256SUMS
+      - name: Compute the fixed 96-control statistic for all 100 sampled records
+        run: |
+          python scripts/analyze_gw150914_exp018_calibration.py \
+            --manifest data/exp018/selection-manifest-full.json \
+            --data-dir data/exp018 \
+            --checksums data/exp018/SHA256SUMS \
+            --output exp018-results.json \
+            --work-dir /tmp/exp018-qmaps
+      - name: Preserve EXP-018 results, selection provenance, and source checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp018-gw150914-record-level-o1-calibration
+          path: |
+            exp018-results.json
+            data/exp018/SHA256SUMS
+            data/exp018/selection-manifest-lock.json
+            data/exp018/selection-manifest-full.json
+            data/exp018/exp006-fullrun-candidates.json
+          if-no-files-found: error
