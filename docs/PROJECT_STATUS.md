@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has five-record segment-local PSD and time-slide pilots. Calibrated background modelling, formal proof integration, and independent external review remain open. |
+| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has six-interval segment-local PSD and time-slide pilots through EXP-010. Calibrated background modelling, formal proof integration, and independent external review remain open. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
@@ -75,6 +75,18 @@ The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/acti
 The event is ranked only against the 121 controls in its own record. H1's event peak is 1.0253× its largest same-record control; L1's is 1.9398×. Both rank first among those controls, but the H1 margin is only 2.5%. Injection masks remain stratified: L1 CW injection is present in the event and GPS 1129037824 records; CW injection is present in both detectors at GPS 1133129728; the early two candidates are clear of the five inspected injection classes.
 
 The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is 0.98047, with zero pairs at or above the event. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Windows are reused up to 16 times; empirical ranks are based on only 116–128 controls per detector per record. These are exploratory dependent-pair diagnostics, not calibrated significance. The workflow preserves the [EXP-009 result artifacts](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193/artifacts/16958422476). See [EXP-009 protocol and results](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
+
+### EXP-010 — Remaining full-O1 candidate batch
+
+The [EXP-010 workflow run #49714410375](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375) completed the event interval plus the five remaining EXP-006 candidates; the [result artifact](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375/artifacts/16961278045) was downloaded and inspected.
+
+- Six matched 4096-second H1/L1 intervals; 733 exact common control centres (121 event, then 128/128/101/128/127 candidates).
+- Per-record PSD-valid seconds: H1 24,481; L1 24,387.
+- Event H1/L1 within-record empirical midrank percentiles: 1.0000 / 1.0000 among 121 event-record controls; event-to-maximum-control ratios 1.0253 / 1.9398.
+- 10,940 same-file nonzero time-slide pairs across 16 shifts; maximum joint slide statistic 0.99609375; zero observed pairs at or above the event. Windows are reused up to 16 times, so pairs are dependent and this is not calibrated significance.
+- Injection caveat: event H1 has `NO_CW_HW_INJ` set throughout; event L1 and all five candidate intervals in both detectors have it unset throughout. Those L1 and candidate H1 records retain a continuous-wave hardware-injection condition.
+
+EXP-010 is a completed exploratory candidate analysis, not a clean-background or independent-detection result. The next step is injection-conditioned investigation and review of extreme L1 candidate windows. See the [EXP-010 protocol and results](experiments/EXP-010-gw150914-o1-remaining-candidates.md).
 
 ## Remaining work
 
