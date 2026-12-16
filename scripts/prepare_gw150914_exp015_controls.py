@@ -39,8 +39,8 @@ def select_evenly_spaced_centres(centres_gps: list[float], count: int | None = 1
         indices = [(len(ordered) - 1) // 2]
     else:
         indices = [int(round(i * (len(ordered) - 1) / (count - 1))) for i in range(count)]
-    if len(set(indices)) != count:
-        raise ValueError("evenly spaced selection produced duplicate indices")
+    if len(set(indices)) != len(indices):
+        raise ValueError("control selection produced duplicate indices")
     return [
         {"eligible_index": index, "center_gps": ordered[index]}
         for index in indices
