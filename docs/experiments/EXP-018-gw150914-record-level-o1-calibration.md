@@ -90,7 +90,7 @@ The confidence interval is **not** a p-value, event false-alarm probability, fal
 - Selection/statistics tests: [tests/test_gwosc_o1_exp018_calibration.py](../../tests/test_gwosc_o1_exp018_calibration.py)
 - Workflow: [.github/workflows/reproduce-gw150914-exp018-record-calibration.yml](../../.github/workflows/reproduce-gw150914-exp018-record-calibration.yml)
 
-The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JSON hash, reproduces the frozen sample lock, downloads the 200 official GWOSC H1/L1 files, validates their checksums, runs inherited numerical regression tests, computes all 9,600 paired controls, and uploads the result JSON and source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
+The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JSON hash, reproduces the frozen sample lock, and runs inherited numerical regression tests. The analysis then downloads and processes one H1/L1 source pair at a time, independently verifies its SHA-256 values, and deletes the temporary source pair after its 96 controls are complete. This keeps peak source-data storage to one pair rather than requiring all 200 HDF5 files simultaneously. It computes all 9,600 paired controls and uploads the result JSON and complete source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
 
 ## 9. Interpretation limits
 
