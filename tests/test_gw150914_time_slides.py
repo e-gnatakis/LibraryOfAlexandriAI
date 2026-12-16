@@ -167,6 +167,19 @@ class TimeSlideTests(unittest.TestCase):
         self.assertEqual(records["5000"]["time_slide"]["pair_count"], 6)
         self.assertGreater(records["5000"]["time_slide"]["maximum_H1_window_reuse"], 1)
         self.assertIn("p95", records["5000"]["time_slide"]["joint_rank_distribution"])
+        segment_pair_stats = [
+            pair["coincidence_statistic"]
+            for pair in result["background"]["pairs"]
+            if pair["file_gps_start"] == 5000
+        ]
+        self.assertEqual(
+            records["5000"]["time_slide"]["joint_rank_distribution"]["maximum"],
+            max(segment_pair_stats),
+        )
+        self.assertEqual(
+            records["5000"]["time_slide"]["joint_rank_distribution"]["count"],
+            len(segment_pair_stats),
+        )
 
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
