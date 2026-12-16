@@ -63,7 +63,7 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
     def test_paired_summary_rejects_mismatched_time_grid(self):
         changed_times = self.times.copy()
         changed_times += 1e-4
-        with self.assertRaisesRegex(ValueError, "grids differ"):
+        with self.assertRaisesRegex(ValueError, "no common"):
             paired_morphology_summary(
                 self.power, self.power,
                 self.times, changed_times,
@@ -74,7 +74,7 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
     def test_paired_summary_rejects_mismatched_frequency_grid(self):
         changed_frequencies = self.frequencies.copy()
         changed_frequencies += 0.1
-        with self.assertRaisesRegex(ValueError, "grids differ"):
+        with self.assertRaisesRegex(ValueError, "no common"):
             paired_morphology_summary(
                 self.power, self.power,
                 self.times, self.times,
