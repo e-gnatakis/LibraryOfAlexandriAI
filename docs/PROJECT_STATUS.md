@@ -26,9 +26,15 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated tests | 72 |
+| Automated test methods | 72 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources.
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 72 test methods are split across the lightweight registry-validation job and specialized numerical workflows; the general job currently executes 41 tests and skips the two NumPy-dependent test modules.
+
+## Repository audit — 16 December 2026
+
+A source-level repository audit is recorded in [the 16 December project audit](reports/2026-12-16-project-audit.md). The audit confirms the 27/5/43/21 registry inventory, 72 test methods across six suites, and 13 workflows. It also records the remaining governance and maturity gaps: no project-wide license, no direct JSON Schema enforcement in CI, incomplete source-by-source/license review, no browser end-to-end/accessibility suite, and all repository source checks dated 2026-12-15. The general CI run executes 41 tests and skips the two numerical modules that require NumPy; dedicated scientific workflows exercise those numerical suites.
+
+The audit repaired a browser explorer defect where repository-type graph entities were rendered as full repository records. The interface now distinguishes record origin from entity type, includes six scientific-domain illustrations, and adds keyboard focus and reduced-motion styling. The README now links to the current 16 December progress report and the audit.
 
 ## Active scientific pilot
 
