@@ -76,6 +76,18 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 
 [EXP-009](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md) extends the per-record PSD analysis to five matched O1 intervals and 618 common valid controls. The within-event-record H1/L1 ranks remain first, but H1's peak is only 1.0253× its strongest same-record control. The time-slide workflow produced 9,310 exact-GPS same-file pairs; the event joint rank is 1.00000 and the maximum constructed pair is 0.98047. The 13-test suite passed. These pairs reuse windows up to 16 times and are not independent; zero exceedances are not calibrated significance. CW injection remains present in the event L1 record and in selected candidate strata.
+## GW150914 independent record holdout — EXP-017
+
+- [x] Freeze a metadata-only holdout selection from the 756 eligible matched O1 intervals not used in the eleven earlier records.
+- [x] Select ten non-overlapping records across ten equal-width GPS-time strata using the fixed `EXP-017-v1` SHA-256 ranking seed.
+- [x] Freeze the primary 20–300 Hz zero-lag comparison and the EXP-016 event benchmark before inspecting new strain data.
+- [ ] Download and checksum all twenty official H1/L1 HDF5 source files.
+- [ ] Validate sample-level DATA/CBC_CAT1/CBC_CAT2 masks and preserve injection-status strata.
+- [ ] Process every eligible common centre on the inherited 128-position grid using record-local PSDs and the pinned Q-transform.
+- [ ] Report pooled and per-record holdout distributions, benchmark exceedance counts, hashes, and limitations without converting them into inferential probabilities.
+
+See the [EXP-017 pre-registered protocol](experiments/EXP-017-gw150914-independent-o1-holdout.md) and [frozen selection manifest](../data/exp017/selection-manifest.json).
+
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
 The first end-to-end pilot is an exact, finite mathematical reproduction rather than a broad scientific claim. It is selected because the target object is explicit, the coefficient field is finite, and correctness can be checked exhaustively.
