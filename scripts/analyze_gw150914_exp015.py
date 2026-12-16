@@ -38,6 +38,8 @@ except ImportError:
 
 EVENT_RECORD_START = 1126256640
 EVENT_REFERENCE_GPS = 1126259462.422
+GRID_TIME_ATOL_SECONDS = 1e-6
+GRID_FREQUENCY_ATOL_HZ = 1e-9
 CANDIDATE_STARTS = (
     1127002112, 1127690240, 1129037824, 1129730048, 1130475520,
     1131765760, 1133129728, 1134497792, 1135869952, 1137242112,
@@ -102,10 +104,20 @@ def paired_morphology_summary(
     l1_frequencies: np.ndarray,
     center_gps: float,
 ) -> dict:
-    if not np.array_equal(h1_times, l1_times) or not np.array_equal(h1_frequencies, l1_frequencies):
-        raise ValueError("paired H1/L1 Q-map grids differ")
-    if h1_power.shape != l1_power.shape:
-        raise ValueError("paired H1/L1 Q-map shapes differ")
+    if h1_power.shape != l1_power.shape or h1_times.shape != l1_times.shape or h1_frequencies.shape != l1_frequencies.shape:
+        raise ValueError("paired H1/L1 Q-map grid shapes differ")
+    time_grid_max_abs_diff = float(np.max(np.abs(h1_times - l1_times)))
+    frequency_grid_max_abs_diff = float(np.max(np.abs(h1_frequencies - l1_frequencies)))
+    if time_grid_max_abs_diff > GRID_TIME_ATOL_SECONDS or frequency_grid_max_abs_diff > GRID_FREQUENCY_ATOL_HZ:
+        raise ValueError(
+            "paired H1/L1 Q-map grids differ beyond declared tolerances: "
+            f"time max abs diff={time_grid_max_abs_diff:.12g} s "
+            f"(tolerance {GRID_TIME_ATOL_SECONDS:g} s); "
+            f"frequency max abs diff={frequency_grid_max_abs_diff:.12g} Hz "
+            f"(tolerance {GRID_FREQUENCY_ATOL_HZ:g} Hz)"
+        )
+    # No interpolation or resampling is performed. The H1 coordinates are used
+    # for index-aligned comparisons after the explicit numerical-tolerance check.
     dt = float(np.median(np.diff(h1_times)))
     correlations = {}
     for label, (low, high) in BANDS.items():
@@ -129,6 +141,13 @@ def paired_morphology_summary(
     }
     return {
         "zero_lag_is_primary": True,
+        "grid_comparison": {
+            "time_max_abs_difference_seconds": time_grid_max_abs_diff,
+            "frequency_max_abs_difference_hz": frequency_grid_max_abs_diff,
+            "time_tolerance_seconds": GRID_TIME_ATOL_SECONDS,
+            "frequency_tolerance_hz": GRID_FREQUENCY_ATOL_HZ,
+            "resampling_performed": False,
+        },
         "band_trace_correlations": correlations,
         "L1_peak_neighbourhood_in_H1": counterpart_peak_neighbourhood(
             h1_power, h1_times, h1_frequencies, l_peak
