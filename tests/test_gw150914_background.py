@@ -19,6 +19,7 @@ from scripts.analyze_gw150914_background import (
     select_common_controls,
     summarize_detector,
     whiten_window,
+    resolve_experiment_identity,
 )
 
 
@@ -110,6 +111,15 @@ class BackgroundStudyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "psd_mode"):
             analyze(Path("missing-h1.hdf5"), Path("missing-l1.hdf5"), Path("out.png"),
                     psd_mode="pooled-ish")
+
+    def test_experiment_identity_can_be_overridden_for_reuse(self):
+        self.assertEqual(
+            resolve_experiment_identity("per-record", "EXP-010"),
+            ("EXP-010", "GW150914 segment-local PSD background characterization (EXP-010)"),
+        )
+        self.assertEqual(resolve_experiment_identity("per-record")[0], "EXP-007")
+        with self.assertRaisesRegex(ValueError, "non-empty"):
+            resolve_experiment_identity("per-record", " ")
 
     def test_context_and_event_constants(self):
         self.assertEqual(CONTEXT_HALF_WIDTH, 4.0)
