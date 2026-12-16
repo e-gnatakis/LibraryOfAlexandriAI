@@ -8,8 +8,9 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Separate repositories, entities, relations, and scientific claims.
 - [x] Define independent evidence dimensions.
 - [x] Add a standard-library registry validator and pull-request workflow.
-- [ ] Audit every repository record against its canonical source.
+- [ ] Audit every repository record against its canonical source; prioritize unknown and mixed license records.
 - [ ] Confirm license scope for every candidate.
+- [ ] Select and publish the Library's own license and contribution reuse policy.
 - [ ] Add source snapshots or immutable commit/release references where useful.
 
 ## Phase 2 — Evidence-led catalogue
@@ -25,6 +26,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
 - [ ] Stabilize the registry contract and search fields.
+- [ ] Enforce the machine-readable JSON Schema in CI and extend cross-collection ID/URL validation.
+- [ ] Add browser end-to-end and accessibility tests for the Research Explorer.
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
 - [x] Add CLI record inspection for full evidence and limitations; browser views remain open.
