@@ -92,3 +92,20 @@ The same interval-inversion construction was exhaustively checked over small fin
 ## Bottom line
 
 No numerical or statistical error has been identified in the reported 0/100 result or its finite-frame interval by this static review. Three defects in the manifest/verifier chain were found and corrected. The result remains a narrow, exploratory calibration within the specified 746-record O1 frame; it is not evidence for or against the astrophysical origin of GW150914.
+
+## Follow-up: execution observability and truncated-source recovery
+
+A subsequent full EXP-018 rerun (workflow run #15, 49848476866) failed during source-record processing after 25 records. The completed job log identified the immediate cause: an HDF5 source download was truncated (70,095,226 bytes received while the file metadata declared 124,423,893 bytes); `h5py` then rejected the file. The earlier downloader treated any non-empty response as complete, so this corruption bypassed its retry loop.
+
+Two implementation changes address this:
+
+- `scripts/analyze_gw150914_exp018_calibration.py` now opens each downloaded source with `h5py` and traverses its HDF5 object metadata before accepting it. An invalid/truncated file raises inside the existing retry loop, is removed, and is downloaded again.
+- The analysis emits timestamped structured `EXP018_PROGRESS` log events at record start, source-pair download, eligibility validation, PSD readiness, every five completed paired controls, record completion, and analysis completion. This replaces the previous single progress message after all 92 controls in a record.
+- The workflow writes the same progress events to `/tmp/exp018-progress/progress.jsonl` and uploads that file in an `if: always()` step, including when numerical processing fails. This gives a durable partial execution trace after job completion.
+
+Implementation commits:
+- `cdc458d723e33af97f7d82c1c9201f1faac50a9f` — structured progress events and five-control heartbeats.
+- `6bc30748dac8afb7f15406bfd0f4b6371e179f01` — upload the heartbeat log even after failure.
+- `b071758328f2529711fe173b9d7e5fb8e9071681` — reject and retry invalid/truncated HDF5 downloads.
+
+Validation status at report update: the new full run #18 (`49864932529`) has started. Its scientific regression tests and full numerical rerun are not yet confirmed successful. The progress-artifact upload and retry behavior must be checked in that run before calling this operational fix validated.
