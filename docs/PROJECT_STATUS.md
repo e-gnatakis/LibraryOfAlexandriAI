@@ -76,6 +76,12 @@ The event is ranked only against the 121 controls in its own record. H1's event 
 
 The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is 0.98047, with zero pairs at or above the event. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Windows are reused up to 16 times; empirical ranks are based on only 116–128 controls per detector per record. These are exploratory dependent-pair diagnostics, not calibrated significance. The workflow preserves the [EXP-009 result artifacts](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193/artifacts/16958422476). See [EXP-009 protocol and results](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
 
+### EXP-011 — Targeted injection-aware Q-map morphology
+
+[EXP-011 protocol](experiments/EXP-011-gw150914-targeted-qmap-morphology.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml) are committed. The analysis targets the event reference and the two largest L1 control peaks from EXP-010, with paired H1/L1 maps and fixed local controls at −64, −32, +32, and +64 seconds. It preserves complete compressed Q maps and source hashes, reports per-window injection flags, and performs no notching or injection subtraction.
+
+The first dedicated run passed its four deterministic EXP-011 tests and began downloading the six required source records. Numerical Q-map execution and artifact preservation are still pending. The initial lightweight registry CI exposed that the new NumPy-dependent test module needed the same explicit skip guard as the existing numerical suites; that compatibility fix is committed and a fresh registry validation is queued.
+
 ### EXP-010 — Remaining full-O1 candidate batch
 
 The [EXP-010 workflow run #49714410375](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375) completed the event interval plus the five remaining EXP-006 candidates; the [result artifact](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375/artifacts/16961278045) was downloaded and inspected.
