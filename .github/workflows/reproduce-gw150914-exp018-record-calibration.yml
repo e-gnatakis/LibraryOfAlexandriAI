@@ -70,38 +70,12 @@ jobs:
           python -m unittest tests.test_gw150914_exp011 -v
           python -m unittest tests.test_gw150914_exp014 -v
           python -m unittest tests.test_gwosc_o1_exp017_holdout -v
-      - name: Prepare frozen H1/L1 download manifest
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          m=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
-          lines=[]
-          for x in m["selected_records"]:
-              s=x["gps_start"]
-              lines.extend([f"{x['H1_hdf5_url']}\tdata/exp018/H1-{s}.hdf5",
-                            f"{x['L1_hdf5_url']}\tdata/exp018/L1-{s}.hdf5"])
-          Path("/tmp/exp018-downloads.tsv").write_text("\n".join(lines)+"\n")
-          print(f"Prepared {len(lines)} official source downloads")
-          PY
-      - name: Download all 200 frozen official GWOSC O1 H1/L1 records
-        run: |
-          set -euo pipefail
-          mkdir -p data/exp018
-          xargs -P 8 -n 2 bash -c '
-            set -euo pipefail
-            url="$1"; out="$2"
-            curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 \
-              --connect-timeout 30 --max-time 1200 --output "$out" "$url"
-            test -s "$out"
-          ' _ < /tmp/exp018-downloads.tsv
-          sha256sum data/exp018/*.hdf5 | tee data/exp018/SHA256SUMS
-      - name: Compute the fixed 96-control statistic for all 100 sampled records
+      - name: Stream one H1/L1 source pair at a time and compute the fixed 96-control statistic
         run: |
           python scripts/analyze_gw150914_exp018_calibration.py \
             --manifest data/exp018/selection-manifest-full.json \
-            --data-dir data/exp018 \
-            --checksums data/exp018/SHA256SUMS \
+            --data-dir /tmp/exp018-source \
+            --checksums-output data/exp018/SHA256SUMS \
             --output exp018-results.json \
             --work-dir /tmp/exp018-qmaps
       - name: Preserve EXP-018 results, selection provenance, and source checksums
