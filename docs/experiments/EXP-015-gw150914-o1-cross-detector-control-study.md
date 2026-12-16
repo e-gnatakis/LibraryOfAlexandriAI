@@ -94,6 +94,12 @@ The implementation will add a dedicated analysis script, deterministic unit test
 
 The exact upstream artifact IDs, ZIP hashes, and extracted result hashes must be recorded in this document after they are verified during implementation. Do not invent or infer hashes.
 
+## Q-map grid-alignment validation note — 16 December 2026
+
+The first full Q-map attempt (workflow run [#3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49729117122)) downloaded all source records and passed all deterministic and inherited numerical tests, but stopped on the first paired window because the H1/L1 Q-map arrays had different shapes. This exposed an invalid assumption in the initial implementation: equal requested GWpy transform settings do not guarantee identical returned coordinate-array lengths.
+
+The comparison now uses a monotonic coordinate intersection, with explicit tolerances of 1 microsecond in GPS time and 1 nanohertz in frequency. It compares only matched bins, reports maximum coordinate differences, matched coverage and discarded edge bins, and requires at least 95% coverage of the smaller grid on each axis. No interpolation or resampling is performed. Unit tests cover harmless endpoint-length differences, sub-microsecond GPS representation differences, and material coordinate mismatch. The full scientific run must pass before any Q-map findings are reported.
+
 ## Selection-manifest execution — 16 December 2026
 
 The dedicated [manifest workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082) completed successfully. It downloaded all 22 official GWOSC H1/L1 4 kHz, 4096-second files, ran the inherited sample-quality checks, and generated the frozen selection manifest. The [workflow artifact #16966019483](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082/artifacts/16966019483) has ZIP SHA-256 `d775aefe943eb032495ffd2a2509b022d93cd329d8b7edfbf053482fd40f25c6`; the manifest JSON SHA-256 is `180bcc1bbf2c7b16ba4d62460e507eeb3f2d6948c4b4db251a20ad6f06177768`.
