@@ -78,7 +78,15 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 
 ### EXP-012 — Time-resolved O1 line-catalog cross-check
 
-[EXP-012 protocol](experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp012-line-catalog.yml) are committed. The analysis verifies the official L1 catalog entries at 54.1, 178.7, and 179.2 Hz, compares 0.125 Hz-resolution eight-second periodograms and sliding one-second band-power envelopes across the event and two EXP-011 candidate intervals, and preserves both H1/L1 line catalogs and all strain-file hashes. It performs no notching or injection removal. Execution and artifact inspection are pending.
+[EXP-012 protocol and results](experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp012-line-catalog.yml) are complete. [Workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721369358) passed all four deterministic tests, verified the official L1 line-catalog entries at 54.1, 178.7, and 179.2 Hz, processed 30 paired H1/L1 contexts, and excluded zero controls. The [machine-readable artifact #16963976769](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721369358/artifacts/16963976769) was downloaded and inspected.
+
+- Eight-second L1 periodograms confirm peaks close to the official catalog frequencies.
+- The eight-second and one-second raw-PSD comparisons do not consistently reproduce the same-centre Q-map excess: e.g. the 54.1 Hz one-second centre band at GPS 1129732720 is 0.45× the largest local-control value; the 178–179 Hz centre band at GPS 1135873488 is 0.44×.
+- The second candidate does show a 5.62× local-control 54 Hz one-second band at its centre, while its 178–179 Hz band is not elevated in the same one-second comparison.
+- CW injection conditions remain present in both candidate detector contexts and event L1.
+
+The frequency-level instrumental-comb match is credible, but the time-local Q-map amplitude remains unexplained by the simpler spectral envelopes. No causal attribution or significance claim is made. The next step is a same-window, short-duration spectral cross-check of the 0.6-second Q-transform target intervals. EXP-010 and EXP-011 remain unchanged.
+
 
 ### EXP-011 — Targeted injection-aware Q-map morphology
 
