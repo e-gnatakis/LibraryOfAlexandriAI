@@ -77,6 +77,27 @@ Against the 121 controls in the event record, both detector peaks had within-rec
 
 The downstream time-slide output contains **10,940 same-file nonzero-shift pairs** across 16 offsets. The event's within-record joint statistic is 1.0000; the maximum constructed slide statistic is 0.99609375, with zero observed pairs at or above the event. Each control window can be reused up to 16 times. Therefore 10,940 is a pair count, not an independent-trial count; the empirical zero-exceedance fraction is not a p-value, false-alarm probability, false-alarm rate, or calibrated significance estimate.
 
+### Highest control-window peaks by source interval
+
+The largest control-window peak in each record is listed below to identify follow-up targets. These are **within-record maxima**, not cross-record comparisons: each record has its own PSD normalization, so raw Q-energy magnitudes must not be ranked across different GPS intervals.
+
+| Detector | GPS interval | Maximum control Q energy | Frequency | Control centre GPS |
+|---|---:|---:|---:|---:|
+| H1 | 1126256640 (event) | 4.2732e-7 | 51 Hz | 1126259792 |
+| H1 | 1129730048 | 2.4722e-7 | 53 Hz | 1129732464 |
+| H1 | 1130475520 | 3.6327e-7 | 51 Hz | 1130476976 |
+| H1 | 1131765760 | 7.3071e-7 | 52 Hz | 1131766000 |
+| H1 | 1134497792 | 3.3677e-7 | 53 Hz | 1134498864 |
+| H1 | 1135869952 | 3.4818e-7 | 53 Hz | 1135873712 |
+| L1 | 1126256640 (event) | 9.5556e-8 | 56 Hz | 1126259376 |
+| L1 | 1129730048 | 4.3991e-6 | 54 Hz | 1129732720 |
+| L1 | 1130475520 | 2.3277e-7 | 52 Hz | 1130477200 |
+| L1 | 1131765760 | 7.2823e-7 | 54 Hz | 1131767696 |
+| L1 | 1134497792 | 3.5819e-7 | 55 Hz | 1134501840 |
+| L1 | 1135869952 | 5.3913e-6 | 178 Hz | 1135873488 |
+
+The two L1 maxima at GPS 1129730048 and 1135869952 are the highest-priority inspection targets. The latter is near the 179 Hz event L1 peak in frequency, but it occurs in a different source interval with its own PSD and the same CW-injection flag condition. Frequency proximity alone is not evidence of a shared physical origin. The H1 maximum at GPS 1131765760 is also the largest H1 candidate-record control, but its raw energy is not directly comparable with the event-record value.
+
 ### Injection-condition limitation
 
 The injection masks are a major limitation, not a footnote:
