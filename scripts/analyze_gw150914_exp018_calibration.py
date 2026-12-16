@@ -3,7 +3,6 @@
 from __future__ import annotations
 import argparse,hashlib,json,shutil,time
 from datetime import datetime,timezone
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request,urlopen
 import numpy as np
@@ -53,29 +52,34 @@ def sha256_file(path):
   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
  return h.hexdigest()
 
-def download_file(url,destination,max_attempts=8):
+def download_file(url,destination,max_attempts=12,progress_path=None,gps_start=None,detector=None):
  destination=Path(destination);destination.parent.mkdir(parents=True,exist_ok=True)
  last_error=None
  for attempt in range(max_attempts):
   try:
+   emit_progress(progress_path,"source_download_attempt",gps_start=gps_start,detector=detector,attempt=attempt+1,attempts_total=max_attempts)
    request=Request(url,headers={"User-Agent":"LibraryOfAlexandriAI-EXP018/1.0"})
-   with urlopen(request,timeout=180) as response,destination.open("wb") as output:
+   with urlopen(request,timeout=300) as response,destination.open("wb") as output:
     shutil.copyfileobj(response,output,length=1024*1024)
    size=destination.stat().st_size
    if size<=0:raise IOError("downloaded source file is empty")
    # Reject truncated/corrupt HDF5 downloads before handing them to the analysis.
    with h5py.File(destination,"r") as handle:
     handle.visititems(lambda _name,_obj: None)
+   emit_progress(progress_path,"source_download_validated",gps_start=gps_start,detector=detector,bytes=size,attempt=attempt+1)
    return size
   except Exception as exc:
    last_error=exc;destination.unlink(missing_ok=True)
-   if attempt+1<max_attempts:time.sleep(min(2**attempt,30))
+   emit_progress(progress_path,"source_download_retry",gps_start=gps_start,detector=detector,attempt=attempt+1,attempts_total=max_attempts,error_type=type(exc).__name__,error=str(exc)[:300])
+   if attempt+1<max_attempts:time.sleep(min(5*(2**attempt),60))
  raise RuntimeError(f"failed to download {url} after {max_attempts} attempts") from last_error
 
-def download_pair(spec,paths):
- with ThreadPoolExecutor(max_workers=2) as pool:
-  futures=[pool.submit(download_file,spec[f"{d}_hdf5_url"],paths[d]) for d in ("H1","L1")]
-  return {d:f.result() for d,f in zip(("H1","L1"),futures)}
+def download_pair(spec,paths,progress_path=None):
+ # Download sequentially to reduce simultaneous load on the public GWOSC endpoint.
+ sizes={}
+ for detector in ("H1","L1"):
+  sizes[detector]=download_file(spec[f"{detector}_hdf5_url"],paths[detector],progress_path=progress_path,gps_start=spec["gps_start"],detector=detector)
+ return sizes
 
 def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,output_path,work_dir,progress_path=None):
  frozen=json.loads(Path(manifest_path).read_text());specs=frozen["selected_records"]
@@ -105,7 +109,7 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
   emit_progress(progress_path,"record_started",record_index=ri,records_total=N_SAMPLE,gps_start=start)
   paths={d:data_dir/f"{d}-{start}.hdf5" for d in ("H1","L1")}
   try:
-   download_sizes=download_pair(item,paths)
+   download_sizes=download_pair(item,paths,progress_path)
    emit_progress(progress_path,"source_pair_downloaded",record_index=ri,gps_start=start,bytes=download_sizes)
    data={d:read_long_strain(paths[d]) for d in ("H1","L1")}
    for d in ("H1","L1"):
