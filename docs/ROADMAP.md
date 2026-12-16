@@ -88,6 +88,18 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 See the [EXP-017 pre-registered protocol](experiments/EXP-017-gw150914-independent-o1-holdout.md), [frozen selection manifest](../data/exp017/selection-manifest.json), and [completed results report](experiments/EXP-017-results-2026-12-16.md). The primary event-reference benchmark is 0.8607; none of 1,248 eligible holdout controls reached it. This is descriptive only, not a calibrated significance or detection result.
 
+## GW150914 record-level background calibration — EXP-018
+
+- [x] Define the finite candidate frame from the immutable EXP-006 metadata artifact: 746 non-overlapping 4096-second records after excluding the 21 previously analyzed records.
+- [x] Freeze a 100-record simple random sample without replacement using a 256-bit CSPRNG seed and SHA-256 ranking; preserve the seed and selected GPS starts.
+- [x] Pre-register exactly 96 eligible paired centres per record, the zero-lag 20–300 Hz record maximum, and the fixed 0.8607 event-reference benchmark.
+- [x] Implement exact finite-population hypergeometric confidence intervals for the record-level exceedance proportion; do not treat windows as independent trials.
+- [ ] Download and checksum the 200 official GWOSC H1/L1 source files; require all 100 records to supply exactly 96 valid paired controls.
+- [ ] Compute and hash all 19,200 detector Q maps; preserve per-window correlations and per-record maxima.
+- [ ] Publish the calibration report, exact confidence interval, source provenance, and interpretation limits after the full workflow passes.
+
+See the [EXP-018 pre-registered protocol](experiments/EXP-018-gw150914-record-level-o1-calibration.md) and [frozen sample lock](../data/exp018/selection-manifest-lock.json). The calibration target is the finite 746-record candidate frame only; it is not an astrophysical FAR or detection-significance estimate.
+
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
 The first end-to-end pilot is an exact, finite mathematical reproduction rather than a broad scientific claim. It is selected because the target object is explicit, the coefficient field is finite, and correctness can be checked exhaustively.
