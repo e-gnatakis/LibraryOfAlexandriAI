@@ -1,0 +1,94 @@
+name: Reproduce GW150914 EXP-010 remaining O1 candidates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-gw150914-exp010-remaining-o1-candidates.yml"
+      - "scripts/analyze_gw150914_background.py"
+      - "scripts/analyze_gw150914_time_slides.py"
+      - "tests/test_gw150914_background.py"
+      - "tests/test_gw150914_time_slides.py"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free scientific Python dependencies
+        run: python -m pip install --upgrade numpy scipy h5py matplotlib gwpy==4.2.0
+      - name: Run deterministic background and time-slide tests
+        run: |
+          python -m unittest tests.test_gw150914_background -v
+          python -m unittest tests.test_gw150914_time_slides -v
+      - name: Download event interval and five remaining EXP-006 candidates
+        run: |
+          set -euo pipefail
+          mkdir -p data/exp010
+          download() {
+            local url="$1"
+            local out="$2"
+            curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 \
+              --connect-timeout 30 --max-time 900 --output "$out" "$url"
+            test -s "$out"
+          }
+          download "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5" "data/exp010/H1-event.hdf5"
+          download "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5" "data/exp010/L1-event.hdf5"
+          download "https://gwosc.org/archive/data/O1/1129316352/H-H1_LOSC_4_V1-1129730048-4096.hdf5" "data/exp010/H1-candidate-1129730048.hdf5"
+          download "https://gwosc.org/archive/data/O1/1129316352/L-L1_LOSC_4_V1-1129730048-4096.hdf5" "data/exp010/L1-candidate-1129730048.hdf5"
+          download "https://gwosc.org/archive/data/O1/1130364928/H-H1_LOSC_4_V1-1130475520-4096.hdf5" "data/exp010/H1-candidate-1130475520.hdf5"
+          download "https://gwosc.org/archive/data/O1/1130364928/L-L1_LOSC_4_V1-1130475520-4096.hdf5" "data/exp010/L1-candidate-1130475520.hdf5"
+          download "https://gwosc.org/archive/data/O1/1131413504/H-H1_LOSC_4_V1-1131765760-4096.hdf5" "data/exp010/H1-candidate-1131765760.hdf5"
+          download "https://gwosc.org/archive/data/O1/1131413504/L-L1_LOSC_4_V1-1131765760-4096.hdf5" "data/exp010/L1-candidate-1131765760-4096.hdf5"
+          download "https://gwosc.org/archive/data/O1/1133510656/H-H1_LOSC_4_V1-1134497792-4096.hdf5" "data/exp010/H1-candidate-1134497792.hdf5"
+          download "https://gwosc.org/archive/data/O1/1133510656/L-L1_LOSC_4_V1-1134497792-4096.hdf5" "data/exp010/L1-candidate-1134497792-4096.hdf5"
+          download "https://gwosc.org/archive/data/O1/1135607808/H-H1_LOSC_4_V1-1135869952-4096.hdf5" "data/exp010/H1-candidate-1135869952.hdf5"
+          download "https://gwosc.org/archive/data/O1/1135607808/L-L1_LOSC_4_V1-1135869952-4096.hdf5" "data/exp010/L1-candidate-1135869952-4096.hdf5"
+          download "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5" "data/exp010/H1-v3-32.hdf5"
+          download "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5" "data/exp010/L1-v3-32.hdf5"
+          printf '%s  %s\n' \
+            "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9" "data/exp010/H1-v3-32.hdf5" \
+            "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4" "data/exp010/L1-v3-32.hdf5" | sha256sum --check -
+          sha256sum data/exp010/*.hdf5 | tee data/exp010/SHA256SUMS
+      - name: Run segment-local PSD analysis on six matched O1 intervals
+        run: |
+          python scripts/analyze_gw150914_background.py \
+            --h1 data/exp010/H1-event.hdf5 \
+            --l1 data/exp010/L1-event.hdf5 \
+            --extra-h1 data/exp010/H1-candidate-1129730048.hdf5 \
+            --extra-l1 data/exp010/L1-candidate-1129730048.hdf5 \
+            --extra-h1 data/exp010/H1-candidate-1130475520.hdf5 \
+            --extra-l1 data/exp010/L1-candidate-1130475520.hdf5 \
+            --extra-h1 data/exp010/H1-candidate-1131765760.hdf5 \
+            --extra-l1 data/exp010/L1-candidate-1131765760.hdf5 \
+            --extra-h1 data/exp010/H1-candidate-1134497792.hdf5 \
+            --extra-l1 data/exp010/L1-candidate-1134497792.hdf5 \
+            --extra-h1 data/exp010/H1-candidate-1135869952.hdf5 \
+            --extra-l1 data/exp010/L1-candidate-1135869952.hdf5 \
+            --reference-h1 data/exp010/H1-v3-32.hdf5 \
+            --reference-l1 data/exp010/L1-v3-32.hdf5 \
+            --psd-mode per-record \
+            --no-plot \
+            --output exp010-results.json
+      - name: Build segment-conditioned time-slide background
+        run: |
+          python scripts/analyze_gw150914_time_slides.py \
+            --input exp010-results.json \
+            --output exp010-time-slide-results.json \
+            --experiment-label EXP-010
+      - name: Preserve EXP-010 machine-readable results and source hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp010-gw150914-remaining-o1-candidates
+          path: |
+            exp010-results.json
+            exp010-time-slide-results.json
+            data/exp010/SHA256SUMS
+          if-no-files-found: error
