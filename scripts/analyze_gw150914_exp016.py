@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EXP-015: Q-map morphology across a pre-specified O1 paired-control sample."""
+"""EXP-016: Q-map morphology across every eligible paired control in frozen O1 records."""
 from __future__ import annotations
 
 import argparse
