@@ -299,7 +299,15 @@ def analyse(records: list[tuple[str, Path, Path]], output_dir: Path) -> dict:
                     "summary": detector_map_summary(power, times, frequencies, center),
                 }
                 qmap_count += 1
-            paired = paired_morphology_summary(*maps["H1"], *maps["L1"], center)
+            paired = paired_morphology_summary(
+                h1_power=maps["H1"][0],
+                l1_power=maps["L1"][0],
+                h1_times=maps["H1"][1],
+                l1_times=maps["L1"][1],
+                h1_frequencies=maps["H1"][2],
+                l1_frequencies=maps["L1"][2],
+                center_gps=center,
+            )
             paired_windows.append({
                 "window_id": window_id,
                 "role": role,
