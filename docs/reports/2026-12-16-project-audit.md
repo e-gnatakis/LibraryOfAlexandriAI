@@ -120,7 +120,7 @@ The fix adds an explicit source-kind discriminator:
 - scientific discovery → discovery renderer;
 - graph entity → entity renderer.
 
-The result labels now distinguish a repository entity from a full repository record. The interface also gained a six-domain visual gallery, keyboard-focus styling, and reduced-motion handling. Browser end-to-end behaviour remains to be tested separately.
+The result labels now distinguish a repository entity from a full repository record. The interface also gained a six-domain visual gallery, a compact brand mark and favicon, keyboard-focus styling, and reduced-motion handling. Browser end-to-end behaviour remains to be tested separately.
 
 ## 5. Scientific evidence audit
 
@@ -196,7 +196,7 @@ These are exploratory empirical ranks, not calibrated p-values, false-alarm prob
 
 ## 9. Verification references
 
-- [Latest repository validation run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49708038767)
+- [Latest repository validation run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49709579725)
 - [EXP-009 full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520)
 - [EXP-009 time-slide workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193)
 - [Project methodology](../METHODOLOGY.md)
