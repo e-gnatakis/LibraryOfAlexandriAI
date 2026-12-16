@@ -75,6 +75,7 @@ jobs:
             --reference-h1 data/exp010/H1-v3-32.hdf5 \
             --reference-l1 data/exp010/L1-v3-32.hdf5 \
             --psd-mode per-record \
+            --experiment-label EXP-010 \
             --no-plot \
             --output exp010-results.json
       - name: Build segment-conditioned time-slide background
