@@ -56,7 +56,7 @@ def select_holdout_records(candidate_data: dict) -> dict:
     if len(starts) != len(set(starts)):
         raise ValueError("candidate GPS starts must be unique")
     gps_min, gps_max = min(starts), max(starts)
-    span = gps_max - gps_min
+    span = gps_max - gps_min + 1
     selected = []
     strata = []
 
