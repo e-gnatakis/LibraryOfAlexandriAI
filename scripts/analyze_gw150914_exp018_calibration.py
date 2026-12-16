@@ -2,6 +2,7 @@
 """EXP-018: record-level calibration on a frozen SRS of O1 source records."""
 from __future__ import annotations
 import argparse,hashlib,json,shutil,time
+from datetime import datetime,timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -37,6 +38,14 @@ EXPECTED_STARTS=(
 1134460928,1134620672,1134788608,1134809088,1134923776,1135157248,1135226880,1135251456,1135546368,1135644672,
 1135779840,1135800320,1136209920,1136279552,1136361472,1136590848,1136607232,1136611328,1136627712,1137229824)
 
+def emit_progress(progress_path,event,**fields):
+ payload={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"event":event,**fields}
+ line=json.dumps(payload,sort_keys=True)
+ if progress_path is not None:
+  progress_path=Path(progress_path);progress_path.parent.mkdir(parents=True,exist_ok=True)
+  with progress_path.open("a",encoding="utf-8") as stream:stream.write(line+"\n");stream.flush()
+ print("EXP018_PROGRESS "+line,flush=True)
+
 def sha256_file(path):
  h=hashlib.sha256()
  with Path(path).open("rb") as f:
@@ -64,7 +73,7 @@ def download_pair(spec,paths):
   futures=[pool.submit(download_file,spec[f"{d}_hdf5_url"],paths[d]) for d in ("H1","L1")]
   return {d:f.result() for d,f in zip(("H1","L1"),futures)}
 
-def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,output_path,work_dir):
+def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,output_path,work_dir,progress_path=None):
  frozen=json.loads(Path(manifest_path).read_text());specs=frozen["selected_records"]
  starts=tuple(int(x["gps_start"]) for x in specs)
  if len(specs)!=N_SAMPLE or starts!=EXPECTED_STARTS:raise ValueError("frozen sample mismatch")
@@ -86,11 +95,14 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
  data_dir=Path(data_dir);data_dir.mkdir(parents=True,exist_ok=True)
  work_dir=Path(work_dir);work_dir.mkdir(parents=True,exist_ok=True)
  records=[];windows=[];provenance={};digests=[];injection_counts={};checksum_lines=[]
+ emit_progress(progress_path,"analysis_started",records_total=N_SAMPLE,controls_per_record=N_CONTROLS,paired_windows_total=N_SAMPLE*N_CONTROLS)
  for ri,item in enumerate(specs,1):
   start=int(item["gps_start"]);label=f"exp018-{start}"
+  emit_progress(progress_path,"record_started",record_index=ri,records_total=N_SAMPLE,gps_start=start)
   paths={d:data_dir/f"{d}-{start}.hdf5" for d in ("H1","L1")}
   try:
-   download_pair(item,paths)
+   download_sizes=download_pair(item,paths)
+   emit_progress(progress_path,"source_pair_downloaded",record_index=ri,gps_start=start,bytes=download_sizes)
    data={d:read_long_strain(paths[d]) for d in ("H1","L1")}
    for d in ("H1","L1"):
     r=data[d]
@@ -106,9 +118,11 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
    if len(eligible)!=preflight_row["eligible_common_centres"] or eligible!=frozen_eligible:raise ValueError(f"{label}: recomputed eligibility differs from frozen preflight")
    chosen=select_evenly_spaced_centres(eligible,N_CONTROLS)
    if len(chosen)!=N_CONTROLS:raise ValueError(f"{label}: fewer than {N_CONTROLS} eligible centres")
+   emit_progress(progress_path,"eligibility_validated",record_index=ri,gps_start=start,eligible_centres=len(eligible),fixed_controls=len(chosen))
    start_key=round(float(data["H1"]["gps_start"]),6)
    psds={d:estimate_per_record_psds([data[d]])[start_key] for d in ("H1","L1")}
    inj_payload={d:_injection_payload(data[d]) for d in ("H1","L1")}
+   emit_progress(progress_path,"psd_ready",record_index=ri,gps_start=start,H1_valid_seconds=psds["H1"]["valid_seconds"],L1_valid_seconds=psds["L1"]["valid_seconds"])
    provenance[str(start)]={"gps_stratum":item["gps_stratum"],"eligible_centres_on_128_grid":len(eligible),
     "fixed_controls":len(chosen),
     "H1":{"sha256":data["H1"]["sha256"],"bytes":data["H1"]["bytes"],"nan_fraction":data["H1"]["nan_fraction"],"psd_valid_seconds":psds["H1"]["valid_seconds"]},
@@ -132,6 +146,8 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
      "H1_qmap_sha256":map_hash["H1"],"L1_qmap_sha256":map_hash["L1"],
      "CW_injection_stratum":cw,"lag_search_performed":False}
     rows.append(row);windows.append({"record_gps_start":start,**row})
+    if ci%5==0 or ci==N_CONTROLS:
+     emit_progress(progress_path,"qmap_heartbeat",record_index=ri,gps_start=start,controls_completed=ci,controls_total=N_CONTROLS,paired_windows_completed=(ri-1)*N_CONTROLS+ci,paired_windows_total=N_SAMPLE*N_CONTROLS,qmaps_hashed=len(digests))
    maxima={}
    for band in BANDS:
     best=max(rows,key=lambda x:x["zero_lag_correlations"][band])
@@ -142,7 +158,7 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
     "primary_record_maximum":primary,"primary_exceedance":primary>=BENCHMARK,
     "band_record_maxima":maxima,
     "window_exceedances_primary":sum(r["zero_lag_correlations"][PRIMARY_BAND]>=BENCHMARK for r in rows)})
-   print(f"Processed {ri}/100: GPS {start}, eligible {len(eligible)}, primary max {primary:.6f}",flush=True)
+   emit_progress(progress_path,"record_completed",record_index=ri,records_total=N_SAMPLE,gps_start=start,eligible_centres=len(eligible),controls_completed=len(rows),primary_record_maximum=primary,paired_windows_completed=len(windows),qmaps_hashed=len(digests))
   finally:
    for path in paths.values():path.unlink(missing_ok=True)
  if len(records)!=N_SAMPLE or len(windows)!=N_SAMPLE*N_CONTROLS or len(digests)!=2*len(windows):raise ValueError("processed counts differ from frozen design")
@@ -181,6 +197,7 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
    "The frequency band and benchmark were informed by earlier experiments; this is not a blind discovery.",
    "The exact interval estimates prevalence only in the defined finite frame; it is not an astrophysical false-alarm rate per unit time or detection significance.",
    "Injection flags describe operating conditions and do not establish causal origins of morphology."]}
+ emit_progress(progress_path,"analysis_completed",records_completed=len(records),paired_windows_completed=len(windows),qmaps_hashed=len(digests),sample_exceedances=exceed)
  Path(output_path).parent.mkdir(parents=True,exist_ok=True)
  Path(output_path).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
  return result
@@ -189,8 +206,8 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument("--manifest",type=Path,required=True);p.add_argument("--eligibility-manifest",type=Path,required=True);p.add_argument("--data-dir",type=Path,required=True)
  p.add_argument("--checksums-output",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
- p.add_argument("--work-dir",type=Path,required=True);a=p.parse_args()
- r=analyse(a.manifest,a.eligibility_manifest,a.data_dir,a.checksums_output,a.output,a.work_dir)
+ p.add_argument("--work-dir",type=Path,required=True);p.add_argument("--progress-file",type=Path,default=None);a=p.parse_args()
+ r=analyse(a.manifest,a.eligibility_manifest,a.data_dir,a.checksums_output,a.output,a.work_dir,a.progress_file)
  print(json.dumps({"records":len(r["record_results"]),"windows":r["integrity"]["paired_windows_processed"],
   "qmaps":r["integrity"]["detector_qmaps_hashed"],"primary_exceedances":r["primary_endpoint"]["sample_record_exceedances"],
   "primary_summary":r["primary_endpoint"]["record_maximum_summary"],
