@@ -614,7 +614,7 @@ def main() -> None:
     parser.add_argument("--l1", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("exp004-results.json"))
     parser.add_argument("--plot", type=Path, default=Path("gw150914-background.png"))
-    parser.add_argument("--no-plot", action="store_true", help="Do not generate a plot; preserve a text/JSON-only run.")
+    parser.add_argument("--no-plot", action="store_true", help="Skip plot generation entirely; keep the run text/JSON-only.")
     parser.add_argument("--reference-h1", type=Path)
     parser.add_argument("--reference-l1", type=Path)
     parser.add_argument("--extra-h1", type=Path, action="append", default=[])
