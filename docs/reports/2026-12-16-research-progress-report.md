@@ -221,7 +221,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Execute EXP-010 on the five remaining EXP-006 candidates; inspect source hashes, sample-level DQ/injection masks, per-record control counts, and time-slide dependence before drawing any conclusion.
+1. Investigate EXP-010 injection-conditioned control strata and the unusually large L1 candidate windows; retain the primary protocol results and dependent-time-slide caveats.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
