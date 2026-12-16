@@ -14,9 +14,9 @@ try:
         estimate_per_record_psds, read_long_strain, select_common_controls, window_is_valid,
     )
     from .analyze_gw150914_exp011 import q_transform_map
-    from .analyze_gw150914_exp014_qmap_coincidence import BANDS
+    from .analyze_gw150914_exp014_qmap_coincidence import BANDS, band_trace, best_lag_correlation
     from .analyze_gw150914_exp016 import (
-        _injection_payload, detector_map_summary, paired_morphology_from_maps,
+        _injection_payload, _matched_axis_indices, detector_map_summary,
     )
     from .prepare_gw150914_exp015_controls import (
         build_selection_manifest, classify_injection_flags, select_evenly_spaced_centres,
@@ -26,9 +26,9 @@ except ImportError:
         estimate_per_record_psds, read_long_strain, select_common_controls, window_is_valid,
     )
     from analyze_gw150914_exp011 import q_transform_map
-    from analyze_gw150914_exp014_qmap_coincidence import BANDS
+    from analyze_gw150914_exp014_qmap_coincidence import BANDS, band_trace, best_lag_correlation
     from analyze_gw150914_exp016 import (
-        _injection_payload, detector_map_summary, paired_morphology_from_maps,
+        _injection_payload, _matched_axis_indices, detector_map_summary,
     )
     from prepare_gw150914_exp015_controls import (
         build_selection_manifest, classify_injection_flags, select_evenly_spaced_centres,
@@ -43,6 +43,47 @@ BENCHMARKS = {
     "178-180Hz": 0.3496,
     "54-55Hz": 0.7630,
 }
+
+
+def paired_zero_lag_morphology_from_maps(maps: dict) -> dict:
+    """Compare only pre-registered zero-lag band traces; perform no lag search."""
+    h1_power, h1_times, h1_frequencies = maps["H1"]
+    l1_power, l1_times, l1_frequencies = maps["L1"]
+    h_time, l_time, time_delta = _matched_axis_indices(
+        h1_times, l1_times, 1e-6, "time"
+    )
+    h_freq, l_freq, frequency_delta = _matched_axis_indices(
+        h1_frequencies, l1_frequencies, 1e-9, "frequency"
+    )
+    time_coverage = len(h_time) / min(len(h1_times), len(l1_times))
+    frequency_coverage = len(h_freq) / min(len(h1_frequencies), len(l1_frequencies))
+    if time_coverage < 0.95 or frequency_coverage < 0.95:
+        raise ValueError("insufficient common H1/L1 Q-map coordinate coverage")
+    common_times = np.asarray(h1_times)[h_time]
+    common_frequencies = np.asarray(h1_frequencies)[h_freq]
+    h1_aligned = np.asarray(h1_power)[np.ix_(h_freq, h_time)]
+    l1_aligned = np.asarray(l1_power)[np.ix_(l_freq, l_time)]
+    dt = float(np.median(np.diff(common_times)))
+    correlations = {}
+    for label, (low, high) in BANDS.items():
+        h_trace = band_trace(h1_aligned, common_frequencies, low, high)
+        l_trace = band_trace(l1_aligned, common_frequencies, low, high)
+        result = best_lag_correlation(h_trace, l_trace, dt, max_lag_ms=0.0)["best"]
+        if result is None:
+            raise ValueError(f"{label}: zero-lag correlation is undefined")
+        correlations[label] = {"zero_lag": float(result["correlation"])}
+    return {
+        "zero_lag_only": True,
+        "lag_search_performed": False,
+        "grid_comparison": {
+            "matched_time_bins": int(len(h_time)),
+            "matched_frequency_bins": int(len(h_freq)),
+            "time_max_abs_difference_seconds": time_delta,
+            "frequency_max_abs_difference_hz": frequency_delta,
+            "resampling_performed": False,
+        },
+        "band_trace_correlations": correlations,
+    }
 
 
 def sha256(path: Path) -> str:
@@ -172,7 +213,7 @@ def analyse(manifest_path: Path, data_dir: Path, output_path: Path, work_dir: Pa
                 "center_gps": center,
                 "H1": detector_summaries["H1"],
                 "L1": detector_summaries["L1"],
-                "paired_morphology": paired_morphology_from_maps(maps, center),
+                "paired_morphology": paired_zero_lag_morphology_from_maps(maps),
             })
         del h1, l1
 
