@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -79,9 +80,13 @@ def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
         corr = row.get("zero_lag_correlations", {})
         if PRIMARY_BAND not in corr or not isinstance(corr[PRIMARY_BAND], (int, float)):
             raise ValueError(f"missing primary correlation in {row.get('window_id')}")
+        for band, value in corr.items():
+            if not isinstance(value, (int, float)) or not math.isfinite(float(value)) or not -1.0 <= float(value) <= 1.0:
+                raise ValueError(f"invalid correlation for {row.get('window_id')} in {band}: {value}")
     check("unique window ids", len(ids) == len(windows))
     check("Q-map hash count", len(qmap_hashes) == EXPECTED_QMAPS)
-    check("Q-map digest uniqueness summary", len(set(qmap_hashes)) == result["integrity"].get("unique_detector_qmap_digests"))
+    check("all Q-map digests unique", len(set(qmap_hashes)) == EXPECTED_QMAPS)
+    check("Q-map uniqueness summary", result["integrity"].get("unique_detector_qmap_digests") == EXPECTED_QMAPS)
 
     primary_values = []
     for record in records:
