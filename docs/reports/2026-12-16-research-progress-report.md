@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 82 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
+| Automated unit tests | 86 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
 
-The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 82 test methods span eight suites; the lightweight registry workflow skips the four NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 86 test methods span nine suites; the lightweight registry workflow skips the five NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -209,6 +209,12 @@ At the second candidate centre, the 54 Hz one-second band power is 5.62× the la
 The conclusion is therefore two-part: the L1 frequencies match official O1 instrumental-comb entries, but the simple eight-second and one-second spectral measures do not independently reproduce the extreme Q-map peak at the same time and frequency. The 0.6-second Q-transform maxima may be more time-local than the one-second summary or reflect differences between Q-transform energy and simple periodogram band power. The time-local physical cause remains unresolved. The CW injection flag remains present in all candidate target contexts and event L1. No injection or line is removed, and no significance is calculated. EXP-010 and EXP-011 remain unchanged. See [EXP-012 protocol and results](../experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md).
 
 
+## 5.10 Same-window fixed-frequency projection cross-check — EXP-013 (protocol committed)
+
+EXP-012 confirmed catalog-frequency neighbourhoods but showed that one-second raw-PSD envelopes do not consistently reproduce the same-centre 0.6-second Q-map maxima. EXP-013 is pre-registered to project the exact 0.6-second EXP-011 target windows onto 54.1, 178.7, 179.2, and 52.8083 Hz using Hann-weighted complex sinusoid projections, with ±2 Hz sidebands and four same-record local controls. It explicitly reports that the 178.7 and 179.2 Hz templates are highly correlated over 0.6 seconds and cannot be treated as independently resolved.
+
+The protocol is documented at [EXP-013](../experiments/EXP-013-gw150914-fixed-frequency-projection.md). The dedicated workflow is committed; execution and artifact inspection are pending. This is a fixed-frequency diagnostic, not a calibrated matched-filter or significance analysis.
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -249,7 +255,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Resolve the mismatch between the 0.6-second Q-transform maxima and the one-second raw-PSD envelopes using a same-window, short-duration spectral cross-check; retain the official line-catalog match as context, not causal proof.
+1. Complete EXP-013's same-window fixed-frequency projection comparison and evaluate the 178.7/179.2 Hz template degeneracy before drawing any source attribution.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
