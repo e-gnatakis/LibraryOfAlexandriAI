@@ -181,6 +181,12 @@ class TimeSlideTests(unittest.TestCase):
             len(segment_pair_stats),
         )
 
+    def test_output_provenance_is_input_agnostic(self):
+        result = build_time_slides(make_summary(), shifts=(32,), experiment_label="EXP-010")
+        self.assertEqual(result["experiment"], "EXP-010")
+        self.assertEqual(result["status"], "computed_from_input_control_peak_records")
+        self.assertIn("EXP-010", result["title"])
+
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
         background = result["background"]
