@@ -45,6 +45,14 @@ jobs:
           run-id: 49639189330
           github-token: ${{ github.token }}
           path: /tmp/exp006-candidates
+      - name: Retrieve immutable outcome-blind eligibility preflight
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-eligibility-only-preflight
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49791093128
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-preflight
       - name: Reproduce frozen sample and run numerical regression tests
         run: |
           set -euo pipefail
@@ -70,10 +78,11 @@ jobs:
           python -m unittest tests.test_gw150914_exp011 -v
           python -m unittest tests.test_gw150914_exp014 -v
           python -m unittest tests.test_gwosc_o1_exp017_holdout -v
-      - name: Stream one H1/L1 source pair at a time and compute the fixed 96-control statistic
+      - name: Stream one H1/L1 source pair at a time and compute the fixed 92-control statistic
         run: |
           python scripts/analyze_gw150914_exp018_calibration.py \
             --manifest data/exp018/selection-manifest-full.json \
+            --eligibility-manifest /tmp/exp018-preflight/exp018-eligibility-preflight.json \
             --data-dir /tmp/exp018-source \
             --checksums-output data/exp018/SHA256SUMS \
             --output exp018-results.json \
