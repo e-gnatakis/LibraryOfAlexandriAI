@@ -1,7 +1,7 @@
 # EXP-018 — Record-Level O1 Background Calibration
 
 **Date:** 16 December 2026  
-**Status:** Eligibility preflight completed; amended K=92 protocol frozen; full strain analysis pending  
+**Status:** Completed; 100-record calibration run and result-artifact integrity checks passed  
 **Parent:** [EXP-017 independent O1 record holdout](EXP-017-gw150914-independent-o1-holdout.md) and [results](EXP-017-results-2026-12-16.md)  
 **Selection lock:** [data/exp018/selection-manifest-lock.json](../../data/exp018/selection-manifest-lock.json)  
 **Candidate source:** EXP-006 full O1 metadata survey, [workflow run #49639189330](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189330), artifact 16927220862.
@@ -61,11 +61,11 @@ For each source record, compute the zero-lag H1/L1 band-trace correlation for ea
 
 A source record is a primary exceedance if its record maximum is greater than or equal to 0.8607. The primary outcome is the number of exceedance records among the 100 sampled records.
 
-The maximum over 92 windows deliberately incorporates the within-record multiple-opportunity effect. It asks whether a 4096-second record contains at least one control window reaching the event-reference benchmark under the fixed 96-window protocol.
+The maximum over 92 windows deliberately incorporates the within-record multiple-opportunity effect. It asks whether a 4096-second record contains at least one control window reaching the event-reference benchmark under the fixed 92-window protocol.
 
 ## 6. Finite-population estimation
 
-Let N=746 be the finite frame size, n=100 the simple-random-sample size, and x the number of sampled records whose 96-window maximum reaches the event benchmark.
+Let N=746 be the finite frame size, n=100 the simple-random-sample size, and x the number of sampled records whose 92-window maximum reaches the event benchmark.
 
 - The point estimate of the finite-frame exceedance proportion is x/n.
 - The estimated finite-frame number of exceedance records is N*x/n.
@@ -94,14 +94,14 @@ The confidence interval is **not** a p-value, event false-alarm probability, fal
 - Selection/statistics tests: [tests/test_gwosc_o1_exp018_calibration.py](../../tests/test_gwosc_o1_exp018_calibration.py)
 - Workflow: [.github/workflows/reproduce-gw150914-exp018-record-calibration.yml](../../.github/workflows/reproduce-gw150914-exp018-record-calibration.yml)
 
-The workflow retrieves the immutable EXP-006 candidate artifact and the successful outcome-blind preflight artifact from run #49791093128, reproduces the frozen sample lock, and runs inherited numerical regression tests. The analysis verifies that the preflight seed matches the sample lock, downloads and processes one H1/L1 source pair at a time, checks both source hashes against the preflight and decoded strain metadata, and recomputes the complete eligible-centre list before calculating any PSD or Q map. The list must match the preflight exactly. Temporary source files are deleted after each record. This keeps peak source-data storage to one pair rather than requiring all 200 HDF5 files simultaneously. It computes all 9,200 paired controls and uploads the result JSON and complete source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
+The successful [full numerical workflow run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848) retrieved the immutable EXP-006 candidate artifact and outcome-blind preflight artifact from run #49791093128, reproduced the frozen sample lock, and passed inherited numerical regression tests. The analysis verifies that the preflight seed matches the sample lock, downloads and processes one H1/L1 source pair at a time, checks both source hashes against the preflight and decoded strain metadata, and recomputes the complete eligible-centre list before calculating any PSD or Q map. The list must match the preflight exactly. Temporary source files are deleted after each record. This keeps peak source-data storage to one pair rather than requiring all 200 HDF5 files simultaneously. It computes all 9,200 paired controls and uploads the result JSON and complete source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
 
 ## 9. Interpretation limits
 
 - Same O1 observing run and same H1/L1 detectors; not an independent event or observing-run replication.
 - Finite metadata-qualified frame of 746 non-overlapping source records; not all possible O1 time.
 - One simple random sample of 100 records; sampling uncertainty is quantified for this finite frame, but the result is not an astrophysical false-alarm rate.
-- Ninety-six fixed windows per record; the record maximum is a block-level statistic, not a per-window probability.
+- Ninety-two fixed windows per record; the record maximum is a block-level statistic, not a per-window probability.
 - The frequency band and event benchmark were informed by earlier EXP-008–017 work; EXP-018 is not a blind discovery.
 - Injection masks describe operating conditions, not causal origins.
 - No p-value, FAR, calibrated detection significance, or detection claim is an intended deliverable.
@@ -109,3 +109,21 @@ The workflow retrieves the immutable EXP-006 candidate artifact and the successf
 ## 10. Definition of done
 
 EXP-018 is complete when the frozen 100-record sample is reproduced; all 200 source files pass checksum and metadata checks; all 100 records contribute exactly 92 valid paired controls; all 18,400 detector Q maps are finite and hashed; the record-level maxima and exact hypergeometric interval are computed; selection/statistical/regression tests pass; the full workflow succeeds; and the results report documents all deviations and limitations.
+
+## 11. Observed results — 16 December 2026
+
+The full numerical workflow completed successfully in [run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848). Its artifact is `exp018-gw150914-record-level-o1-calibration` (ID 17001686936; archive SHA-256 `67c014bb04b974dbbae7bcf457166da785bf8dd62839cb9b657523a71d3138f2`).
+
+- All 100 frozen records were processed, each with exactly 92 paired controls: **9,200 paired windows**.
+- All **18,400 detector Q maps** were finite and individually hashed; all 18,400 digests are distinct. Q-map arrays were not retained.
+- All **200 source HDF5 files** passed checksum verification against the outcome-blind preflight.
+- No sampled record's 92-control maximum in the fixed 20–300 Hz band reached the event-reference benchmark 0.8607: **0/100 exceedance records**.
+- Sample record-maximum distribution: minimum 0.29389, median 0.65989, 95th percentile 0.79481, maximum 0.81647.
+- The observed sample exceedance fraction is 0%. The exact equal-tail 95% hypergeometric interval for the finite 746-record frame is **0–25 records**, or **0–3.351%**. The one-sided exact 95% upper bound is **20/746 = 2.681%**.
+- The 9,200 windows are not treated as independent sampling units; the record is the unit in the finite-population design.
+
+The interpretation is narrow: under this fixed 92-window statistic, none of the 100 sampled O1 records reached the event-reference benchmark. The design-based interval bounds the prevalence of such record-level exceedances in the specified 746-record metadata-qualified frame. It is not a p-value, false-alarm probability, false-alarm rate per unit time, calibrated astrophysical significance, or evidence that the GW150914 event is or is not astrophysical.
+
+A post-run artifact inspection checked the 100-record identity list against the frozen selection lock, exactly 92 windows per record, per-record maxima against window values, finite correlations in [−1,1], all 18,400 unique Q-map digests, all 200 source-checksum entries, and the reported sample exceedance count and summary. The finite-population interval was recomputed from the exact hypergeometric inversion. These checks verified the downloaded artifact's internal consistency; they do not independently regenerate the Q maps from raw strain or replace an external scientific review.
+
+The secondary frequency bands remain descriptive only. Injection flags are operating-condition metadata and are not causal explanations. The study remains within the same O1 observing run and H1/L1 detectors, and its benchmark and frequency band were informed by prior experiments.
