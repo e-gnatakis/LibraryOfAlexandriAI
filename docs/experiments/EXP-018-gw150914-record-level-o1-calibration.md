@@ -70,6 +70,8 @@ Let N=746 be the finite frame size, n=100 the simple-random-sample size, and x t
 
 This is design-based inference for the stated finite sampling frame. It does not assume that windows within a record are independent or that source-record outcomes are IID. It depends on the frozen simple-random-sample design and the definition of the 746-record frame.
 
+For scale, if the sample contains zero record-level exceedances, this design's equal-tail 95% interval has an upper endpoint of 25 records (25/746 = 3.35%); the one-sided exact 95% upper limit is 20/746 = 2.68%. These are precomputed properties of the frozen sampling design, not observed EXP-018 results.
+
 The confidence interval is **not** a p-value, event false-alarm probability, false-alarm rate per unit time, or calibrated astrophysical detection significance. It cannot be generalized to all O1 intervals outside the defined frame or to other observing runs.
 
 ## 7. Secondary and diagnostic outputs
