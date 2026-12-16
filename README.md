@@ -1,8 +1,10 @@
 # Library of AlexandriAI
 
+![Library of AlexandriAI — Knowledge without borders](assets/brand/library-banner.svg)
+
 **An open, evidence-first scientific knowledge infrastructure.**
 
-[Project status & progress](docs/PROJECT_STATUS.md) · [Research progress report — 15 Dec 2026](docs/reports/2026-12-15-research-progress-report.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [EXP-002 certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) · [GW150914 timing reproduction](docs/experiments/EXP-003-gw150914-open-strain.md) · [GW150914 case study](docs/case-studies/gw150914-open-strain-timing.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+[Project status & progress](docs/PROJECT_STATUS.md) · [Research progress report — 16 Dec 2026](docs/reports/2026-12-16-research-progress-report.md) · [Project audit — 16 Dec 2026](docs/reports/2026-12-16-project-audit.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [EXP-002 certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) · [GW150914 timing reproduction](docs/experiments/EXP-003-gw150914-open-strain.md) · [GW150914 case study](docs/case-studies/gw150914-open-strain-timing.md) · [Methodology](docs/METHODOLOGY.md) · [Registry schema](registry/schema.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Project progress
 
@@ -15,6 +17,19 @@ Library of AlexandriAI is an open, interdisciplinary index and knowledge graph f
 The aim is not to become the largest link collection. It is to make the provenance and evidential status of scientific knowledge inspectable, and to help researchers discover useful cross-disciplinary connections without mistaking similarity or an AI-generated suggestion for a scientific result.
 
 ## Scope
+
+<table>
+<tr>
+<td align="center"><img src="assets/categories/mathematics.svg" width="160" alt="Abstract geometry motif"><br><strong>Mathematics &amp; Logic</strong></td>
+<td align="center"><img src="assets/categories/physics.svg" width="160" alt="Orbital physics motif"><br><strong>Physics &amp; Astronomy</strong></td>
+<td align="center"><img src="assets/categories/life-sciences.svg" width="160" alt="DNA-inspired motif"><br><strong>Life Sciences</strong></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/categories/chemistry.svg" width="160" alt="Molecular structure motif"><br><strong>Chemistry &amp; Materials</strong></td>
+<td align="center"><img src="assets/categories/earth.svg" width="160" alt="Globe and climate motif"><br><strong>Earth &amp; Climate</strong></td>
+<td align="center"><img src="assets/categories/ai-science.svg" width="160" alt="Connected scientific network motif"><br><strong>AI for Science</strong></td>
+</tr>
+</table>
 
 - Mathematics, logic, and formal methods
 - Physics, astronomy, and quantum science
