@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an exploratory H1/L1 time-slide background from EXP-004 Q peaks.
+"""Build an exploratory H1/L1 time-slide background from EXP-004/007 Q peaks.
 
 This reuses detector-specific Q-transform peaks; it does not rerun transforms.
 It is a coincidence diagnostic, not a calibrated false-alarm calculation.
@@ -256,7 +256,7 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True, help="EXP-004 JSON result")
+    parser.add_argument("--input", type=Path, required=True, help="EXP-004 global-PSD or EXP-007 per-record-PSD JSON result")
     parser.add_argument("--output", type=Path, default=Path("exp005-results.json"))
     parser.add_argument("--shifts", type=int, nargs="+", default=list(DEFAULT_SHIFTS))
     args = parser.parse_args()
