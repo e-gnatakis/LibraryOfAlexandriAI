@@ -31,8 +31,8 @@ class Exp014QMapAuditTests(unittest.TestCase):
         times = np.arange(6, dtype=float) * 0.002 + 100.0
         trace = np.array([1, 2, 10, 9, 1, 0], dtype=float)
         result = trace_summary(trace, times, 100.004)
-        self.assertEqual(result["longest_contiguous_duration_above_threshold_ms"], 4.0)
-        self.assertEqual(result["total_duration_above_threshold_ms"], 4.0)
+        self.assertAlmostEqual(result["longest_contiguous_duration_above_threshold_ms"], 4.0, places=6)
+        self.assertAlmostEqual(result["total_duration_above_threshold_ms"], 4.0, places=6)
         self.assertAlmostEqual(result["time_of_maximum_offset_ms"], 0.0)
 
     def test_counterpart_neighbourhood_ratio_and_lag_correlation(self):
