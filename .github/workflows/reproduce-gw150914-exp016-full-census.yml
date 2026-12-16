@@ -1,4 +1,5 @@
 name: Reproduce GW150914 EXP-016 full eligible O1 control census
+# Re-run after hardening the ephemeral Q-map hashing path.
 
 on:
   workflow_dispatch:
