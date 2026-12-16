@@ -143,6 +143,31 @@ class TimeSlideTests(unittest.TestCase):
             [pair["coincidence_statistic"] for pair in result["background"]["pairs"]],
         )
 
+    def test_per_record_background_summaries_are_separate_and_report_reuse(self):
+        summary = make_summary()
+        summary["method"] = {"psd_mode": "per-record"}
+        for index, center in enumerate([5100.0, 5132.0, 5164.0, 5196.0]):
+            summary["results"]["H1"]["control_windows"].append({
+                "center_gps": center,
+                "record_gps_start": 5000.0,
+                "peak_energy_raw": float(100 + index),
+            })
+            summary["results"]["L1"]["control_windows"].append({
+                "center_gps": center,
+                "record_gps_start": 5000.0,
+                "peak_energy_raw": float(1000 + index * 10),
+            })
+
+        result = build_time_slides(summary, shifts=(-32, 32))
+        records = result["per_record_background_summaries"]["records"]
+        self.assertEqual(set(records), {"1000", "5000"})
+        self.assertTrue(records["1000"]["event_interval"])
+        self.assertFalse(records["5000"]["event_interval"])
+        self.assertEqual(records["1000"]["control_count_per_detector"], {"H1": 4, "L1": 4})
+        self.assertEqual(records["5000"]["time_slide"]["pair_count"], 6)
+        self.assertGreater(records["5000"]["time_slide"]["maximum_H1_window_reuse"], 1)
+        self.assertIn("p95", records["5000"]["time_slide"]["joint_rank_distribution"])
+
     def test_window_reuse_is_reported(self):
         result = build_time_slides(make_summary(), shifts=(-32, 32))
         background = result["background"]
