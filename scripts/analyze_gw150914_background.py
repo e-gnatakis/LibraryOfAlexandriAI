@@ -440,7 +440,7 @@ def resolve_experiment_identity(psd_mode: str, experiment_label: str | None = No
         if psd_mode == "per-record"
         else "GW150914 long-baseline Q-transform background characterization"
     )
-    return label, f"{title} ({label})"
+    return label, f"{title} ({label})" if experiment_label else title
 
 
 def analyze(
