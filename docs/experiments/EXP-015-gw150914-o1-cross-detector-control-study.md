@@ -131,3 +131,11 @@ This confirms that the candidate sample is injection-heterogeneous. The 112 both
 EXP-015 is complete only when all 176 paired control windows and the separate event reference are either processed or explicitly excluded with reasons; all selected centres and source hashes are preserved; deterministic tests pass; the GitHub Actions workflow succeeds; the artifact is inspected; and the report distinguishes descriptive morphology from calibrated statistical evidence.
 
 No p-value, FAR, detection significance, or independent detection claim is part of this experiment's deliverable.
+
+## Completed execution and result report — 16 December 2026
+
+The full workflow [run #49748864998](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49748864998) succeeded. It processed all 176 paired controls and the separate event reference, generated 354 full Q maps, and uploaded [artifact #16976800400](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49748864998/artifacts/16976800400). All 354 Q-map hashes were independently verified after download. Every map has shape 280 frequency bins × 300 time bins; all 177 H1/L1 pairs had exact matching grids, with no interpolation or bin discards.
+
+The event-reference zero-lag H1/L1 band-trace correlations were 0.3496 (178–180 Hz), 0.8607 (20–300 Hz), and 0.7630 (54–55 Hz). One of the 176 controls exceeded the event in the 178–180 Hz zero-lag band; none exceeded it in the other two primary bands. The event exceeded all 16 same-source-record controls and all 32 controls matching its H1-absent/L1-present CW-injection status in all three primary bands. Event correlations maximized over ±10 ms exceeded all 176 controls in all three bands; these remain secondary lag-selected measures.
+
+See the [EXP-015 results report](EXP-015-results-2026-12-16.md) for complete descriptive distributions, exact provenance hashes, injection strata, and interpretation limits. The computation is complete; the evidence remains exploratory. No p-value, false-alarm probability, false-alarm rate, calibrated significance, or detection claim is produced.
