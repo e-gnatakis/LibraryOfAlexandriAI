@@ -25,11 +25,11 @@ def make_summary():
         "event_gps": 1050.0,
         "results": {
             "H1": {
-                "event": {"peak_energy_raw": 4.0},
+                "event": {"peak_energy_raw": 5.0},
                 "control_windows": h1,
             },
             "L1": {
-                "event": {"peak_energy_raw": 40.0},
+                "event": {"peak_energy_raw": 50.0},
                 "control_windows": l1,
             },
         },
