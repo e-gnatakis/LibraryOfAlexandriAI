@@ -8,6 +8,7 @@ except ImportError as exc:
 from scripts.analyze_gw150914_exp015 import (
     detector_map_summary,
     paired_morphology_summary,
+    paired_morphology_from_maps,
 )
 
 
@@ -26,6 +27,16 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
         self.assertEqual(result["bands"]["178-180Hz"]["maximum_frequency_hz"], 178.0)
         self.assertIn("longest_contiguous_duration_above_threshold_ms",
                       result["bands"]["20-300Hz"]["trace"])
+
+    def test_paired_map_adapter_preserves_detector_tuple_order(self):
+        maps = {
+            "H1": (self.power, self.times, self.frequencies),
+            "L1": (self.power.copy(), self.times.copy(), self.frequencies.copy()),
+        }
+        result = paired_morphology_from_maps(maps, 10.3)
+        self.assertTrue(result["zero_lag_is_primary"])
+        self.assertEqual(result["grid_comparison"]["matched_time_bins"], len(self.times))
+        self.assertEqual(result["grid_comparison"]["matched_frequency_bins"], len(self.frequencies))
 
     def test_paired_summary_reports_zero_lag_and_secondary_lag_scan(self):
         result = paired_morphology_summary(
