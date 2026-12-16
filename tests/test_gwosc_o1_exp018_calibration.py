@@ -7,7 +7,9 @@ ROOT=Path(__file__).resolve().parents[1]
 class Exp018SelectionTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.candidate=json.loads((ROOT/"data/exp018/exp006-fullrun-candidates.json").read_text())
+  candidate_path=ROOT/"data/exp018/exp006-fullrun-candidates.json"
+  if not candidate_path.exists(): raise unittest.SkipTest("EXP-006 candidate artifact is retrieved only by the dedicated EXP-018 workflow")
+  cls.candidate=json.loads(candidate_path.read_text())
   cls.lock=json.loads((ROOT/"data/exp018/selection-manifest-lock.json").read_text())
   cls.generated=select_records(cls.candidate)
  def test_selection_reproduces_frozen_lock(self):
