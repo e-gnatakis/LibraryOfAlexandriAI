@@ -209,11 +209,19 @@ At the second candidate centre, the 54 Hz one-second band power is 5.62× the la
 The conclusion is therefore two-part: the L1 frequencies match official O1 instrumental-comb entries, but the simple eight-second and one-second spectral measures do not independently reproduce the extreme Q-map peak at the same time and frequency. The 0.6-second Q-transform maxima may be more time-local than the one-second summary or reflect differences between Q-transform energy and simple periodogram band power. The time-local physical cause remains unresolved. The CW injection flag remains present in all candidate target contexts and event L1. No injection or line is removed, and no significance is calculated. EXP-010 and EXP-011 remain unchanged. See [EXP-012 protocol and results](../experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md).
 
 
-## 5.10 Same-window fixed-frequency projection cross-check — EXP-013 (protocol committed)
+## 5.10 Same-window fixed-frequency projection cross-check — EXP-013 (completed)
 
-EXP-012 confirmed catalog-frequency neighbourhoods but showed that one-second raw-PSD envelopes do not consistently reproduce the same-centre 0.6-second Q-map maxima. EXP-013 is pre-registered to project the exact 0.6-second EXP-011 target windows onto 54.1, 178.7, 179.2, and 52.8083 Hz using Hann-weighted complex sinusoid projections, with ±2 Hz sidebands and four same-record local controls. It explicitly reports that the 178.7 and 179.2 Hz templates are highly correlated over 0.6 seconds and cannot be treated as independently resolved.
+The [EXP-013 workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211) passed all four deterministic tests, processed 30 paired H1/L1 contexts, and excluded zero controls. The [machine-readable artifact #16963843685](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211/artifacts/16963843685) was downloaded and inspected. The normalized Hann-weighted overlap between the 178.7 and 179.2 Hz templates over 0.6 seconds is **0.9433**, so these two fixed-frequency projections are strongly correlated and cannot be treated as independent measurements.
 
-The protocol is documented at [EXP-013](../experiments/EXP-013-gw150914-fixed-frequency-projection.md). The dedicated workflow is committed; execution and artifact inspection are pending. This is a fixed-frequency diagnostic, not a calibrated matched-filter or significance analysis.
+L1 target-to-largest-local-control coherent-power ratios were:
+- GPS 1129732720: 0.20× at 54.1 Hz, 0.46× at 178.7 Hz, 0.47× at 179.2 Hz, and 1.01× at 52.8083 Hz.
+- GPS 1135873488: 4.26× at 54.1 Hz, 0.52× at 178.7 Hz, 0.47× at 179.2 Hz, and 5.83× at 52.8083 Hz.
+- Event reference: 4.51× at 54.1 Hz, 1.26× at 178.7 Hz, 1.10× at 179.2 Hz, and 2.17× at 52.8083 Hz.
+
+Thus the 54 Hz Q-map maximum in the first candidate is not reproduced as a coherent 54.1 Hz sinusoid in the exact same 0.6-second L1 window. Likewise, the 178 Hz Q-map maximum in the second candidate is not reproduced as an unusually strong 178.7/179.2 Hz L1 projection. Instead, that same L1 window has elevated projections at 54.1 and 52.8083 Hz. H1 shows higher 178.7/179.2 Hz projection powers than its local controls in the second candidate (2.43× and 1.90×), while L1 does not. These amplitude-only projections do not test inter-detector phase coherence or establish a common signal.
+
+The strongest current interpretation is that the selected windows contain catalogued narrowband structure plus additional time-local or broadband features whose origin remains unresolved. The line-catalog frequency match is real, but it does not explain the Q-map peak amplitudes by itself. The 178.7/179.2 Hz templates cannot be separated over 0.6 seconds. No astrophysical interpretation, matched-filter significance, p-value, FAR, or detection claim is supported. EXP-010 through EXP-012 remain unchanged. See [EXP-013 protocol and results](../experiments/EXP-013-gw150914-fixed-frequency-projection.md).
+
 
 ## 6. Project maturity and progress
 
@@ -255,7 +263,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Complete EXP-013's same-window fixed-frequency projection comparison and evaluate the 178.7/179.2 Hz template degeneracy before drawing any source attribution.
+1. Investigate the mismatch between Q-transform maxima and same-window fixed-frequency projections, including short-duration transient morphology and inter-detector phase consistency, without turning the exploratory projections into a detection statistic.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
