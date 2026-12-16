@@ -78,7 +78,15 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 
 ### EXP-014 — Q-map morphology and cross-detector coincidence audit
 
-[EXP-014 protocol](experiments/EXP-014-gw150914-qmap-coincidence-audit.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp014-qmap-coincidence.yml) are committed. It downloads the immutable EXP-011 artifact from run #3, verifies every Q-map SHA-256, summarizes temporal concentration in the 54–55 Hz and 178–180 Hz bands, and computes descriptive H1/L1 coincidence neighbourhoods and short-window band-trace correlations. Execution and artifact inspection are pending.
+[EXP-014 protocol and results](experiments/EXP-014-gw150914-qmap-coincidence-audit.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp014-qmap-coincidence.yml) are complete. [Workflow run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49722228794) passed all four deterministic tests, downloaded the immutable EXP-011 artifact from run #3, verified all 30 Q-map hashes, and processed 15 paired H1/L1 windows. The [machine-readable artifact #16964516371](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49722228794/artifacts/16964516371) was downloaded and inspected.
+
+- Event reference: paired H1/L1 trace correlations 0.938 (178–180 Hz, −6 ms), 0.878 (full 20–300 Hz, −4 ms), and 0.824 (54–55 Hz, −8 ms), all above four nearby event-record controls.
+- Candidate GPS 1129732720: global peaks H1 235 Hz/+162 ms and L1 54 Hz/0 ms; low paired correspondence (9.5% and 1.2% counterpart fractions).
+- Candidate GPS 1135873488: global peaks H1 52 Hz/0 ms and L1 178 Hz/−234 ms; low paired correspondence (8.6% and 1.3% counterpart fractions).
+- These are descriptive Q-map correlations over a short selected window, not calibrated detection statistics. Detector-specific PSD whitening and only four local controls limit interpretation.
+
+The two candidate anomalies are detector-local in these Q maps, unlike the stronger event-reference paired morphology. This does not prove astrophysical origin or rule it out. The next step is a pre-specified larger O1 control-window study of paired H1/L1 time-frequency morphology. EXP-010 through EXP-013 remain unchanged.
+
 
 ### EXP-013 — Same-window fixed-frequency projection cross-check
 
