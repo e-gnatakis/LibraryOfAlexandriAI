@@ -154,3 +154,9 @@ Registry validation and the full automated test suite passed in [GitHub Actions 
 ## Definition of done
 
 A roadmap item is complete only when its deliverable exists and its relevant checks pass. An external paper's reported computation is not a Library reproduction until the Library runs the pinned code and inputs itself.
+
+### EXP-015 execution note — 16 December 2026
+
+The full analysis attempt in workflow run [#6](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49742239834) downloaded and structurally validated all 22 frozen GWOSC source files and passed the deterministic/inherited numerical test step (16 tests). Q-map generation stopped at the first paired window because the caller expanded detector tuples in the wrong positional order: each tuple was stored as `(power, times, frequencies)`, while the paired-analysis function expects all H1/L1 arrays grouped by argument name. This was an implementation call-site defect, not a GWpy or source-data failure.
+
+Corrected by adding `paired_morphology_from_maps()`, which passes all arrays by explicit keyword, and adding a regression test for tuple-order preservation. These changes are committed, but the corrected full workflow has **not yet been verified by a successful run**. No EXP-015 scientific results or Q-map artifact are available yet.
