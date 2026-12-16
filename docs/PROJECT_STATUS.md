@@ -80,7 +80,7 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 
 [EXP-011 protocol](experiments/EXP-011-gw150914-targeted-qmap-morphology.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml) are committed. The analysis targets the event reference and the two largest L1 control peaks from EXP-010, with paired H1/L1 maps and fixed local controls at −64, −32, +32, and +64 seconds. It preserves complete compressed Q maps and source hashes, reports per-window injection flags, and performs no notching or injection subtraction.
 
-The first dedicated run passed its four deterministic EXP-011 tests and began downloading the six required source records. Numerical Q-map execution and artifact preservation are still pending. The initial lightweight registry CI exposed that the new NumPy-dependent test module needed the same explicit skip guard as the existing numerical suites; that compatibility fix is committed and a fresh registry validation is queued.
+The first dedicated run passed its four deterministic EXP-011 tests and downloaded all six source records, but the analysis step exposed a CLI import-path error. The script now supports both direct CLI execution and package-based unit tests; corrected workflow run #3 is queued. The lightweight registry test initially exposed a missing NumPy skip guard; that was fixed and subsequent registry validation passed. No Q-map result is claimed until the corrected workflow succeeds.
 
 ### EXP-010 — Remaining full-O1 candidate batch
 
