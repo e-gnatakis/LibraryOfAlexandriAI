@@ -1,0 +1,65 @@
+name: Reproduce GW150914 O1 segment-local PSD candidate pilot
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-gw150914-o1-candidate-pilot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free scientific Python dependencies
+        run: python -m pip install --upgrade numpy scipy h5py matplotlib gwpy==4.2.0
+      - name: Run background-study unit tests
+        run: python -m unittest discover -s tests -p "test_gw150914_background.py" -v
+      - name: Download event interval and two widely separated O1 candidates
+        run: |
+          set -euo pipefail
+          mkdir -p data/exp008
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/H1-event.hdf5 "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/L1-event.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/H1-candidate-early.hdf5 "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1127002112-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/L1-candidate-early.hdf5 "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1127002112-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/H1-candidate-late.hdf5 "https://gwosc.org/archive/data/O1/1136656384/H-H1_LOSC_4_V1-1137242112-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 --output data/exp008/L1-candidate-late.hdf5 "https://gwosc.org/archive/data/O1/1136656384/L-L1_LOSC_4_V1-1137242112-4096.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 --output data/exp008/H1-v3-32.hdf5 "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5"
+          curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 240 --output data/exp008/L1-v3-32.hdf5 "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5"
+          test "$(stat -c%s data/exp008/H1-event.hdf5)" = "130159479"
+          test "$(stat -c%s data/exp008/L1-event.hdf5)" = "120033701"
+          printf '%s  %s\n' \
+            "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9" "data/exp008/H1-v3-32.hdf5" \
+            "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4" "data/exp008/L1-v3-32.hdf5" | sha256sum --check -
+          sha256sum data/exp008/*.hdf5 | tee data/exp008/SHA256SUMS
+      - name: Run per-record PSD analysis with event and two O1 candidates
+        run: |
+          python scripts/analyze_gw150914_background.py \
+            --h1 data/exp008/H1-event.hdf5 \
+            --l1 data/exp008/L1-event.hdf5 \
+            --extra-h1 data/exp008/H1-candidate-early.hdf5 \
+            --extra-l1 data/exp008/L1-candidate-early.hdf5 \
+            --extra-h1 data/exp008/H1-candidate-late.hdf5 \
+            --extra-l1 data/exp008/L1-candidate-late.hdf5 \
+            --reference-h1 data/exp008/H1-v3-32.hdf5 \
+            --reference-l1 data/exp008/L1-v3-32.hdf5 \
+            --psd-mode per-record \
+            --output exp008-results.json \
+            --plot gw150914-o1-candidate-pilot.png
+      - name: Preserve candidate-pilot results and source hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp008-gw150914-o1-candidate-pilot
+          path: |
+            exp008-results.json
+            gw150914-o1-candidate-pilot.png
+            data/exp008/SHA256SUMS
+          if-no-files-found: error
