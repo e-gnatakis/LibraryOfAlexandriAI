@@ -45,9 +45,24 @@ class Exp015QMapAnalysisTests(unittest.TestCase):
             )
         self.assertEqual(result["absolute_global_peak_frequency_difference_hz"], 0.0)
 
+    def test_paired_summary_accepts_only_sub_microsecond_gps_roundoff_without_resampling(self):
+        gps_times = 1126259462.0 + np.linspace(-0.3, 0.298, 300)
+        rounded_l1_times = gps_times + 2.384185791015625e-7
+        result = paired_morphology_summary(
+            self.power, self.power.copy(),
+            gps_times, rounded_l1_times,
+            self.frequencies, self.frequencies.copy(),
+            gps_times[150],
+        )
+        self.assertLessEqual(
+            result["grid_comparison"]["time_max_abs_difference_seconds"],
+            1e-6,
+        )
+        self.assertFalse(result["grid_comparison"]["resampling_performed"])
+
     def test_paired_summary_rejects_mismatched_time_grid(self):
         changed_times = self.times.copy()
-        changed_times[-1] += 1e-6
+        changed_times[-1] += 1e-4
         with self.assertRaisesRegex(ValueError, "grids differ"):
             paired_morphology_summary(
                 self.power, self.power,
