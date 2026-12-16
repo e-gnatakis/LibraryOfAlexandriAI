@@ -74,6 +74,7 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
  if preflight.get("outcome_blind") is not True or any(preflight.get(k)!=0 for k in ("qmaps_computed","psds_computed","correlations_computed")):raise ValueError("preflight is not outcome-blind")
  if preflight.get("partial_failed_run_results_reused") is not False:raise ValueError("preflight must not reuse partial failed-run results")
  if preflight.get("sample_size")!=N_SAMPLE or preflight.get("fixed_controls_per_record")!=N_CONTROLS:raise ValueError("preflight sample/K mismatch")
+ if preflight.get("selection_seed_hex")!=frozen.get("selection_seed_hex"):raise ValueError("preflight and sample-lock seeds differ")
  preflight_rows={int(r["gps_start"]):r for r in preflight.get("records",[])}
  if set(preflight_rows)!=set(EXPECTED_STARTS) or len(preflight_rows)!=N_SAMPLE:raise ValueError("preflight record set mismatch")
  checksum_map={}
