@@ -94,6 +94,7 @@ jobs:
             --results exp018-results.json \
             --checksums data/exp018/SHA256SUMS \
             --selection-lock data/exp018/selection-manifest-lock.json \
+            --eligibility-manifest /tmp/exp018-preflight/exp018-eligibility-preflight.json \
             --output exp018-verification.json
       - name: Preserve EXP-018 results, verification, selection provenance, and source checksums
         uses: actions/upload-artifact@v4
@@ -106,4 +107,5 @@ jobs:
             data/exp018/selection-manifest-lock.json
             data/exp018/selection-manifest-full.json
             data/exp018/exp006-fullrun-candidates.json
+            /tmp/exp018-preflight/exp018-eligibility-preflight.json
           if-no-files-found: error
