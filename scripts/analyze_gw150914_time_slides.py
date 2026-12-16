@@ -25,6 +25,28 @@ def empirical_midrank(value: float, reference: list[float]) -> float:
     return (less + 0.5 * equal) / len(reference)
 
 
+def _percentile(values: list[float], percentile: float) -> float:
+    """Linear-interpolated percentile, with endpoints retained."""
+    if not values:
+        raise ValueError("percentile requires at least one value")
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * percentile
+    lower = int(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    fraction = position - lower
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * fraction
+
+
+def _distribution_summary(values: list[float]) -> dict:
+    return {
+        "count": len(values),
+        "median": _percentile(values, 0.50),
+        "p95": _percentile(values, 0.95),
+        "p99": _percentile(values, 0.99),
+        "maximum": max(values),
+    }
+
+
 def _index_windows(summary: dict, detector: str) -> dict[tuple[int, float], dict]:
     indexed = {}
     for item in summary["results"][detector]["control_windows"]:
@@ -145,6 +167,45 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
         str(item["file_gps_start"]) for item in pairs
     )
 
+    # Report every source interval separately. These summaries are useful
+    # for multi-interval pilots where only one interval contains the event.
+    segment_summaries = {}
+    for file_start in common_file_starts:
+        segment_pairs = [
+            item for item in pairs if item["file_gps_start"] == file_start
+        ]
+        h_values = h1_by_file[file_start]
+        l_values = l1_by_file[file_start]
+        segment_h_reuse = Counter(
+            item["H1_center_gps"] for item in segment_pairs
+        )
+        segment_l_reuse = Counter(
+            item["L1_center_gps"] for item in segment_pairs
+        )
+        joint_values = [item["coincidence_statistic"] for item in segment_pairs]
+        segment_summaries[str(file_start)] = {
+            "event_interval": file_start == event_file_start,
+            "control_count_per_detector": {
+                "H1": len(h_values),
+                "L1": len(l_values),
+            },
+            "control_peak_energy_raw": {
+                "H1": _distribution_summary(h_values),
+                "L1": _distribution_summary(l_values),
+            },
+            "time_slide": {
+                "pair_count": len(segment_pairs),
+                "unique_shifts": sorted({
+                    item["shift_seconds"] for item in segment_pairs
+                }),
+                "joint_rank_distribution": _distribution_summary(joint_values),
+                "maximum_H1_window_reuse": max(segment_h_reuse.values()),
+                "maximum_L1_window_reuse": max(segment_l_reuse.values()),
+                "unique_H1_windows_used": len(segment_h_reuse),
+                "unique_L1_windows_used": len(segment_l_reuse),
+            },
+        }
+
     # A per-record PSD changes the scale of raw Q energies from one source
     # interval to another. In that mode, the segment-conditioned ranks are
     # the primary result; pooled raw-energy ranks are not statistically
@@ -197,6 +258,10 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
             ),
             "coincidence_statistic": "minimum of H1 and L1 detector-specific midrank percentiles",
             "input": "detector-specific maximum raw Q-transform peak records",
+        },
+        "per_record_background_summaries": {
+            "description": "Each source record is summarized independently; raw Q-energy values are not pooled across records.",
+            "records": segment_summaries,
         },
         "segment_conditioned_sensitivity": {
             "method": "Each detector's window is ranked only against valid control windows from the same 4096-second source-file interval; the event is ranked against its own source interval.",
