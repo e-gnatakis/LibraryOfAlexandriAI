@@ -138,7 +138,7 @@ def main() -> None:
     data = json.loads(args.candidate_json.read_text(encoding="utf-8"))
     result = select_holdout_records(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"EXP-017 frozen selection reproduced: {len(result['selected_records'])} records")
 
 
