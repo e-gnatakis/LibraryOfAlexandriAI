@@ -167,17 +167,19 @@ The dedicated [EXP-009 time-slide workflow](https://github.com/e-gnatakis/Librar
 
 Per-record time-slide joint-statistic maxima are 0.96281 / 0.98047 / 0.97222 / 0.96983 / 0.98031 across the five source intervals. This supports retaining separate per-record distributions rather than pooling raw Q-energy values. It does not resolve temporal dependence, nonstationarity, or the effect of persistent CW injections. See the [EXP-009 protocol and results](../experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
 
-## 5.7 Remaining full-O1 candidate batch — EXP-010 (protocol)
+## 5.7 Remaining full-O1 candidate batch — EXP-010 (completed exploratory run)
 
-EXP-010 is prepared to analyze the five remaining EXP-006 high-duty-cycle candidate intervals not yet covered by EXP-008/009: GPS 1129730048, 1130475520, 1131765760, 1134497792, and 1135869952. Each passed the EXP-006 metadata-only screen at 100% archive duty cycle in both detectors. This does not establish sample-level data quality or injection absence.
+EXP-010 processed the event interval plus the five remaining EXP-006 high-duty-cycle candidates: GPS 1129730048, 1130475520, 1131765760, 1134497792, and 1135869952. The [full-data workflow run #49714410375](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375) completed successfully, and its [machine-readable artifact](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375/artifacts/16961278045) was downloaded and inspected.
 
-The protocol preserves the existing event reference, per-record PSD method, sample-level DATA/CBC_CAT1/CBC_CAT2 checks, injection-mask reporting, same-record control selection, and 16 nonzero exact-GPS time slides. The implementation uses the existing analysis code and has a dedicated workflow that saves machine-readable JSON and source hashes. A new `--no-plot` option prevents image/plot generation for this run.
+The six matched 4096-second H1/L1 intervals yielded **733 exact common control centres** (121 in the event interval and 128/128/101/128/127 in the five candidates). Per-record PSD-valid seconds totalled **24,481 H1** and **24,387 L1**. The event H1/L1 Q-transform maxima occurred at 73 Hz and 179 Hz. Against the 121 controls in the event record, both detector-specific empirical midrank percentiles were **1.0000**; event-to-maximum-control ratios were 1.0253 (H1) and 1.9398 (L1).
 
-- Protocol: [EXP-010 remaining O1 candidates](../experiments/EXP-010-gw150914-o1-remaining-candidates.md).
-- Workflow: [EXP-010 GitHub Actions workflow](../../.github/workflows/reproduce-gw150914-exp010-remaining-o1-candidates.yml).
-- Status: protocol and workflow committed; execution and artifact inspection are pending.
+The time-slide result contains **10,940 same-file nonzero-shift pairs** across 16 offsets. The event joint statistic is 1.0000; the maximum constructed slide statistic is 0.99609375, with zero observed pairs at or above the event. Windows are reused up to 16 times. The pair count is therefore not an independent-trial count, and the zero-exceedance fraction is not a p-value, false-alarm probability, false-alarm rate, or calibrated significance estimate.
 
-No EXP-010 numerical result is claimed until the workflow completes and the output artifact is reviewed.
+**Injection-condition caveat:** the event H1 record has `NO_CW_HW_INJ` set throughout. The event L1 record and all five new candidate records in both detectors have that flag unset throughout, indicating a continuous-wave hardware-injection condition. Thus all L1 records and all five candidate H1 records retain that condition; they are not clean injection-free background. Some L1 candidate controls have unusually large Q-transform maxima whose physical cause has not been established.
+
+EXP-010 completes the planned first-pass analysis of the five remaining candidates, but it does not establish an astrophysical origin for the event peak, remove or model the injection, or produce a calibrated noise-background distribution. The next step is injection-conditioned investigation and extreme-window review. See the [EXP-010 protocol and results](../experiments/EXP-010-gw150914-o1-remaining-candidates.md).
+
+The initial artifact exposed stale experiment labels inherited from EXP-004/007 code. A follow-up correction makes the time-slide status input-agnostic and lets the segment-local analysis carry the enclosing experiment identifier `EXP-010`. The updated workflow must pass its next run before that metadata correction is considered validated.
 
 ## 6. Project maturity and progress
 
