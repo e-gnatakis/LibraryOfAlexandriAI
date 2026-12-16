@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request,urlopen
 import numpy as np
+import h5py
 try:
  from .analyze_gw150914_background import estimate_per_record_psds,read_long_strain,select_common_controls,window_is_valid
  from .analyze_gw150914_exp011 import q_transform_map
@@ -62,6 +63,9 @@ def download_file(url,destination,max_attempts=8):
     shutil.copyfileobj(response,output,length=1024*1024)
    size=destination.stat().st_size
    if size<=0:raise IOError("downloaded source file is empty")
+   # Reject truncated/corrupt HDF5 downloads before handing them to the analysis.
+   with h5py.File(destination,"r") as handle:
+    handle.visititems(lambda _name,_obj: None)
    return size
   except Exception as exc:
    last_error=exc;destination.unlink(missing_ok=True)
