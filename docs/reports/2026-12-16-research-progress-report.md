@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 71 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
+| Automated unit tests | 72 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
 
-The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 71 test methods span six suites; the lightweight registry workflow skips the two NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 72 test methods span six suites; the lightweight registry workflow skips the two NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -138,6 +138,20 @@ The time-slide postprocessor was updated to make within-source-record percentile
 
 The zero-exceedance observation is not a p-value, false-alarm probability, false-alarm rate, or calibrated significance estimate. The pairs are dependent because windows are reused; the per-record control samples are small and temporally non-stationary. The persistent L1 CW hardware injection remains an unresolved confounder. See the [EXP-007 protocol and results](../experiments/EXP-007-gw150914-segment-local-psd.md), [full-data run #23](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49647596159), and [time-slide run #49703353301](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703353301).
 
+## 5.5 Full-O1 segment-local PSD candidate pilot — EXP-008
+
+EXP-008 applies the validated per-record PSD and sample-quality workflow to the GW150914 event-containing interval and two widely separated O1 candidates selected by EXP-006: GPS 1127002112 and 1137242112. The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703781533) completed successfully.
+
+- Common valid H1/L1 control windows: 121 in the event interval and 128 in each candidate interval.
+- Candidate-file NaN fractions: 0% in both detectors. The event L1 record retains 4.614% NaNs; invalid contexts are excluded.
+- PSD-valid one-second counts across event / early / late records: H1 4095 / 4094 / 4096; L1 3907 / 4096 / 4092.
+- Early candidate: all five inspected NO_*_HW_INJ flags are set throughout both detectors.
+- Late candidate: NO_CW_HW_INJ is unset throughout both detectors. The event interval also retains the known L1 CW injection condition.
+
+The early and late intervals are not interchangeable. The late interval is retained as a separate injection-present stratum. The L1 control-energy distribution is also substantially different between the three records, supporting the use of per-record normalization and per-record reporting rather than raw-energy pooling.
+
+The downstream [per-record time-slide workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412587) passed 13 deterministic tests. Across the three records it produced 5,800 exact-GPS, same-file pairs: 1,848 in the event interval and 1,976 in each candidate interval. Per-record joint-statistic maxima are 0.96281, 0.98047, and 0.98047; corresponding medians are 0.29339, 0.29297, and 0.30859. The event's H1 and L1 within-record percentiles are both 1.0000, and no constructed pair reaches its joint statistic. Each window is reused up to 16 times, so the pairs are dependent; zero exceedances are not a p-value, false-alarm probability, or calibrated significance estimate. The final [repository validation](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412272) passed. See the [EXP-008 protocol and results](../experiments/EXP-008-gw150914-o1-candidate-pilot.md).
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -178,7 +192,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Apply the validated EXP-007 per-record PSD method and per-sample DQ/injection checks to two widely separated full-O1 candidates from EXP-006; expand to all ten only after the pilot is stable.
+1. Extend EXP-008 in controlled batches to additional full-O1 candidates. Keep per-record PSDs, sample-level DQ/injection checks, and injection-condition strata; expand only while the background diagnostics remain reproducible.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
@@ -196,4 +210,4 @@ These are planning indicators, not scientific-quality scores.
 
 ---
 
-**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a segment-local PSD/time-slide sensitivity reproduction. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; a two-candidate segment-local PSD pilot is the next step. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
+**Bottom line:** Library of AlexandriAI now has reproducible mathematical and gravitational-wave pilots, including an independently repeated three-segment Q-transform analysis, a detector-coincidence time-slide diagnostic, and a segment-local PSD/time-slide sensitivity reproduction. The GW150914 event ranks above the constructed time-slide pairs under both pooled and within-record ranking, but the pairs are dependent and the result is not calibrated significance. The full O1 metadata survey identified ten high-duty candidate intervals for a future, more careful background extension; the next step is a controlled extension to additional candidate intervals, retaining per-record quality and injection-condition strata. Important boundaries remain: the rank interval [39,47] is open; the full local-optimality theorem is not reproduced; and no independent gravitational-wave detection or matched-filter significance claim is made.
