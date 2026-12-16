@@ -34,6 +34,12 @@ class Exp018SelectionTests(unittest.TestCase):
   self.assertEqual(sum(m["sample_records_per_gps_stratum"]),100)
   self.assertTrue(all(v>0 for v in m["sample_records_per_gps_stratum"]))
   self.assertEqual(self.generated["candidate_frame"]["minimum_adjacent_frame_start_gap_seconds"],4096)
+ def test_selection_manifest_matches_final_preflight_control_count(self):
+  contract=self.generated["analysis_contract"]
+  self.assertEqual(contract["requested_max_controls_per_record"],96)
+  self.assertEqual(contract["fixed_controls_per_record"],92)
+  self.assertIn("outcome-blind eligibility preflight",contract["control_count_rule"])
+  self.assertIn("92 controls per record",contract["primary_statistic"])
  def test_seed_is_frozen_256_bit_hex(self):
   self.assertEqual(self.lock["selection_seed_hex"],SEED);self.assertEqual(len(SEED),64);int(SEED,16)
 class ExactHypergeometricTests(unittest.TestCase):
