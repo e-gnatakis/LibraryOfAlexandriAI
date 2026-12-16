@@ -15,6 +15,10 @@ on:
       - "scripts/select_gwosc_o1_exp017_holdout.py"
       - "tests/test_gwosc_o1_exp017_holdout.py"
 
+concurrency:
+  group: exp017-o1-holdout
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
