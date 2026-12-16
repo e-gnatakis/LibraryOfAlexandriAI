@@ -1,0 +1,44 @@
+name: Reproduce GW150914 EXP-014 Q-map coincidence audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-gw150914-exp014-qmap-coincidence.yml"
+      - "scripts/analyze_gw150914_exp014_qmap_coincidence.py"
+      - "tests/test_gw150914_exp014.py"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free numerical dependencies
+        run: python -m pip install --upgrade numpy
+      - name: Run deterministic EXP-014 tests
+        run: python -m unittest tests.test_gw150914_exp014 -v
+      - name: Download immutable EXP-011 Q-map artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: exp011-gw150914-targeted-qmap-morphology
+          run-id: 49720758850
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: exp011-artifact
+      - name: Verify source maps and compute morphology/coincidence summaries
+        run: |
+          python scripts/analyze_gw150914_exp014_qmap_coincidence.py \
+            --artifact-dir exp011-artifact \
+            --output exp014-results.json
+      - name: Preserve EXP-014 result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp014-gw150914-qmap-coincidence-audit
+          path: exp014-results.json
+          if-no-files-found: error
