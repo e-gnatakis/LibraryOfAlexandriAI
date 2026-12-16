@@ -7,12 +7,9 @@ import hashlib
 import json
 import math
 import re
+from fractions import Fraction
+from math import comb
 from pathlib import Path
-
-from prepare_gw150914_exp018_calibration import (
-    exact_hypergeometric_interval,
-    one_sided_exact_upper,
-)
 
 FRAME_SIZE = 746
 SAMPLE_SIZE = 100
@@ -25,6 +22,63 @@ PREFLIGHT_RUN_ID = 49791093128
 PREFLIGHT_ARTIFACT_ID = 16996369029
 PREFLIGHT_SHA256 = "adbdfd7237fba5040c20664da613114e2b3757586580d01728d442b2075f8560"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _hypergeometric_cdf_fraction(x: int, N: int, K: int, n: int) -> Fraction:
+    if x < 0:
+        return Fraction(0, 1)
+    if x >= n:
+        return Fraction(1, 1)
+    lo, hi = max(0, n - (N - K)), min(x, n, K)
+    if hi < lo:
+        return Fraction(0, 1)
+    numerator = sum(comb(K, j) * comb(N - K, n - j) for j in range(lo, hi + 1))
+    return Fraction(numerator, comb(N, n))
+
+
+def _hypergeometric_sf_ge_fraction(x: int, N: int, K: int, n: int) -> Fraction:
+    if x <= 0:
+        return Fraction(1, 1)
+    if x > n or x > K:
+        return Fraction(0, 1)
+    lo, hi = max(x, n - (N - K)), min(n, K)
+    if lo > hi:
+        return Fraction(0, 1)
+    numerator = sum(comb(K, j) * comb(N - K, n - j) for j in range(lo, hi + 1))
+    return Fraction(numerator, comb(N, n))
+
+
+def _independent_exact_interval(N: int, n: int, x: int, confidence: float = 0.95) -> dict:
+    tail = Fraction(1, 40) if confidence == 0.95 else Fraction(1, 1) * Fraction.from_float((1.0 - confidence) / 2.0)
+    lower = [K for K in range(N + 1) if _hypergeometric_sf_ge_fraction(x, N, K, n) >= tail]
+    upper = [K for K in range(N + 1) if _hypergeometric_cdf_fraction(x, N, K, n) >= tail]
+    lo, hi = (min(lower) if lower else 0), (max(upper) if upper else N)
+    return {
+        "method": "equal_tail_exact_hypergeometric_inversion",
+        "sampling_design": "simple_random_sample_without_replacement",
+        "confidence_level": confidence,
+        "population_size": N,
+        "sample_size": n,
+        "observed_sample_successes": x,
+        "estimated_population_successes": N * x / n,
+        "sample_proportion": x / n,
+        "population_successes_interval": [lo, hi],
+        "population_proportion_interval": [lo / N, hi / N],
+        "iid_assumption": False,
+    }
+
+
+def _independent_exact_upper(N: int, n: int, x: int, confidence: float = 0.95) -> dict:
+    alpha = Fraction(1, 20) if confidence == 0.95 else Fraction.from_float(1.0 - confidence)
+    candidates = [K for K in range(N + 1) if _hypergeometric_cdf_fraction(x, N, K, n) >= alpha]
+    upper = max(candidates) if candidates else 0
+    return {
+        "method": "one_sided_exact_hypergeometric_inversion",
+        "confidence_level": confidence,
+        "population_successes_upper": upper,
+        "population_proportion_upper": upper / N,
+        "iid_assumption": False,
+    }
 
 
 def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
@@ -109,8 +163,8 @@ def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
     check("frozen event benchmark", endpoint.get("event_reference_benchmark") == BENCHMARK)
     check("record exceedance count", endpoint.get("sample_record_exceedances") == exceedances)
     check("record exceedance fraction", abs(endpoint.get("sample_record_exceedance_fraction", -1) - exceedances / SAMPLE_SIZE) <= 1e-12)
-    ci = exact_hypergeometric_interval(FRAME_SIZE, SAMPLE_SIZE, exceedances, 0.95)
-    upper = one_sided_exact_upper(FRAME_SIZE, SAMPLE_SIZE, exceedances, 0.95)
+    ci = _independent_exact_interval(FRAME_SIZE, SAMPLE_SIZE, exceedances, 0.95)
+    upper = _independent_exact_upper(FRAME_SIZE, SAMPLE_SIZE, exceedances, 0.95)
     check("exact two-sided hypergeometric interval", endpoint.get("exact_finite_population_interval_95") == ci)
     check("exact one-sided hypergeometric upper bound", endpoint.get("one_sided_exact_finite_population_upper_95") == upper)
 
