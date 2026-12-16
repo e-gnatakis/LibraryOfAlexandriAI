@@ -1,0 +1,105 @@
+# EXP-018 — Record-Level O1 Background Calibration
+
+**Date:** 16 December 2026  
+**Status:** Protocol, sampling frame, and sample frozen; strain analysis not yet run  
+**Parent:** [EXP-017 independent O1 record holdout](EXP-017-gw150914-independent-o1-holdout.md) and [results](EXP-017-results-2026-12-16.md)  
+**Selection lock:** [data/exp018/selection-manifest-lock.json](../../data/exp018/selection-manifest-lock.json)  
+**Candidate source:** EXP-006 full O1 metadata survey, [workflow run #49639189330](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189330), artifact 16927220862.
+
+## 1. Objective
+
+EXP-018 changes the sampling unit from individual control windows to non-overlapping 4096-second H1/L1 source-record pairs. Its primary objective is to estimate, with a finite-population sampling interval, how common a record-level maximum at least as large as the fixed GW150914 event-reference benchmark is within a defined metadata-qualified O1 candidate frame.
+
+This is calibration of a fixed descriptive statistic. It is not a new event search, independent event replication, or an estimate of an astrophysical false-alarm rate per unit time.
+
+## 2. Frozen finite sampling frame
+
+The source frame is derived from the immutable EXP-006 full-run candidate JSON:
+
+- 1,330 matched H1/L1 O1 metadata intervals in the original survey.
+- 766 intervals passed the EXP-006 metadata eligibility screen, including minimum H1/L1 archive duty cycle of at least 90% and the existing interval exclusion.
+- The 11 previously analyzed EXP-008–016 source records and the 10 EXP-017 holdout records are excluded (21 records total).
+- The resulting finite frame contains **746 eligible 4096-second record pairs**.
+- All 746 starts are unique and non-overlapping; the minimum adjacent GPS-start gap is 4,096 seconds.
+- The frame spans GPS starts 1126076416 through 1137238016.
+
+The 746-record frame is the inferential population. It is not every possible time interval in O1 and does not include intervals that failed the original metadata screen.
+
+## 3. Frozen random sample
+
+A 256-bit seed was generated from the operating system's cryptographic random source before downloading or inspecting any new strain data:
+
+**e8b2406b98dbd6c05bbfde2c6a6e26e777dd97a050d9c374b2c309d208b7f638**
+
+Each frame record receives the SHA-256 rank of EXP-018-v1|seed|gps_start. The 100 lowest-ranked records form a simple random sample without replacement under the precommitted hash-ranking design. The selected records, rank digests, source URLs, and seed are frozen in the generated selection manifest. The compact selection lock records all 100 GPS starts and the seed. The sample covers all ten equal-width GPS-time strata, with counts [10, 15, 8, 13, 6, 8, 12, 13, 7, 8].
+
+The selection excludes all 21 prior records. No selection decision uses strain values, quality-mask outcomes, PSDs, Q maps, or EXP-018 correlation results.
+
+## 4. Fixed within-record opportunity count
+
+Each selected record contributes exactly **96** paired H1/L1 control windows:
+
+1. Recompute the inherited 128-position GPS candidate grid from the downloaded source data.
+2. Apply the established finite-sample and DATA/CBC_CAT1/CBC_CAT2 common H1/L1 quality masks.
+3. Sort all eligible common centres by GPS time.
+4. Select exactly 96 evenly spaced centres from the eligible list using the frozen EXP-015 helper.
+5. If any selected record has fewer than 96 eligible common centres, fail the workflow. Do not replace it after inspecting strain data or Q maps.
+
+This standardizes the number of within-record opportunities. The 96 windows are not treated as independent observations. The source record remains the sampling unit.
+
+The planned workload is 100 source-record pairs, 9,600 paired control windows, and 19,200 detector Q maps.
+
+## 5. Frozen primary endpoint
+
+The primary band is **20–300 Hz**. The event-reference benchmark is fixed at **0.8607**, the EXP-016 GW150914 event-reference zero-lag H1/L1 band-trace correlation. No new threshold is fitted to EXP-018 data.
+
+For each source record, compute the zero-lag H1/L1 band-trace correlation for each of its 96 selected windows. No lag search, frequency search, or threshold optimization is performed. The record-level statistic is the maximum of those 96 zero-lag correlations.
+
+A source record is a primary exceedance if its record maximum is greater than or equal to 0.8607. The primary outcome is the number of exceedance records among the 100 sampled records.
+
+The maximum over 96 windows deliberately incorporates the within-record multiple-opportunity effect. It asks whether a 4096-second record contains at least one control window reaching the event-reference benchmark under the fixed 96-window protocol.
+
+## 6. Finite-population estimation
+
+Let N=746 be the finite frame size, n=100 the simple-random-sample size, and x the number of sampled records whose 96-window maximum reaches the event benchmark.
+
+- The point estimate of the finite-frame exceedance proportion is x/n.
+- The estimated finite-frame number of exceedance records is N*x/n.
+- Report an equal-tail **95% exact hypergeometric confidence interval** for the unknown number and proportion of exceedance records in the 746-record frame, obtained by inverting the hypergeometric sampling distribution for sampling without replacement.
+- Also report the one-sided exact 95% upper confidence bound for the finite-frame proportion.
+
+This is design-based inference for the stated finite sampling frame. It does not assume that windows within a record are independent or that source-record outcomes are IID. It depends on the frozen simple-random-sample design and the definition of the 746-record frame.
+
+The confidence interval is **not** a p-value, event false-alarm probability, false-alarm rate per unit time, or calibrated astrophysical detection significance. It cannot be generalized to all O1 intervals outside the defined frame or to other observing runs.
+
+## 7. Secondary and diagnostic outputs
+
+- Record-level maxima in 178–180 Hz and 54–55 Hz are descriptive secondary outputs only; no separate confirmatory inference is attached to them.
+- Preserve all 9,600 window-level zero-lag correlations, centre GPS values, detector Q-map digests, and CW injection-condition classifications.
+- Report the injection-condition stratum at each record's primary maximum and pooled window-level injection-condition counts.
+- Preserve source HDF5 SHA-256 hashes, Q-map digests, eligibility counts, per-record maxima, and the complete finite-population interval calculation.
+- Do not interpret injection flags as causal explanations.
+
+## 8. Reproducibility and implementation
+
+- Selection implementation: [scripts/select_gwosc_o1_exp018_calibration.py](../../scripts/select_gwosc_o1_exp018_calibration.py)
+- Statistical helpers: [scripts/prepare_gw150914_exp018_calibration.py](../../scripts/prepare_gw150914_exp018_calibration.py)
+- Analysis driver: [scripts/analyze_gw150914_exp018_calibration.py](../../scripts/analyze_gw150914_exp018_calibration.py)
+- Selection/statistics tests: [tests/test_gwosc_o1_exp018_calibration.py](../../tests/test_gwosc_o1_exp018_calibration.py)
+- Workflow: [.github/workflows/reproduce-gw150914-exp018-record-calibration.yml](../../.github/workflows/reproduce-gw150914-exp018-record-calibration.yml)
+
+The workflow retrieves the immutable EXP-006 candidate artifact, verifies its JSON hash, reproduces the frozen sample lock, downloads the 200 official GWOSC H1/L1 files, validates their checksums, runs inherited numerical regression tests, computes all 9,600 paired controls, and uploads the result JSON and source checksum manifest. Q-map arrays are not retained; their per-window SHA-256 digests and numerical summaries are retained.
+
+## 9. Interpretation limits
+
+- Same O1 observing run and same H1/L1 detectors; not an independent event or observing-run replication.
+- Finite metadata-qualified frame of 746 non-overlapping source records; not all possible O1 time.
+- One simple random sample of 100 records; sampling uncertainty is quantified for this finite frame, but the result is not an astrophysical false-alarm rate.
+- Ninety-six fixed windows per record; the record maximum is a block-level statistic, not a per-window probability.
+- The frequency band and event benchmark were informed by earlier EXP-008–017 work; EXP-018 is not a blind discovery.
+- Injection masks describe operating conditions, not causal origins.
+- No p-value, FAR, calibrated detection significance, or detection claim is an intended deliverable.
+
+## 10. Definition of done
+
+EXP-018 is complete when the frozen 100-record sample is reproduced; all 200 source files pass checksum and metadata checks; all 100 records contribute exactly 96 valid paired controls; all 19,200 detector Q maps are finite and hashed; the record-level maxima and exact hypergeometric interval are computed; selection/statistical/regression tests pass; the full workflow succeeds; and the results report documents all deviations and limitations.
