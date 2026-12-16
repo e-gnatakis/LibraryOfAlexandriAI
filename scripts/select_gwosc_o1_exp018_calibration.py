@@ -54,9 +54,11 @@ def select_records(data):
         "minimum_adjacent_frame_start_gap_seconds":min(gaps)},
       "previously_analyzed_gps_starts":list(PREVIOUS_STARTS),"sample_size":SAMPLE_SIZE,
       "selected_records":selected,
-      "analysis_contract":{"fixed_controls_per_record":96,
-        "selection_of_controls":"96 evenly spaced GPS-order centres from eligible common H1/L1 centres on the inherited 128-position grid",
-        "primary_band":"20-300Hz","primary_statistic":"maximum zero-lag H1/L1 band-trace correlation across 96 controls per record",
+      "analysis_contract":{"requested_max_controls_per_record":96,
+        "fixed_controls_per_record":92,
+        "control_count_rule":"min(96, minimum eligible common H1/L1 centre count across all 100 records), finalized by the outcome-blind eligibility preflight",
+        "selection_of_controls":"92 evenly spaced GPS-order centres from eligible common H1/L1 centres on the inherited 128-position grid, selected after the outcome-blind eligibility preflight",
+        "primary_band":"20-300Hz","primary_statistic":"maximum zero-lag H1/L1 band-trace correlation across 92 controls per record",
         "event_reference_benchmark":0.8607,"record_exceedance":"record maximum >= 0.8607",
         "finite_population_inference":"exact hypergeometric interval for SRS without replacement from the 746-record frame"}}
 def main():
