@@ -145,6 +145,29 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
         str(item["file_gps_start"]) for item in pairs
     )
 
+    # A per-record PSD changes the scale of raw Q energies from one source
+    # interval to another. In that mode, the segment-conditioned ranks are
+    # the primary result; pooled raw-energy ranks are not statistically
+    # comparable and must not be reported as the primary statistic.
+    psd_mode = summary.get("method", {}).get("psd_mode", "global")
+    if psd_mode == "per-record":
+        for pair in pairs:
+            file_start = pair["file_gps_start"]
+            h_rank = empirical_midrank(
+                pair["H1_peak_energy_raw"], h1_by_file[file_start]
+            )
+            l_rank = empirical_midrank(
+                pair["L1_peak_energy_raw"], l1_by_file[file_start]
+            )
+            pair["H1_midrank_percentile"] = h_rank
+            pair["L1_midrank_percentile"] = l_rank
+            pair["coincidence_statistic"] = min(h_rank, l_rank)
+        event_h_rank = segment_event_h_rank
+        event_l_rank = segment_event_l_rank
+        event_stat = segment_event_stat
+        slide_stats = [item["coincidence_statistic"] for item in pairs]
+        exceedances = sum(value >= event_stat for value in slide_stats)
+
     return {
         "experiment": "EXP-005",
         "title": "GW150914 exploratory H1/L1 time-slide coincidence background",
@@ -156,17 +179,28 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
             "H1_midrank_percentile": event_h_rank,
             "L1_midrank_percentile": event_l_rank,
             "coincidence_statistic_min_detector_percentile": event_stat,
+            "ranking_scope": "within-source-record" if psd_mode == "per-record" else "pooled-controls",
         },
         "method": {
             "pairing": "H1 at t paired with L1 at t + shift; exact same source-file GPS interval required",
             "shift_seconds": list(sorted(shifts)),
             "zero_lag_included": False,
-            "rank": "detector-specific empirical midrank percentile; ties receive half weight",
+            "rank": (
+                "detector-specific empirical midrank percentile within each source-file interval; ties receive half weight"
+                if psd_mode == "per-record"
+                else "detector-specific empirical midrank percentile; ties receive half weight"
+            ),
+            "ranking_scope": (
+                "within-source-record"
+                if psd_mode == "per-record"
+                else "pooled-controls"
+            ),
             "coincidence_statistic": "minimum of H1 and L1 detector-specific midrank percentiles",
-            "input": "EXP-004 detector-specific maximum raw Q-transform peak records",
+            "input": "detector-specific maximum raw Q-transform peak records",
         },
         "segment_conditioned_sensitivity": {
             "method": "Each detector's window is ranked only against valid control windows from the same 4096-second source-file interval; the event is ranked against its own source interval.",
+            "is_primary_ranking_for_input": psd_mode == "per-record",
             "event_source_file_gps_start": event_file_start,
             "event": {
                 "H1_midrank_percentile": segment_event_h_rank,
@@ -183,13 +217,18 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
                 ),
             },
             "limitations": [
-                "This is a sensitivity analysis, not a replacement for the pooled primary statistic.",
+                (
+                    "For per-record PSD inputs, this segment-conditioned calculation is the primary ranking; pooled raw-energy ranks are not comparable across records."
+                    if psd_mode == "per-record"
+                    else "This is a sensitivity analysis, not a replacement for the pooled primary statistic."
+                ),
                 "Each interval contains only about 121–128 controls per detector, so its empirical ranks are coarse.",
                 "Time-slide pairs remain dependent because windows are reused across shifts.",
                 "The L1 continuous-wave hardware-injection condition remains present.",
             ],
         },
         "background": {
+            "ranking_scope": "within-source-record" if psd_mode == "per-record" else "pooled-controls",
             "pair_count": len(pairs),
             "unique_H1_windows_used": len(used_h1),
             "unique_L1_windows_used": len(used_l1),
