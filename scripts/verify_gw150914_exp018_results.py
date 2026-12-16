@@ -21,6 +21,7 @@ PRIMARY_BAND = "20-300Hz"
 PREFLIGHT_RUN_ID = 49791093128
 PREFLIGHT_ARTIFACT_ID = 16996369029
 PREFLIGHT_SHA256 = "adbdfd7237fba5040c20664da613114e2b3757586580d01728d442b2075f8560"
+PREFLIGHT_JSON_SHA256 = "c3a71772286d6548358e281a09215ba30f12711deb80c4c88afb2fb4fd17c68b"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -81,9 +82,11 @@ def _independent_exact_upper(N: int, n: int, x: int, confidence: float = 0.95) -
     }
 
 
-def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
+def verify(results_path: Path, checksums_path: Path, lock_path: Path, eligibility_manifest_path: Path) -> dict:
     result = json.loads(results_path.read_text(encoding="utf-8"))
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    preflight_bytes = eligibility_manifest_path.read_bytes()
+    preflight = json.loads(preflight_bytes.decode("utf-8"))
     checks = []
 
     def check(name: str, condition: bool, detail: str = "") -> None:
@@ -100,12 +103,21 @@ def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
     check("sampling without replacement", sample.get("design") == "simple random sample without replacement by pre-generated seed and SHA-256 rank")
     check("fixed K", sample.get("fixed_controls_per_record") == CONTROLS_PER_RECORD)
 
-    preflight = result["eligibility_preflight"]
-    check("preflight run", preflight.get("workflow_run_id") == PREFLIGHT_RUN_ID)
-    check("preflight artifact", preflight.get("artifact_id") == PREFLIGHT_ARTIFACT_ID)
-    check("preflight hash", preflight.get("artifact_sha256") == PREFLIGHT_SHA256)
+    check("preflight JSON SHA-256", hashlib.sha256(preflight_bytes).hexdigest() == PREFLIGHT_JSON_SHA256)
+    check("preflight identity", preflight.get("experiment") == "EXP-018")
+    check("preflight stage", preflight.get("stage") == "eligibility_only_preflight")
     check("preflight outcome blind", preflight.get("outcome_blind") is True)
-    check("preflight minimum", preflight.get("minimum_eligible_centres") == CONTROLS_PER_RECORD)
+    check("preflight computes no outcomes", all(preflight.get(k) == 0 for k in ("psds_computed", "qmaps_computed", "correlations_computed")))
+    check("preflight sample size", preflight.get("sample_size") == SAMPLE_SIZE)
+    check("preflight fixed K", preflight.get("fixed_controls_per_record") == CONTROLS_PER_RECORD)
+    check("preflight selection seed", preflight.get("selection_seed_hex") == lock.get("selection_seed_hex"))
+
+    preflight_result = result["eligibility_preflight"]
+    check("preflight run", preflight_result.get("workflow_run_id") == PREFLIGHT_RUN_ID)
+    check("preflight artifact", preflight_result.get("artifact_id") == PREFLIGHT_ARTIFACT_ID)
+    check("preflight artifact hash", preflight_result.get("artifact_sha256") == PREFLIGHT_SHA256)
+    check("preflight result outcome blind", preflight_result.get("outcome_blind") is True)
+    check("preflight minimum", preflight_result.get("minimum_eligible_centres") == CONTROLS_PER_RECORD)
 
     records = result.get("record_results", [])
     windows = result.get("window_results", [])
@@ -169,7 +181,10 @@ def verify(results_path: Path, checksums_path: Path, lock_path: Path) -> dict:
     check("exact one-sided hypergeometric upper bound", endpoint.get("one_sided_exact_finite_population_upper_95") == upper)
 
     checksum_lines = [line for line in checksums_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    preflight_checksum_lines = [line for line in preflight.get("source_checksums", []) if line.strip()]
     check("source checksum count", len(checksum_lines) == EXPECTED_SOURCE_FILES)
+    check("preflight source checksum count", len(preflight_checksum_lines) == EXPECTED_SOURCE_FILES)
+    check("analysis source checksums match frozen preflight", sorted(checksum_lines) == sorted(preflight_checksum_lines))
     source_pairs = {}
     for line in checksum_lines:
         digest, filename = line.split("  ", 1)
@@ -208,9 +223,10 @@ def main() -> None:
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--checksums", type=Path, required=True)
     parser.add_argument("--selection-lock", type=Path, required=True)
+    parser.add_argument("--eligibility-manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = verify(args.results, args.checksums, args.selection_lock)
+    report = verify(args.results, args.checksums, args.selection_lock, args.eligibility_manifest)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "checks"}, indent=2))
