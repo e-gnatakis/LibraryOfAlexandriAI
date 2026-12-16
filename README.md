@@ -83,6 +83,10 @@ The initial evidence catalogue contains five scientific claim records. The Alpha
 
 [EXP-017](docs/experiments/EXP-017-gw150914-independent-o1-holdout.md) completed a preselected ten-record O1 H1/L1 source holdout. Across 1,248 eligible paired controls, none reached the frozen EXP-016 primary 20–300 Hz zero-lag event-reference benchmark (0.8607); the maximum control was 0.8038. This is a descriptive source-record holdout within O1, not a fully blind discovery or calibrated significance test. See the [full results and limitations](docs/experiments/EXP-017-results-2026-12-16.md).
 
+## EXP-018 O1 calibration — eligibility preflight
+
+The 100-record sample has completed an outcome-blind eligibility preflight. All 200 H1/L1 source files were SHA-256 checked; the minimum eligible common-centre count was 92, so the amended protocol fixes **92 paired controls per record** (9,200 total) and 18,400 detector Q maps. The preflight computed no PSDs, Q maps, or correlations. The failed 96-control attempt's partial numerical outputs are excluded. The full numerical run will recheck source hashes and every eligible-centre list against the frozen preflight artifact before analysis. See the [EXP-018 protocol and amendment](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md) and [successful preflight run #49791093128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49791093128).
+
 ## Local discovery prototype
 
 A minimal read-only command-line search is now available. From the repository root:
