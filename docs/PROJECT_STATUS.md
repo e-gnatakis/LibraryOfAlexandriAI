@@ -78,7 +78,15 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 
 ### EXP-013 — Same-window fixed-frequency projection cross-check
 
-[EXP-013 protocol](experiments/EXP-013-gw150914-fixed-frequency-projection.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp013-fixed-frequency.yml) are committed. The analysis projects the exact 0.6-second EXP-011 target windows onto the official L1 line-catalog frequencies (54.1, 178.7, 179.2 Hz) and the 52.8083 Hz CW comparison frequency, then compares each target with four same-record local controls. It explicitly reports the high template overlap between 178.7 and 179.2 Hz over 0.6 seconds. Execution and artifact inspection are pending.
+[EXP-013 protocol and results](experiments/EXP-013-gw150914-fixed-frequency-projection.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp013-fixed-frequency.yml) are complete. [Workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211) passed all four deterministic tests, processed 30 paired H1/L1 contexts, and excluded zero controls. The [machine-readable artifact #16963843685](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211/artifacts/16963843685) was downloaded and inspected.
+
+- The 178.7/179.2 Hz templates have normalized Hann overlap **0.9433** over 0.6 seconds and cannot be treated as independently resolved.
+- The L1 54.1 Hz projection at GPS 1129732720 is 0.20× the largest local-control coherent power; the 178.7/179.2 Hz projections at GPS 1135873488 are 0.52×/0.47×.
+- The latter candidate instead has elevated 54.1 Hz and 52.8083 Hz projections (4.26× and 5.83×), while H1 shows higher 178.7/179.2 Hz projection powers than its local controls (2.43×/1.90×).
+- These amplitude-only projections do not test inter-detector phase coherence. No astrophysical or significance claim is supported.
+
+The line-catalog frequency match does not explain the Q-map peak amplitudes by itself. The current question is the mismatch between Q-transform maxima and same-window fixed-frequency projections; EXP-010 through EXP-012 remain unchanged.
+
 
 ### EXP-012 — Time-resolved O1 line-catalog cross-check
 
