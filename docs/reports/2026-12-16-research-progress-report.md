@@ -257,6 +257,8 @@ These are planning indicators, not scientific-quality scores.
 - Tomar reproducibility archive, Zenodo v2.0, https://zenodo.org/records/23652770
 - Abbott et al. (2016), *Observation of Gravitational Waves from a Binary Black Hole Merger*, https://doi.org/10.1103/PhysRevLett.116.061102
 - GWOSC GW150914 event data and tutorial, https://gwosc.org/events/GW150914/ and https://gwosc.org/s/events/GW150914/GW150914_tutorial.html
+- GWOSC, O1 Instrumental Lines and O1 L1 line catalog v3, https://gwosc.org/o1speclines/ and https://gwosc.org/static/speclines/o1/O1LinesToBeCleaned_L1_v3.txt
+- GWOSC, O1 continuous-wave hardware-injection parameters, https://gwosc.org/static/injections/o1/cw_injections.html and https://gwosc.org/o1_inj/
 
 ---
 
