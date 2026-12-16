@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 48 | Current repository-wide test inventory; includes the EXP-005 time-slide and EXP-006 archive-selection suites |
+| Automated unit tests | 71 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
 
-The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 71 test methods span six suites; the lightweight registry workflow skips the two NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
