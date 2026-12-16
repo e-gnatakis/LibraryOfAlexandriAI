@@ -94,6 +94,32 @@ The implementation will add a dedicated analysis script, deterministic unit test
 
 The exact upstream artifact IDs, ZIP hashes, and extracted result hashes must be recorded in this document after they are verified during implementation. Do not invent or infer hashes.
 
+## Selection-manifest execution — 16 December 2026
+
+The dedicated [manifest workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082) completed successfully. It downloaded all 22 official GWOSC H1/L1 4 kHz, 4096-second files, ran the inherited sample-quality checks, and generated the frozen selection manifest. The [workflow artifact #16966019483](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082/artifacts/16966019483) has ZIP SHA-256 `d775aefe943eb032495ffd2a2509b022d93cd329d8b7edfbf053482fd40f25c6`; the manifest JSON SHA-256 is `180bcc1bbf2c7b16ba4d62460e507eeb3f2d6948c4b4db251a20ad6f06177768`.
+
+### Validity and selected-centre counts
+
+The eleven source records contain **1,358 eligible common H1/L1 control centres** after finite eight-second context and DATA/CBC_CAT1/CBC_CAT2 checks. Eligible counts by GPS start are 121 (event), 128, 126, 116, 128, 128, 101, 127, 128, 127, and 128. Exactly 16 GPS-order centres were selected from each record, yielding **176 paired controls**. The event reference at GPS 1126259462.422 is separately classified and is not included in the 176-control count.
+
+All 22 downloaded files passed structural validation (4096 seconds at 4096 Hz with required 1 Hz DQ and injection masks). The event L1 file retains its known 4.614% NaN fraction; invalid contexts were excluded by the established finite-sample rule. The other twenty-one files have zero NaN fraction.
+
+### Selected-control injection strata
+
+Across the 176 selected paired controls, `NO_CW_HW_INJ` classifications are:
+
+| H1 condition | L1 condition | Paired controls |
+|---|---|---:|
+| absent | absent | 32 |
+| absent | present | 32 |
+| present | absent | 0 |
+| present | present | 112 |
+| mixed or unknown in either detector | any | 0 |
+
+The separate event-reference target has H1 CW injection absent and L1 CW injection present. All five `NO_*_HW_INJ` flags were preserved per selected detector/context in the manifest; the table above summarizes the primary CW flag only. These labels describe recorded operating conditions and do not attribute any Q-map feature to an injection.
+
+This confirms that the candidate sample is injection-heterogeneous. The 112 both-present controls cannot be silently merged with the 32 both-absent controls or the 32 one-detector-present controls.
+
 ## Definition of done
 
 EXP-015 is complete only when all 176 paired control windows and the separate event reference are either processed or explicitly excluded with reasons; all selected centres and source hashes are preserved; deterministic tests pass; the GitHub Actions workflow succeeds; the artifact is inspected; and the report distinguishes descriptive morphology from calibrated statistical evidence.
