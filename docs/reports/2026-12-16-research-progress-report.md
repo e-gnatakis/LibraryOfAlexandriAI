@@ -181,6 +181,14 @@ EXP-010 completes the planned first-pass analysis of the five remaining candidat
 
 The initial artifact exposed stale experiment labels inherited from EXP-004/007 code. The correction makes the time-slide status input-agnostic and lets the segment-local analysis carry the enclosing experiment identifier `EXP-010`. The corrected [EXP-010 workflow run #11](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49717690650) passed the deterministic tests, six-record analysis, time-slide calculation, and artifact upload. Its [artifact #16962343172](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49717690650/artifacts/16962343172) was inspected: both outputs identify EXP-010, and the time-slide status is `computed_from_input_control_peak_records`; the key numerical results were reproduced unchanged. A final compatibility refinement preserves the prior default titles when the optional experiment label is omitted and is being checked in a subsequent run.
 
+## 5.8 Targeted injection-aware Q-map morphology — EXP-011 (protocol committed)
+
+EXP-011 is a pre-registered, targeted descriptive follow-up to the two largest L1 control-window peaks identified in EXP-010. It retains the GW150914 event window as a reference and examines the 54 Hz L1 maximum at GPS 1129732720 and the 178 Hz L1 maximum at GPS 1135873488. For each target it attempts paired H1/L1 windows at fixed offsets −64, −32, +32, and +64 seconds, subject to the same finite-sample and DATA/CBC_CAT1/CBC_CAT2 validity checks.
+
+The new analysis estimates detector- and record-specific PSDs, applies the same GWpy 4.2.0 Q-transform settings as EXP-010, stores full compressed frequency-by-time Q maps with SHA-256 hashes, and reports local maxima, fixed-band maxima (54–55, 178–180, and 72–74 Hz), paired detector peak offsets, and injection flags. It performs no injection removal, notching, line subtraction, or retrospective frequency masking. The protocol is documented at [EXP-011](../experiments/EXP-011-gw150914-targeted-qmap-morphology.md).
+
+The dedicated [EXP-011 workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720574439) passed all four deterministic numerical tests and began source-data downloads. Q-map execution and artifact preservation have not yet been verified. An initial general registry CI run failed because the new NumPy-dependent test module lacked the repository's standard lightweight-CI skip guard; the guard is now committed and a fresh registry validation is queued. No scientific result is claimed until the full workflow and artifact are inspected.
+
 ## 6. Project maturity and progress
 
 The repository includes:
