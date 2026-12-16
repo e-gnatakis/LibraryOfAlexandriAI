@@ -78,9 +78,15 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 
 ### EXP-011 — Targeted injection-aware Q-map morphology
 
-[EXP-011 protocol](experiments/EXP-011-gw150914-targeted-qmap-morphology.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml) are committed. The analysis targets the event reference and the two largest L1 control peaks from EXP-010, with paired H1/L1 maps and fixed local controls at −64, −32, +32, and +64 seconds. It preserves complete compressed Q maps and source hashes, reports per-window injection flags, and performs no notching or injection subtraction.
+[EXP-011 protocol and results](experiments/EXP-011-gw150914-targeted-qmap-morphology.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml) are complete. [Workflow run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850) passed all four deterministic tests, processed the event reference and two EXP-010 extreme-window records, generated 30 full Q maps across 15 paired H1/L1 windows, and excluded zero local controls. The [machine-readable results and Q-map artifact #16963606637](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850/artifacts/16963606637) were downloaded and inspected.
 
-The first dedicated run passed its four deterministic EXP-011 tests and downloaded all six source records, but the analysis step exposed a CLI import-path error. The script now supports both direct CLI execution and package-based unit tests; corrected workflow run #3 is queued. The lightweight registry test initially exposed a missing NumPy skip guard; that was fixed and subsequent registry validation passed. No Q-map result is claimed until the corrected workflow succeeds.
+- At GPS 1129732720, the L1 54 Hz target peak is 4.3991e-6, 8.97× the largest 54–55 Hz band maximum in four nearby L1 controls. The band itself is present in all four controls.
+- At GPS 1135873488, the L1 178 Hz peak is 5.3913e-6, approximately 73.9× the largest 178–180 Hz band maximum in four nearby L1 controls; it occurs about 234 ms before the window centre.
+- Neither candidate target has a corresponding same-frequency, same-time maximum in H1.
+- `NO_CW_HW_INJ` is set in 0/8 seconds in both candidate detector contexts and 0/9 seconds in event L1; event H1 has it set in 9/9 seconds.
+
+These are targeted descriptive morphologies, not calibrated significance or astrophysical evidence. Hardware-injection conditions remain unresolved; the next step is source attribution using independent O1 injection and instrumental-characterization records. EXP-010 remains unchanged.
+
 
 ### EXP-010 — Remaining full-O1 candidate batch
 
