@@ -90,10 +90,10 @@ jobs:
             --work-dir /tmp/exp018-qmaps
       - name: Independently verify result-artifact structure and exact interval arithmetic
         run: |
-          python scripts/verify_gw150914_exp018_results.py \\
-            --results exp018-results.json \\
-            --checksums data/exp018/SHA256SUMS \\
-            --selection-lock data/exp018/selection-manifest-lock.json \\
+          python scripts/verify_gw150914_exp018_results.py \
+            --results exp018-results.json \
+            --checksums data/exp018/SHA256SUMS \
+            --selection-lock data/exp018/selection-manifest-lock.json \
             --output exp018-verification.json
       - name: Preserve EXP-018 results, verification, selection provenance, and source checksums
         uses: actions/upload-artifact@v4
