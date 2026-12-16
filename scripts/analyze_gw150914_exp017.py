@@ -251,7 +251,7 @@ def analyse(manifest_path: Path, data_dir: Path, output_path: Path, work_dir: Pa
         "paired_windows": paired_windows,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(
         f"EXP-017 complete: {len(records)} records, {total_eligible} paired controls, "
         f"{len(qmap_digests)} Q-map digests"
