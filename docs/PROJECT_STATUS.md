@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-16  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
 | 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 5 / 7 | `███████░░░` 71% | Exact factorization and certificate reproductions are recorded; EXP-003 recovers a stable H1/L1 timing lag and EXP-004 adds a quality-screened long-baseline Q-transform background comparison. Formal proof integration and independent external review remain open. |
+| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has five-record segment-local PSD and time-slide pilots. Calibrated background modelling, formal proof integration, and independent external review remain open. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
 Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
@@ -62,6 +62,14 @@ Injection masks distinguish the candidates: all five inspected NO_* flags were s
 
 The downstream [per-record time-slide run #49704412587](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412587) passed 13 deterministic tests and produced 5,800 exact-GPS, same-file pairs across the three intervals. Its per-record pair counts are 1,848 / 1,976 / 1,976; the maximum joint rank statistic is 0.96281 / 0.98047 / 0.98047. The event's within-record joint statistic is 1.0000 and no constructed pair reaches it. Each window is reused up to 16 times, so the pairs are dependent and the zero-exceedance observation is not calibrated significance. The latest repository validation passed in [run #49704412272](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412272). See [EXP-008 protocol and results](experiments/EXP-008-gw150914-o1-candidate-pilot.md).
 
+### EXP-009 — Expanded full-O1 segment-local PSD and time-slide pilot
+
+The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520) extended the event-containing interval plus four EXP-006 candidate intervals (GPS 1127002112, 1127690240, 1129037824, and 1133129728). Five matched 4096-second H1/L1 records yielded 618 common valid control windows (121, 128, 126, 116, 127 by interval). H1 candidate files and all four candidate L1 files have zero NaN fractions; the event L1 file retains 4.614% NaNs, with invalid contexts excluded. Per-record PSD-valid seconds were H1 4095/4094/4095/3736/4094 and L1 3907/4096/4095/4096/4096.
+
+The event is ranked only against the 121 controls in its own record. H1's event peak is 1.0253× its largest same-record control; L1's is 1.9398×. Both rank first among those controls, but the H1 margin is only 2.5%. Injection masks remain stratified: L1 CW injection is present in the event and GPS 1129037824 records; CW injection is present in both detectors at GPS 1133129728; the early two candidates are clear of the five inspected injection classes.
+
+The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is 0.98047, with zero pairs at or above the event. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Windows are reused up to 16 times; empirical ranks are based on only 116–128 controls per detector per record. These are exploratory dependent-pair diagnostics, not calibrated significance. The workflow preserves the [EXP-009 result artifacts](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193/artifacts/16958422476). See [EXP-009 protocol and results](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
+
 ## Remaining work
 
 1. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
@@ -69,7 +77,7 @@ The downstream [per-record time-slide run #49704412587](https://github.com/e-gna
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.
 5. Extend the time-slide analysis with shift-grid sensitivity and a defensible treatment of temporal dependence and the persistent L1 continuous-wave injection before considering any calibrated significance estimate.
-6. Continue the GW150914 background extension using [EXP-006](experiments/EXP-006-gw150914-full-o1-background-candidate-survey.md) candidates: EXP-008 has now validated the segment-local PSD, sample-level quality, injection-mask, and per-record time-slide workflow on two additional widely separated intervals. Extend in controlled batches while preserving injection-condition strata and temporal-dependence caveats.
+6. Continue the GW150914 background extension using [EXP-006](experiments/EXP-006-gw150914-full-o1-background-candidate-survey.md) candidates: EXP-009 has now extended the segment-local PSD, sample-level quality, injection-mask, and within-record time-slide workflow to four additional candidate intervals (five records total). Extend in controlled batches while preserving injection-condition strata and temporal-dependence caveats.
 
 Registry validation and the full automated test suite passed in [GitHub Actions run #250](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003410). The updated EXP-003 full-data workflow, including 19 GW tests, the rejected ridge diagnostic, and the GWpy multi-Q transform, passed in [run #27](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49511003358). EXP-004's long-baseline analysis and repeat run passed in [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49513970630) and [run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058481); repository validation after the numerical-test skip fix passed in [run #274](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514058529), [run #283](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49514646582), and [run #292](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515492778). The extended two-segment EXP-004 run #13 also passed its six dedicated numerical tests and full-data workflow; the subsequent provenance metadata update passed [run #293](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49515869526). The dedicated GW150914 notch-sensitivity reproduction passed in [EXP-003 CI run #17](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49506087245), and the complete full-data timing workflow passed in [EXP-003 run #26](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49510092126). See the [16 December 2026 research progress report](reports/2026-12-16-research-progress-report.md) for a consolidated audit of current evidence, experiments, limitations, and next actions.
 
