@@ -1,8 +1,9 @@
 # EXP-017 — Independent O1 Record Holdout for GW150914 Cross-Detector Morphology
 
 **Date frozen:** 16 December 2026  
-**Status:** Protocol and source-record selection frozen; strain analysis not yet run  
-**Parent:** [EXP-016 full O1 census](EXP-016-gw150914-full-o1-control-census.md) and [results](EXP-016-results-2026-12-16.md)
+**Status:** Completed descriptive holdout analysis (16 December 2026)  
+**Parent:** [EXP-016 full O1 census](EXP-016-gw150914-full-o1-control-census.md) and [results](EXP-016-results-2026-12-16.md)  
+**Results:** [EXP-017 completed results report](EXP-017-results-2026-12-16.md)
 
 ## 1. Research question
 
@@ -102,4 +103,4 @@ Do not calculate or label empirical exceedance fractions as p-values, false-alar
 
 ## 7. Definition of done
 
-EXP-017 is complete only when all ten frozen source pairs are checksum-verified; quality and injection masks are recorded; all eligible paired centres are processed; all Q-map digests and source provenance are preserved; tests and the full workflow pass; and the results report explicitly records any deviations and all interpretation limits.
+EXP-017 is complete. All ten frozen source pairs were downloaded and checksum-verified; sample-level quality and injection masks were recorded; all 1,248 eligible paired centres were processed; all 2,496 Q-map digests and source provenance were preserved; regression tests and the full workflow passed; and the [results report](EXP-017-results-2026-12-16.md) records the distributions, exclusions, injection strata, and interpretation limits.
