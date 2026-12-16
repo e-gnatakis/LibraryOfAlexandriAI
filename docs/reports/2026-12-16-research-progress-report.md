@@ -24,9 +24,9 @@ A further preprint by Tomar proves local optimality to depth 18 for five known r
 | Scientific discovery records | 5 | Specific claims with evidence and limitations |
 | Typed entities | 43 | Papers, claims, repositories, artifacts, etc. |
 | Sourced relations | 21 | Explicitly recorded relationships |
-| Automated unit tests | 78 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
+| Automated unit tests | 82 | Test methods across six suites; the two NumPy-dependent numerical suites are run by dedicated scientific workflows |
 
-The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 78 test methods span seven suites; the lightweight registry workflow skips the three NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
+The repository-wide validation most recently passed in [GitHub Actions run #359](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49639189246). The current 82 test methods span eight suites; the lightweight registry workflow skips the four NumPy-dependent numerical modules, which are executed in dedicated scientific workflows. The latest post-documentation registry validation passed in [run #49703575000](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703575000).
 
 ## 2. AlphaTensor rank-47 reproduction — EXP-001
 
@@ -196,6 +196,12 @@ The event reference reproduces the EXP-010 peaks: H1 at 73 Hz and −15.987 ms; 
 EXP-011 therefore distinguishes two descriptive morphologies: a 54–55 Hz feature present in nearby controls but strongly amplified in one selected L1 window, and a much more isolated 178 Hz L1 peak displaced in time from its target-window centre. Neither has a corresponding same-frequency, same-time maximum in H1. An independent source check materially sharpens the interpretation: the official GWOSC O1 L1 line catalog lists 54.1, 178.7, and 179.2 Hz entries in its “weird comb” section, whose heading attributes the set to an admixture of 22.7/25.6 Hz lines associated with OMC length dither. These frequencies are close to the 1-Hz-resolution Q-map peaks. This is a strong catalog-frequency match, not proof that the time-local amplitude excess at these GPS centres was caused by that comb. The separate O1 CW injection table lists a pulsar at about 52.8083 Hz; the NO_CW_HW_INJ flag records the injection condition but does not identify the source of the 54/178 Hz features. The next step is a higher-resolution, time-local spectral comparison against the catalog frequencies. These observations are not evidence of an astrophysical signal or calibrated significance. The full protocol and results are documented in [EXP-011](../experiments/EXP-011-gw150914-targeted-qmap-morphology.md). EXP-010 remains unchanged.
 
 
+## 5.9 Time-resolved spectral comparison with the O1 L1 line catalog — EXP-012 (protocol committed)
+
+The official GWOSC O1 L1 instrumental-line catalog lists 54.1, 178.7, and 179.2 Hz as entries in its “weird comb” section, whose heading attributes the set to an admixture of 22.7 Hz and 25.6 Hz lines associated with OMC length dither. These frequencies are close to the EXP-011 Q-map maxima at 54 and 178 Hz; the 1 Hz Q-map resolution cannot distinguish 178.7 from 179.2 Hz. The separate O1 CW injection table lists a pulsar at approximately 52.8083 Hz, and the NO_CW_HW_INJ flag records the injection condition without identifying the source of the observed spectral peaks.
+
+EXP-012 is pre-registered to compare the event and two candidate intervals using unwhitened eight-second Hann periodograms (0.125 Hz bin spacing) and sliding one-second band-power envelopes at 0.25-second hops. It verifies the official line-catalog entries from the downloaded L1 catalog, retains the H1 catalog as a detector comparison, reports injection flags, and performs no notching, line subtraction, or injection removal. The protocol is documented at [EXP-012](../experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md). The dedicated workflow is newly committed; execution and artifact inspection are pending.
+
 ## 6. Project maturity and progress
 
 The repository includes:
@@ -236,7 +242,7 @@ These are planning indicators, not scientific-quality scores.
 
 ## 8. Next actions
 
-1. Investigate the EXP-011 54–55 Hz and 178 Hz L1 features against documented O1 hardware-injection metadata and independent instrumental-characterization sources; do not infer a cause from Q maps alone.
+1. Complete EXP-012's higher-resolution time-local comparison with the official O1 line catalog; then assess the time-varying amplitudes without removing catalogued lines.
 2. Consider an independently implemented cross-check or comparison with a documented matched-filter result.
 3. Complete AlphaTensor factorization provenance and license review without unsafe NPZ deserialization.
 4. Design rank-46 searches that respect the depth-18 local-optimality result rather than repeatedly testing local replacements already ruled out.
