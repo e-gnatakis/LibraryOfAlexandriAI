@@ -229,6 +229,48 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
         slide_stats = [item["coincidence_statistic"] for item in pairs]
         exceedances = sum(value >= event_stat for value in slide_stats)
 
+        # Rebuild per-record summaries only after the pair ranks have been
+        # replaced with within-record ranks. Computing these earlier would
+        # silently summarize the pooled-rank sensitivity values instead.
+        segment_summaries = {}
+        for file_start in common_file_starts:
+            segment_pairs = [
+                item for item in pairs if item["file_gps_start"] == file_start
+            ]
+            h_values = h1_by_file[file_start]
+            l_values = l1_by_file[file_start]
+            segment_h_reuse = Counter(
+                item["H1_center_gps"] for item in segment_pairs
+            )
+            segment_l_reuse = Counter(
+                item["L1_center_gps"] for item in segment_pairs
+            )
+            joint_values = [
+                item["coincidence_statistic"] for item in segment_pairs
+            ]
+            segment_summaries[str(file_start)] = {
+                "event_interval": file_start == event_file_start,
+                "control_count_per_detector": {
+                    "H1": len(h_values),
+                    "L1": len(l_values),
+                },
+                "control_peak_energy_raw": {
+                    "H1": _distribution_summary(h_values),
+                    "L1": _distribution_summary(l_values),
+                },
+                "time_slide": {
+                    "pair_count": len(segment_pairs),
+                    "unique_shifts": sorted({
+                        item["shift_seconds"] for item in segment_pairs
+                    }),
+                    "joint_rank_distribution": _distribution_summary(joint_values),
+                    "maximum_H1_window_reuse": max(segment_h_reuse.values()),
+                    "maximum_L1_window_reuse": max(segment_l_reuse.values()),
+                    "unique_H1_windows_used": len(segment_h_reuse),
+                    "unique_L1_windows_used": len(segment_l_reuse),
+                },
+            }
+
     return {
         "experiment": "EXP-005",
         "title": "GW150914 exploratory H1/L1 time-slide coincidence background",
