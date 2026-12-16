@@ -427,6 +427,22 @@ def write_plot(
     plt.close(fig)
 
 
+def resolve_experiment_identity(psd_mode: str, experiment_label: str | None = None) -> tuple[str, str]:
+    """Resolve the enclosing experiment label without changing the analysis method."""
+    if psd_mode not in {"global", "per-record"}:
+        raise ValueError("psd_mode must be 'global' or 'per-record'")
+    default_label = "EXP-007" if psd_mode == "per-record" else "EXP-004"
+    label = experiment_label or default_label
+    if not isinstance(label, str) or not label.strip():
+        raise ValueError("experiment_label must be a non-empty string")
+    title = (
+        "GW150914 segment-local PSD background characterization"
+        if psd_mode == "per-record"
+        else "GW150914 long-baseline Q-transform background characterization"
+    )
+    return label, f"{title} ({label})"
+
+
 def analyze(
     h1_path: Path,
     l1_path: Path,
@@ -436,6 +452,7 @@ def analyze(
     extra_h1_paths: list[Path] | None = None,
     extra_l1_paths: list[Path] | None = None,
     psd_mode: str = "global",
+    experiment_label: str | None = None,
 ) -> dict:
     if psd_mode not in {"global", "per-record"}:
         raise ValueError("psd_mode must be 'global' or 'per-record'")
@@ -525,13 +542,10 @@ def analyze(
         "L1": {str(int(start)): int(psd["valid_seconds"]) for start, psd in l_psd_by_start.items()},
     }
 
+    resolved_experiment, resolved_title = resolve_experiment_identity(psd_mode, experiment_label)
     return {
-        "experiment": "EXP-007" if psd_mode == "per-record" else "EXP-004",
-        "title": (
-            "GW150914 segment-local PSD background characterization"
-            if psd_mode == "per-record"
-            else "GW150914 long-baseline Q-transform background characterization"
-        ),
+        "experiment": resolved_experiment,
+        "title": resolved_title,
         "event_gps": EVENT_GPS,
         "data": {
             "H1": [record_summary(item) for item in h1_records],
@@ -615,6 +629,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("exp004-results.json"))
     parser.add_argument("--plot", type=Path, default=Path("gw150914-background.png"))
     parser.add_argument("--no-plot", action="store_true", help="Skip plot generation entirely; keep the run text/JSON-only.")
+    parser.add_argument("--experiment-label", help="Enclosing experiment identifier for result provenance; defaults to EXP-004 or EXP-007 by PSD mode.")
     parser.add_argument("--reference-h1", type=Path)
     parser.add_argument("--reference-l1", type=Path)
     parser.add_argument("--extra-h1", type=Path, action="append", default=[])
@@ -626,7 +641,8 @@ def main() -> None:
     args = parser.parse_args()
     result = analyze(
         args.h1, args.l1, None if args.no_plot else args.plot, args.reference_h1, args.reference_l1,
-        args.extra_h1, args.extra_l1, psd_mode=args.psd_mode
+        args.extra_h1, args.extra_l1, psd_mode=args.psd_mode,
+        experiment_label=args.experiment_label
     )
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
