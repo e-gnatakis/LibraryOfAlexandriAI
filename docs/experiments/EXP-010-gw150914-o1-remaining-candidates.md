@@ -98,6 +98,16 @@ The largest control-window peak in each record is listed below to identify follo
 
 The two L1 maxima at GPS 1129730048 and 1135869952 are the highest-priority inspection targets. The latter is near the 179 Hz event L1 peak in frequency, but it occurs in a different source interval with its own PSD and the same CW-injection flag condition. Frequency proximity alone is not evidence of a shared physical origin. The H1 maximum at GPS 1131765760 is also the largest H1 candidate-record control, but its raw energy is not directly comparable with the event-record value.
 
+### Secondary inspection of the two largest L1 peaks
+
+The top ten L1 control-window maxima in the GPS 1129730048 record cluster tightly at **54–55 Hz**. The first is 4.3991e-6 at 54 Hz; the next several are also in the 54–55 Hz band and remain above 2.2e-6. This repeated narrow frequency concentration across multiple control centres is consistent with a record-local narrowband contaminant, but the peak summaries alone do not identify its source.
+
+The GPS 1135869952 L1 record behaves differently: its 178 Hz maximum is 5.3913e-6, while the next-highest control is 4.8870e-7 at 55 Hz. The 178 Hz peak is therefore an isolated outlier within that record's sampled controls. It occurs 234 ms before the control centre, near—but not equal to—the 179 Hz event L1 peak. The event peak is only about 4 ms from the event centre. The differing timing morphology and the different source interval mean frequency proximity is not evidence that these are the same phenomenon.
+
+At the exact GPS centres of these two L1 maxima, the paired H1 windows peak at 235 Hz and 52 Hz respectively, rather than at the L1 peak frequencies. The current summaries therefore show no same-frequency H1/L1 coincidence at those centres. This is not a full cross-detector morphology test.
+
+These observations refine the next experiment: inspect the raw time-frequency neighbourhoods of the 54–55 Hz cluster and the isolated 178 Hz peak; compare each with injection-aware spectral features and nearby controls; and retain detector-specific timing/frequency information. Do not remove bins, notch frequencies, or relabel data after seeing the peaks in the primary EXP-010 result.
+
 ### Injection-condition limitation
 
 The injection masks are a major limitation, not a footnote:
