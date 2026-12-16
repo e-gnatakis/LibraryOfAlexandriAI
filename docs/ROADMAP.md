@@ -53,6 +53,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add per-record PSD estimation and within-source-record event/time-slide ranking for the three-segment GW150914 pilot; preserve global-PSD compatibility and explicitly report injection/dependence limitations ([EXP-007 full-data run #23](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49647596159), [time-slide run #49703353301](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703353301)).
 - [x] Validate the segment-local PSD and per-record time-slide pipeline on two additional, widely separated full-O1 candidate intervals; retain injection-mask strata and separate per-record background summaries ([EXP-008 full-data run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49703781533), [time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704412587)).
 - [x] Extend the segment-local PSD and within-record time-slide pilot to four additional EXP-006 candidates (five matched O1 records total); verify pinned source hashes, per-sample quality, injection strata, 9,310 same-file pairs, and per-record summaries ([EXP-009 full-data run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520), [time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193)).
+- [x] Complete a pre-registered 100-record finite-frame O1 calibration with an outcome-blind eligibility preflight, 92 fixed controls per record, 9,200 paired windows, 18,400 hashed Q maps, and exact hypergeometric prevalence bounds; report 0/100 record-level exceedances without interpreting the interval as an event p-value or false-alarm rate ([EXP-018 run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848), [results](experiments/EXP-018-results-2026-12-16.md)).
 
 ## Phase 6 — Open research infrastructure
 
@@ -92,13 +93,13 @@ See the [EXP-017 pre-registered protocol](experiments/EXP-017-gw150914-independe
 
 - [x] Define the finite candidate frame from the immutable EXP-006 metadata artifact: 746 non-overlapping 4096-second records after excluding the 21 previously analyzed records.
 - [x] Freeze a 100-record simple random sample without replacement using a 256-bit CSPRNG seed and SHA-256 ranking; preserve the seed and selected GPS starts.
-- [x] Pre-register exactly 96 eligible paired centres per record, the zero-lag 20–300 Hz record maximum, and the fixed 0.8607 event-reference benchmark.
+- [x] Freeze the zero-lag 20–300 Hz record maximum and fixed 0.8607 event-reference benchmark; an outcome-blind preflight amended the initial 96-control design to a common fixed K=92 before numerical analysis.
 - [x] Implement exact finite-population hypergeometric confidence intervals for the record-level exceedance proportion; do not treat windows as independent trials.
-- [ ] Download and checksum the 200 official GWOSC H1/L1 source files; require all 100 records to supply exactly 96 valid paired controls.
-- [ ] Compute and hash all 19,200 detector Q maps; preserve per-window correlations and per-record maxima.
-- [ ] Publish the calibration report, exact confidence interval, source provenance, and interpretation limits after the full workflow passes.
+- [x] Download and checksum all 200 official GWOSC H1/L1 source files; all 100 records supplied exactly 92 valid paired controls (9,200 paired windows).
+- [x] Compute and hash all 18,400 finite detector Q maps; preserve per-window correlations, injection-condition strata, and per-record maxima.
+- [x] Publish the calibration report, exact hypergeometric confidence interval, source provenance, and interpretation limits after the full workflow passed ([results](experiments/EXP-018-results-2026-12-16.md); [run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848)).
 
-See the [EXP-018 pre-registered protocol](experiments/EXP-018-gw150914-record-level-o1-calibration.md) and [frozen sample lock](../data/exp018/selection-manifest-lock.json). The calibration target is the finite 746-record candidate frame only; it is not an astrophysical FAR or detection-significance estimate.
+The result was 0/100 sampled record-level maxima at or above 0.8607. The exact equal-tail 95% interval for the finite 746-record frame is 0–25 records (0–3.351%); the one-sided exact 95% upper bound is 2.681%. This is a finite-frame prevalence estimate, not an astrophysical FAR or detection-significance estimate. See the [EXP-018 results report](experiments/EXP-018-results-2026-12-16.md), [protocol](experiments/EXP-018-gw150914-record-level-o1-calibration.md), and [frozen sample lock](../data/exp018/selection-manifest-lock.json).
 
 ## First reproducibility pilot — AlphaTensor F₂⟨4,4,4⟩ rank 47
 
