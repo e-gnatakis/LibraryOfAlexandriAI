@@ -1,6 +1,6 @@
 # EXP-010 — Remaining full-O1 candidate batch
 
-**Status:** protocol committed; execution pending  
+**Status:** executed successfully; results inspected; provenance metadata correction in follow-up validation  
 **Date:** 2026-12-16  
 **Primary data source:** GWOSC O1, 4 kHz, 4096-second H1/L1 strain files  
 **Analysis:** existing GWpy 4.2.0 multi-Q pipeline with detector- and record-specific PSDs  
@@ -55,4 +55,41 @@ The dedicated workflow is `.github/workflows/reproduce-gw150914-exp010-remaining
 
 The workflow uses the new `--no-plot` option so this experiment produces no plots or image artifacts. The scientific analysis and machine-readable outputs remain the deliverables.
 
-**No EXP-010 numerical result is claimed until the workflow completes successfully and its artifact is inspected.**
+## Execution results — 16 December 2026
+
+The dedicated [EXP-010 workflow run #6](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375) completed successfully. Its [machine-readable artifact](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49714410375/artifacts/16961278045) was downloaded and inspected.
+
+### Data and control coverage
+
+- Six matched 4096-second H1/L1 intervals were processed: the event record and all five remaining candidates.
+- The analysis retained **733 exact common H1/L1 control centres**: event 121; candidates 128, 128, 101, 128, and 127.
+- Per-record PSD-valid seconds totalled **24,481 for H1** and **24,387 for L1**.
+- The event L1 file contained 4.614% NaNs overall; invalid contexts were excluded. The event context itself passed the finite-sample and required DQ checks.
+- The overlapping 32-second event excerpts had correlations 1.0 (H1) and 0.9999999999999996 (L1) against the pinned v3 references, with relative RMS differences approximately 2.84e-12 and 2.85e-12. This is an overlap comparison, not proof that the full releases are identical.
+
+### Event-record ranks
+
+The event Q-transform maximum occurred at 73 Hz in H1 and 179 Hz in L1. The peak offsets from the event-window centre were −15.987 ms and −3.986 ms respectively.
+
+Against the 121 controls in the event record, both detector peaks had within-record midrank percentile **1.0000**. The event-to-maximum-control ratios were 1.0253 (H1) and 1.9398 (L1), with zero controls at or above either event peak. These are sample ranks from a small, selected control set—not calibrated significance.
+
+### Time-slide result
+
+The downstream time-slide output contains **10,940 same-file nonzero-shift pairs** across 16 offsets. The event's within-record joint statistic is 1.0000; the maximum constructed slide statistic is 0.99609375, with zero observed pairs at or above the event. Each control window can be reused up to 16 times. Therefore 10,940 is a pair count, not an independent-trial count; the empirical zero-exceedance fraction is not a p-value, false-alarm probability, false-alarm rate, or calibrated significance estimate.
+
+### Injection-condition limitation
+
+The injection masks are a major limitation, not a footnote:
+
+- The event H1 record has `NO_CW_HW_INJ` set throughout.
+- The event L1 record has `NO_CW_HW_INJ` unset throughout.
+- All five candidate H1 records and all five candidate L1 records have `NO_CW_HW_INJ` unset throughout.
+
+An unset `NO_CW_HW_INJ` flag denotes a continuous-wave hardware-injection condition. Consequently, every L1 interval and all five candidate H1 intervals retain that condition. They must not be described as clean, injection-free background. Some L1 candidate controls also contain unusually large Q-transform maxima; their physical cause has not been established.
+
+### Interpretation
+
+EXP-010 completes the planned first-pass analysis of the five remaining metadata-selected candidates. It does **not** establish that the event peak is astrophysical, does not remove or model the continuous-wave hardware injection, and does not provide a calibrated noise-background distribution. The next scientific step is to investigate injection-conditioned control strata and the extreme candidate windows without retrospectively changing the primary protocol or presenting dependent time slides as independent trials.
+
+A follow-up code change corrects stale experiment labels in the machine-readable output: the background result now accepts the enclosing experiment identifier, and the time-slide result uses input-agnostic provenance text. The EXP-010 workflow is configured to emit `EXP-010` consistently; the updated workflow must pass its next CI run before that metadata correction is considered validated.
+
