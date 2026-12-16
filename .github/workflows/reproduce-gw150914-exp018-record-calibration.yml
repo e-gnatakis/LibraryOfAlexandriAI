@@ -87,7 +87,15 @@ jobs:
             --data-dir /tmp/exp018-source \
             --checksums-output data/exp018/SHA256SUMS \
             --output exp018-results.json \
-            --work-dir /tmp/exp018-qmaps
+            --work-dir /tmp/exp018-qmaps \
+            --progress-file /tmp/exp018-progress/progress.jsonl
+      - name: Preserve EXP-018 live progress heartbeat log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp018-progress-heartbeats
+          path: /tmp/exp018-progress/progress.jsonl
+          if-no-files-found: ignore
       - name: Independently verify result-artifact structure and exact interval arithmetic
         run: |
           python scripts/verify_gw150914_exp018_results.py \
