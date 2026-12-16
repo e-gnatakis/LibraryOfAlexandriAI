@@ -29,7 +29,7 @@
       93,
       77,
       74,
-      45
+      46
     ]
   },
   "previously_analyzed_gps_starts": [
@@ -149,7 +149,7 @@
       "stratum": 9,
       "gps_start": 1136275456,
       "utc_start": "2016-01-08T08:03:59",
-      "candidate_pool_size": 45,
+      "candidate_pool_size": 46,
       "selection_rank_sha256": "0057b786a47cb80c8ee72b8771a878e983e34d07b811f0eb90c3cfa76e037c79",
       "H1_archive_duty_cycle_percent": 100,
       "L1_archive_duty_cycle_percent": 100,
