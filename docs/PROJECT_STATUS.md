@@ -164,3 +164,15 @@ The downloaded [artifact #16976800400](https://github.com/e-gnatakis/LibraryOfAl
 The event-reference window shows stronger paired H1/L1 band-trace morphology than all 176 selected controls in the primary zero-lag 20–300 Hz (0.8607) and 54–55 Hz (0.7630) bands. In 178–180 Hz, event zero-lag correlation is 0.3496; one control is higher (0.4011). The event is above all 16 controls from its own source record and all 32 controls matching its H1-absent/L1-present CW-injection stratum in all three zero-lag bands. Event lag-maximized correlations over ±10 ms exceed all 176 controls in all three bands, but remain secondary because the lag was selected. A leave-event-record-out comparison against the 16 matching-stratum controls from the other ten records also places the event above every control in all three zero-lag bands and all three lag-maximized bands.
 
 These are descriptive results only. The control centres were deterministically selected, the sample is not random or representative of all O1, temporal dependence is possible, and the frequency bands were informed by EXP-011–014. No p-value, FAR, calibrated significance, or detection claim is produced. Full methodology, distributions, hashes, results, and limitations are in [EXP-015 results report](experiments/EXP-015-results-2026-12-16.md).
+
+### EXP-016 — full eligible O1 control census (in progress, 16 December 2026)
+
+The [EXP-016 protocol](experiments/EXP-016-gw150914-full-o1-control-census.md), [dedicated analysis driver](../scripts/analyze_gw150914_exp016.py), and [GitHub Actions workflow](../.github/workflows/reproduce-gw150914-exp016-full-census.yml) are now checked in. EXP-016 reuses the validated EXP-015 selection and Q-map methodology but selects every eligible common H1/L1 centre in the same eleven frozen O1 source records rather than 16 evenly spaced centres per record.
+
+- The full-census selection mode and manifest have dedicated regression tests; the selection test workflow passed in [run #4](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49753289263).
+- The full numerical workflow [run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49753341459) passed its regression-test stage and is downloading the 22 frozen source files. The Q-map computation and final results are pending.
+- The previous EXP-015 selection remains the default; EXP-016 uses the explicit full-census mode.
+- Each generated map is SHA-256 hashed during computation. The result artifact will retain the complete per-window summaries, map digests, selection manifest, and source checksums, but not the multi-gigabyte collection of NPZ maps.
+
+No EXP-016 scientific result is available yet. The prior 1,358 eligible-centre count is an expectation from EXP-015's validated source selection and will be recomputed by the running workflow. EXP-016 will remain descriptive and will not produce a p-value, FAR, calibrated significance, or detection claim.
+
