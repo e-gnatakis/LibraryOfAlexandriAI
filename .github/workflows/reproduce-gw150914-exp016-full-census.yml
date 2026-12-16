@@ -1,0 +1,90 @@
+name: Reproduce GW150914 EXP-016 full eligible O1 control census
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-gw150914-exp016-full-census.yml"
+      - "scripts/analyze_gw150914_exp016.py"
+      - "scripts/prepare_gw150914_exp015_controls.py"
+      - "scripts/analyze_gw150914_background.py"
+      - "scripts/analyze_gw150914_exp011.py"
+      - "scripts/analyze_gw150914_exp014_qmap_coincidence.py"
+      - "tests/test_gw150914_exp015_controls.py"
+      - "tests/test_gw150914_exp015_analysis.py"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free scientific Python dependencies
+        run: python -m pip install --upgrade numpy scipy h5py gwpy==4.2.0
+      - name: Run selection and numerical regression tests
+        run: |
+          python -m unittest tests.test_gw150914_exp015_controls -v
+          python -m unittest tests.test_gw150914_exp015_analysis -v
+          python -m unittest tests.test_gw150914_background -v
+          python -m unittest tests.test_gw150914_exp011 -v
+          python -m unittest tests.test_gw150914_exp014 -v
+      - name: Download the eleven frozen official GWOSC O1 H1/L1 records
+        run: |
+          set -euo pipefail
+          mkdir -p data/exp016
+          download() {
+            local url="$1"
+            local out="$2"
+            curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 \
+              --connect-timeout 30 --max-time 1200 --output "$out" "$url"
+            test -s "$out"
+          }
+          starts=(
+            1126256640 1127002112 1127690240 1129037824 1129730048
+            1130475520 1131765760 1133129728 1134497792 1135869952
+            1137242112
+          )
+          for start in "${starts[@]}"; do
+            bucket=$((start / 4096 * 4096))
+            for detector in H1 L1; do
+              if [ "$detector" = "H1" ]; then
+                prefix="H-H1_LOSC_4_V1"
+              else
+                prefix="L-L1_LOSC_4_V1"
+              fi
+              url="https://gwosc.org/archive/data/O1/${bucket}/${prefix}-${start}-4096.hdf5"
+              download "$url" "data/exp016/${detector}-${start}.hdf5"
+            done
+          done
+          sha256sum data/exp016/*.hdf5 | tee data/exp016/SHA256SUMS
+      - name: Compute every eligible paired control and the separate event reference
+        run: |
+          python scripts/analyze_gw150914_exp016.py \
+            --record event data/exp016/H1-1126256640.hdf5 data/exp016/L1-1126256640.hdf5 \
+            --record candidate-1127002112 data/exp016/H1-1127002112.hdf5 data/exp016/L1-1127002112.hdf5 \
+            --record candidate-1127690240 data/exp016/H1-1127690240.hdf5 data/exp016/L1-1127690240.hdf5 \
+            --record candidate-1129037824 data/exp016/H1-1129037824.hdf5 data/exp016/L1-1129037824.hdf5 \
+            --record candidate-1129730048 data/exp016/H1-1129730048.hdf5 data/exp016/L1-1129730048.hdf5 \
+            --record candidate-1130475520 data/exp016/H1-1130475520.hdf5 data/exp016/L1-1130475520.hdf5 \
+            --record candidate-1131765760 data/exp016/H1-1131765760.hdf5 data/exp016/L1-1131765760.hdf5 \
+            --record candidate-1133129728 data/exp016/H1-1133129728.hdf5 data/exp016/L1-1133129728.hdf5 \
+            --record candidate-1134497792 data/exp016/H1-1134497792.hdf5 data/exp016/L1-1134497792.hdf5 \
+            --record candidate-1135869952 data/exp016/H1-1135869952.hdf5 data/exp016/L1-1135869952.hdf5 \
+            --record candidate-1137242112 data/exp016/H1-1137242112.hdf5 data/exp016/L1-1137242112.hdf5 \
+            --output exp016-results.json \
+            --output-dir exp016-qmaps
+      - name: Preserve source checksums and full-census result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp016-gw150914-o1-full-census-results
+          path: |
+            exp016-results.json
+            data/exp016/SHA256SUMS
+          if-no-files-found: error
