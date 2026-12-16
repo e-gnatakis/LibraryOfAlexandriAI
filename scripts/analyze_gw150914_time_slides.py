@@ -57,7 +57,7 @@ def _index_windows(summary: dict, detector: str) -> dict[tuple[int, float], dict
     return indexed
 
 
-def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -> dict:
+def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS, experiment_label: str = "EXP-005") -> dict:
     """Pair H1(t) with L1(t+shift), only within the same source-file interval."""
     if not shifts or any(not isinstance(shift, int) or shift == 0 for shift in shifts):
         raise ValueError("time slides must be nonzero integer-second offsets")
@@ -272,8 +272,8 @@ def build_time_slides(summary: dict, shifts: tuple[int, ...] = DEFAULT_SHIFTS) -
             }
 
     return {
-        "experiment": "EXP-005",
-        "title": "GW150914 exploratory H1/L1 time-slide coincidence background",
+        "experiment": experiment_label,
+        "title": f"GW150914 exploratory H1/L1 time-slide coincidence background ({experiment_label})",
         "status": "computed_from_EXP-004_control_peak_records",
         "event": {
             "event_gps": summary["event_gps"],
@@ -366,9 +366,10 @@ def main() -> None:
     parser.add_argument("--input", type=Path, required=True, help="EXP-004 global-PSD or EXP-007 per-record-PSD JSON result")
     parser.add_argument("--output", type=Path, default=Path("exp005-results.json"))
     parser.add_argument("--shifts", type=int, nargs="+", default=list(DEFAULT_SHIFTS))
+    parser.add_argument("--experiment-label", default="EXP-005", help="Experiment identifier for this time-slide result.")
     args = parser.parse_args()
     source = json.loads(args.input.read_text(encoding="utf-8"))
-    result = build_time_slides(source, tuple(args.shifts))
+    result = build_time_slides(source, tuple(args.shifts), experiment_label=args.experiment_label)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "experiment": result["experiment"],
