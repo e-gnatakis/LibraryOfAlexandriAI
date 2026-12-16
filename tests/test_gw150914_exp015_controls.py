@@ -85,6 +85,33 @@ class Exp015ControlSelectionTests(unittest.TestCase):
         self.assertEqual(result["records"][0]["injection_by_detector"]["H1"][0]["status"], "absent")
         self.assertEqual(result["records"][0]["injection_by_detector"]["L1"][0]["status"], "present")
 
+    def test_full_census_returns_every_eligible_centre_in_gps_order(self):
+        result = select_evenly_spaced_centres([5, 1, 4, 2, 3], None)
+        self.assertEqual(
+            result,
+            [
+                {"eligible_index": 0, "center_gps": 1.0},
+                {"eligible_index": 1, "center_gps": 2.0},
+                {"eligible_index": 2, "center_gps": 3.0},
+                {"eligible_index": 3, "center_gps": 4.0},
+                {"eligible_index": 4, "center_gps": 5.0},
+            ],
+        )
+
+    def test_full_census_manifest_count_equals_eligible_total(self):
+        records = [{
+            "gps_start": 1000,
+            "eligible_common_centres_gps": [1032, 1033, 1034],
+            "detectors": {
+                "H1": {"gps_start": 1000, "inj_names": ["NO_CW_HW_INJ"], "inj_mask": [1] * 4096},
+                "L1": {"gps_start": 1000, "inj_names": ["NO_CW_HW_INJ"], "inj_mask": [0] * 4096},
+            },
+        }]
+        result = build_selection_manifest(records, None, experiment="EXP-016")
+        self.assertEqual(result["experiment"], "EXP-016")
+        self.assertEqual(result["paired_control_window_count"], 3)
+        self.assertEqual(result["records"][0]["selected_center_count"], 3)
+
     def test_manifest_rejects_duplicate_source_records(self):
         record = {"gps_start": 1000, "eligible_common_centres_gps": list(range(32))}
         with self.assertRaisesRegex(ValueError, "unique"):
