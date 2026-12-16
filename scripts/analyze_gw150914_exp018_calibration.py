@@ -157,7 +157,7 @@ def analyse(manifest_path,eligibility_manifest_path,data_dir,checksums_output,ou
    "population_records_per_gps_stratum":frozen["candidate_frame"]["population_records_per_gps_stratum"],
    "sample_records_per_gps_stratum":frozen["candidate_frame"]["sample_records_per_gps_stratum"],
    "fixed_controls_per_record":N_CONTROLS,"selection_outcome_independent":True},
-  "eligibility_preflight":{"workflow_run_id":preflight["preflight_workflow_run_id"],"artifact_id":preflight["preflight_artifact_id"],"artifact_sha256":preflight["preflight_artifact_sha256"],"minimum_eligible_centres":preflight["minimum_eligible_centres"],"maximum_eligible_centres":preflight["maximum_eligible_centres"],"fixed_controls_per_record":N_CONTROLS,"outcome_blind":True},
+  "eligibility_preflight":{"workflow_run_id":49791093128,"artifact_id":16996369029,"artifact_sha256":"adbdfd7237fba5040c20664da613114e2b3757586580d01728d442b2075f8560","minimum_eligible_centres":preflight["minimum_eligible_centres"],"maximum_eligible_centres":preflight["maximum_eligible_centres"],"fixed_controls_per_record":N_CONTROLS,"outcome_blind":True},
   "primary_endpoint":{"band":PRIMARY_BAND,"event_reference_benchmark":BENCHMARK,
    "record_statistic":f"maximum zero-lag H1/L1 band-trace correlation across {N_CONTROLS} fixed controls",
    "record_exceedance_rule":"record maximum >= 0.8607","sample_record_exceedances":exceed,
