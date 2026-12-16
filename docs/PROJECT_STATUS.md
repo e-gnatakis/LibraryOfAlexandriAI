@@ -85,7 +85,7 @@ The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAl
 - Neither candidate target has a corresponding same-frequency, same-time maximum in H1.
 - `NO_CW_HW_INJ` is set in 0/8 seconds in both candidate detector contexts and 0/9 seconds in event L1; event H1 has it set in 9/9 seconds.
 
-These are targeted descriptive morphologies, not calibrated significance or astrophysical evidence. Hardware-injection conditions remain unresolved; the next step is source attribution using independent O1 injection and instrumental-characterization records. EXP-010 remains unchanged.
+The official GWOSC O1 L1 line catalog independently lists 54.1, 178.7, and 179.2 Hz in its “weird comb” section, whose heading associates the comb with OMC length dither. These frequencies are close to the EXP-011 1-Hz-resolution Q-map peaks. This is a strong frequency-level catalog match, not proof of the time-local amplitude excess's cause. The O1 CW injection table separately lists a pulsar at approximately 52.8083 Hz; the CW injection flag does not identify the source of the 54/178 Hz peaks. See the [GWOSC O1 L1 line catalog](https://gwosc.org/static/speclines/o1/O1LinesToBeCleaned_L1_v3.txt), [O1 line overview](https://gwosc.org/o1speclines/), and [O1 CW injection parameters](https://gwosc.org/static/injections/o1/cw_injections.html). These remain descriptive results, not calibrated significance or astrophysical evidence. The next step is a higher-resolution time-local comparison with the catalog frequencies. EXP-010 remains unchanged.
 
 
 ### EXP-010 — Remaining full-O1 candidate batch
