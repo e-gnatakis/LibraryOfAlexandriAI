@@ -1,7 +1,7 @@
 # EXP-019 — Independent Reproduction of the EXP-018 O1 Calibration Pipeline
 
 **Date opened:** 16 December 2026  
-**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C independent Q-transform implementation and WP-D sample-level mask audit remain open  
+**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C synthetic gate passed and raw-data subset comparison is in progress; WP-D sample-level mask audit remains open  
 **Parent:** [EXP-018 record-level O1 calibration](EXP-018-gw150914-record-level-o1-calibration.md)  
 **Primary question:** Can an independently implemented signal-processing path reproduce the fixed EXP-018 statistic from the same frozen O1 H1/L1 strain inputs, without relying on EXP-018's Q-map implementation?
 
@@ -157,3 +157,12 @@ The replay again produced 0/100 record-level exceedances of 0.8607. The record-m
 ### What this does and does not establish
 
 WP-A and WP-B close the corrected provenance chain and demonstrate an exact replay of the existing implementation on the frozen inputs. They do **not** constitute an independent Q-transform implementation: the replay uses the same analysis code path. WP-C must still implement and validate a separate mathematically equivalent Q-transform before inspecting the real-data comparison subset. WP-D must still perform the planned sample-level DATA/CBC_CAT1/CBC_CAT2 mask audit and injection-flag accounting. No external gravitational-wave analyst review has yet been obtained.
+
+
+### WP-C execution update — 17 December 2026
+
+The five synthetic fixtures passed against GWpy 4.2.0. The installed reference source digest was recorded as `21bf412ad6750a97f83ba3ae05af3ca722ef14f43a7391264c38b20d2715def4`; the frozen limits were maximum relative-to-reference-scale error below `2e-5` and normalized RMS error below `2e-6`. See [the synthetic validation report](EXP-019-WP-C-synthetic-results-2026-12-17.md).
+
+A raw-data comparison has been added as a separate workflow. It fixes the first selected sample record (GPS start 1126080512) and the first, middle, and last entries of its deterministic 92-control list before inspecting Q-map outcomes. It requires both H1/L1 source hashes to match the pinned outcome-blind preflight. The workflow is [#50104319902](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50104319902) and is in progress at the time of this update. No real-data result is claimed until its artifact and numerical comparisons are inspected.
+
+WP-C remains open pending review of that subset. Even a passing subset is only a gate to consider expansion; it is not yet a full-sample independent reproduction.
