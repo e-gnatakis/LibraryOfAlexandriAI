@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Crossref/OpenAlex metadata suggestions for DOI-identified papers.
+"""Read-only Crossref/OpenAlex/arXiv metadata suggestions for scholarly records.
 
 The tool never edits the canonical registry. It emits reviewable candidate
 patches and source provenance. Network access is only used when explicitly run.
@@ -7,16 +7,20 @@ patches and source provenance. Network access is only used when explicitly run.
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ENTITIES = ROOT / "registry" / "entities.json"
-USER_AGENT = "LibraryOfAlexandriAI-metadata-audit/0.1 (https://github.com/e-gnatakis/LibraryOfAlexandriAI)"
+USER_AGENT = "LibraryOfAlexandriAI-metadata-audit/0.2 (https://github.com/e-gnatakis/LibraryOfAlexandriAI)"
+ATOM_NS = "http://www.w3.org/2005/Atom"
+ARXIV_NS = "http://arxiv.org/schemas/atom"
 
 
 def request_json(url, timeout=20):
@@ -26,6 +30,15 @@ def request_json(url, timeout=20):
     })
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def request_text(url, timeout=30):
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/atom+xml, application/xml;q=0.9",
+        "User-Agent": USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8")
 
 
 def doi_for(entity):
@@ -42,24 +55,28 @@ def doi_for(entity):
     return doi
 
 
+def arxiv_id_for(entity):
+    value = (entity.get("external_ids") or {}).get("arxiv")
+    if not value:
+        url = entity.get("canonical_url", "")
+        if "arxiv.org/" in url:
+            value = url.split("arxiv.org/", 1)[1].split("?", 1)[0]
+            value = re.sub(r"^(abs|pdf)/", "", value)
+    if not value:
+        return None
+    value = value.strip().rstrip("/")
+    value = re.sub(r"^(https?://)?(www\.)?arxiv\.org/(abs|pdf)/", "", value)
+    return re.sub(r"v\d+$", "", value)
+
+
 def normalize_title(value):
     return " ".join((value or "").casefold().split())
-
-
-def normalize_authors(items):
-    result = []
-    for item in items or []:
-        if isinstance(item, dict):
-            name = item.get("author", {}).get("name") or item.get("name")
-            if name:
-                result.append(name.strip())
-    return result
 
 
 def crossref_record(payload):
     item = payload.get("message", {})
     title = (item.get("title") or [None])[0]
-    published = item.get("published") or item.get("published-print") or item.get("published-online") or {}
+    published = item.get("published") or item.get("published-online") or item.get("published-print") or {}
     date_parts = published.get("date-parts") or []
     year = date_parts[0][0] if date_parts and date_parts[0] else None
     container = (item.get("container-title") or [None])[0]
@@ -126,12 +143,75 @@ def compare(entity, source, metadata):
     }
 
 
-def build_suggestions(entities, fetch_json=request_json):
+def parse_arxiv_feed(xml_text):
+    root = ET.fromstring(xml_text)
+    entries = []
+    for entry in root.findall(f"{{{ATOM_NS}}}entry"):
+        def text_at(path):
+            node = entry.find(path)
+            return node.text.strip() if node is not None and node.text else None
+
+        identifier = text_at(f"{{{ATOM_NS}}}id")
+        arxiv_id = None
+        if identifier:
+            arxiv_id = identifier.rstrip("/").rsplit("/", 1)[-1]
+            arxiv_id = re.sub(r"v\d+$", "", arxiv_id)
+        published = text_at(f"{{{ATOM_NS}}}published")
+        authors = [
+            node.text.strip()
+            for node in entry.findall(f"{{{ATOM_NS}}}author/{{{ATOM_NS}}}name")
+            if node.text and node.text.strip()
+        ]
+        categories = [
+            node.attrib["term"]
+            for node in entry.findall(f"{{{ATOM_NS}}}category")
+            if node.attrib.get("term")
+        ]
+        primary = entry.find(f"{{{ARXIV_NS}}}primary_category")
+        doi = text_at(f"{{{ARXIV_NS}}}doi")
+        entries.append({
+            "arxiv_id": arxiv_id,
+            "title": text_at(f"{{{ATOM_NS}}}title"),
+            "publication_year": int(published[:4]) if published and published[:4].isdigit() else None,
+            "published": published,
+            "updated": text_at(f"{{{ATOM_NS}}}updated"),
+            "authors": authors,
+            "primary_category": primary.attrib.get("term") if primary is not None else None,
+            "categories": categories,
+            "doi": doi,
+            "journal_ref": text_at(f"{{{ARXIV_NS}}}journal_ref"),
+            "abstract_url": identifier,
+        })
+    return entries
+
+
+def compare_arxiv(entity, metadata):
+    fields = {}
+    if metadata.get("title") and normalize_title(metadata["title"]) != normalize_title(entity.get("title")):
+        fields["title"] = {"current": entity.get("title"), "suggested": metadata["title"]}
+    year = int(entity.get("first_public_date", "")[:4]) if entity.get("first_public_date", "")[:4].isdigit() else None
+    if metadata.get("publication_year") is not None and metadata["publication_year"] != year:
+        fields["publication_year"] = {"current": year, "suggested": metadata["publication_year"]}
+    if metadata.get("authors"):
+        fields["authors"] = {"current": entity.get("authors"), "suggested": metadata["authors"]}
+    for key, local_key in (
+        ("primary_category", "arxiv_primary_category"),
+        ("categories", "arxiv_categories"),
+        ("journal_ref", "journal_reference"),
+    ):
+        if metadata.get(key) and metadata[key] != entity.get(local_key):
+            fields[local_key] = {"current": entity.get(local_key), "suggested": metadata[key]}
+    current_doi = (entity.get("external_ids") or {}).get("doi")
+    if metadata.get("doi") and metadata["doi"] != current_doi:
+        fields["external_ids.doi"] = {"current": current_doi, "suggested": metadata["doi"]}
+    return fields
+
+
+def build_suggestions(entities, fetch_json=request_json, fetch_text=request_text):
     suggestions = []
     errors = []
-    for entity in entities:
-        if entity.get("type") != "paper":
-            continue
+    papers = [entity for entity in entities if entity.get("type") == "paper"]
+    for entity in papers:
         doi = doi_for(entity)
         if not doi:
             continue
@@ -151,8 +231,52 @@ def build_suggestions(entities, fetch_json=request_json):
                 })
             except (OSError, urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError) as exc:
                 errors.append({"entity_id": entity["id"], "doi": doi, "source": source, "error": str(exc)})
+
+    arxiv_entities = [(entity, arxiv_id_for(entity)) for entity in papers]
+    arxiv_entities = [(entity, arxiv_id) for entity, arxiv_id in arxiv_entities if arxiv_id]
+    if arxiv_entities:
+        ids = list(dict.fromkeys(arxiv_id for _, arxiv_id in arxiv_entities))
+        url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({
+            "id_list": ",".join(ids),
+            "max_results": len(ids),
+        })
+        try:
+            xml_text = fetch_text(url)
+            digest = hashlib.sha256(xml_text.encode("utf-8")).hexdigest()
+            records = {record["arxiv_id"]: record for record in parse_arxiv_feed(xml_text)}
+            for entity, arxiv_id in arxiv_entities:
+                metadata = records.get(arxiv_id)
+                if metadata is None:
+                    errors.append({
+                        "entity_id": entity["id"],
+                        "arxiv_id": arxiv_id,
+                        "source": "arxiv",
+                        "error": "No matching entry returned by arXiv API",
+                    })
+                    continue
+                suggestions.append({
+                    "entity_id": entity["id"],
+                    "entity_type": entity.get("type"),
+                    "arxiv_id": arxiv_id,
+                    "doi": doi_for(entity),
+                    "source": "arxiv",
+                    "source_record_url": metadata.get("abstract_url"),
+                    "suggested_fields": compare_arxiv(entity, metadata),
+                    "metadata": metadata,
+                    "response_sha256": digest,
+                    "review_status": "unreviewed_suggestion",
+                })
+        except (OSError, urllib.error.URLError, TimeoutError, ValueError, ET.ParseError, KeyError, TypeError) as exc:
+            for entity, arxiv_id in arxiv_entities:
+                errors.append({
+                    "entity_id": entity["id"],
+                    "arxiv_id": arxiv_id,
+                    "source": "arxiv",
+                    "error": str(exc),
+                })
+
     return {
-        "profile": "LIBRARY-METADATA-SUGGESTIONS/0.1",
+        "profile": "LIBRARY-METADATA-SUGGESTIONS/0.2",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "canonical_registry_modified": False,
         "suggestions": suggestions,
