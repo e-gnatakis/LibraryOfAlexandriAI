@@ -1,55 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
-<title id="title">Library of AlexandriAI</title><desc id="desc">An abstract scholarly library with Greek columns, an olive branch, a lighthouse, a sailing vessel, and a connected scientific knowledge constellation in blue and gold.</desc>
-<defs>
- <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102c55"/><stop offset=".58" stop-color="#2456a6"/><stop offset="1" stop-color="#5b86b5"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d58a"/><stop offset="1" stop-color="#b68b3c"/></linearGradient>
- <pattern id="stars" width="88" height="72" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="1.5" fill="#f4d58a" opacity=".65"/><circle cx="56" cy="46" r="1" fill="#fff" opacity=".5"/></pattern>
-</defs>
-<rect width="1600" height="420" rx="26" fill="#f8fafc"/>
-<rect x="0" y="0" width="1600" height="420" rx="26" fill="url(#sky)"/>
-<rect x="0" y="0" width="1600" height="420" rx="26" fill="url(#stars)"/>
-<path d="M0 338 Q220 300 410 338 T820 334 T1230 332 T1600 342 V420 H0Z" fill="#0c2444" opacity=".58"/>
-<path d="M0 360 Q220 333 430 360 T850 358 T1270 355 T1600 364" fill="none" stroke="#9fc3e5" stroke-width="2" opacity=".35"/>
-<!-- library columns -->
-<g transform="translate(82 92)" fill="none" stroke="#f8fafc" stroke-width="7" opacity=".88">
- <path d="M0 30h300M-8 22h316M18 38v226M90 38v226M162 38v226M234 38v226M306 38v226M4 264h316M-8 276h336"/>
- <path d="M8 22q18-28 36 0M80 22q18-28 36 0M152 22q18-28 36 0M224 22q18-28 36 0M296 22q18-28 36 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" role="img" aria-labelledby="title desc">
+<title id="title">Library of AlexandriAI</title>
+<desc id="desc">Minimal scholarly identity: an open architectural portal connected to a precise network of knowledge.</desc>
+<rect width="1600" height="360" rx="18" fill="#F7F9FC"/>
+<path d="M56 56H1544" stroke="#DCE4EF" stroke-width="2"/>
+<g transform="translate(104 92)">
+ <path d="M0 174V62Q0 0 62 0H178Q240 0 240 62V174" fill="none" stroke="#17365D" stroke-width="9"/>
+ <path d="M36 174V66Q36 36 66 36H174Q204 36 204 66V174" fill="none" stroke="#8DA9C8" stroke-width="3"/>
+ <path d="M-12 174H252" stroke="#17365D" stroke-width="9" stroke-linecap="square"/>
+ <path d="M120 36V174" stroke="#D2A64A" stroke-width="3"/>
+ <circle cx="120" cy="36" r="7" fill="#D2A64A"/>
+ <path d="M240 30L318 -8M240 92L336 92M240 154L318 194" fill="none" stroke="#8DA9C8" stroke-width="2"/>
+ <g fill="#D2A64A"><circle cx="318" cy="-8" r="5"/><circle cx="336" cy="92" r="5"/><circle cx="318" cy="194" r="5"/></g>
 </g>
-<!-- lighthouse -->
-<g transform="translate(1290 112)" stroke="#f4d58a" stroke-width="5" fill="none">
- <path d="M38 52h76l18 210H20Z" fill="#f8fafc" opacity=".9"/>
- <path d="M30 52h92l-12-26H42Z" fill="#dbeafe"/>
- <path d="M48 26V8h56v18M58 8q18-24 36 0" />
- <path d="M60 92h34M54 142h46M48 192h58" stroke="#2456a6" stroke-width="7"/>
- <path d="M40 26L-170 -36M112 26l190-62" stroke="url(#gold)" stroke-width="3" opacity=".8"/>
+<g fill="#17365D">
+ <text x="510" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="-1.8">Library of AlexandriAI</text>
+ <text x="514" y="190" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="4.4" fill="#52749B">OPEN SCIENTIFIC KNOWLEDGE INFRASTRUCTURE</text>
 </g>
-<!-- sailing vessel -->
-<g transform="translate(1040 302)" fill="none" stroke="#f4d58a" stroke-width="4">
- <path d="M-100 0h210l-28 42H-65Z" fill="#102c55"/>
- <path d="M0 0v-120M10 -110q70 40 80 110H10Z" fill="#f8fafc" opacity=".9"/>
- <path d="M-4 -100q-58 40-68 100h68Z" fill="#dbeafe"/>
- <path d="M-122 52q130 22 250 0" stroke="#9fc3e5" opacity=".6"/>
-</g>
-<!-- olive branch -->
-<g transform="translate(1430 350)" stroke="#f4d58a" stroke-width="4" fill="none">
- <path d="M0 42Q-35 -20 -95 -90"/>
- <g fill="#c6d8b2" stroke="#f4d58a" stroke-width="2">
-  <ellipse cx="-24" cy="2" rx="13" ry="5" transform="rotate(28 -24 2)"/>
-  <ellipse cx="-45" cy="-24" rx="13" ry="5" transform="rotate(-24 -45 -24)"/>
-  <ellipse cx="-60" cy="-50" rx="13" ry="5" transform="rotate(25 -60 -50)"/>
-  <ellipse cx="-81" cy="-75" rx="13" ry="5" transform="rotate(-24 -81 -75)"/>
-  <ellipse cx="22" cy="5" rx="13" ry="5" transform="rotate(-25 22 5)"/>
- </g>
-</g>
-<!-- knowledge constellation -->
-<g stroke="#f4d58a" stroke-width="2" fill="none" opacity=".9">
- <path d="M480 70L620 120 760 62 900 126 1040 70 1190 126 1370 60M620 120L690 220 850 190 900 126 1010 240 1190 126M760 62L850 190 1040 70"/>
- <circle cx="480" cy="70" r="6" fill="#f4d58a"/><circle cx="620" cy="120" r="5" fill="#f4d58a"/><circle cx="760" cy="62" r="6" fill="#f4d58a"/><circle cx="900" cy="126" r="5" fill="#f4d58a"/><circle cx="1040" cy="70" r="6" fill="#f4d58a"/><circle cx="1190" cy="126" r="5" fill="#f4d58a"/><circle cx="1370" cy="60" r="6" fill="#f4d58a"/><circle cx="690" cy="220" r="5" fill="#f4d58a"/><circle cx="850" cy="190" r="5" fill="#f4d58a"/><circle cx="1010" cy="240" r="5" fill="#f4d58a"/>
-</g>
-<g fill="#fff" font-family="Georgia,serif">
- <text x="470" y="250" font-size="52" letter-spacing="1.5">LIBRARY OF ALEXANDRIAI</text>
- <text x="475" y="292" font-size="24" fill="#f4d58a" letter-spacing="2">KNOWLEDGE WITHOUT BORDERS · DISCOVERY WITHOUT LIMITS</text>
- <text x="475" y="330" font-size="18" fill="#dbeafe" font-family="Arial,sans-serif">Open scientific knowledge infrastructure · Evidence before endorsement</text>
-</g>
-<path d="M470 350h710" stroke="#f4d58a" stroke-width="2" opacity=".75"/>
+<path d="M514 224H1450" stroke="#D2A64A" stroke-width="3"/>
+<text x="514" y="270" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#344B67">Discovery · Evidence · Formalization · Reproducibility</text>
+<text x="514" y="306" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="1.2" fill="#718198">CONNECTING IDEAS. PRESERVING EVIDENCE. MAKING KNOWLEDGE INSPECTABLE.</text>
+<path d="M56 326H1544" stroke="#DCE4EF" stroke-width="2"/>
 </svg>
