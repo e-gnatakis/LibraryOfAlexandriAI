@@ -74,15 +74,16 @@ def read_hdf5_independently(path: Path, expected_detector: str, expected_start: 
         raise ValueError(f"{path.name}: unexpected strain sample rate or duration")
     if dq_masks.size != 4096 or injection_masks.size != 4096:
         raise ValueError(f"{path.name}: expected 4096 one-second quality/injection mask entries")
-    if not np.isfinite(strain).all() and np.mean(~np.isfinite(strain)) > 0.01:
-        # Non-finite samples are allowed in the source but must invalidate
-        # any affected 8-second candidate context.
-        pass
+    nonfinite_prefix = np.concatenate((
+        np.zeros(1, dtype=np.int64),
+        np.cumsum(~np.isfinite(strain), dtype=np.int64),
+    ))
     return {
         "detector": detector,
         "gps_start": gps_start,
         "sample_rate": sample_rate,
         "strain": strain,
+        "nonfinite_prefix": nonfinite_prefix,
         "dq_names": dq_names,
         "dq_masks": dq_masks,
         "injection_names": injection_names,
@@ -113,6 +114,7 @@ def audit_pair(start: int, records: dict, preflight_row: dict, baseline_windows:
                     dq_names=names,
                     dq_masks=masks,
                     strain_values=record["strain"],
+                    nonfinite_prefix=record["nonfinite_prefix"],
                 )
             detector_validity[detector][index] = valid
 
