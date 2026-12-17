@@ -49,7 +49,7 @@ class CrossRegistryInvariantTests(unittest.TestCase):
         docs["entities"]["entities"] = [
             item for item in docs["entities"]["entities"] if item["type"] != "claim"
         ]
-        self.assertTrue(any("claim entities and discovery records differ" in e for e in self.errors(docs)))
+        self.assertTrue(any("claim entity discovery_id foreign keys and discovery records differ" in e for e in self.errors(docs)))
 
 
     def test_rejects_claim_entity_without_discovery_foreign_key(self):
