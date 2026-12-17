@@ -1,8 +1,12 @@
 """Synthetic oracle tests for the independent tiled Q-transform."""
 import unittest
-import numpy as np
-from gwpy.timeseries import TimeSeries
-from scripts.independent_qtransform import independent_q_transform
+
+try:
+    import numpy as np
+    from gwpy.timeseries import TimeSeries
+    from scripts.independent_qtransform import independent_q_transform
+except ModuleNotFoundError as exc:
+    raise unittest.SkipTest(f"optional EXP-019 Q-transform dependencies unavailable: {exc}")
 
 FS=4096
 DURATION=8.0
