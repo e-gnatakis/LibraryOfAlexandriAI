@@ -84,6 +84,25 @@ def valid_url(value, label):
 
 
 
+
+def evidence_locator_errors(evidence):
+    """Check selector semantics that JSON Schema cannot express portably."""
+    locator = evidence.get("locator")
+    if locator is None:
+        return []
+    if locator.get("type") == "TextPositionSelector" and locator.get("end", -1) <= locator.get("start", -1):
+        return [f"{evidence['id']}: TextPositionSelector end must be greater than start"]
+    return []
+
+
+def discovery_evidence_errors(discovery):
+    """Require pinpoint evidence before a discovery can be marked reviewed."""
+    if discovery["record_status"] == "reviewed" and not any(
+        evidence.get("locator") for evidence in discovery["evidence"]
+    ):
+        return [f"{discovery['id']}: reviewed discoveries require at least one exact evidence locator"]
+    return []
+
 def cross_collection_errors(repositories_doc, entities_doc, relations_doc, discoveries_doc):
     """Check identity mirrors and relation endpoint types across canonical registries."""
     errors = []
@@ -204,6 +223,10 @@ def main():
             valid_url(ev["url"], f"{did}.{ev['id']}.url")
             if ev.get("source_date"):
                 valid_date(ev["source_date"], f"{did}.{ev['id']}.source_date")
+            locator_errors = evidence_locator_errors(ev)
+            require(not locator_errors, "; ".join(locator_errors))
+        discovery_errors = discovery_evidence_errors(item)
+        require(not discovery_errors, "; ".join(discovery_errors))
         for event in item["status_history"]:
             valid_date(event["date"], f"{did}.status_history.date")
             require(event["record_status"] in RECORD_STATUSES, f"{did}: invalid historical record_status")
