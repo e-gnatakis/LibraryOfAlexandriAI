@@ -2,7 +2,7 @@
 
 ![Library of AlexandriAI — Knowledge without borders](assets/brand/library-banner.svg)
 
-**An open, evidence-first scientific knowledge infrastructure.**
+[Status & progress](docs/PROJECT_STATUS.md) · [Research Explorer](web/README.md) · [How to inspect a claim](#inspect-a-claim-locally) · [Methodology](docs/METHODOLOGY.md) · [Evidence model](docs/EVIDENCE_LOCATORS.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 [Project status & progress](docs/PROJECT_STATUS.md) · [Project progress & technical/scientific audit — 17 Dec 2026](docs/reports/2026-12-17-project-progress-and-audit.md) · [EXP-016 full O1 census — protocol](docs/experiments/EXP-016-gw150914-full-o1-control-census.md) · [EXP-016 results — 16 Dec 2026](docs/experiments/EXP-016-results-2026-12-16.md) · [EXP-017 O1 holdout results — 16 Dec 2026](docs/experiments/EXP-017-results-2026-12-16.md) · [EXP-018 record-level calibration results](docs/experiments/EXP-018-results-2026-12-16.md) · [EXP-018 protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md) · [EXP-019 full-sample WP-C comparison](docs/experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md) · [EXP-015 O1 cross-detector results — 16 Dec 2026](docs/experiments/EXP-015-results-2026-12-16.md) · [Research progress report — 16 Dec 2026](docs/reports/2026-12-16-research-progress-report.md) · [Project audit — 16 Dec 2026](docs/reports/2026-12-16-project-audit.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [EXP-002 certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) · [GW150914 timing reproduction](docs/experiments/EXP-003-gw150914-open-strain.md) · [GW150914 case study](docs/case-studies/gw150914-open-strain-timing.md) · [Methodology](docs/METHODOLOGY.md) · [Metadata enrichment](docs/METADATA_ENRICHMENT.md) · [Open-source ecosystem scan](docs/reports/2026-12-17-open-source-ecosystem-scan.md) · [Registry schema](registry/schema.md) · [Evidence locators](docs/EVIDENCE_LOCATORS.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
 
@@ -87,9 +87,9 @@ The initial evidence catalogue contains five scientific claim records. The Alpha
 
 The full numerical workflow completed successfully in [run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848). Across 100 frozen O1 H1/L1 source-record pairs, all 9,200 paired controls and 18,400 finite detector Q maps were processed; all 200 source files passed SHA-256 checks. **Zero of 100 record-level maxima** in the fixed 20–300 Hz band reached the event-reference benchmark 0.8607. For the defined finite frame of 746 metadata-qualified records, the exact equal-tail 95% hypergeometric interval is 0–25 records (0–3.351%); the one-sided exact 95% upper bound is 2.681%. This is a finite-frame prevalence calibration, not a p-value, false-alarm rate, or detection significance. See the [EXP-018 results](docs/experiments/EXP-018-results-2026-12-16.md), [protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md), and [outcome-blind preflight run #49791093128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49791093128).
 
-## Local discovery prototype
+## Inspect a claim locally
 
-A minimal read-only command-line search is now available. From the repository root:
+A minimal read-only command-line workflow is available with Python's standard library. From the repository root, search for a topic, inspect a complete claim record, or traverse its sourced relations:
 
 ```bash
 python scripts/search_registry.py "AlphaEvolve"
@@ -99,7 +99,7 @@ python scripts/search_registry.py --related claim-alphaevolve-4x4-48
 python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 ```
 
-The command-line tool searches the checked-in JSON registries, reports which fields matched, displays full records with evidence and limitations, and can display sourced relations for an entity. A lightweight browser explorer is also available; see [web/README.md](web/README.md) for local setup. An exact-arithmetic F₂ tensor-decomposition checker is available at [docs/verification/EXACT_TENSOR_VERIFIER.md](docs/verification/EXACT_TENSOR_VERIFIER.md); the AlphaTensor rank-47 factorization is now covered by exact coefficient and basis-product checks, plus an external Java verifier. Both interfaces read the versioned JSON files directly and require no paid service. This is an early prototype, not a hosted search service or public API.
+The search command reports which fields matched; record inspection exposes the claim, evidence, status, and limitations; relation traversal shows only explicitly sourced links. To validate the complete local registry and its cross-record invariants, run `python scripts/validate_registry.py`. The [Research Explorer](web/README.md) provides a lightweight browser interface, and the [exact-arithmetic F₂ verifier](docs/verification/EXACT_TENSOR_VERIFIER.md) demonstrates a deeper computational check. These tools read versioned files directly and require no paid service. This remains an early local prototype, not a hosted search service or public API.
 
 ## Principles
 
