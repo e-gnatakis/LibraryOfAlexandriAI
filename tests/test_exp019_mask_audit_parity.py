@@ -26,12 +26,18 @@ class Exp019MaskAuditParityTests(unittest.TestCase):
         centres = [gps_start + 16.0 + 32.0 * i for i in range(8)]
 
         for case in range(100):
-            masks = np.asarray([rng.randrange(16) for _ in range(4096)], dtype=np.uint32)
+            masks = np.full(4096, 0b111, dtype=np.uint32)
+            if case % 3 == 0:
+                masks[rng.randrange(4096)] &= np.uint32(~(1 << rng.randrange(3)) & 0xFFFFFFFF)
             values = np.zeros(4096 * sample_rate, dtype=np.float64)
             if case % 4 == 0:
                 centre = centres[case % len(centres)]
                 index = int(round((centre - gps_start) * sample_rate))
                 values[index - 4 * sample_rate + (case % (8 * sample_rate))] = np.nan
+            nonfinite_prefix = np.concatenate((
+                np.zeros(1, dtype=np.int64),
+                np.cumsum(~np.isfinite(values), dtype=np.int64),
+            ))
 
             record = {
                 "gps_start": gps_start,
@@ -54,6 +60,7 @@ class Exp019MaskAuditParityTests(unittest.TestCase):
                     dq_names=names,
                     dq_masks=masks,
                     strain_values=values,
+                    nonfinite_prefix=nonfinite_prefix,
                 )
                 self.assertEqual(independent, production, f"case={case}, centre={centre}")
 
