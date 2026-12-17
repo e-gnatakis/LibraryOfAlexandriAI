@@ -203,7 +203,7 @@ The graph contains 43 entities and 21 sourced relations. Duplicate detection is 
 
 ## 7. Recommended immediate order
 
-The next work session should start with **P0.1: schema enforcement and registry invariants**, then **P1.1: inspect the EXP-019 full-run artifact and isolate the one-ULP discrepancy**. Do not expand the catalogue or build a hosted platform before these two gates are addressed.
+The next work session should continue with **P1.1: isolate the EXP-019 scalar correlation discrepancy** and **P1.2: execute the WP-D sample-level mask audit**. P0.1–P0.3 infrastructure gates are now implemented; do not expand the catalogue or build a hosted platform before the scientific reproduction gates are closed.
 
 ## 8. Audit conclusion
 
@@ -259,3 +259,12 @@ W3C references: [Web Annotation Data Model](https://www.w3.org/TR/annotation-mod
 CI [#50139285198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50139285198) passed: 110 tests run, 9 skipped, 0 failures.
 
 **P0.3 status: locator contract implemented; evidence population remains open.**
+
+
+### P1.1 — EXP-019 full-sample artifact inspection
+
+The full-sample artifacts from [run #50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) were downloaded and compared directly. The independent implementation produced exact archive-digest matches for all 18,400 H1/L1 Q maps; all 9,200 window identities, all 200 source hashes, and the frozen sample seed also match. Primary exceedance flags (0/100) and the exact finite-frame interval are unchanged.
+
+The strict comparator failed because final scalar correlations were not bitwise identical. Across all three bands, maximum absolute differences range from 5.55e-16 to 1.44e-15. The exact numerical cause is not established; no post-hoc tolerance was introduced. The discrepancy is isolated to scalar correlation/post-processing rather than the serialized Q-map outputs. See [WP-C full-sample comparison](../experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md) and [machine-readable report](../../data/exp019-independent/full-sample-comparison.json).
+
+**WP-C status:** independent full-sample Q-map reproduction passed; scalar post-processing equivalence remains unresolved. Next: specify and test deterministic correlation arithmetic before deciding whether a new comparison run is required. WP-D remains open.
