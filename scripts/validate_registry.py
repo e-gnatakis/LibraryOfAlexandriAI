@@ -16,6 +16,22 @@ RECORD_STATUSES = {"candidate", "under_review", "reviewed", "disputed", "superse
 PUBLICATION_STATUSES = {"unknown", "preprint", "peer_reviewed", "corrected", "retracted", "withdrawn"}
 ENTITY_TYPES = {"repository", "paper", "claim", "artifact", "dataset", "experiment", "review", "person", "organization"}
 LICENSE_STATUSES = {"unknown", "confirmed", "mixed", "confirmed_with_restrictions"}
+RELATION_TYPE_PAIRS = {
+    "reports": {("paper", "claim")},
+    "accompanies": {("repository", "paper")},
+    "provides_verification_material_for": {("artifact", "claim")},
+    "supported_by": {("claim", "paper")},
+    "builds_on": {("repository", "repository")},
+    "implements": {("repository", "paper")},
+    "independently_assesses": {("paper", "claim")},
+    "documents_scheme_for": {("repository", "claim")},
+    "proves_lower_bound_for": {("paper", "claim")},
+    "constrains_lower_side_of_interval_for": {("claim", "claim")},
+    "proves_local_optimality_for": {("paper", "claim")},
+    "constrains_search_near": {("claim", "claim")},
+    "accompanied_by": {("paper", "artifact")},
+    "contains": {("artifact", "dataset")},
+}
 
 REGISTRY_FILES = (
     "repositories.json",
@@ -65,6 +81,52 @@ def valid_date(value, label):
 
 def valid_url(value, label):
     require(isinstance(value, str) and value.startswith(("https://", "http://")), f"{label}: expected HTTP(S) URL")
+
+
+
+def cross_collection_errors(repositories_doc, entities_doc, relations_doc, discoveries_doc):
+    """Check identity mirrors and relation endpoint types across canonical registries."""
+    errors = []
+    repository_records = repositories_doc["repositories"]
+    entities = entities_doc["entities"]
+    repository_entities = [item for item in entities if item["type"] == "repository"]
+
+    record_urls = [item["canonical_url"] for item in repository_records]
+    entity_urls = [item.get("canonical_url") for item in repository_entities]
+    if len(record_urls) != len(set(record_urls)):
+        errors.append("repositories.json contains duplicate canonical_url values")
+    if len(entity_urls) != len(set(entity_urls)):
+        errors.append("repository entities contain duplicate canonical_url values")
+    if set(record_urls) != set(entity_urls):
+        missing = sorted(set(record_urls) - set(entity_urls))
+        extra = sorted(set(entity_urls) - set(record_urls))
+        errors.append(
+            f"repository/entity mirrors differ: missing entity URLs={missing}; "
+            f"unmatched entity URLs={extra}"
+        )
+
+    claim_entity_ids = {item["id"] for item in entities if item["type"] == "claim"}
+    expected_claim_entity_ids = {f"claim-{item['id']}" for item in discoveries_doc["discoveries"]}
+    if claim_entity_ids != expected_claim_entity_ids:
+        errors.append(
+            "claim entities and discovery records differ: "
+            f"missing claim entities={sorted(expected_claim_entity_ids - claim_entity_ids)}; "
+            f"claims without discovery records={sorted(claim_entity_ids - expected_claim_entity_ids)}"
+        )
+
+    entity_types = {item["id"]: item["type"] for item in entities}
+    for relation in relations_doc["relations"]:
+        subject_type = entity_types.get(relation["subject"])
+        object_type = entity_types.get(relation["object"])
+        allowed_pairs = RELATION_TYPE_PAIRS.get(relation["predicate"])
+        if allowed_pairs is None:
+            errors.append(f"{relation['id']}: unknown relation predicate {relation['predicate']!r}")
+        elif (subject_type, object_type) not in allowed_pairs:
+            errors.append(
+                f"{relation['id']}: predicate {relation['predicate']!r} does not allow "
+                f"{subject_type!r} -> {object_type!r}"
+            )
+    return errors
 
 
 def main():
@@ -140,6 +202,9 @@ def main():
         for event in item["status_history"]:
             valid_date(event["date"], f"{did}.status_history.date")
             require(event["record_status"] in RECORD_STATUSES, f"{did}: invalid historical record_status")
+
+    invariant_errors = cross_collection_errors(repositories, entities_doc, relations_doc, discoveries)
+    require(not invariant_errors, "Cross-collection validation failed:\\n" + "\\n".join(invariant_errors))
 
     print(
         f"Registry validation passed: {len(repositories['repositories'])} repositories, "
