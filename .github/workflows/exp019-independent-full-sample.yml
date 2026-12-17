@@ -82,7 +82,7 @@ jobs:
             --output exp019-independent-results.json \
             --work-dir /tmp/exp019-independent-qmaps \
             --progress-file /tmp/exp019-independent-progress/progress.jsonl \
-            --baseline-results /tmp/exp018-baseline/exp018-results.json \
+            --baseline-results "$EXP018_BASELINE_RESULTS" \
             --comparison-output exp019-independent-comparison.json
       - name: Verify independent result artifact structure and provenance
         run: |
