@@ -212,3 +212,17 @@ The project has real substance: exact mathematical verification, carefully scope
 The main weakness is now structural: evidence and validation are not yet strict enough to make every claim independently traceable from the interface down to an exact source fragment and reproducible artifact. Fixing that is the highest-leverage next step.
 
 **Overall classification:** promising early-stage research infrastructure; core CI green; selected mathematical checks independently cross-verified; GW150914 descriptive calibration reproduced but independent signal-processing reproduction remains open; not yet production-ready or a scientific certification authority.
+
+
+## Audit follow-up — 17 December 2026
+
+The P0.1 schema-enforcement checkpoint was implemented after this audit snapshot.
+
+- Added pinned `jsonschema==4.26.0` in `requirements-ci.txt`.
+- Updated `scripts/validate_registry.py` to validate all four canonical registry documents against Draft 2020-12 using a format checker, before applying the existing semantic/cross-reference checks.
+- Added six focused tests in `tests/test_registry_schema.py`: all canonical registries validate, the schema itself is valid, and malformed required fields, entity types, dates, and unexpected relation properties are rejected.
+- Updated `.github/workflows/validate.yml` to install the pinned dependency and enforce schema validation on every pull request and push.
+- The first CI attempt exposed a real defect in the schema: root-level `additionalProperties: false` conflicted with the top-level `oneOf` registry variants. This was corrected by moving strict additional-property enforcement to the four concrete registry definitions, where it belongs.
+- Final CI run [#50138289448](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50138289448) passed. It reports 98 tests run, 9 skipped, 0 failures; schema validation, semantic registry checks, README/SVG validation, duplicate detection, and both JavaScript syntax checks passed.
+
+**P0.1 status: complete.** This does not close the separate evidence-locator, relation-domain/range, license, browser E2E/accessibility, or EXP-019 findings.
