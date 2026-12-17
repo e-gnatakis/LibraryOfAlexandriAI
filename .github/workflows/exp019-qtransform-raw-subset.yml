@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/compare_exp019_qtransform_subset.py"
       - "scripts/independent_qtransform.py"
+      - "scripts/exp019_deterministic_correlation.py"
       - ".github/workflows/exp019-qtransform-raw-subset.yml"
 
 permissions:
@@ -40,6 +41,22 @@ jobs:
           run-id: 49791093128
           github-token: ${{ github.token }}
           path: /tmp/exp018-preflight
+      - name: Retrieve frozen EXP-018 baseline results
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-gw150914-record-level-o1-calibration
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49936416732
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-baseline
+      - name: Retrieve preserved EXP-019 independent full-sample results
+        uses: actions/download-artifact@v4
+        with:
+          name: exp019-independent-full-sample-results
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 50106118469
+          github-token: ${{ github.token }}
+          path: /tmp/exp019-independent
       - name: Rebuild frozen selection manifest
         run: |
           set -euo pipefail
@@ -60,7 +77,9 @@ jobs:
             --manifest data/exp018/selection-manifest-full.json \
             --preflight /tmp/exp018-preflight/exp018-eligibility-preflight.json \
             --data-dir /tmp/exp019-source \
-            --output exp019-wpc-raw-subset.json
+            --output exp019-wpc-raw-subset.json \
+            --baseline-results /tmp/exp018-baseline/exp018-results.json \
+            --independent-results /tmp/exp019-independent/exp019-independent-results.json
       - name: Preserve numerical comparison and provenance
         uses: actions/upload-artifact@v4
         with:
