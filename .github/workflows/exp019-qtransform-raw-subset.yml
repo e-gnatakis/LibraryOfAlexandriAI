@@ -57,6 +57,15 @@ jobs:
           run-id: 50106118469
           github-token: ${{ github.token }}
           path: /tmp/exp019-independent
+      - name: Locate frozen baseline and independent result JSONs
+        run: |
+          set -euo pipefail
+          BASELINE_FILE="$(find /tmp/exp018-baseline -name exp018-results.json -type f -print -quit)"
+          INDEPENDENT_FILE="$(find /tmp/exp019-independent -name exp019-independent-results.json -type f -print -quit)"
+          test -n "$BASELINE_FILE"
+          test -n "$INDEPENDENT_FILE"
+          echo "EXP018_BASELINE_RESULTS=$BASELINE_FILE" >> "$GITHUB_ENV"
+          echo "EXP019_INDEPENDENT_RESULTS=$INDEPENDENT_FILE" >> "$GITHUB_ENV"
       - name: Rebuild frozen selection manifest
         run: |
           set -euo pipefail
