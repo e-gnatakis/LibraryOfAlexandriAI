@@ -37,7 +37,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 ## Phase 4 — Research knowledge graph
 
 - [ ] Expand typed entities and sourced relations.
-- [x] Add conservative, type-aware exact duplicate detection for DOI, arXiv, and canonical URLs; classify intentional cross-collection repository mirrors separately.\n- [ ] Enrich records with external scholarly identifiers (DOI, arXiv, ORCID, ROR, accession IDs) and expand canonical identity coverage.
+- [x] Add conservative, type-aware exact duplicate detection for DOI, arXiv, and canonical URLs; classify intentional cross-collection repository mirrors separately.\n- [x] Define typed external-identifier fields for DOI, arXiv, ORCID, and ROR; populate directly verified DOI/arXiv identifiers on the current paper records where available.\n- [ ] Expand identifier coverage across the catalogue, including ORCID, ROR, accession IDs, and authoritative source checks.
 - [x] Build lightweight local graph exploration using free tools ([local Knowledge Graph explorer](../web/graph.html)); nodes and edges are read directly from the canonical JSON registries.
 - [ ] Track provenance and source versions.
 
