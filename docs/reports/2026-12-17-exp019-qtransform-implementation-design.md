@@ -41,7 +41,7 @@ Define the tile mismatch spacing
 \delta_m=2\sqrt{m/3}.
 \]
 
-The Q-plane values are logarithmically spaced using the frozen Q-range and the implementation's plane-count rule. For each plane, derive the frequency centres from the logarithmic frequency mismatch grid, then quantize to integer Fourier-bin multiples of 1/T and remove duplicate centres. This integer-bin quantization is part of the target definition.
+The plane bank uses `cumum=ln(Q_high/Q_low)/sqrt(2)`, `n_Q=max(ceil(cumum/delta_m),1)`, `delta_Q=cumum/n_Q`, and `Q_i=Q_low*exp(sqrt(2)*delta_Q*(i+1/2))`. For each plane, set `fcum=ln(f_high/f_low)*sqrt(2+Q^2)/2`, `n_f=max(ceil(fcum/delta_m),1)`, and `delta_f=fcum/n_f`. The centre of frequency tile `i` is the lower integer Fourier-bin multiple of `1/T` below `f_low*exp(2*(i+1/2)*delta_f/sqrt(2+Q^2))`; duplicate centres are removed. This integer-bin quantization is part of the target definition.
 
 ### 3.3 Frequency-domain tile and bi-square window
 
@@ -52,7 +52,7 @@ Q'=Q/\sqrt{11},\qquad
 N_{\rm tiles}=2^{\lceil\log_2(2\pi T f/(Q\delta_m))\rceil},
 \]
 
-and the odd window length from the half-width fT/Q'. The bi-square window is
+with half-width `h=int(f*T/Q')` and odd window length `2*h+1`. The bi-square window is
 
 \[
 W(k)=\left(1-x_k^2\right)^2
@@ -61,7 +61,7 @@ W(k)=\left(1-x_k^2\right)^2
 x_k=\frac{(k/T)Q'}{f},
 \]
 
-on its finite support. The Fourier-bin indices are the rounded integer values of \u0000k+1+fT\u0000 for \u0000k=-h,...,+h\u0000. The padding length is \u0000N_tiles-(2h+1)\u0000, split using the target's asymmetric left/right integer convention. The exact integer rounding, index offset into the one-sided Fourier vector, and asymmetric padding for odd/even padding lengths must be implemented and unit-tested explicitly.
+on its finite support. The Fourier-bin indices are the rounded integer values of `k + 1 + f*T` for `k=-h,...,+h`. The padding length is `N_tiles-(2*h+1)`, split using the target's asymmetric left/right integer convention. The exact integer rounding, index offset into the one-sided Fourier vector, and asymmetric padding for odd/even padding lengths must be implemented and unit-tested explicitly.
 
 ### 3.4 Tile time series and Q-plane selection
 
