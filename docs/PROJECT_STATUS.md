@@ -26,9 +26,9 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated test methods | 104 |
+| Automated test methods | 110 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 104 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 104 tests, with 9 explicitly skipped (95 passed, 0 failed).
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 110 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 110 tests, with 9 explicitly skipped (101 passed, 0 failed).
 
 ## Knowledge graph explorer — 17 December 2026\n\nA dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, displays recorded edges, and exposes each selected entity's connected records, predicates, source URLs, and relation basis. The layout is a deterministic local force simulation and does not encode scientific importance. It does not infer relationships. The graph JavaScript syntax is checked by the general CI workflow; browser end-to-end and accessibility testing remain open.\n\n## Typed identity and duplicate detection — 17 December 2026\n\nAdded [scripts/detect_duplicates.py](../scripts/detect_duplicates.py), a read-only standard-library detector for same-type DOI, arXiv, and canonical-URL collisions. It distinguishes intentional repository mirrors between `entities.json` and `repositories.json` from duplicate candidates, and does not merge records based on shared URLs across different semantic types. The initial registry scan found 0 exact same-type collision groups and 27 expected cross-collection repository mirrors. Eight focused tests cover DOI/arXiv/URL normalization, type-aware matching, mirror handling, identifier coverage, and the current registry baseline. The detector now runs in general CI; successful run [#673](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50124005102). Policy and identity precedence are documented in [IDENTITY_AND_DUPLICATES.md](IDENTITY_AND_DUPLICATES.md).\n\n## Repository audit — 16 December 2026
 
@@ -220,3 +220,8 @@ The downloaded artifact was inspected for record-lock identity, 92 windows per r
 ## Cross-registry integrity — 17 December 2026
 
 The general validator now enforces a typed relation vocabulary and subject/object type contract, one-to-one repository/entity mirrors by canonical URL, and explicit claim-to-discovery foreign keys. Five claim entities now carry a `discovery_id` field rather than relying on inferred name conventions. The checks are covered by focused negative tests. Successful general CI: [run #50138939115](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50138939115) — 104 tests run, 9 skipped, 0 failures.
+
+
+## Evidence locator model — 17 December 2026
+
+Added [EVIDENCE_LOCATORS.md](EVIDENCE_LOCATORS.md) and Draft 2020-12 selector definitions for W3C-compatible `TextQuoteSelector`, `TextPositionSelector`, `FragmentSelector`, and `XPathSelector`. The validator checks selector structure and range semantics, and blocks a discovery from moving to `reviewed` until at least one evidence item has an exact locator. Existing five discoveries remain candidates; no page numbers or quotations have been invented for their 20 evidence records. General CI [#50139285198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50139285198) passed: 110 tests run, 9 skipped, 0 failures.
