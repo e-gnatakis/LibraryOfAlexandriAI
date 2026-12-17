@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -12,7 +12,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator, and CI exist; source-by-source and license audits remain. |
 | 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
 | 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
-| 4. Research knowledge graph | 0 / 4 | `░░░░░░░░░░` 0% | Dedicated graph exploration, duplicate detection, external identifiers, and provenance versioning remain open. |
+| 4. Research knowledge graph | 1 / 4 | `██░░░░░░░░` 25% | A local interactive graph explorer now renders registered entities and sourced relations; duplicate detection, identifier enrichment, and provenance versioning remain open. |
 | 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has segment-local PSD and time-slide pilots through EXP-010, followed by paired cross-detector morphology studies, the ten-record source holdout, and the 100-record finite-frame calibration in EXP-011–018. Formal proof integration and independent external review remain open. |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
 
@@ -30,7 +30,7 @@ Percentages count completed checklist items within each phase; they are planning
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources. The 90 test methods are split across the lightweight registry-validation job and specialized numerical workflows; the general job currently executes 41 tests and skips the six NumPy-dependent numerical modules.
 
-## Repository audit — 16 December 2026
+## Knowledge graph explorer — 17 December 2026\n\nA dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, displays recorded edges, and exposes each selected entity's connected records, predicates, source URLs, and relation basis. The layout is a deterministic local force simulation and does not encode scientific importance. It does not infer relationships. The graph JavaScript syntax is checked by the general CI workflow; browser end-to-end and accessibility testing remain open.\n\n## Repository audit — 16 December 2026
 
 A source-level repository audit is recorded in [the 16 December project audit](reports/2026-12-16-project-audit.md). The audit snapshot recorded 74 test methods across six suites and 13 workflows; subsequent EXP-011 through EXP-014 work has increased the current total to 90 across ten suites. It also records the remaining governance and maturity gaps: no project-wide license, no direct JSON Schema enforcement in CI, incomplete source-by-source/license review, no browser end-to-end/accessibility suite, and all repository source checks dated 2026-12-15. The general CI run executes 41 tests and skips the six numerical modules that require NumPy; dedicated scientific workflows exercise those numerical suites.
 
