@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-17",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -316,7 +316,10 @@
         "artificial_intelligence"
       ],
       "publication_status": "peer_reviewed",
-      "first_public_date": "2021-07-15"
+      "first_public_date": "2021-07-15",
+      "external_ids": {
+        "doi": "10.1038/s41586-021-03819-2"
+      }
     },
     {
       "id": "repo-openmm",
@@ -416,7 +419,10 @@
         "artificial_intelligence"
       ],
       "publication_status": "peer_reviewed",
-      "first_public_date": "2021-07-23"
+      "first_public_date": "2021-07-23",
+      "external_ids": {
+        "doi": "10.1002/prot.26172"
+      }
     },
     {
       "id": "repo-alphatensor",
@@ -442,7 +448,10 @@
         "artificial_intelligence"
       ],
       "publication_status": "peer_reviewed",
-      "first_public_date": "2022-10-05"
+      "first_public_date": "2022-10-05",
+      "external_ids": {
+        "doi": "10.1038/s41586-022-05172-4"
+      }
     },
     {
       "id": "claim-alphatensor-4x4-f2-rank47",
