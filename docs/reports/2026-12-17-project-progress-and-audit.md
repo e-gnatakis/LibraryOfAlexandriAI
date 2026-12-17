@@ -242,3 +242,20 @@ Implemented and passed in general CI [#50138939115](https://github.com/e-gnataki
 Final general CI: 104 tests run, 9 skipped, 0 failures. JSON Schema, semantic registry validation, duplicate detection, and both JavaScript syntax checks passed.
 
 **P0.2 status: complete.**
+
+
+### P0.3 — Evidence locator model
+
+Implemented a first locator contract, documented in [EVIDENCE_LOCATORS.md](../EVIDENCE_LOCATORS.md), using W3C Web Annotation selector patterns:
+- `TextQuoteSelector` with `exact` and optional `prefix`/`suffix`;
+- `TextPositionSelector` with non-negative, non-empty start/end range;
+- `FragmentSelector` with a fragment value;
+- `XPathSelector` with a structural path.
+
+The JSON Schema validates selector shapes; semantic validation checks that text-position end is greater than start. A discovery cannot be promoted to `reviewed` without at least one exact evidence locator. Existing candidate records are intentionally left unlocated until the primary sources are inspected; no page references or quotations were fabricated.
+
+W3C references: [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) and [Web Annotation Vocabulary](https://www.w3.org/TR/annotation-vocab/).
+
+CI [#50139285198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50139285198) passed: 110 tests run, 9 skipped, 0 failures.
+
+**P0.3 status: locator contract implemented; evidence population remains open.**
