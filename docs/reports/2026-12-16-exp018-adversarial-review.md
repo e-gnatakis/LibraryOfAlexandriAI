@@ -1,13 +1,13 @@
 # EXP-018 Adversarial Methodological Review
 
 **Date:** 16 December 2026  
-**Status:** Interim static review; corrected verification workflow is running. This is not an external peer review or an independent regeneration of the GWOSC analysis.
+**Status:** Corrected provenance verifier and exact pipeline replay passed in run #49936416732; independent Q-transform reproduction and external review remain open. This is not an external peer review or an independent regeneration of the GWOSC analysis.
 
 ## Executive assessment
 
 The frozen sample design and finite-population interval are internally coherent on inspection. An independent exact-rational implementation reproduces the reported zero-exceedance interval: 0–25 of 746 records (0–3.351%) for the equal-tail 95% interval, and an upper limit of 20/746 (2.681%) for the one-sided exact 95% bound.
 
-The review found three verification/provenance defects. All three have been corrected in code and regression checks, and the EXP-018 workflow now runs the strengthened artifact verifier. The numerical result itself has not been falsified by this static review. The corrected full workflow must finish successfully before these repairs can be treated as validated.
+The review found three verification/provenance defects. All three have been corrected in code and regression checks, and the EXP-018 workflow now runs the strengthened artifact verifier. The numerical result itself has not been falsified by this static review. The corrected full workflow has now completed successfully; its preserved artifact passed 742/742 verifier checks.
 
 ## Scope inspected
 
@@ -124,3 +124,12 @@ Commit `40052816c802592636c0301389393f64af606320` hardens acquisition:
 - logs each download attempt, retry reason, and successful HDF5 validation into both the live log and the progress JSONL artifact.
 
 Full EXP-018 workflow run #19 (`49936416732`) has started on this commit. At the time of this report update, dependency installation is in progress; the new download policy and full 100-record analysis have not yet been validated. No new scientific result is claimed.
+
+
+## Follow-up: corrected rerun and exact replay (17 December 2026)
+
+Full workflow [run #49936416732](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732) completed all eleven substantive steps. The new result artifact (ID 17067707828; SHA-256 `98a16ac90c97c91f67fb27123dc2a2d67b5168ad3c7b88bddd2bf121c033c157`) passed 742/742 artifact-verifier checks. It contains the frozen preflight JSON, selection lock and manifest, results, verification report, and source checksum manifest.
+
+A post-download comparison against original EXP-018 artifact 17001686936 found exact equality for all 9,200 window identities and all three correlation bands (27,600/27,600 floating-point values), all 100 primary record maxima, all 18,400 Q-map digests, the 200 source hashes, and the frozen sample seed. The source checksums also match the 200 entries in the pinned outcome-blind preflight. The primary result remains 0/100 exceedance records; the finite-frame interval remains 0–25/746 (0–3.351%), with one-sided upper bound 20/746 (2.681%).
+
+This closes the corrected provenance chain (EXP-019 WP-A) and passes exact replay of the same pipeline (WP-B). It does not yet satisfy independent signal-processing reproduction (WP-C), because the same Q-transform implementation was rerun. The independent Q-transform and synthetic validation gates, the sample-level mask audit (WP-D), and external gravitational-wave analyst review remain open. See [EXP-019 results](../experiments/EXP-019-results-2026-12-17.md).
