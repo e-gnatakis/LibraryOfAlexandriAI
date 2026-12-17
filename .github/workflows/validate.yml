@@ -22,3 +22,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check browser explorer JavaScript syntax
         run: node --check web/app.js
+      - name: Check knowledge graph JavaScript syntax
+        run: node --check web/graph.js
