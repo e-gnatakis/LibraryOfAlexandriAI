@@ -26,7 +26,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
 - [ ] Stabilize the registry contract and search fields.
-- [ ] Enforce the machine-readable JSON Schema in CI and extend cross-collection ID/URL validation.
+- [x] Enforce the machine-readable JSON Schema in CI; extend cross-collection ID/URL validation.
 - [ ] Add browser end-to-end and accessibility tests for the Research Explorer.
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
