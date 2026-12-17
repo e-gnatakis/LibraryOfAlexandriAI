@@ -1,0 +1,107 @@
+name: EXP-019 full-sample independent Q-transform reproduction
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/run_exp019_independent_full.py"
+      - "scripts/independent_qtransform.py"
+      - ".github/workflows/exp019-independent-full-sample.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: exp019-independent-full-sample
+  cancel-in-progress: false
+
+jobs:
+  independent-reproduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free dependencies (no GWpy runtime)
+        run: python -m pip install --upgrade numpy scipy h5py
+      - name: Retrieve immutable EXP-006 candidate frame
+        uses: actions/download-artifact@v4
+        with:
+          name: exp006-o1-fullrun-background-candidates
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49639189330
+          github-token: ${{ github.token }}
+          path: /tmp/exp006-candidates
+      - name: Retrieve frozen outcome-blind EXP-018 preflight
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-eligibility-only-preflight
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49791093128
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-preflight
+      - name: Retrieve frozen EXP-018 baseline result
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-gw150914-record-level-o1-calibration
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49936416732
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-baseline
+      - name: Rebuild and verify frozen 100-record selection
+        run: |
+          set -euo pipefail
+          cp /tmp/exp006-candidates/exp006-fullrun-candidates.json data/exp018/exp006-fullrun-candidates.json
+          python scripts/select_gwosc_o1_exp018_calibration.py data/exp018/exp006-fullrun-candidates.json --output data/exp018/selection-manifest-full.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          lock=json.loads(Path("data/exp018/selection-manifest-lock.json").read_text())
+          full=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
+          assert lock["selection_seed_hex"]==full["selection_seed_hex"]
+          assert lock["selected_gps_starts"]==[x["gps_start"] for x in full["selected_records"]]
+          print("Frozen EXP-018 100-record sample reproduced exactly")
+          PY
+      - name: Run independent Q-transform across all 9,200 paired windows
+        run: |
+          python scripts/run_exp019_independent_full.py \
+            --manifest data/exp018/selection-manifest-full.json \
+            --eligibility-manifest /tmp/exp018-preflight/exp018-eligibility-preflight.json \
+            --data-dir /tmp/exp019-independent-source \
+            --checksums-output data/exp019-independent/SHA256SUMS \
+            --output exp019-independent-results.json \
+            --work-dir /tmp/exp019-independent-qmaps \
+            --progress-file /tmp/exp019-independent-progress/progress.jsonl \
+            --baseline-results /tmp/exp018-baseline/exp018-results.json \
+            --comparison-output exp019-independent-comparison.json
+      - name: Verify independent result artifact structure and provenance
+        run: |
+          python scripts/verify_gw150914_exp018_results.py \
+            --results exp019-independent-results.json \
+            --checksums data/exp019-independent/SHA256SUMS \
+            --selection-lock data/exp018/selection-manifest-lock.json \
+            --eligibility-manifest /tmp/exp018-preflight/exp018-eligibility-preflight.json \
+            --output exp019-independent-verification.json
+      - name: Preserve progress even if numerical analysis fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp019-independent-progress
+          path: /tmp/exp019-independent-progress/progress.jsonl
+          if-no-files-found: ignore
+      - name: Preserve independent result and comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp019-independent-full-sample-results
+          path: |
+            exp019-independent-results.json
+            exp019-independent-comparison.json
+            exp019-independent-verification.json
+            data/exp019-independent/SHA256SUMS
+            /tmp/exp018-preflight/exp018-eligibility-preflight.json
+          if-no-files-found: ignore
