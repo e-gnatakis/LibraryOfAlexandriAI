@@ -226,3 +226,19 @@ The P0.1 schema-enforcement checkpoint was implemented after this audit snapshot
 - Final CI run [#50138289448](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50138289448) passed. It reports 98 tests run, 9 skipped, 0 failures; schema validation, semantic registry checks, README/SVG validation, duplicate detection, and both JavaScript syntax checks passed.
 
 **P0.1 status: complete.** This does not close the separate evidence-locator, relation-domain/range, license, browser E2E/accessibility, or EXP-019 findings.
+
+
+### P0.2 — Cross-registry identity and relation contract
+
+Implemented and passed in general CI [#50138939115](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50138939115).
+
+- The schema now constrains relation predicates to an explicit vocabulary.
+- The semantic validator enforces allowed subject/object entity-type pairs for all 14 current predicates.
+- Repository records and repository-type entities must have a one-to-one canonical-URL mirror.
+- Claim entities now carry explicit `discovery_id` foreign keys. The validator enforces a one-to-one mapping between claim entities and discovery records.
+- Added six invariant tests, including negative cases for missing mirrors, missing claim foreign keys, invalid relation endpoint types, and unknown predicates.
+- The first strict pass surfaced two claim/discovery identifier differences. Rather than silently normalizing IDs or assuming a naming convention, the records now state the relationship explicitly.
+
+Final general CI: 104 tests run, 9 skipped, 0 failures. JSON Schema, semantic registry validation, duplicate detection, and both JavaScript syntax checks passed.
+
+**P0.2 status: complete.**
