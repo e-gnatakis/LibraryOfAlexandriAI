@@ -61,7 +61,7 @@ W(k)=\left(1-x_k^2\right)^2
 x_k=\frac{(k/T)Q'}{f},
 \]
 
-on its finite support. The exact integer rounding, index offset into the one-sided Fourier vector, and asymmetric padding for odd/even padding lengths must be implemented and unit-tested explicitly.
+on its finite support. The Fourier-bin indices are the rounded integer values of \u0000k+1+fT\u0000 for \u0000k=-h,...,+h\u0000. The padding length is \u0000N_tiles-(2h+1)\u0000, split using the target's asymmetric left/right integer convention. The exact integer rounding, index offset into the one-sided Fourier vector, and asymmetric padding for odd/even padding lengths must be implemented and unit-tested explicitly.
 
 ### 3.4 Tile time series and Q-plane selection
 
@@ -73,7 +73,7 @@ Multiply the selected Fourier bins by the tile window, zero-pad to the prescribe
 
 For the selected Q plane:
 
-1. Interpolate each frequency-row energy series onto the 2-ms output time grid using the same documented spline order and boundary convention.
+1. Interpolate each frequency-row energy series onto the 2-ms output time grid using a cubic interpolating spline (order 3) and the same endpoint convention.
 2. Interpolate the resulting time-by-frequency surface onto the 1-Hz linear frequency grid from 20 Hz up to, but excluding, 300 Hz.
 3. Return finite `float64` power with axes matching the frozen time and frequency coordinates. The existing analysis code transposes the returned time-by-frequency surface into frequency-by-time order.
 
