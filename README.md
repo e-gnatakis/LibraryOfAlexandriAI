@@ -20,14 +20,14 @@ The aim is not to become the largest link collection. It is to make the provenan
 
 <table>
 <tr>
-<td align="center"><img src="assets/categories/mathematics.svg" width="160" alt="Abstract geometry motif"><br><strong>Mathematics &amp; Logic</strong></td>
-<td align="center"><img src="assets/categories/physics.svg" width="160" alt="Orbital physics motif"><br><strong>Physics &amp; Astronomy</strong></td>
-<td align="center"><img src="assets/categories/life-sciences.svg" width="160" alt="DNA-inspired motif"><br><strong>Life Sciences</strong></td>
+<td align="center"><img src="assets/categories/mathematics.svg" width="112" alt="Geometric construction representing mathematics and logic"><br><strong>Mathematics &amp; Logic</strong></td>
+<td align="center"><img src="assets/categories/physics.svg" width="112" alt="Orbital paths representing physics and astronomy"><br><strong>Physics &amp; Astronomy</strong></td>
+<td align="center"><img src="assets/categories/life-sciences.svg" width="112" alt="Double helix representing life sciences"><br><strong>Life Sciences</strong></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/categories/chemistry.svg" width="160" alt="Molecular structure motif"><br><strong>Chemistry &amp; Materials</strong></td>
-<td align="center"><img src="assets/categories/earth.svg" width="160" alt="Globe and climate motif"><br><strong>Earth &amp; Climate</strong></td>
-<td align="center"><img src="assets/categories/ai-science.svg" width="160" alt="Connected scientific network motif"><br><strong>AI for Science</strong></td>
+<td align="center"><img src="assets/categories/chemistry.svg" width="112" alt="Molecular lattice representing chemistry and materials"><br><strong>Chemistry &amp; Materials</strong></td>
+<td align="center"><img src="assets/categories/earth.svg" width="112" alt="Globe representing earth and climate science"><br><strong>Earth &amp; Climate</strong></td>
+<td align="center"><img src="assets/categories/ai-science.svg" width="112" alt="Connected nodes representing AI for science"><br><strong>AI for Science</strong></td>
 </tr>
 </table>
 
