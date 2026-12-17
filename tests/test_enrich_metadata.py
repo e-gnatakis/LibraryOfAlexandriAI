@@ -120,7 +120,12 @@ class MetadataEnrichmentTests(unittest.TestCase):
         item = result["suggestions"][0]
         self.assertEqual(item["source"], "arxiv")
         self.assertEqual(item["arxiv_id"], "2506.13131")
-        self.assertEqual(item["suggested_fields"], {})
+        self.assertEqual(
+            set(item["suggested_fields"]),
+            {"authors", "arxiv_primary_category", "arxiv_categories", "journal_reference", "external_ids.doi"},
+        )
+        self.assertEqual(item["suggested_fields"]["arxiv_primary_category"]["suggested"], "cs.LG")
+        self.assertEqual(item["suggested_fields"]["external_ids.doi"]["suggested"], "10.1234/example-arxiv")
         self.assertEqual(item["review_status"], "unreviewed_suggestion")
         self.assertEqual(len(item["response_sha256"]), 64)
         self.assertEqual(len(seen), 1)
