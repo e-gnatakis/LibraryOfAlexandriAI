@@ -220,7 +220,8 @@
         "mathematics",
         "computer_science"
       ],
-      "record_status": "candidate"
+      "record_status": "candidate",
+      "discovery_id": "alphaevolve-4x4-complex-matmul-48"
     },
     {
       "id": "artifact-alphaevolve-results-notebook",
@@ -406,7 +407,8 @@
         "bioinformatics",
         "artificial_intelligence"
       ],
-      "record_status": "candidate"
+      "record_status": "candidate",
+      "discovery_id": "alphafold2-casp14-structure-accuracy"
     },
     {
       "id": "paper-casp14-alphafold-assessment",
@@ -462,7 +464,8 @@
         "mathematics",
         "computer_science"
       ],
-      "record_status": "candidate"
+      "record_status": "candidate",
+      "discovery_id": "alphatensor-4x4-f2-rank47"
     },
     {
       "id": "artifact-alphatensor-factorizations",
@@ -512,7 +515,8 @@
     {
       "id": "claim-alphatensor-f2-rank-lower-bound-39",
       "type": "claim",
-      "title": "R_F₂(⟨4,4,4⟩) ≥ 39"
+      "title": "R_F₂(⟨4,4,4⟩) ≥ 39",
+      "discovery_id": "alphatensor-f2-rank-lower-bound-39"
     },
     {
       "id": "repo-binary-matmul-lower-bounds",
@@ -549,7 +553,8 @@
         "computer_science",
         "formal_methods"
       ],
-      "record_status": "candidate"
+      "record_status": "candidate",
+      "discovery_id": "alphatensor-rank47-local-optimality-depth18"
     },
     {
       "id": "artifact-tomar-rank47-local-optimality-v2-archive",
