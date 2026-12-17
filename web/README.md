@@ -14,6 +14,11 @@ Open http://localhost:8000/web/.
 
 The browser loads the four JSON registries directly from ../registry/. No package installation, build step, API key, database, or external JavaScript dependency is required.
 
+## Interfaces
+
+- **Research Explorer** — search and inspect claims, papers, repositories, artifacts, evidence, limitations, and record metadata.
+- **Knowledge Graph** — open http://localhost:8000/web/graph.html to explore registered entities and sourced relationships. Filter by text or entity type, select nodes, inspect edge predicates and source URLs, and navigate to connected entities.
+
 ## Current capabilities
 
 - Search record titles, IDs, source URLs, claim text, descriptions, and other registered fields.
