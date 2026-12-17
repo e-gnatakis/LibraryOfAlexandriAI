@@ -1,7 +1,7 @@
 # EXP-019 — Independent Reproduction of the EXP-018 O1 Calibration Pipeline
 
 **Date opened:** 16 December 2026  
-**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C synthetic and predeclared raw-data subset gates passed; full-sample independent Q-transform reproduction is running; WP-D sample-level mask audit remains open  
+**Status:** WP-A and WP-B passed; WP-C full-sample Q-map digests match exactly (18,400/18,400), while scalar post-processing differs at floating-point scale and remains under investigation; WP-D sample-level mask audit remains open  
 **Parent:** [EXP-018 record-level O1 calibration](EXP-018-gw150914-record-level-o1-calibration.md)  
 **Primary question:** Can an independently implemented signal-processing path reproduce the fixed EXP-018 statistic from the same frozen O1 H1/L1 strain inputs, without relying on EXP-018's Q-map implementation?
 
@@ -174,13 +174,23 @@ WP-C remains open pending review of that subset. Even a passing subset is only a
 
 All six detector maps had exact axes and were bit-for-bit identical to the GWpy reference (maximum absolute, relative, and normalized RMS errors all zero). The three paired windows also reproduced all three zero-lag band-trace correlations exactly. Full numerical details and artifact digests are recorded in [WP-C results](EXP-019-WP-C-synthetic-results-2026-12-17.md).
 
-### WP-C full-sample expansion — running
+### WP-C full-sample expansion — completed diagnostic
 
-The next workflow runs the independent Q-transform across the entire frozen 100-record sample (9,200 paired windows; 18,400 detector maps) without installing GWpy as a runtime dependency. It preserves the same source preflight, sample lock, per-record PSD/whitening path, 92-control rule, and frozen endpoint, then compares every window correlation, record maximum, and Q-map digest with the baseline EXP-018 artifact.
+[Full-sample workflow #50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) completed all 100 records, 9,200 paired windows, and 18,400 detector Q maps. The independent result and progress artifacts were preserved.
 
-- [Full-sample workflow #50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) — corrected run, currently processing the frozen sample.
+A post-run comparison of the baseline and independent result JSONs found:
+- 9,200/9,200 exact window identities and metadata;
+- 9,200/9,200 exact H1 Q-map archive digests and 9,200/9,200 exact L1 Q-map archive digests;
+- 200/200 exact source SHA-256 checksums and identical frozen sample seed;
+- 100/100 identical primary exceedance flags (0/100 exceedances in both);
+- identical exact finite-frame interval;
+- non-bitwise-identical scalar band correlations, with maximum absolute differences between 5.55e-16 and 1.44e-15.
 
-WP-C remains open until the complete comparison and verifier pass.
+The independent Q-transform output therefore matches the baseline bit-for-bit across the full sample. The strict workflow comparator stopped at the first scalar difference. The remaining discrepancy is isolated to scalar correlation/post-processing; the exact numerical cause is not yet established. No post-hoc tolerance has been applied.
+
+See [the full-sample comparison report](EXP-019-WP-C-full-sample-comparison-2026-12-17.md) and its [machine-readable comparison](../../data/exp019-independent/full-sample-comparison.json).
+
+**WP-C status:** full-sample Q-map reproduction passed; final scalar post-processing equivalence remains unresolved. WP-D remains open.
 
 
 ### WP-D implementation note — 17 December 2026
