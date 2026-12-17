@@ -63,6 +63,8 @@ The inherited geometry is also fixed: 4,096 Hz sample rate; 8-second context cen
 
 ### WP-C — Independent Q-transform implementation
 
+The mathematical implementation specification and licensing boundary are documented in [EXP-019 WP-C design review](../reports/2026-12-17-exp019-qtransform-implementation-design.md). The target is the tiled Q-plane algorithm, including global 8-second plane selection before the 0.6-second output interpolation; this ordering must not be changed.
+
 Implement a separate reference path that does not call the EXP-018 `q_transform_map` function or GWpy's `TimeSeries.q_transform` at runtime. The implementation must document the mathematics and numerical conventions for:
 - PSD estimation and interpolation;
 - whitening and edge treatment;
