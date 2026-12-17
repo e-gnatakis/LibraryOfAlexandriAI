@@ -273,11 +273,16 @@ def main() -> None:
             for detector in ("H1", "L1"):
                 download_file(
                     item[f"{detector}_hdf5_url"], paths[detector],
-                    progress_path=None, gps_start=start, detector=detector,
+                    progress_path=args.progress_file, gps_start=start, detector=detector,
                 )
                 actual = sha256_file(paths[detector])
                 if actual != expected_hashes[start][detector]:
                     raise ValueError(f"{start} {detector}: source hash differs from frozen preflight")
+                emit(
+                    args.progress_file, "source_checksum_verified",
+                    record_index=index, records_total=100, gps_start=start,
+                    detector=detector, sha256=actual, bytes=paths[detector].stat().st_size,
+                )
             records = {
                 detector: read_hdf5_independently(paths[detector], detector, start)
                 for detector in ("H1", "L1")
