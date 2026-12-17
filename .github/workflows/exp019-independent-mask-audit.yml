@@ -1,0 +1,107 @@
+name: EXP-019 independent DQ and injection-mask audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: exp019-independent-mask-audit
+  cancel-in-progress: false
+
+jobs:
+  mask-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free HDF5 and numerical dependencies (no GWpy)
+        run: python -m pip install --upgrade numpy scipy h5py
+      - name: Retrieve immutable EXP-006 candidate frame
+        uses: actions/download-artifact@v4
+        with:
+          name: exp006-o1-fullrun-background-candidates
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49639189330
+          github-token: ${{ github.token }}
+          path: /tmp/exp006-candidates
+      - name: Retrieve frozen outcome-blind EXP-018 preflight
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-eligibility-only-preflight
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49791093128
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-preflight
+      - name: Retrieve frozen EXP-018 baseline result
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-gw150914-record-level-o1-calibration
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49936416732
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-baseline
+      - name: Locate baseline JSON and rebuild frozen selection
+        run: |
+          set -euo pipefail
+          BASELINE_FILE="$(find /tmp/exp018-baseline -name exp018-results.json -type f -print -quit)"
+          test -n "$BASELINE_FILE"
+          echo "EXP018_BASELINE_RESULTS=$BASELINE_FILE" >> "$GITHUB_ENV"
+          cp /tmp/exp006-candidates/exp006-fullrun-candidates.json data/exp018/exp006-fullrun-candidates.json
+          python scripts/select_gwosc_o1_exp018_calibration.py data/exp018/exp006-fullrun-candidates.json --output data/exp018/selection-manifest-full.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          lock=json.loads(Path("data/exp018/selection-manifest-lock.json").read_text())
+          full=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
+          assert lock["selection_seed_hex"]==full["selection_seed_hex"]
+          assert lock["selected_gps_starts"]==[x["gps_start"] for x in full["selected_records"]]
+          print("Frozen EXP-018 sample lock verified")
+          PY
+      - name: Run independent 100-record DQ and injection-mask audit
+        run: |
+          python scripts/run_exp019_mask_audit.py \
+            --manifest data/exp018/selection-manifest-full.json \
+            --preflight /tmp/exp018-preflight/exp018-eligibility-preflight.json \
+            --baseline-results "$EXP018_BASELINE_RESULTS" \
+            --data-dir /tmp/exp019-mask-source \
+            --output exp019-mask-audit.json \
+            --progress-file /tmp/exp019-mask-progress/progress.jsonl
+      - name: Validate audit coverage and exact identities
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("exp019-mask-audit.json").read_text())
+          s=d["summary"]
+          assert d["status"]=="completed_independent_DQ_and_injection_mask_audit"
+          assert len(d["record_results"])==100
+          assert s["records_exactly_match_preflight"]==100
+          assert s["records_selected_centres_match_frozen_results"]==100
+          assert s["all_selected_contexts_DQ_valid"] is True
+          assert s["source_files_checksum_verified"]==200
+          assert s["DQ_mask_arrays_hashed"]==200
+          assert s["injection_mask_arrays_hashed"]==200
+          assert s["paired_windows_injection_strata_match_frozen_results"]==9200
+          print(json.dumps(s,indent=2))
+          PY
+      - name: Preserve audit progress even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp019-mask-audit-progress
+          path: /tmp/exp019-mask-progress/progress.jsonl
+          if-no-files-found: ignore
+      - name: Preserve full WP-D audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp019-independent-mask-audit
+          path: exp019-mask-audit.json
+          if-no-files-found: ignore
