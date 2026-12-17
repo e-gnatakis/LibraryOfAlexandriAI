@@ -1,0 +1,68 @@
+name: EXP-019 predeclared raw-data Q-transform subset comparison
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/compare_exp019_qtransform_subset.py"
+      - "scripts/independent_qtransform.py"
+      - ".github/workflows/exp019-qtransform-raw-subset.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  compare-subset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned scientific dependencies
+        run: python -m pip install numpy scipy h5py gwpy==4.2.0
+      - name: Retrieve immutable EXP-006 candidate frame
+        uses: actions/download-artifact@v4
+        with:
+          name: exp006-o1-fullrun-background-candidates
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49639189330
+          github-token: ${{ github.token }}
+          path: /tmp/exp006-candidates
+      - name: Retrieve frozen outcome-blind EXP-018 preflight
+        uses: actions/download-artifact@v4
+        with:
+          name: exp018-eligibility-only-preflight
+          repository: e-gnatakis/LibraryOfAlexandriAI
+          run-id: 49791093128
+          github-token: ${{ github.token }}
+          path: /tmp/exp018-preflight
+      - name: Rebuild frozen selection manifest
+        run: |
+          set -euo pipefail
+          cp /tmp/exp006-candidates/exp006-fullrun-candidates.json data/exp018/exp006-fullrun-candidates.json
+          python scripts/select_gwosc_o1_exp018_calibration.py data/exp018/exp006-fullrun-candidates.json --output data/exp018/selection-manifest-full.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          lock=json.loads(Path("data/exp018/selection-manifest-lock.json").read_text())
+          full=json.loads(Path("data/exp018/selection-manifest-full.json").read_text())
+          assert lock["selection_seed_hex"]==full["selection_seed_hex"]
+          assert lock["selected_gps_starts"]==[x["gps_start"] for x in full["selected_records"]]
+          print("Frozen EXP-018 selection manifest verified")
+          PY
+      - name: Compare independent transform on predeclared raw-data subset
+        run: |
+          python scripts/compare_exp019_qtransform_subset.py \
+            --manifest data/exp018/selection-manifest-full.json \
+            --preflight /tmp/exp018-preflight/exp018-eligibility-preflight.json \
+            --data-dir /tmp/exp019-source \
+            --output exp019-wpc-raw-subset.json
+      - name: Preserve numerical comparison and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp019-wpc-raw-qtransform-subset
+          path: exp019-wpc-raw-subset.json
+          if-no-files-found: error
