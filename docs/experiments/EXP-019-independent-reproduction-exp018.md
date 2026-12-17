@@ -193,3 +193,9 @@ Implementation:
 - `tests/test_exp019_mask_audit.py` — five deterministic unit tests; registry CI passed.
 
 Workflow `exp019-independent-mask-audit.yml` has been added in manual-dispatch mode and will be run after the full-sample Q-transform workflow to avoid competing GWOSC downloads.
+
+### WP-D implementation hardening — 17 December 2026
+
+The independent mask-audit driver now writes each GWOSC source-download attempt/retry and each checksum-verified H1/L1 file to the durable progress JSONL artifact. This makes network failures diagnosable without relying only on the final workflow log. The WP-D workflow also runs the dedicated primitive unit-test suite before downloading the 200 source files. Commits: `76b0ab956e41892e954539341fa45fcfcc3cf867` and `b1c32211042e8d90c9e4b69a4ccc563998c6d8b0`.
+
+WP-D has **not** yet been executed. It remains intentionally queued until the full-sample WP-C run completes, avoiding concurrent load on the public GWOSC source. These code and workflow changes do not alter the frozen EXP-018 sample, statistic, or WP-C run.
