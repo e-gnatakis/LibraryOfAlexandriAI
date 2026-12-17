@@ -178,7 +178,7 @@ All six detector maps had exact axes and were bit-for-bit identical to the GWpy 
 
 The next workflow runs the independent Q-transform across the entire frozen 100-record sample (9,200 paired windows; 18,400 detector maps) without installing GWpy as a runtime dependency. It preserves the same source preflight, sample lock, per-record PSD/whitening path, 92-control rule, and frozen endpoint, then compares every window correlation, record maximum, and Q-map digest with the baseline EXP-018 artifact.
 
-- [Full-sample workflow #50105899337](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50105899337) — latest corrected run, queued at the time of this update.
+- [Full-sample workflow #50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) — corrected run, currently processing the frozen sample.
 
 WP-C remains open until the complete comparison and verifier pass.
 
