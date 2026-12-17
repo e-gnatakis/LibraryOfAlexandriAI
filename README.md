@@ -8,7 +8,7 @@
 
 ## Project progress
 
-See the [live project status dashboard](docs/PROJECT_STATUS.md) for phase-by-phase progress bars, current inventory, active work, and completion criteria. Progress is reported per phase rather than as a misleading single overall percentage.
+See the [live project status dashboard](docs/PROJECT_STATUS.md) for phase-by-phase progress bars, current inventory, active work, and completion criteria. Progress is reported per phase rather than as a misleading single overall percentage. The latest [external review response](docs/reports/2026-12-17-external-review-follow-up.md) maps each criticism to implemented changes and remaining verification gates.
 
 ## Mission
 
