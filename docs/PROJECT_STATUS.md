@@ -230,3 +230,8 @@ Added [EVIDENCE_LOCATORS.md](EVIDENCE_LOCATORS.md) and Draft 2020-12 selector de
 ## EXP-019 full-sample WP-C update — 17 December 2026
 
 The independent full-sample run [#50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) processed all 100 records, 9,200 paired windows, and 18,400 detector Q maps. Post-run comparison found exact equality for all 18,400 Q-map archive digests, all 9,200 window identities, all 200 source hashes, and the frozen seed. Primary exceedance flags and the exact finite-frame interval are unchanged. Scalar correlations differ at approximately 1e-15 absolute scale; the precise numerical cause is not yet established. See the [WP-C comparison report](experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md). WP-C is a partial pass: Q-map reproduction is exact; scalar post-processing remains open. WP-D is still unexecuted.
+
+
+## EXP-019 artifact comparator — 17 December 2026
+
+Added `scripts/compare_exp019_results.py` and focused tests so preserved baseline/independent result JSONs can be compared after a workflow failure without stopping at the first mismatch. It reports exact identity, source-hash, Q-map digest, scalar-correlation, record-maximum, and endpoint comparisons; it does not apply an implicit tolerance. General CI [#50140210410](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50140210410) passed: 114 tests run, 9 skipped, 0 failures.
