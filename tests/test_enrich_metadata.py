@@ -37,8 +37,24 @@ class MetadataEnrichmentTests(unittest.TestCase):
             "authorships": [{"author": {"display_name": "Ada Lovelace"}}],
             "primary_location": {"source": {"display_name": "Journal of Examples"}},
         }
+        self.arxiv_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+          <entry>
+            <id>http://arxiv.org/abs/2506.13131v2</id>
+            <updated>2025-06-18T10:00:00Z</updated>
+            <published>2025-06-16T00:00:00Z</published>
+            <title>AlphaEvolve: A coding agent for scientific and algorithmic discovery</title>
+            <author><name>Researcher One</name></author>
+            <author><name>Researcher Two</name></author>
+            <arxiv:primary_category term="cs.LG"/>
+            <category term="cs.LG"/>
+            <category term="cs.AI"/>
+            <arxiv:doi>10.1234/example-arxiv</arxiv:doi>
+            <arxiv:journal_ref>Nature Example (2025)</arxiv:journal_ref>
+          </entry>
+        </feed>"""
 
-    def test_builds_two_source_suggestions_without_modifying_registry(self):
+    def test_builds_two_doi_source_suggestions_without_modifying_registry(self):
         responses = {
             "https://api.crossref.org/works/10.1234/example": self.crossref,
             "https://api.openalex.org/works/https://doi.org/10.1234/example": self.openalex,
@@ -58,14 +74,14 @@ class MetadataEnrichmentTests(unittest.TestCase):
             self.assertNotIn("title", item["suggested_fields"])
             self.assertNotIn("publication_year", item["suggested_fields"])
 
-    def test_non_paper_and_paper_without_doi_are_skipped(self):
-        no_doi = {"id": "paper-no-doi", "type": "paper", "title": "No DOI"}
+    def test_non_paper_and_paper_without_identifiers_are_skipped(self):
+        no_id = {"id": "paper-no-id", "type": "paper", "title": "No identifier"}
         repo = {"id": "repo-x", "type": "repository", "title": "Repo", "external_ids": {"doi": "10.1/repo"}}
-        result = enrichment.build_suggestions([no_doi, repo], lambda _: self.fail("network must not be called"))
+        result = enrichment.build_suggestions([no_id, repo], lambda _: self.fail("JSON network must not be called"))
         self.assertEqual(result["suggestions"], [])
         self.assertEqual(result["errors"], [])
 
-    def test_source_failure_is_reported_and_does_not_abort_other_source(self):
+    def test_source_failure_is_reported_and_does_not_abort_other_doi_source(self):
         def fetch(url):
             if "crossref" in url:
                 raise OSError("offline")
@@ -74,6 +90,52 @@ class MetadataEnrichmentTests(unittest.TestCase):
         self.assertEqual(len(result["suggestions"]), 1)
         self.assertEqual(len(result["errors"]), 1)
         self.assertEqual(result["errors"][0]["source"], "crossref")
+
+    def test_parses_arxiv_atom_metadata_and_versions(self):
+        record = enrichment.parse_arxiv_feed(self.arxiv_xml)[0]
+        self.assertEqual(record["arxiv_id"], "2506.13131")
+        self.assertEqual(record["publication_year"], 2025)
+        self.assertEqual(record["authors"], ["Researcher One", "Researcher Two"])
+        self.assertEqual(record["primary_category"], "cs.LG")
+        self.assertEqual(record["doi"], "10.1234/example-arxiv")
+
+    def test_arxiv_suggestions_are_read_only_and_keep_source_provenance(self):
+        entity = {
+            "id": "paper-alphaevolve",
+            "type": "paper",
+            "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+            "canonical_url": "https://arxiv.org/abs/2506.13131",
+            "external_ids": {"arxiv": "2506.13131"},
+            "first_public_date": "2025-06-16",
+        }
+        seen = []
+        def no_json(url):
+            self.fail("DOI sources must not be queried for arXiv-only records")
+        def fetch_text(url):
+            seen.append(url)
+            return self.arxiv_xml
+        result = enrichment.build_suggestions([entity], no_json, fetch_text)
+        self.assertFalse(result["canonical_registry_modified"])
+        self.assertEqual(len(result["suggestions"]), 1)
+        item = result["suggestions"][0]
+        self.assertEqual(item["source"], "arxiv")
+        self.assertEqual(item["arxiv_id"], "2506.13131")
+        self.assertEqual(item["suggested_fields"], {})
+        self.assertEqual(item["review_status"], "unreviewed_suggestion")
+        self.assertEqual(len(item["response_sha256"]), 64)
+        self.assertEqual(len(seen), 1)
+        self.assertIn("id_list=2506.13131", seen[0])
+
+    def test_missing_arxiv_entry_is_reported(self):
+        entity = {
+            "id": "paper-missing-arxiv",
+            "type": "paper",
+            "title": "Missing paper",
+            "external_ids": {"arxiv": "9999.99999"},
+        }
+        result = enrichment.build_suggestions([entity], lambda _: self.fail("No DOI expected"), lambda _: self.arxiv_xml)
+        self.assertEqual(result["suggestions"], [])
+        self.assertEqual(result["errors"][0]["source"], "arxiv")
 
 
 if __name__ == "__main__":
