@@ -38,7 +38,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [ ] Expand typed entities and sourced relations.
 - [ ] Add duplicate detection and external scholarly identifiers (DOI, arXiv, ORCID, ROR, accession IDs).
-- [ ] Build lightweight local graph exploration using free tools.
+- [x] Build lightweight local graph exploration using free tools ([local Knowledge Graph explorer](../web/graph.html)); nodes and edges are read directly from the canonical JSON registries.
 - [ ] Track provenance and source versions.
 
 ## Phase 5 — Reproducibility and analysis
