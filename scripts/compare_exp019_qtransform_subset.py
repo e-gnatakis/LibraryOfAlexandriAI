@@ -6,6 +6,9 @@ import argparse
 import hashlib
 import json
 import sys
+import io
+import platform
+from contextlib import redirect_stdout
 from pathlib import Path
 
 # Direct script execution sets sys.path[0] to scripts/, not the repository root.
@@ -21,6 +24,8 @@ from scripts.analyze_gw150914_background import (
     whiten_window,
 )
 from scripts.analyze_gw150914_exp017 import paired_zero_lag_morphology_from_maps
+from scripts.analyze_gw150914_exp014_qmap_coincidence import BANDS, band_trace
+from scripts.exp019_deterministic_correlation import pearson_correlation_fsum
 from scripts.independent_qtransform import independent_q_transform
 from scripts.prepare_gw150914_exp015_controls import select_evenly_spaced_centres
 from scripts.analyze_gw150914_exp018_calibration import download_file
@@ -123,9 +128,26 @@ def main() -> None:
     parser.add_argument("--preflight", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--baseline-results", type=Path, required=True)
+    parser.add_argument("--independent-results", type=Path, required=True)
     args = parser.parse_args()
 
     manifest = json.loads(args.manifest.read_text())
+    baseline_payload = json.loads(args.baseline_results.read_text())
+    independent_payload = json.loads(args.independent_results.read_text())
+    baseline_windows = {row["window_id"]: row for row in baseline_payload["window_results"]}
+    independent_windows = {row["window_id"]: row for row in independent_payload["window_results"]}
+    runtime_buffer = io.StringIO()
+    with redirect_stdout(runtime_buffer):
+        np.show_runtime()
+    runtime_fingerprint = {
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "numpy": np.__version__,
+        "numpy_runtime": runtime_buffer.getvalue(),
+    }
     selected = manifest["selected_records"]
     item = next((row for row in selected if int(row["gps_start"]) == EXPECTED_FIRST_GPS), None)
     if item is None:
@@ -192,11 +214,49 @@ def main() -> None:
                     f"independent and reference band-trace correlations differ at {center}: "
                     f"{independent_correlations} != {reference_correlations}"
                 )
+
+            position = centres.index(center)
+            window_id = f"exp018-{EXPECTED_FIRST_GPS}-{CONTROL_POSITIONS[position] + 1:03d}"
+            if window_id not in baseline_windows or window_id not in independent_windows:
+                raise ValueError(f"stored baseline/independent result missing {window_id}")
+            stored_baseline = baseline_windows[window_id]["zero_lag_correlations"]
+            stored_independent = independent_windows[window_id]["zero_lag_correlations"]
+            deterministic_reference = {}
+            deterministic_independent = {}
+            for band, (low, high) in BANDS.items():
+                h_ref, l_ref = reference_maps["H1"], reference_maps["L1"]
+                h_ind, l_ind = independent_maps["H1"], independent_maps["L1"]
+                reference_value = pearson_correlation_fsum(
+                    band_trace(h_ref[0], h_ref[2], low, high),
+                    band_trace(l_ref[0], l_ref[2], low, high),
+                )
+                independent_value = pearson_correlation_fsum(
+                    band_trace(h_ind[0], h_ind[2], low, high),
+                    band_trace(l_ind[0], l_ind[2], low, high),
+                )
+                if reference_value != independent_value:
+                    raise AssertionError(
+                        f"deterministic correlation differs for identical reference/independent maps: {band}"
+                    )
+                deterministic_reference[band] = reference_value
+                deterministic_independent[band] = independent_value
+
             paired_maps.append({
+                "window_id": window_id,
                 "center_gps": center,
-                "independent_band_trace_correlations": independent_correlations,
-                "reference_band_trace_correlations": reference_correlations,
-                "band_trace_correlations_exact": True,
+                "legacy_numpy_corrcoef": independent_correlations,
+                "stored_baseline_corrcoef": stored_baseline,
+                "stored_independent_corrcoef": stored_independent,
+                "legacy_matches_stored_baseline": {
+                    band: independent_correlations[band] == stored_baseline[band] for band in BANDS
+                },
+                "legacy_matches_stored_independent": {
+                    band: independent_correlations[band] == stored_independent[band] for band in BANDS
+                },
+                "deterministic_fsum_reference": deterministic_reference,
+                "deterministic_fsum_independent": deterministic_independent,
+                "deterministic_reference_independent_exact": True,
+                "legacy_band_trace_correlations_exact_between_transforms": True,
             })
 
         summary = {
@@ -215,6 +275,7 @@ def main() -> None:
                 d: {"sha256": sha256_file(paths[d]), "matches_frozen_preflight": True}
                 for d in ("H1", "L1")
             },
+            "runtime_fingerprint": runtime_fingerprint,
             "analysis": {
                 "sample_rate_hz": SAMPLE_RATE,
                 "context_seconds": 8,
@@ -226,6 +287,7 @@ def main() -> None:
                 "whitening": "same frozen EXP-018 per-record PSD and whiten_window function; transform implementations receive identical whitened samples",
                 "map_comparisons": comparisons,
                 "paired_window_comparisons": paired_maps,
+                "correlation_diagnostic": "Compares legacy NumPy corrcoef on this runner with frozen baseline and independent scalar outputs; also computes fixed-order math.fsum Pearson values on both bit-identical reference/independent maps. The deterministic method is diagnostic only and does not silently replace the frozen primary statistic.",
             },
             "interpretation": "This is a predeclared three-window, one-record numerical subset comparison. It is not a full-sample independent reproduction and makes no astrophysical significance claim.",
         }
