@@ -474,7 +474,6 @@
       "additionalProperties": false
     }
   },
-  "additionalProperties": false,
   "oneOf": [
     {
       "$ref": "#/$defs/repositoriesRegistry"
