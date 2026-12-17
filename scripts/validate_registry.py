@@ -1,27 +1,60 @@
 #!/usr/bin/env python3
-"""Validate Library of AlexandriAI registries using only Python's standard library."""
+"""Validate Library of AlexandriAI registries with semantic and JSON Schema checks."""
 import json
 import re
 import sys
 from datetime import date
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry"
+SCHEMA_PATH = REGISTRY / "schema.json"
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RECORD_STATUSES = {"candidate", "under_review", "reviewed", "disputed", "superseded", "rejected"}
 PUBLICATION_STATUSES = {"unknown", "preprint", "peer_reviewed", "corrected", "retracted", "withdrawn"}
 ENTITY_TYPES = {"repository", "paper", "claim", "artifact", "dataset", "experiment", "review", "person", "organization"}
 LICENSE_STATUSES = {"unknown", "confirmed", "mixed", "confirmed_with_restrictions"}
 
+REGISTRY_FILES = (
+    "repositories.json",
+    "entities.json",
+    "relations.json",
+    "discoveries.json",
+)
+
+
 def load(name):
     path = REGISTRY / name
     with path.open(encoding="utf-8") as f:
         return json.load(f)
 
+
+def load_schema():
+    with SCHEMA_PATH.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def schema_errors(document, schema=None, label="registry document"):
+    """Return deterministic, human-readable Draft 2020-12 validation errors."""
+    schema = schema if schema is not None else load_schema()
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = sorted(
+        validator.iter_errors(document),
+        key=lambda error: (list(map(str, error.absolute_path)), error.message),
+    )
+    return [
+        f"{label} at $/{'/'.join(map(str, error.absolute_path))}: {error.message}"
+        for error in errors
+    ]
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
 
 def valid_date(value, label):
     try:
@@ -29,14 +62,24 @@ def valid_date(value, label):
     except (TypeError, ValueError):
         raise ValueError(f"{label}: expected ISO date, got {value!r}")
 
+
 def valid_url(value, label):
     require(isinstance(value, str) and value.startswith(("https://", "http://")), f"{label}: expected HTTP(S) URL")
 
+
 def main():
-    repositories = load("repositories.json")
-    entities_doc = load("entities.json")
-    relations_doc = load("relations.json")
-    discoveries = load("discoveries.json")
+    schema = load_schema()
+    documents = {name: load(name) for name in REGISTRY_FILES}
+
+    # Validate every registry document against the canonical Draft 2020-12 schema.
+    for name, document in documents.items():
+        errors = schema_errors(document, schema=schema, label=name)
+        require(not errors, "JSON Schema validation failed:\n" + "\n".join(errors[:25]))
+
+    repositories = documents["repositories.json"]
+    entities_doc = documents["entities.json"]
+    relations_doc = documents["relations.json"]
+    discoveries = documents["discoveries.json"]
     ids = set()
 
     for item in repositories["repositories"]:
@@ -98,10 +141,13 @@ def main():
             valid_date(event["date"], f"{did}.status_history.date")
             require(event["record_status"] in RECORD_STATUSES, f"{did}: invalid historical record_status")
 
-    print(f"Registry validation passed: {len(repositories['repositories'])} repositories, "
-          f"{len(entities_doc['entities'])} entities, {len(relations_doc['relations'])} relations, "
-          f"{len(discoveries['discoveries'])} discoveries.")
+    print(
+        f"Registry validation passed: {len(repositories['repositories'])} repositories, "
+        f"{len(entities_doc['entities'])} entities, {len(relations_doc['relations'])} relations, "
+        f"{len(discoveries['discoveries'])} discoveries (JSON Schema + semantic checks)."
+    )
     return 0
+
 
 if __name__ == "__main__":
     try:
