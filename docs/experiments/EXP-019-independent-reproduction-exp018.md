@@ -84,12 +84,12 @@ If a second implementation cannot reproduce the same Q-transform definition (rat
 ### WP-D — Mask and data-quality audit
 
 - Recompute the inherited 128-position candidate grid and exact eligible-centre list from each source pair.
-- Compare DATA, CBC_CAT1, and CBC_CAT2 masks sample-by-sample with the preflight manifest.
+- Independently read and hash the full DATA, CBC_CAT1, and CBC_CAT2 1-Hz mask arrays from the checksum-pinned HDF5 sources; independently recompute validity for all 128 candidate contexts per record and require exact eligible-centre equality with the preflight.
 - Separately report CW, CBC, BURST, and detector-characterization injection flags; never infer causation from a flag.
 - Confirm that no invalid or masked samples enter the 8-second Q-transform context or the 0.6-second target window contrary to the frozen validity rules.
 - Preserve per-record eligible counts and per-window mask summaries.
 
-**Acceptance:** exact eligible-centre identity with the preflight for all 100 records; any mask disagreement fails the affected record and blocks the final reproduction claim.
+**Acceptance:** exact eligible-centre identity with the preflight for all 100 records; exact 92-control identity with the frozen result for all records; every selected 8-second context passes the independent DQ and finite-sample checks; 200 DQ and 200 injection mask arrays are hashed; independently classified CW injection strata match all 9,200 frozen windows. The preflight does not preserve raw mask vectors, so direct mask-vector equality to preflight is not claimed.
 
 ## 5. Numerical comparison policy
 
@@ -181,3 +181,15 @@ The next workflow runs the independent Q-transform across the entire frozen 100-
 - [Full-sample workflow #50105899337](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50105899337) — latest corrected run, queued at the time of this update.
 
 WP-C remains open until the complete comparison and verifier pass.
+
+
+### WP-D implementation note — 17 December 2026
+
+Inspection of the frozen outcome-blind preflight JSON established that it preserves the 200 source-file hashes and each record's eligible-centre list, but **does not preserve the raw DATA/CBC_CAT1/CBC_CAT2 or injection-mask vectors**. The WP-D method is therefore explicitly scoped to checksum-pinned source HDF5 files: independently hash the raw mask arrays, independently evaluate all 128 candidate positions, and compare the resulting common eligible-centre lists exactly with preflight. It also independently reconstructs all 92 selected centres per record and classifies every `NO_*` injection flag over each selected 8-second context, comparing the primary CW stratum with the frozen EXP-018 window results.
+
+Implementation:
+- `scripts/exp019_mask_audit.py` — independent standard-library mask and injection classification primitives.
+- `scripts/run_exp019_mask_audit.py` — streaming 100-record HDF5 audit driver.
+- `tests/test_exp019_mask_audit.py` — five deterministic unit tests; registry CI passed.
+
+Workflow `exp019-independent-mask-audit.yml` has been added in manual-dispatch mode and will be run after the full-sample Q-transform workflow to avoid competing GWOSC downloads.
