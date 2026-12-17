@@ -268,3 +268,10 @@ The full-sample artifacts from [run #50106118469](https://github.com/e-gnatakis/
 The strict comparator failed because final scalar correlations were not bitwise identical. Across all three bands, maximum absolute differences range from 5.55e-16 to 1.44e-15. The exact numerical cause is not established; no post-hoc tolerance was introduced. The discrepancy is isolated to scalar correlation/post-processing rather than the serialized Q-map outputs. See [WP-C full-sample comparison](../experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md) and [machine-readable report](../../data/exp019-independent/full-sample-comparison.json).
 
 **WP-C status:** independent full-sample Q-map reproduction passed; scalar post-processing equivalence remains unresolved. Next: specify and test deterministic correlation arithmetic before deciding whether a new comparison run is required. WP-D remains open.
+
+
+### P1.1 tooling — full-sample artifact comparator
+
+Added `scripts/compare_exp019_results.py` and four focused tests. The comparator evaluates all records and windows, reports per-band scalar differences and Q-map digest equality, and does not apply a post-hoc numerical tolerance. It preserves a diagnostic status when Q maps match exactly but scalar post-processing differs. General CI [#50140210410](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50140210410) passed: 114 tests run, 9 skipped, 0 failures.
+
+**Next scientific step:** isolate the floating-point behavior in `numpy.corrcoef`/correlation reduction and establish a deterministic comparison method on synthetic traces before changing any acceptance criterion. WP-D remains open.
