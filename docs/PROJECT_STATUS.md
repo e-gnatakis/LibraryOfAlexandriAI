@@ -26,9 +26,9 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated test methods | 114 |
+| Automated test methods | 117 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 114 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 114 tests, with 9 explicitly skipped (105 passed, 0 failed).
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 117 discovered test methods are split across the lightweight general validation job and specialized scientific workflows; the latest general job ran 115 tests, with 10 explicitly skipped (105 passed, 0 failed). The three NumPy-dependent WP-D parity tests run in the dedicated scientific workflow.
 
 ## Knowledge graph explorer — 17 December 2026
 
@@ -243,3 +243,12 @@ The independent full-sample run [#50106118469](https://github.com/e-gnatakis/Lib
 ## EXP-019 artifact comparator — 17 December 2026
 
 Added `scripts/compare_exp019_results.py` and focused tests so preserved baseline/independent result JSONs can be compared after a workflow failure without stopping at the first mismatch. It reports exact identity, source-hash, Q-map digest, scalar-correlation, record-maximum, and endpoint comparisons; it does not apply an implicit tolerance. General CI [#50140210410](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50140210410) passed: 114 tests run, 9 skipped, 0 failures.
+
+
+## External review response — 17 December 2026
+
+The consolidated external assessment is mapped to concrete repository changes and remaining gates in [the external review follow-up](reports/2026-12-17-external-review-follow-up.md). The relation type contract and evidence-locator schema are implemented; evidence locators still need source-by-source population. The README navigation now foregrounds claim inspection rather than presenting a long audit-link list. The project-wide license remains undecided pending maintainer approval. Current GitHub metadata still lacks a repository description and topics; stars/forks/watchers are zero and are not treated as scientific-quality measures.
+
+### EXP-019 WP-D implementation audit
+
+Added a deterministic parity suite comparing the independent DQ and injection-mask primitives with the frozen production semantics. The dedicated workflow's unit-test step passed 8/8 tests after correcting an out-of-range synthetic fixture. The 100-record mask/injection audit is running in [workflow #50141584418](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50141584418); no full-sample WP-D result is claimed until its final validation and artifact are available.
