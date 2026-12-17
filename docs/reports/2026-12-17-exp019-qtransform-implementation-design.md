@@ -1,7 +1,7 @@
 # EXP-019 WP-C — Independent Q-transform Implementation Design
 
 **Date:** 17 December 2026  
-**Status:** Mathematical implementation specification; no independent implementation has passed yet.  
+**Status:** Mathematical specification implemented independently; five synthetic oracle fixtures passed; predeclared raw-data subset comparison pending.  
 **Parent:** [EXP-019](../experiments/EXP-019-independent-reproduction-exp018.md)
 
 ## 1. Purpose and boundary
@@ -104,3 +104,12 @@ Only after all synthetic fixtures pass may the implementation compare a predecla
 - [GWpy 4.2.0 PyPI release](https://pypi.org/project/gwpy/4.2.0/) — exact release date, license, distribution hashes, and provenance metadata.
 
 No numerical result or independent-reproduction claim is made by this design note.
+
+
+## 7. Synthetic gate execution — 17 December 2026
+
+The independent NumPy/SciPy implementation and five-fixture oracle suite passed [GitHub Actions run #50102899334](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50102899334). The tested environment was Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, and GWpy 4.2.0 as a test-only oracle. The installed GWpy Q-transform source SHA-256 was `21bf412ad6750a97f83ba3ae05af3ca722ef14f43a7391264c38b20d2715def4`.
+
+The frozen acceptance limits were maximum relative-to-reference-scale map error below `2e-5` and normalized RMS error below `2e-6`, with exact time/frequency axes and finite outputs. All five fixtures passed. This does not yet validate the transform on O1 strain or the EXP-018 whitening/data path.
+
+The next gate is a predeclared three-window comparison from the first record in the frozen EXP-018 sample. The H1/L1 source files must match the pinned outcome-blind preflight. A failure blocks expansion and must be investigated without changing the frozen tolerances.
