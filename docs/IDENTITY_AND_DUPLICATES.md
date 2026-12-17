@@ -12,7 +12,7 @@ The Library must identify records conservatively without collapsing distinct sci
 
 External identifiers are type-aware. The same DOI on a `paper` and a `claim` does not make them duplicates. An arXiv version suffix does not create a new work identity. GitHub owner/repository paths are case-insensitive for identity matching and a trailing `.git` suffix is ignored.
 
-## Duplicate policy
+## External scholarly identifiers\n\nEntity records may carry an `external_ids` object. The registry schema defines DOI, arXiv, ORCID, and ROR formats; additional namespaces remain possible as non-empty strings. Current paper entities carry explicit identifiers where a DOI or arXiv ID is directly represented by their canonical primary-source URL. Four of the six current paper entities have a DOI or arXiv identifier recorded. The two Hexagon Math preprints are not assigned inferred DOI/arXiv IDs; their source URLs remain canonical URLs until an authoritative identifier is established.\n\n## Duplicate policy
 
 - An exact collision is reported only when two or more records of the same type share a normalized typed external identifier or canonical URL.
 - A repository represented in both `repositories.json` and `entities.json` is reported as an **expected cross-collection mirror**, not as a duplicate error. These records currently serve separate catalogue and graph roles.
