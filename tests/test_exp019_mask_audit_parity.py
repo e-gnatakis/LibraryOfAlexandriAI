@@ -26,7 +26,7 @@ class Exp019MaskAuditParityTests(unittest.TestCase):
         centres = [gps_start + 16.0 + 32.0 * i for i in range(8)]
 
         for case in range(100):
-            masks = [rng.randrange(16) for _ in range(4096)]
+            masks = np.asarray([rng.randrange(16) for _ in range(4096)], dtype=np.uint32)
             values = np.zeros(4096 * sample_rate, dtype=np.float64)
             if case % 4 == 0:
                 centre = centres[case % len(centres)]
