@@ -218,7 +218,23 @@
           "type": "string"
         },
         "predicate": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "reports",
+            "accompanies",
+            "provides_verification_material_for",
+            "supported_by",
+            "builds_on",
+            "implements",
+            "independently_assesses",
+            "documents_scheme_for",
+            "proves_lower_bound_for",
+            "constrains_lower_side_of_interval_for",
+            "proves_local_optimality_for",
+            "constrains_search_near",
+            "accompanied_by",
+            "contains"
+          ]
         },
         "object": {
           "type": "string"
