@@ -40,6 +40,7 @@ def independent_dq_window_valid(
     dq_names: list[str],
     dq_masks: list[int],
     strain_values,
+    nonfinite_prefix=None,
 ) -> bool:
     """Recompute DQ and finite-sample validity without project helper functions."""
     if len(set(dq_names)) != len(dq_names):
@@ -58,6 +59,8 @@ def independent_dq_window_valid(
     stop_index = int(round((float(center_gps) + CONTEXT_HALF_WIDTH - float(gps_start)) * fs))
     if start_index < 0 or stop_index > len(strain_values) or stop_index - start_index != int(8 * fs):
         return False
+    if nonfinite_prefix is not None:
+        return int(nonfinite_prefix[stop_index]) - int(nonfinite_prefix[start_index]) == 0
     return all(math.isfinite(float(value)) for value in strain_values[start_index:stop_index])
 
 
