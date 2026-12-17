@@ -123,3 +123,14 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Publish a reproducibility report stating exactly what was and was not established.
 
 **Pilot boundary:** the Library has verified that the supplied factor matrices implement 4×4 matrix multiplication over F₂ using two in-house exact methods and the external Matrix Multiplication Catalog Java SymbolicVerifier. The extracted source and catalog JSON factors agree element-by-element. The lower-bound paper's companion scripts have passed in CI; a separate local-optimality preprint is now recorded as a search constraint, not as a global rank lower bound. The current rank interval is [39,47]; this does not prove rank optimality, hardware speed, or transfer to ℝ/ℂ.
+
+
+## EXP-019 — independent reproduction of EXP-018 (17 December 2026)
+
+- [x] WP-A: close the provenance chain with the pinned outcome-blind preflight, 200/200 source hashes, frozen sample identity, and corrected verifier (742/742 checks passed).
+- [x] WP-B: exact replay of the same frozen pipeline; all 9,200 window values in each of three bands, 100 record maxima, 18,400 Q-map digests, 200 source checksums, and sample seed match the original EXP-018 artifact exactly ([run #49936416732](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732); [results](experiments/EXP-019-results-2026-12-17.md)).
+- [ ] WP-C: implement an independent mathematically equivalent Q-transform, validate it on frozen synthetic fixtures, then compare the predeclared raw-data subset.
+- [ ] WP-D: perform independent sample-level DATA/CBC_CAT1/CBC_CAT2 mask checks and injection-flag accounting.
+- [ ] Obtain external gravitational-wave methodological review before making stronger scientific claims.
+
+The exact replay confirms computational repeatability of the existing code path; it is not an independent signal-processing implementation or astrophysical significance test.
