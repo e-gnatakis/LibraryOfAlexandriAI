@@ -109,9 +109,10 @@ def compare(entity, source, metadata):
         fields["title"] = {"current": local_title, "suggested": metadata["title"]}
     for key in ("publication_year", "venue", "type"):
         suggested = metadata.get(key)
-        current = entity.get("first_public_date", "")[:4] if key == "publication_year" else entity.get(key)
+        current = (int(entity.get("first_public_date", "")[:4]) if entity.get("first_public_date", "")[:4].isdigit() else None) if key == "publication_year" else (entity.get("publication_type") if key == "type" else entity.get(key))
+        output_key = "publication_type" if key == "type" else key
         if suggested is not None and suggested != current:
-            fields[key] = {"current": current, "suggested": suggested}
+            fields[output_key] = {"current": current, "suggested": suggested}
     if metadata.get("authors"):
         fields["authors"] = {"current": entity.get("authors"), "suggested": metadata["authors"]}
     return {
