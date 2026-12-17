@@ -117,6 +117,16 @@ def detect_duplicates(records):
         members = list(unique.values())
         if len(members) < 2:
             continue
+        # One catalogue repository plus its graph entity is an intentional
+        # cross-collection mirror. Only collisions within a collection are
+        # exact duplicate candidates.
+        by_collection = defaultdict(list)
+        for member in members:
+            by_collection[member["collection"]].append(member)
+        colliding_members = [member for group in by_collection.values() if len(group) > 1 for member in group]
+        if len(colliding_members) < 2:
+            continue
+        members = colliding_members
         # The same pair can collide on DOI and canonical URL; report once,
         # preserving all matching identity keys.
         pair_key = tuple(sorted((m["collection"], m["id"]) for m in members))
@@ -141,11 +151,10 @@ def detect_duplicates(records):
     mirrors = []
     for (record_type, url), members in sorted(by_url.items()):
         collections = {m["collection"] for m in members}
-        if len(members) > 1 and len(collections) > 1 and not any(
-            set((m["collection"], m["id"]) for m in members).issubset(
-                set((r["collection"], r["id"]) for r in group["records"])
-            ) for group in duplicate_groups
-        ):
+        collection_counts = defaultdict(int)
+        for member in members:
+            collection_counts[member["collection"]] += 1
+        if len(members) > 1 and len(collections) > 1 and all(count == 1 for count in collection_counts.values()):
             mirrors.append({
                 "record_type": record_type,
                 "canonical_identity": url,
