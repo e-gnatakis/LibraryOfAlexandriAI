@@ -1,7 +1,7 @@
 # EXP-019 — Independent Reproduction of the EXP-018 O1 Calibration Pipeline
 
 **Date opened:** 16 December 2026  
-**Status:** Protocol drafted; not yet executed  
+**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C independent Q-transform implementation and WP-D sample-level mask audit remain open  
 **Parent:** [EXP-018 record-level O1 calibration](EXP-018-gw150914-record-level-o1-calibration.md)  
 **Primary question:** Can an independently implemented signal-processing path reproduce the fixed EXP-018 statistic from the same frozen O1 H1/L1 strain inputs, without relying on EXP-018's Q-map implementation?
 
@@ -127,3 +127,29 @@ Even a complete EXP-019 pass would establish computational reproducibility of th
 ## 9. Execution discipline
 
 No WP-C result may be described as independent until the implementation has passed synthetic tests frozen before real-data comparison. Do not change the benchmark, frequency band, sample, masks, or 92-control rule in response to observed results. If a flaw requires a change, version the protocol, document the reason, and treat the changed analysis as a new exploratory branch rather than silently overwriting this one.
+
+
+## 10. Execution results — 17 December 2026
+
+### WP-A — provenance closure: passed
+
+Corrected full workflow [run #49936416732](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732) completed all eleven substantive steps, including the strengthened artifact verifier. The preserved result artifact is [artifact 17067707828](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732/artifacts/17067707828), archive SHA-256 `98a16ac90c97c91f67fb27123dc2a2d67b5168ad3c7b88bddd2bf121c033c157`.
+
+The artifact includes the exact eligibility-preflight JSON, sample lock, full sample manifest, 200-entry source checksum manifest, results, and verifier report. The verifier passed **742/742 checks**. A separate post-download inspection confirmed that all 200 analysis source hashes exactly match the 200 preflight hashes, the preflight JSON SHA-256 matches the pinned value, the 100 selected GPS starts match the frozen manifest, and the sample seed is unchanged.
+
+### WP-B — exact pipeline replay: passed
+
+The full numerical pipeline was rerun on the same frozen sample and source files. Comparison against the original EXP-018 artifact (ID 17001686936; archive SHA-256 `67c014bb04b974dbbae7bcf457166da785bf8dd62839cb9b657523a71d3138f2`) found:
+
+- identical 100 record identities and all 9,200 window identities;
+- **9,200/9,200 exact floating-point matches** for each of the three recorded bands (20–300 Hz, 178–180 Hz, and 54–55 Hz);
+- identical 100/100 primary record maxima;
+- identical H1/L1 Q-map digests for all 9,200 paired windows (18,400 detector maps);
+- byte-identical 200-entry source checksum manifests and identical sample seed;
+- identical primary exceedance count and exact finite-population interval.
+
+The replay again produced 0/100 record-level exceedances of 0.8607. The record-maximum range was 0.2938919428–0.8164745311, with median 0.6598947366. The equal-tail exact 95% finite-frame interval remains 0–25 of 746 records (0–3.351%); the one-sided exact 95% upper bound remains 20/746 (2.681%). These are prevalence bounds for the defined finite frame and fixed record statistic, not event p-values, FARs, or astrophysical significance.
+
+### What this does and does not establish
+
+WP-A and WP-B close the corrected provenance chain and demonstrate an exact replay of the existing implementation on the frozen inputs. They do **not** constitute an independent Q-transform implementation: the replay uses the same analysis code path. WP-C must still implement and validate a separate mathematically equivalent Q-transform before inspecting the real-data comparison subset. WP-D must still perform the planned sample-level DATA/CBC_CAT1/CBC_CAT2 mask audit and injection-flag accounting. No external gravitational-wave analyst review has yet been obtained.
