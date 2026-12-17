@@ -51,6 +51,13 @@ class DuplicateDetectionTests(unittest.TestCase):
         self.assertEqual(report["exact_duplicate_groups"], [])
         self.assertGreater(len(report["cross_collection_mirrors"]), 0)
 
+    def test_project_papers_carry_explicit_doi_or_arxiv_identity_when_available(self):
+        registries = detector.load_records()
+        papers = [r for r in registries if r["collection"] == "entities" and r["type"] == "paper"]
+        identified = [r for r in papers if r.get("external_ids")]
+        self.assertGreaterEqual(len(identified), 4)
+        self.assertTrue(all(set(r["external_ids"]).issubset({"doi", "arxiv"}) for r in identified))
+
     def test_arxiv_version_suffix_is_ignored_for_identity(self):
         self.assertEqual(detector.normalize_arxiv("https://arxiv.org/abs/2506.13131v2"), "2506.13131")
 
