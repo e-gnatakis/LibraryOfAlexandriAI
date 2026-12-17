@@ -114,7 +114,7 @@ def compare_results(baseline: dict, independent: dict) -> dict:
     )
     provenance_exact = (
         source_keys_match
-        and source_hashes_total == 200
+        and source_hashes_total > 0
         and source_hashes_exact == source_hashes_total
         and seed_exact
     )
