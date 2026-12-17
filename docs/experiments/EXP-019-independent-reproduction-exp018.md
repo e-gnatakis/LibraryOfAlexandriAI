@@ -1,7 +1,7 @@
 # EXP-019 — Independent Reproduction of the EXP-018 O1 Calibration Pipeline
 
 **Date opened:** 16 December 2026  
-**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C synthetic gate passed and raw-data subset comparison is in progress; WP-D sample-level mask audit remains open  
+**Status:** WP-A provenance closure and WP-B exact pipeline replay completed; WP-C synthetic and predeclared raw-data subset gates passed; full-sample independent Q-transform reproduction is running; WP-D sample-level mask audit remains open  
 **Parent:** [EXP-018 record-level O1 calibration](EXP-018-gw150914-record-level-o1-calibration.md)  
 **Primary question:** Can an independently implemented signal-processing path reproduce the fixed EXP-018 statistic from the same frozen O1 H1/L1 strain inputs, without relying on EXP-018's Q-map implementation?
 
@@ -166,3 +166,18 @@ The five synthetic fixtures passed against GWpy 4.2.0. The installed reference s
 A raw-data comparison has been added as a separate workflow. It fixes the first selected sample record (GPS start 1126080512) and the first, middle, and last entries of its deterministic 92-control list before inspecting Q-map outcomes. It requires both H1/L1 source hashes to match the pinned outcome-blind preflight. The workflow is [#50104319902](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50104319902) and is in progress at the time of this update. No real-data result is claimed until its artifact and numerical comparisons are inspected.
 
 WP-C remains open pending review of that subset. Even a passing subset is only a gate to consider expansion; it is not yet a full-sample independent reproduction.
+
+
+### WP-C predeclared raw-data subset — passed
+
+[Workflow #50105099527](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50105099527) completed successfully and preserved artifact [17139213092](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50105099527/artifacts/17139213092). The first frozen sample record (GPS 1126080512) and control positions 0, 45, and 91 were fixed before map inspection. Both H1/L1 source files matched the pinned preflight checksums.
+
+All six detector maps had exact axes and were bit-for-bit identical to the GWpy reference (maximum absolute, relative, and normalized RMS errors all zero). The three paired windows also reproduced all three zero-lag band-trace correlations exactly. Full numerical details and artifact digests are recorded in [WP-C results](EXP-019-WP-C-synthetic-results-2026-12-17.md).
+
+### WP-C full-sample expansion — running
+
+The next workflow runs the independent Q-transform across the entire frozen 100-record sample (9,200 paired windows; 18,400 detector maps) without installing GWpy as a runtime dependency. It preserves the same source preflight, sample lock, per-record PSD/whitening path, 92-control rule, and frozen endpoint, then compares every window correlation, record maximum, and Q-map digest with the baseline EXP-018 artifact.
+
+- [Full-sample workflow #50105899337](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50105899337) — latest corrected run, queued at the time of this update.
+
+WP-C remains open until the complete comparison and verifier pass.
