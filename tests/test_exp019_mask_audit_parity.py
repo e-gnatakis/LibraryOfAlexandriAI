@@ -89,7 +89,7 @@ class Exp019MaskAuditParityTests(unittest.TestCase):
 
     def test_injection_classification_is_invariant_to_flag_name_order(self):
         names = ["NO_CW_HW_INJ", "NO_CBC_HW_INJ"]
-        masks = [0b01] * 8
+        masks = [0b01] * 16
         baseline = classify_injection_window(
             gps_start=3000.0, center_gps=3008.0,
             injection_names=names, injection_masks=masks,
@@ -97,7 +97,7 @@ class Exp019MaskAuditParityTests(unittest.TestCase):
         reordered = classify_injection_window(
             gps_start=3000.0, center_gps=3008.0,
             injection_names=list(reversed(names)),
-            injection_masks=[0b10] * 8,
+            injection_masks=[0b10] * 16,
         )
         self.assertEqual(baseline["status"], reordered["status"])
         self.assertEqual(baseline["flags"], reordered["flags"])
