@@ -1,0 +1,90 @@
+{
+  "experiment": "EXP-019",
+  "comparison": "preserved EXP-018 baseline versus independent full-sample result",
+  "source_runs": {
+    "baseline_workflow_run": 49936416732,
+    "baseline_artifact_id": 17067707828,
+    "baseline_artifact_archive_sha256": "98a16ac90c97c91f67fb27123dc2a2d67b5168ad3c7b88bddd2bf121c033c157",
+    "independent_workflow_run": 50106118469,
+    "independent_artifact_id": 17145327088,
+    "independent_artifact_archive_sha256": "ead0e202566e7c6e917e2d088c90c16ecc432f299a3d686564b7f7221a0a4d0c",
+    "progress_artifact_id": 17145397004,
+    "progress_artifact_archive_sha256": "be95b77d133a8d6a29a5ec855390f2aabd011a785f29ee337094238cf00be0ff"
+  },
+  "status": "exact_qmaps_scalar_roundoff_difference",
+  "counts": {
+    "records": 100,
+    "paired_windows": 9200,
+    "window_identity_metadata_exact": 9200,
+    "H1_qmap_digests_exact": 9200,
+    "L1_qmap_digests_exact": 9200,
+    "detector_qmap_digests_exact_total": 18400,
+    "source_sha256_exact": 200,
+    "source_sha256_total": 200,
+    "primary_record_maxima_exact": 12,
+    "primary_exceedance_flags_exact": 100
+  },
+  "band_correlations": {
+    "20-300Hz": {
+      "count": 9200,
+      "bitwise_equal": 902,
+      "non_equal": 8298,
+      "maximum_absolute_difference": 1.4432899320127035e-15,
+      "median_absolute_difference": 5.551115123125783e-17
+    },
+    "178-180Hz": {
+      "count": 9200,
+      "bitwise_equal": 853,
+      "non_equal": 8347,
+      "maximum_absolute_difference": 5.551115123125783e-16,
+      "median_absolute_difference": 2.7755575615628914e-17
+    },
+    "54-55Hz": {
+      "count": 9200,
+      "bitwise_equal": 955,
+      "non_equal": 8245,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "median_absolute_difference": 5.551115123125783e-17
+    }
+  },
+  "record_band_maxima": {
+    "20-300Hz": {
+      "records": 100,
+      "bitwise_equal": 12,
+      "non_equal": 88,
+      "maximum_absolute_difference": 1.4432899320127035e-15
+    },
+    "178-180Hz": {
+      "records": 100,
+      "bitwise_equal": 12,
+      "non_equal": 88,
+      "maximum_absolute_difference": 5.551115123125783e-16
+    },
+    "54-55Hz": {
+      "records": 100,
+      "bitwise_equal": 16,
+      "non_equal": 84,
+      "maximum_absolute_difference": 1.1102230246251565e-15
+    }
+  },
+  "invariants": {
+    "all_qmaps_exact": true,
+    "source_provenance_exact": true,
+    "frozen_sample_seed_exact": true,
+    "primary_exceedance_count_exact": true,
+    "finite_population_interval_exact": true,
+    "primary_exceedance_counts": {
+      "baseline": 0,
+      "independent": 0
+    },
+    "finite_population_interval_equal": true
+  },
+  "interpretation": "All detector Q-map archive digests, window identities, source hashes, and frozen design invariants match exactly. The final scalar correlations and record maxima are not bitwise identical; their absolute differences are reported without applying a post-hoc tolerance. This isolates the remaining discrepancy to post-transform scalar processing, but does not yet identify its precise numerical cause.",
+  "limitations": [
+    "The result JSON retains Q-map SHA-256 digests, not the full Q-map arrays.",
+    "A matching archive digest is cryptographic evidence of byte-identical saved NPZ content, not a substitute for preserving the arrays themselves.",
+    "No numerical tolerance is applied by this comparison.",
+    "A non-exact scalar comparison remains unresolved even when the Q-map digests match.",
+    "The exact numerical source of the scalar discrepancy, such as reduction order or runtime/library behavior, has not yet been isolated."
+  ]
+}
