@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: exp019-independent-full-sample
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   independent-reproduction:
