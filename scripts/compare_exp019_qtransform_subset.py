@@ -168,16 +168,35 @@ def main() -> None:
         comparisons = []
         paired_maps = []
         for center in centres:
-            maps = {}
+            independent_maps = {}
+            reference_maps = {}
             for detector in ("H1", "L1"):
                 metrics, independent_map, reference_map = compare_one(
                     records[detector], psds[detector], center, detector
                 )
                 comparisons.append(metrics)
-                maps[detector] = independent_map
+                independent_maps[detector] = independent_map
+                reference_maps[detector] = reference_map
+            independent_morphology = paired_zero_lag_morphology_from_maps(independent_maps)
+            reference_morphology = paired_zero_lag_morphology_from_maps(reference_maps)
+            independent_correlations = {
+                band: float(value["zero_lag"])
+                for band, value in independent_morphology["band_trace_correlations"].items()
+            }
+            reference_correlations = {
+                band: float(value["zero_lag"])
+                for band, value in reference_morphology["band_trace_correlations"].items()
+            }
+            if independent_correlations != reference_correlations:
+                raise AssertionError(
+                    f"independent and reference band-trace correlations differ at {center}: "
+                    f"{independent_correlations} != {reference_correlations}"
+                )
             paired_maps.append({
                 "center_gps": center,
-                "independent_maps": maps,
+                "independent_band_trace_correlations": independent_correlations,
+                "reference_band_trace_correlations": reference_correlations,
+                "band_trace_correlations_exact": True,
             })
 
         summary = {
@@ -206,6 +225,7 @@ def main() -> None:
                 "frequency_resolution_hz": FREQUENCY_RESOLUTION,
                 "whitening": "same frozen EXP-018 per-record PSD and whiten_window function; transform implementations receive identical whitened samples",
                 "map_comparisons": comparisons,
+                "paired_window_comparisons": paired_maps,
             },
             "interpretation": "This is a predeclared three-window, one-record numerical subset comparison. It is not a full-sample independent reproduction and makes no astrophysical significance claim.",
         }
