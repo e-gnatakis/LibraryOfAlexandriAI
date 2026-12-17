@@ -215,6 +215,9 @@ def audit_pair(start: int, records: dict, preflight_row: dict, baseline_windows:
     }
 
 
+PREFLIGHT_JSON_SHA256 = "c3a71772286d6548358e281a09215ba30f12711deb80c4c88afb2fb4fd17c68b"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -228,10 +231,26 @@ def main() -> None:
     manifest = json.loads(args.manifest.read_text())
     preflight = json.loads(args.preflight.read_text())
     baseline = json.loads(args.baseline_results.read_text())
-    if preflight.get("outcome_blind") is not True or preflight.get("qmaps_computed") != 0:
-        raise ValueError("invalid or non-outcome-blind preflight")
+    if sha256_file(args.preflight) != PREFLIGHT_JSON_SHA256:
+        raise ValueError("preflight JSON SHA-256 differs from the frozen EXP-018 value")
+    if (
+        preflight.get("experiment") != "EXP-018"
+        or preflight.get("stage") != "eligibility_only_preflight"
+        or preflight.get("outcome_blind") is not True
+        or preflight.get("qmaps_computed") != 0
+        or preflight.get("psds_computed") != 0
+        or preflight.get("correlations_computed") != 0
+        or preflight.get("partial_failed_run_results_reused") is not False
+        or preflight.get("sample_size") != 100
+        or preflight.get("fixed_controls_per_record") != 92
+    ):
+        raise ValueError("invalid or non-outcome-blind frozen preflight")
     if len(manifest["selected_records"]) != 100 or len(preflight["records"]) != 100:
         raise ValueError("frozen sample must contain exactly 100 records")
+    if manifest.get("selection_seed_hex") != preflight.get("selection_seed_hex"):
+        raise ValueError("selection manifest seed differs from the frozen preflight")
+    if len(baseline.get("record_results", [])) != 100 or len(baseline.get("window_results", [])) != 9200:
+        raise ValueError("baseline result does not contain the frozen 100-record/9,200-window sample")
 
     preflight_rows = {int(row["gps_start"]): row for row in preflight["records"]}
     expected_hashes = {}
