@@ -26,9 +26,9 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated test methods | 110 |
+| Automated test methods | 114 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 110 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 110 tests, with 9 explicitly skipped (101 passed, 0 failed).
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 114 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 114 tests, with 9 explicitly skipped (105 passed, 0 failed).
 
 ## Knowledge graph explorer — 17 December 2026\n\nA dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, displays recorded edges, and exposes each selected entity's connected records, predicates, source URLs, and relation basis. The layout is a deterministic local force simulation and does not encode scientific importance. It does not infer relationships. The graph JavaScript syntax is checked by the general CI workflow; browser end-to-end and accessibility testing remain open.\n\n## Typed identity and duplicate detection — 17 December 2026\n\nAdded [scripts/detect_duplicates.py](../scripts/detect_duplicates.py), a read-only standard-library detector for same-type DOI, arXiv, and canonical-URL collisions. It distinguishes intentional repository mirrors between `entities.json` and `repositories.json` from duplicate candidates, and does not merge records based on shared URLs across different semantic types. The initial registry scan found 0 exact same-type collision groups and 27 expected cross-collection repository mirrors. Eight focused tests cover DOI/arXiv/URL normalization, type-aware matching, mirror handling, identifier coverage, and the current registry baseline. The detector now runs in general CI; successful run [#673](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50124005102). Policy and identity precedence are documented in [IDENTITY_AND_DUPLICATES.md](IDENTITY_AND_DUPLICATES.md).\n\n## Repository audit — 16 December 2026
 
@@ -225,3 +225,8 @@ The general validator now enforces a typed relation vocabulary and subject/objec
 ## Evidence locator model — 17 December 2026
 
 Added [EVIDENCE_LOCATORS.md](EVIDENCE_LOCATORS.md) and Draft 2020-12 selector definitions for W3C-compatible `TextQuoteSelector`, `TextPositionSelector`, `FragmentSelector`, and `XPathSelector`. The validator checks selector structure and range semantics, and blocks a discovery from moving to `reviewed` until at least one evidence item has an exact locator. Existing five discoveries remain candidates; no page numbers or quotations have been invented for their 20 evidence records. General CI [#50139285198](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50139285198) passed: 110 tests run, 9 skipped, 0 failures.
+
+
+## EXP-019 full-sample WP-C update — 17 December 2026
+
+The independent full-sample run [#50106118469](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469) processed all 100 records, 9,200 paired windows, and 18,400 detector Q maps. Post-run comparison found exact equality for all 18,400 Q-map archive digests, all 9,200 window identities, all 200 source hashes, and the frozen seed. Primary exceedance flags and the exact finite-frame interval are unchanged. Scalar correlations differ at approximately 1e-15 absolute scale; the precise numerical cause is not yet established. See the [WP-C comparison report](experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md). WP-C is a partial pass: Q-map reproduction is exact; scalar post-processing remains open. WP-D is still unexecuted.
