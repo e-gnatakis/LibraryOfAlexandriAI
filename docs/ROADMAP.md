@@ -6,7 +6,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Establish an English-only, free-first project structure.
 - [x] Separate repositories, entities, relations, and scientific claims.
-- [x] Define independent evidence dimensions.\n- [x] Define interoperable evidence locator selectors and a review gate for pinpoint evidence.
+- [x] Define independent evidence dimensions.
+- [x] Define interoperable evidence locator selectors and a review gate for pinpoint evidence.
 - [x] Add a standard-library registry validator and pull-request workflow.
 - [ ] Audit every repository record against its canonical source; prioritize unknown and mixed license records.
 - [ ] Confirm license scope for every candidate.
@@ -20,7 +21,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
 - [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, rank-47 local optimality, and GW150914 open-strain timing).
-- [ ] Record negative results, corrections, disputes, and failed replications.\n- [ ] Inspect primary sources and populate exact evidence locators before promoting claims to reviewed.
+- [ ] Record negative results, corrections, disputes, and failed replications.
+- [ ] Inspect primary sources and populate exact evidence locators before promoting claims to reviewed.
 
 ## Phase 3 — Library v0.1 discovery workflow
 
@@ -37,7 +39,9 @@ The roadmap prioritizes trustworthy records over volume or interface development
 ## Phase 4 — Research knowledge graph
 
 - [ ] Expand typed entities and sourced relations.
-- [x] Add conservative, type-aware exact duplicate detection for DOI, arXiv, and canonical URLs; classify intentional cross-collection repository mirrors separately.\n- [x] Define typed external-identifier fields for DOI, arXiv, ORCID, and ROR; populate directly verified DOI/arXiv identifiers on the current paper records where available.\n- [ ] Expand identifier coverage across the catalogue, including ORCID, ROR, accession IDs, and authoritative source checks.
+- [x] Add conservative, type-aware exact duplicate detection for DOI, arXiv, and canonical URLs; classify intentional cross-collection repository mirrors separately.
+- [x] Define typed external-identifier fields for DOI, arXiv, ORCID, and ROR; populate directly verified DOI/arXiv identifiers on the current paper records where available.
+- [ ] Expand identifier coverage across the catalogue, including ORCID, ROR, accession IDs, and authoritative source checks.
 - [x] Build lightweight local graph exploration using free tools ([local Knowledge Graph explorer](../web/graph.html)); nodes and edges are read directly from the canonical JSON registries.
 - [ ] Track provenance and source versions.
 
