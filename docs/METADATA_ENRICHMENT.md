@@ -11,6 +11,7 @@ From the repository root:
 ```bash
 python scripts/enrich_metadata.py
 python scripts/enrich_metadata.py --output /tmp/library-metadata-suggestions.json
+python scripts/render_metadata_review.py /tmp/library-metadata-suggestions.json --output /tmp/library-metadata-review.md
 ```
 
 The command uses the public Crossref REST API, OpenAlex API, and arXiv Atom API. It requires network access only when explicitly run. No API key is required for these public metadata endpoints. Requests use a descriptive User-Agent and finite timeouts. arXiv identifiers are batched into one API request per run to avoid unnecessary repeated calls.
@@ -27,6 +28,10 @@ Each source response becomes a separate suggestion containing:
 The report explicitly states `canonical_registry_modified: false`. A failed source is reported separately; other sources are still attempted. The command exits nonzero if any source request failed, so partial results must be inspected alongside the errors array.
 
 The tool currently supports DOI and arXiv identifiers already present in paper records. It does not infer identifiers from titles, search for full text, assess whether a paper supports a scientific claim, or automatically update records. Authors, venues, publication types, years, categories, and journal references are metadata candidates, not evidence of scientific validity. arXiv version suffixes are normalized for lookup, while the returned source entry retains its versioned abstract URL.
+
+## Human review view
+
+Use `scripts/render_metadata_review.py` to convert the JSON suggestions into a Markdown review report. It groups candidates by Library entity, displays per-source field differences and response digests, preserves retrieval errors, and flags disagreement when sources suggest different values for the same field. It does not choose a winning source or approve any change.
 
 ## Tests
 
