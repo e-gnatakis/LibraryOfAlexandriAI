@@ -87,8 +87,8 @@ jobs:
             --preflight /tmp/exp018-preflight/exp018-eligibility-preflight.json \
             --data-dir /tmp/exp019-source \
             --output exp019-wpc-raw-subset.json \
-            --baseline-results /tmp/exp018-baseline/exp018-results.json \
-            --independent-results /tmp/exp019-independent/exp019-independent-results.json
+            --baseline-results "$EXP018_BASELINE_RESULTS" \
+            --independent-results "$EXP019_INDEPENDENT_RESULTS"
       - name: Preserve numerical comparison and provenance
         uses: actions/upload-artifact@v4
         with:
