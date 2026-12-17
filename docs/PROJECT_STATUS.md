@@ -26,9 +26,9 @@ Percentages count completed checklist items within each phase; they are planning
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
-| Automated test methods | 98 |
+| Automated test methods | 104 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 98 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 98 tests, with 9 explicitly skipped.
+Counts describe checked-in records, not the number of fully audited or independently verified resources. The 104 discovered test methods are split across the general validation job and specialized numerical workflows; the latest general job ran 104 tests, with 9 explicitly skipped (95 passed, 0 failed).
 
 ## Knowledge graph explorer — 17 December 2026\n\nA dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, displays recorded edges, and exposes each selected entity's connected records, predicates, source URLs, and relation basis. The layout is a deterministic local force simulation and does not encode scientific importance. It does not infer relationships. The graph JavaScript syntax is checked by the general CI workflow; browser end-to-end and accessibility testing remain open.\n\n## Typed identity and duplicate detection — 17 December 2026\n\nAdded [scripts/detect_duplicates.py](../scripts/detect_duplicates.py), a read-only standard-library detector for same-type DOI, arXiv, and canonical-URL collisions. It distinguishes intentional repository mirrors between `entities.json` and `repositories.json` from duplicate candidates, and does not merge records based on shared URLs across different semantic types. The initial registry scan found 0 exact same-type collision groups and 27 expected cross-collection repository mirrors. Eight focused tests cover DOI/arXiv/URL normalization, type-aware matching, mirror handling, identifier coverage, and the current registry baseline. The detector now runs in general CI; successful run [#673](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50124005102). Policy and identity precedence are documented in [IDENTITY_AND_DUPLICATES.md](IDENTITY_AND_DUPLICATES.md).\n\n## Repository audit — 16 December 2026
 
@@ -215,3 +215,8 @@ The downloaded artifact was inspected for record-lock identity, 92 windows per r
 ## EXP-019 exact replay update — 17 December 2026
 
 [EXP-019](experiments/EXP-019-independent-reproduction-exp018.md) WP-A provenance closure and WP-B exact pipeline replay passed in [workflow run #49936416732](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732). The artifact verifier passed 742/742 checks. Compared with the original EXP-018 artifact, all 9,200 window identities and correlation values in each of the three bands matched exactly; all 100 primary record maxima, 18,400 Q-map digests, 200 source checksums, and the frozen sample seed also matched. The corrected artifact preserves the preflight JSON and complete provenance chain. Result: 0/100 record-level exceedances of 0.8607; exact equal-tail 95% finite-frame interval 0–25/746 (0–3.351%); one-sided upper bound 20/746 (2.681%). This is exact replay using the same implementation, not yet an independent Q-transform reproduction. WP-C and WP-D remain open. See [EXP-019 results](experiments/EXP-019-results-2026-12-17.md).
+
+
+## Cross-registry integrity — 17 December 2026
+
+The general validator now enforces a typed relation vocabulary and subject/object type contract, one-to-one repository/entity mirrors by canonical URL, and explicit claim-to-discovery foreign keys. Five claim entities now carry a `discovery_id` field rather than relying on inferred name conventions. The checks are covered by focused negative tests. Successful general CI: [run #50138939115](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50138939115) — 104 tests run, 9 skipped, 0 failures.
