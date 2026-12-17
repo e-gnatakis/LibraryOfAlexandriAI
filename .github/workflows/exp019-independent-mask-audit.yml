@@ -2,6 +2,15 @@ name: EXP-019 independent DQ and injection-mask audit
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp019-independent-mask-audit.yml"
+      - "scripts/exp019_mask_audit.py"
+      - "scripts/run_exp019_mask_audit.py"
+      - "scripts/analyze_gw150914_exp018_calibration.py"
+      - "scripts/select_gwosc_o1_exp018_calibration.py"
+      - "data/exp018/selection-manifest-lock.json"
+      - "tests/test_exp019_mask_audit*.py"
 
 permissions:
   actions: read
