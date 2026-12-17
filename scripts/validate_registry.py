@@ -105,13 +105,18 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
             f"unmatched entity URLs={extra}"
         )
 
-    claim_entity_ids = {item["id"] for item in entities if item["type"] == "claim"}
-    expected_claim_entity_ids = {f"claim-{item['id']}" for item in discoveries_doc["discoveries"]}
-    if claim_entity_ids != expected_claim_entity_ids:
+    claim_entities = [item for item in entities if item["type"] == "claim"]
+    discovery_ids = {item["id"] for item in discoveries_doc["discoveries"]}
+    mapped_discovery_ids = [item.get("discovery_id") for item in claim_entities]
+    if any(not discovery_id for discovery_id in mapped_discovery_ids):
+        errors.append("every claim entity must declare its discovery_id foreign key")
+    if len(mapped_discovery_ids) != len(set(mapped_discovery_ids)):
+        errors.append("claim entities contain duplicate discovery_id foreign keys")
+    if set(mapped_discovery_ids) != discovery_ids:
         errors.append(
-            "claim entities and discovery records differ: "
-            f"missing claim entities={sorted(expected_claim_entity_ids - claim_entity_ids)}; "
-            f"claims without discovery records={sorted(claim_entity_ids - expected_claim_entity_ids)}"
+            "claim entity discovery_id foreign keys and discovery records differ: "
+            f"unmapped discoveries={sorted(discovery_ids - set(mapped_discovery_ids))}; "
+            f"unknown discovery references={sorted(set(mapped_discovery_ids) - discovery_ids)}"
         )
 
     entity_types = {item["id"]: item["type"] for item in entities}
