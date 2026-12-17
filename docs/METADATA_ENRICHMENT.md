@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`scripts/enrich_metadata.py` queries Crossref and OpenAlex for paper entities with a DOI. It emits proposed metadata changes; it never edits `registry/entities.json` or any other canonical registry.
+`scripts/enrich_metadata.py` queries Crossref and OpenAlex for DOI-identified papers and arXiv's Atom API for arXiv-identified papers. It emits proposed metadata changes; it never edits `registry/entities.json` or any other canonical registry.
 
 ## Run
 
@@ -13,20 +13,20 @@ python scripts/enrich_metadata.py
 python scripts/enrich_metadata.py --output /tmp/library-metadata-suggestions.json
 ```
 
-The command uses the public Crossref REST API and OpenAlex API. It requires network access only when explicitly run. No API key is required for this initial public-API workflow. Network calls have a finite timeout and identify the client with a User-Agent.
+The command uses the public Crossref REST API, OpenAlex API, and arXiv Atom API. It requires network access only when explicitly run. No API key is required for these public metadata endpoints. Requests use a descriptive User-Agent and finite timeouts. arXiv identifiers are batched into one API request per run to avoid unnecessary repeated calls.
 
 ## Output and review rules
 
 Each source response becomes a separate suggestion containing:
-- Library entity ID and DOI;
+- Library entity ID and external identifier;
 - source name and source-record URL/identifier;
 - candidate field differences;
-- SHA-256 digest of the normalized raw JSON response;
+- SHA-256 digest of the normalized JSON response or raw arXiv Atom response;
 - `review_status: unreviewed_suggestion`.
 
-The report explicitly states `canonical_registry_modified: false`. A failed source is reported separately; the other source is still attempted. The command exits nonzero if any source request failed, so partial results must be inspected alongside the errors array.
+The report explicitly states `canonical_registry_modified: false`. A failed source is reported separately; other sources are still attempted. The command exits nonzero if any source request failed, so partial results must be inspected alongside the errors array.
 
-The tool currently handles DOI-identified paper records only. It does not infer DOIs from titles, does not search for full text, does not assess whether a paper supports a scientific claim, and does not automatically update records. Authors, venues, publication types, and years are metadata candidates, not evidence of scientific validity.
+The tool currently supports DOI and arXiv identifiers already present in paper records. It does not infer identifiers from titles, search for full text, assess whether a paper supports a scientific claim, or automatically update records. Authors, venues, publication types, years, categories, and journal references are metadata candidates, not evidence of scientific validity. arXiv version suffixes are normalized for lookup, while the returned source entry retains its versioned abstract URL.
 
 ## Tests
 
@@ -41,6 +41,5 @@ Live API calls are deliberately excluded from CI to keep validation deterministi
 ## Next extensions
 
 - Add explicit source freshness and retrieval provenance to a reviewed metadata snapshot.
-- Add arXiv metadata as a separate adapter.
 - Add a human-readable diff and conflict report for multiple sources.
 - Extend to ORCID/ROR only after identifier resolution rules and source precedence are specified.
