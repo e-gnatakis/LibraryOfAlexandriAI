@@ -7,7 +7,10 @@ being independently checked.
 import random
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    raise unittest.SkipTest("NumPy-dependent parity suite runs in the dedicated WP-D workflow") from exc
 
 from scripts.analyze_gw150914_background import window_is_valid
 from scripts.exp019_mask_audit import (
