@@ -6,7 +6,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Establish an English-only, free-first project structure.
 - [x] Separate repositories, entities, relations, and scientific claims.
-- [x] Define independent evidence dimensions.
+- [x] Define independent evidence dimensions.\n- [x] Define interoperable evidence locator selectors and a review gate for pinpoint evidence.
 - [x] Add a standard-library registry validator and pull-request workflow.
 - [ ] Audit every repository record against its canonical source; prioritize unknown and mixed license records.
 - [ ] Confirm license scope for every candidate.
@@ -20,7 +20,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Prefer primary sources, artifacts, and reproducible work over popular projects.
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
 - [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, rank-47 local optimality, and GW150914 open-strain timing).
-- [ ] Record negative results, corrections, disputes, and failed replications.
+- [ ] Record negative results, corrections, disputes, and failed replications.\n- [ ] Inspect primary sources and populate exact evidence locators before promoting claims to reviewed.
 
 ## Phase 3 — Library v0.1 discovery workflow
 
