@@ -41,7 +41,7 @@ The test suite injects local fixture responses and performs no network calls:
 python -m unittest discover -s tests -v
 ```
 
-Live API calls are deliberately excluded from CI to keep validation deterministic, free-first, and independent of third-party uptime or rate limits.
+Live API calls are deliberately excluded from the validation CI to keep it deterministic, free-first, and independent of third-party uptime or rate limits. For an explicit live run, use **Actions → Live scholarly metadata enrichment → Run workflow**. The manually triggered workflow queries the current DOI/arXiv paper records and uploads a JSON + Markdown review package for seven days. It preserves partial output even if one provider fails; inspect the errors section before accepting any suggestion.
 
 ## Next extensions
 
