@@ -1,4 +1,5 @@
 name: EXP-019 predeclared raw-data Q-transform subset comparison
+# Re-run after hardening the direct-execution import path.
 
 on:
   workflow_dispatch:
