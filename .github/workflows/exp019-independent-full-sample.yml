@@ -52,6 +52,12 @@ jobs:
           run-id: 49936416732
           github-token: ${{ github.token }}
           path: /tmp/exp018-baseline
+      - name: Locate frozen baseline result JSON
+        run: |
+          set -euo pipefail
+          BASELINE_FILE="$(find /tmp/exp018-baseline -name exp018-results.json -type f -print -quit)"
+          test -n "$BASELINE_FILE"
+          echo "EXP018_BASELINE_RESULTS=$BASELINE_FILE" >> "$GITHUB_ENV"
       - name: Rebuild and verify frozen 100-record selection
         run: |
           set -euo pipefail
