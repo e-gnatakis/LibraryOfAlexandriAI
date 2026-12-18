@@ -23,7 +23,7 @@ Four repositories were added as candidate records on this synchronization branch
 
 | Repository | Potential contribution | Current disposition |
 |---|---|---|
-| [Anneal](https://github.com/google/anneal) | Lean-backed verification of Rust programs; receipts separate proven properties, assumptions and unchecked behavior. | Candidate only. Its README calls it alpha quality and says it is not yet a trustworthy oracle for program correctness. |
+| [Anneal](https://github.com/google/anneal) | Lean-backed verification of Rust programs; receipts separate proven properties, assumptions and unchecked behavior. | Candidate only. Its README calls it alpha quality and says it is not yet a trustworthy oracle for program correctness. The root contains separate Apache-2.0, BSD and MIT license files, so the catalogue records mixed component licensing rather than relying only on the repository metadata's Apache-2.0 label. |
 | [LeanDojo-v2](https://github.com/lean-dojo/LeanDojo-v2) | Lean repository tracing, theorem/proof-state/premise extraction, retrieval and AI-assisted theorem-prover research. | Candidate only. Training and hosted inference can require substantial compute or external services. |
 | [Lean Copilot](https://github.com/lean-dojo/LeanCopilot) | Lean-integrated tactic suggestion, premise selection and proof search. | Candidate only. Model weights, local compute and optional cloud inference have separate requirements. |
 | [Open Ontologies](https://github.com/fabio-rovai/open-ontologies) | Ontology change planning, validation and independently checkable certificates. | Candidate only. The README distinguishes its MIT engine from a hosted commercial platform; certificate semantics and trust boundary need inspection. |
