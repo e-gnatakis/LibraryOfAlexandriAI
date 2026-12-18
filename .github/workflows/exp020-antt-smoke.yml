@@ -1,6 +1,9 @@
 name: EXP-020 AnTT smoke test
 
 on:
+  push:
+    branches:
+      - experiment/exp020-antt-free-runner-smoke
   workflow_dispatch:
 
 permissions:
