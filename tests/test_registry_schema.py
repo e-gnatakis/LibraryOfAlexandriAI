@@ -61,6 +61,78 @@ class RegistrySchemaTests(unittest.TestCase):
         errors = validate_registry.schema_errors(broken, self.schema, "relations.json")
         self.assertTrue(any("unreviewed_extra" in error for error in errors), errors)
 
+    def discovery_with_locator(self, locator):
+        document = self.load_registry("discoveries.json")
+        document["discoveries"][0]["evidence"][0]["locator"] = locator
+        return document
+
+    def test_accepts_each_supported_evidence_selector(self):
+        selectors = [
+            {"type": "TextQuoteSelector", "exact": "Theorem 1.1"},
+            {"type": "TextPositionSelector", "start": 10, "end": 20},
+            {"type": "FragmentSelector", "value": "theorem-1-1"},
+            {"type": "XPathSelector", "value": "/html/body/main/p[2]"},
+        ]
+        for locator in selectors:
+            with self.subTest(selector=locator["type"]):
+                document = self.discovery_with_locator(locator)
+                errors = validate_registry.schema_errors(
+                    document, self.schema, "discoveries.json"
+                )
+                self.assertEqual([], errors, errors)
+
+    def test_rejects_selector_missing_its_required_value(self):
+        selectors = [
+            {"type": "TextQuoteSelector"},
+            {"type": "TextPositionSelector", "start": 10},
+            {"type": "FragmentSelector"},
+            {"type": "XPathSelector"},
+        ]
+        for locator in selectors:
+            with self.subTest(selector=locator["type"]):
+                document = self.discovery_with_locator(locator)
+                errors = validate_registry.schema_errors(
+                    document, self.schema, "discoveries.json"
+                )
+                self.assertTrue(errors)
+
+    def test_rejects_unknown_selector_type(self):
+        document = self.discovery_with_locator(
+            {"type": "PageNumberSelector", "value": "12"}
+        )
+        errors = validate_registry.schema_errors(
+            document, self.schema, "discoveries.json"
+        )
+        self.assertTrue(errors)
+
+    def test_text_position_selector_requires_increasing_range(self):
+        evidence = {
+            "id": "ev-test",
+            "locator": {"type": "TextPositionSelector", "start": 20, "end": 20},
+        }
+        errors = validate_registry.evidence_locator_errors(evidence)
+        self.assertTrue(errors)
+        self.assertIn("end must be greater than start", errors[0])
+
+    def test_text_position_selector_accepts_increasing_range(self):
+        evidence = {
+            "id": "ev-test",
+            "locator": {"type": "TextPositionSelector", "start": 20, "end": 21},
+        }
+        self.assertEqual([], validate_registry.evidence_locator_errors(evidence))
+
+    def test_reviewed_discovery_requires_at_least_one_locator(self):
+        document = self.load_registry("discoveries.json")
+        discovery = copy.deepcopy(document["discoveries"][0])
+        discovery["record_status"] = "reviewed"
+        self.assertTrue(validate_registry.discovery_evidence_errors(discovery))
+
+        discovery["evidence"][0]["locator"] = {
+            "type": "TextQuoteSelector",
+            "exact": "A verified passage",
+        }
+        self.assertEqual([], validate_registry.discovery_evidence_errors(discovery))
+
 
 if __name__ == "__main__":
     unittest.main()
