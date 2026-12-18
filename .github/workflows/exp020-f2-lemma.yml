@@ -72,18 +72,22 @@ jobs:
           cd "$RUNNER_TEMP/exp020-f2-project"
           ANTT="$RUNNER_TEMP/rattle/antt/target/release/antt"
           ANTT_CORE="$RUNNER_TEMP/rattle/antt/target/release/antt-core"
-          "$ANTT" check src 2>&1 | tee "$RUNNER_TEMP/exp020-f2-logs/ordinary-check.txt"
-          for theorem in f2_add_self_zero f2_add_assoc f2_mul_distrib_left; do
-            for attempt in 1 2; do
-              CACHE="$RUNNER_TEMP/exp020-f2-cache-$theorem-$attempt"
-              mkdir -p "$CACHE"
+          for attempt in 1 2; do
+            CACHE="$RUNNER_TEMP/exp020-f2-cache-$attempt"
+            mkdir -p "$CACHE"
+            export ANTT_CACHE_DIR="$CACHE"
+            {
+              echo "=== ordinary checker, fresh cache attempt $attempt ==="
+              "$ANTT" check src
+            } 2>&1 | tee "$RUNNER_TEMP/exp020-f2-logs/ordinary-check-$attempt.txt"
+            for theorem in f2_add_self_zero f2_add_assoc f2_mul_distrib_left; do
               {
-                echo "=== $theorem: fresh-cache slow-kernel attempt $attempt ==="
+                echo "=== $theorem: slow-kernel recheck, cache attempt $attempt ==="
                 "$ANTT_CORE" --show "exp020.F2.$theorem" "$CACHE"
               } 2>&1 | tee "$RUNNER_TEMP/exp020-f2-logs/$theorem-$attempt.txt"
             done
           done
-          echo "EXP-020-B PASS: F2 algebra source checked; three named theorems rechecked twice with fresh slow-kernel caches." | tee "$RUNNER_TEMP/exp020-f2-logs/verdict.txt"
+          echo "EXP-020-B PASS: F2 algebra source checked twice; three named theorems rechecked in each fresh cache with the slow kernel." | tee "$RUNNER_TEMP/exp020-f2-logs/verdict.txt"
 
       - name: Upload experiment logs
         if: always()
