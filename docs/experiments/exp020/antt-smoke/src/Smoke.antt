@@ -1,0 +1,8 @@
+from std.Path use refl, ◌≡◌
+
+identity : (A : Type 0) → A → A
+identity A x = x
+
+identity_smoke : (A : Type 0) (x : A) → identity A x ≡ x
+unfolding identity
+identity_smoke A x = refl
