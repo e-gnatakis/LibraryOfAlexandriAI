@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-18",
   "repositories": [
     {
       "id": "alphageometry",
@@ -851,6 +851,132 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. The Library has not yet executed the companion scripts."
+    },
+    {
+      "id": "google-anneal",
+      "type": "repository",
+      "title": "Anneal",
+      "canonical_url": "https://github.com/google/anneal",
+      "owner": "google",
+      "description": "Alpha-quality formal verification framework for Rust programs using Lean 4; validates programs, specifications and proofs and emits a receipt separating proven properties, assumptions and unverified behavior.",
+      "areas": [
+        "formal_methods",
+        "computer_science",
+        "programming_languages"
+      ],
+      "resource_type": "formal_verification_tool",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository code",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google/anneal/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/google/anneal",
+        "https://github.com/google/anneal/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-18",
+      "review_notes": "Official GitHub repository metadata reports Apache-2.0. README explicitly describes the project as alpha quality and not yet a trustworthy oracle for program correctness. Candidate for studying machine-readable verification receipts and explicit trust boundaries; not a current Library dependency."
+    },
+    {
+      "id": "leandojo-v2",
+      "type": "repository",
+      "title": "LeanDojo-v2",
+      "canonical_url": "https://github.com/lean-dojo/LeanDojo-v2",
+      "owner": "lean-dojo",
+      "description": "Framework for tracing Lean 4 repositories, extracting theorem/proof-state/premise data, and training, evaluating or deploying AI-assisted theorem-proving agents.",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "resource_type": "ai_theorem_proving_infrastructure",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository code",
+            "spdx": "MIT",
+            "source_url": "https://github.com/lean-dojo/LeanDojo-v2/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/lean-dojo/LeanDojo-v2",
+        "https://arxiv.org/abs/2611.09048",
+        "https://github.com/lean-dojo/LeanDojo-v2/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-18",
+      "review_notes": "Official repository metadata reports MIT. README describes repository tracing, theorem/proof-state/premise extraction, retrieval-augmented agents, local Hugging Face agents and external inference APIs. Full training/deployment stack may require substantial compute and optional hosted inference; no free unlimited inference is implied. Candidate only."
+    },
+    {
+      "id": "lean-copilot",
+      "type": "repository",
+      "title": "Lean Copilot",
+      "canonical_url": "https://github.com/lean-dojo/LeanCopilot",
+      "owner": "lean-dojo",
+      "description": "Lean 4 integration for LLM-assisted theorem proving, including tactic suggestions, premise selection and proof search, with support for local or cloud-hosted models.",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "resource_type": "ai_theorem_proving_assistant",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "repository code",
+            "spdx": "MIT",
+            "source_url": "https://github.com/lean-dojo/LeanCopilot/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/lean-dojo/LeanCopilot",
+        "https://arxiv.org/abs/2404.12534",
+        "https://github.com/lean-dojo/LeanCopilot/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-18",
+      "review_notes": "Official repository metadata reports MIT. README documents model-backed tactic suggestion, proof search and premise selection, with local or cloud model options. Model weights, inference services, CUDA and build dependencies have separate operational/licensing considerations; candidate only, not a required dependency."
+    },
+    {
+      "id": "open-ontologies",
+      "type": "repository",
+      "title": "Open Ontologies",
+      "canonical_url": "https://github.com/fabio-rovai/open-ontologies",
+      "owner": "fabio-rovai",
+      "description": "Rust-based ontology change-planning and validation tool that reports downstream effects and produces independently checkable proof certificates for ontology changes.",
+      "areas": [
+        "knowledge_graphs",
+        "formal_methods",
+        "semantic_web"
+      ],
+      "resource_type": "ontology_validation_tool",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "open-source engine in this repository",
+            "spdx": "MIT",
+            "source_url": "https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/fabio-rovai/open-ontologies",
+        "https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-18",
+      "review_notes": "Official README describes a Rust engine, SHACL-related validation and independently checkable certificates; it distinguishes the MIT engine from a hosted commercial platform. Candidate for a bounded prototype around graph-change validation and provenance certificates, not yet tested or adopted. Verify current implementation, dependencies and certificate trust boundary before use."
     }
   ]
 }
