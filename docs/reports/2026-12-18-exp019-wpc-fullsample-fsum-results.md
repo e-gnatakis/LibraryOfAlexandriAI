@@ -45,7 +45,7 @@ The successful run captured:
 - SciPy OpenBLAS 0.3.31.dev, four threads, pthreads, SkylakeX dispatch.
 - `threadpoolctl` 3.8.0.
 
-This is the first recorded runtime fingerprint for this full-sample independent run. The original baseline run did not preserve an equivalent runtime fingerprint, so the BLAS/CPU configuration cannot yet be compared directly. Backend/reduction-order variation remains a plausible explanation, not a proven cause.
+The original baseline job log confirms the same Python 3.12.16, NumPy 2.5.5, and SciPy 1.18.1 package versions, and the same Ubuntu 26.04 image family. However, the baseline used runner image release `20261129.15.1`, while this independent run used `20261214.36.1`. The baseline did not preserve an equivalent BLAS/CPU/thread-pool fingerprint, so the backend and hardware configuration cannot be compared directly. Package-version mismatch is therefore not supported as the explanation; runner-image, CPU dispatch, BLAS build/configuration, or reduction-order variation remain plausible but unproven causes.
 
 ## Important limitation
 
