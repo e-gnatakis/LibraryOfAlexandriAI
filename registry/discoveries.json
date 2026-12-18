@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-18",
   "discoveries": [
     {
       "id": "alphaevolve-4x4-complex-matmul-48",
@@ -176,7 +176,11 @@
           "type": "primary_peer_reviewed_paper",
           "url": "https://doi.org/10.1038/s41586-022-05172-4",
           "source_date": "2022-10-05",
-          "supports": "The Nature paper reports that AlphaTensor found a 47-multiplication algorithm for 4×4 matrix multiplication over Z₂, compared with 49 for two levels of Strassen's algorithm. It describes the task as tensor decomposition and states that the resulting algorithms are provably correct."
+          "supports": "The Nature paper reports that AlphaTensor found a 47-multiplication algorithm for 4×4 matrix multiplication over Z₂, compared with 49 for two levels of Strassen's algorithm. It describes the task as tensor decomposition and states that the resulting algorithms are provably correct.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "In particular, AlphaTensor finds an algorithm for multiplying 4 × 4 matrices using 47 multiplications in ℤ₂, thereby outperforming Strassen’s two-level algorithm, which involves 7² = 49 multiplications."
+          }
         },
         {
           "id": "ev-alphatensor-official-repo",
