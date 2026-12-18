@@ -867,21 +867,33 @@
       "resource_type": "formal_verification_tool",
       "record_status": "candidate",
       "license": {
-        "status": "confirmed",
+        "status": "mixed",
         "components": [
           {
-            "scope": "repository code",
+            "scope": "repository components marked Apache-2.0",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google/anneal/blob/main/LICENSE"
+            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-APACHE"
+          },
+          {
+            "scope": "repository components marked BSD-3-Clause",
+            "spdx": "BSD-3-Clause",
+            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-BSD"
+          },
+          {
+            "scope": "repository components marked MIT",
+            "spdx": "MIT",
+            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-MIT"
           }
         ]
       },
       "source_urls": [
         "https://github.com/google/anneal",
-        "https://github.com/google/anneal/blob/main/LICENSE"
+        "https://github.com/google/anneal/blob/main/LICENSE-APACHE",
+        "https://github.com/google/anneal/blob/main/LICENSE-BSD",
+        "https://github.com/google/anneal/blob/main/LICENSE-MIT"
       ],
       "last_checked": "2026-12-18",
-      "review_notes": "Official GitHub repository metadata reports Apache-2.0. README explicitly describes the project as alpha quality and not yet a trustworthy oracle for program correctness. Candidate for studying machine-readable verification receipts and explicit trust boundaries; not a current Library dependency."
+      "review_notes": "The GitHub repository metadata reports Apache-2.0, but the root contains separate LICENSE-APACHE, LICENSE-BSD and LICENSE-MIT files; therefore the catalogue records mixed licensing rather than treating the entire repository as Apache-2.0. The README describes Anneal as alpha quality and not yet a trustworthy oracle for program correctness. Candidate for studying machine-readable verification receipts and explicit trust boundaries; not a current Library dependency."
     },
     {
       "id": "leandojo-v2",
