@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -597,6 +597,62 @@
         "formal_methods",
         "computational_complexity"
       ]
+    },
+    {
+      "id": "repo-google-anneal",
+      "type": "repository",
+      "title": "Anneal",
+      "canonical_url": "https://github.com/google/anneal",
+      "areas": [
+        "formal_methods",
+        "computer_science",
+        "programming_languages"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-leandojo-v2",
+      "type": "repository",
+      "title": "LeanDojo-v2",
+      "canonical_url": "https://github.com/lean-dojo/LeanDojo-v2",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-lean-copilot",
+      "type": "repository",
+      "title": "Lean Copilot",
+      "canonical_url": "https://github.com/lean-dojo/LeanCopilot",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-open-ontologies",
+      "type": "repository",
+      "title": "Open Ontologies",
+      "canonical_url": "https://github.com/fabio-rovai/open-ontologies",
+      "areas": [
+        "knowledge_graphs",
+        "formal_methods",
+        "semantic_web"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
     }
   ]
 }
