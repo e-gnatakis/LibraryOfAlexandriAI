@@ -1,6 +1,6 @@
 # EXP-020 — AnTT formal-verification pilot
 
-**Status:** proposed pilot; no AnTT build or proof has yet been executed by this Library.  
+**Status:** EXP-020-A toolchain smoke passed; EXP-020-B finite-field algebra pilot is in progress.  
 **Created:** 2026-12-18  
 **External tool:** [Anthropic Rattle](https://github.com/anthropics/rattle), specifically its AnTT proof assistant.  
 **Pinned source revision:** `3237c1496bb7566637d2bacf51c67d8c984d4e56` (Rattle repository `main` at the time of inspection).
@@ -51,6 +51,8 @@ Primary upstream references:
 
 ### EXP-020-A — toolchain and checker smoke test
 
+**Outcome: PASS (18 December 2026).** GitHub Actions run [#50360437980](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50360437980) built the pinned AnTT revision on `ubuntu-latest` in 14m 58s, with peak RSS 6,294,652 KiB. The polymorphic identity theorem was admitted with zero rejected declarations and zero holes. The ordinary checker and fresh-cache slow-kernel recheck passed twice; each slow-kernel report checked 155 items, reported no native extensions and `axioms: none`. The logs are preserved as artifact `exp020-antt-smoke-logs` (ID `17256745852`). This is a toolchain smoke result, not a proof about AlphaTensor.
+
 1. Check out the exact upstream revision above; do not track a floating `main`.
 2. Build AnTT on a supported x86-64 Linux environment, recording OS, Rust toolchain, compiler versions, peak memory, duration, and all build commands.
 3. Create a minimal standalone AnTT project following the upstream primer.
@@ -65,7 +67,7 @@ A build failure due to runner memory or platform limitations is an infrastructur
 
 ### EXP-020-B — finite-field lemma
 
-If A passes, formalize a small, explicit lemma over the two-element field (or an equivalent bit-level representation), with all definitions and assumptions visible.
+**Status: in progress.** Draft PR [#9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/9) defines the carrier as `Bool`, addition as XOR and multiplication as AND. It states explicit laws for additive identity, characteristic two, additive commutativity/associativity, multiplicative identity/commutativity, and distributivity. The workflow builds the same pinned AnTT revision and rechecks three named theorems twice with separate fresh caches and the slow kernel. No pass is claimed until the corrected workflow completes successfully.
 
 The purpose is to test whether AnTT's available libraries and proof workflow are suitable for the algebra used by the Library's existing AlphaTensor F₂ verification.
 
@@ -104,6 +106,8 @@ Stop or defer integration if:
 
 ## 7. Current outcome
 
-**Readiness assessment only.** Upstream documentation and repository metadata have been inspected. No AnTT executable has been built, no theorem has been checked, and no scientific result has been upgraded.
+- EXP-020-A: **PASS**, with the build and checker evidence recorded above.
+- EXP-020-B: **in progress**, pending the corrected full workflow and fresh-cache slow-kernel results.
+- EXP-020-C: not started; one bounded AlphaTensor coefficient identity will be selected only after B passes.
 
-The next evidence-bearing milestone is EXP-020-A, followed by EXP-020-B only if A passes.
+No AlphaTensor theorem has been formally checked, and no scientific record status has been upgraded.
