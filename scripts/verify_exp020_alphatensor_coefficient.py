@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 FIXTURE = Path("experiments/fixtures/alphatensor-matmulcatalog-scheme.json")
-EXPECTED_SHA256 = "857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f"
+EXPECTED_SHA256 = "65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd"
 EXPECTED_ACTIVE_TERMS = [21, 22, 26, 27, 29, 30]
 
 
