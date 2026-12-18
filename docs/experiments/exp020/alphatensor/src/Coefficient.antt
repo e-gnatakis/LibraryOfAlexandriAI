@@ -1,0 +1,27 @@
+from exp020.F2 use F2, f2_add, f2_mul
+from std.Bool use true, false
+from std.Path use refl, ◌≡◌
+
+-- One preselected coefficient from the 4x4, rank-47 AlphaTensor F2 scheme.
+-- The independent fixture audit establishes that exactly terms
+-- 21, 22, 26, 27, 29, and 30 contribute 1 to this coefficient.
+-- Each contributing term is the product of three source bits equal to 1.
+coefficient_A03_B30_to_C12 : F2
+coefficient_A03_B30_to_C12 =
+  f2_add
+    (f2_add
+      (f2_add
+        (f2_add
+          (f2_add
+            (f2_mul (f2_mul true true) true)
+            (f2_mul (f2_mul true true) true))
+          (f2_mul (f2_mul true true) true))
+        (f2_mul (f2_mul true true) true))
+      (f2_mul (f2_mul true true) true))
+    (f2_mul (f2_mul true true) true)
+
+-- Six unit contributions cancel in characteristic two.
+coefficient_A03_B30_to_C12_zero :
+  coefficient_A03_B30_to_C12 ≡ false
+unfolding coefficient_A03_B30_to_C12 f2_add f2_mul
+coefficient_A03_B30_to_C12_zero = refl
