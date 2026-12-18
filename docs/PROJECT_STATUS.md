@@ -1,9 +1,22 @@
 # Project Status
 
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-18  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
+
+
+## Synchronization update — 18 December 2026
+
+This section records work completed after the previous dashboard snapshot. It deliberately separates the current `main` state from work still held in open pull requests.
+
+- The repository catalogue now contains 31 candidate records. Four additional formal-methods and knowledge-graph tools were added as candidates: [Anneal](https://github.com/google/anneal), [LeanDojo-v2](https://github.com/lean-dojo/LeanDojo-v2), [Lean Copilot](https://github.com/lean-dojo/LeanCopilot), and [Open Ontologies](https://github.com/fabio-rovai/open-ontologies). [Formal Papers & PaperLib](https://github.com/google-deepmind/formal-papers) was already present; it was not duplicated.
+- These additions are discovery records only. None is a runtime dependency or an adopted verification authority. Anneal describes itself as alpha quality; LeanDojo and Lean Copilot may involve significant compute or model/inference requirements; Open Ontologies' README distinguishes its MIT engine from a hosted platform.
+- EXP-019 WP-C's latest full-sample run #50261894476 passed the frozen exact-reproduction criterion: 100 records, 9,200 paired windows, 18,400 Q-map digests, 200 source hashes, 9,200/9,200 scalar correlations bitwise equal in all three bands, 100/100 record maxima and exceedance flags matching, and 0/100 exceedances. The finite-frame interval remains [0, 25] of 746 records (0–3.3512%). The earlier tiny roundoff discrepancy seen in run #50177150003 remains unexplained; it is not evidence of a scientific effect. See the [run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50261894476) and the dedicated report to be linked from the current-state sync report.
+- EXP-019 WP-D independent data-quality and injection-mask audit passed in run #50141584418. It independently read and hashed source masks and reproduced the frozen eligibility/injection classifications; it did not claim direct comparison against raw mask vectors preserved by the preflight.
+- Evidence-locator infrastructure already exists in `registry/schema.json` and the validator. The outstanding issue is coverage: the baseline audit found 0/20 evidence records with locators; PR #5 adds a primary-paper quote locator for the AlphaTensor Nature evidence (1/20 on that branch). Do not describe the selector model as newly introduced.
+- AnTT / Rattle remains an isolated, optional research-preview pilot. EXP-020's protocol and free-runner smoke workflow are in PRs #6 and #7; no AnTT build or proof success is claimed here while the workflow is still running. No upstream code is vendored and no mandatory CI dependency is added.
+- Open pull requests #1–#7 remain unmerged. Their changes are not counted as part of this `main` snapshot unless separately incorporated by this synchronization branch. Do not merge them without review.
 
 ## Roadmap progress
 
@@ -22,7 +35,7 @@ Percentages count completed checklist items within each phase; they are planning
 
 | Resource | Count |
 |---|---:|
-| Repository records | 27 |
+| Repository records | 31 |
 | Scientific discovery records | 5 |
 | Typed entities | 43 |
 | Sourced relations | 21 |
