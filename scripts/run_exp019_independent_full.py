@@ -164,7 +164,7 @@ def main() -> None:
         "runtime_fingerprint_included": True,
     }
     args.comparison_output.parent.mkdir(parents=True, exist_ok=True)
-    args.comparison_output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+    args.comparison_output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, indent=2), flush=True)
 
 
