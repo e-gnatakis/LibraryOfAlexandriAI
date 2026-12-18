@@ -1,6 +1,6 @@
 # EXP-020-C — AlphaTensor F₂ coefficient slice
 
-**Status:** implementation and CI verification pending.  
+**Status:** source audit implemented; first CI attempt blocked by a digest-algorithm mix-up; corrected rerun pending.  
 **Parent experiment:** EXP-020 AnTT formal-verification pilot.  
 **Pinned AnTT revision:** `3237c1496bb7566637d2bacf51c67d8c984d4e56`.
 
@@ -12,7 +12,7 @@ The pilot isolates one coefficient in the 4×4 matrix-multiplication tensor deco
 - input basis element: B[3,0] (row-major coordinate 12);
 - output coefficient: C[1,2] (row-major target coordinate 6).
 
-The catalog stores the W output coordinate transposed, so the corresponding source W coordinate is 9. The pinned fixture SHA-256 is `857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f`.
+The catalog stores the W output coordinate transposed, so the corresponding source W coordinate is 9. The pinned fixture SHA-256 is `65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd`.
 
 The independent standard-library audit is expected to find exactly six contributing rank terms (zero-based indices 21, 22, 26, 27, 29, 30). Their six unit contributions sum to zero in F₂.
 
@@ -34,3 +34,11 @@ A successful pilot will establish only this one coefficient identity for the pin
 - the coefficient-zero theorem passes the ordinary checker;
 - the slow kernel independently rechecks it in two newly created caches;
 - logs and toolchain details are retained as a workflow artifact.
+
+
+## Execution record
+
+- Workflow run [#50379281828](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379281828) stopped at the independent fixture audit, before cloning/building AnTT or checking the theorem.
+- Cause: the expected 40-character value was the Git blob SHA-1, but the script computes SHA-256. The workflow reported the actual file SHA-256 as `65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd`.
+- This is a fixture-pinning metadata bug, not a failed coefficient calculation or failed AnTT proof. No mathematical conclusion was drawn from this run.
+- The expected SHA-256 has been corrected; the workflow must pass the fixture audit and then complete both fresh-cache slow-kernel checks before EXP-020-C can be marked passed.
