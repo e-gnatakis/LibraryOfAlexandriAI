@@ -1,62 +1,67 @@
-# EXP-019 WP-C full-sample fsum diagnostic
+# EXP-019 WP-C full-sample reproduction and fsum diagnostic
 
 Date: 2026-12-18  
-Workflow run: [#50177150003](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50177150003)  
-Branch: `exp019-wpc-fullsample-fsum-diagnostic`  
-Commit analyzed: `7d9981379485ac0f3ceac0352a115789d57b6364`
+Primary successful workflow: [#50261894476](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50261894476)  
+Earlier diagnostic workflow: [#50177150003](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50177150003)  
+Branch: `exp019-wpc-fullsample-fsum-diagnostic`
 
-## Result
+## Executive result
 
-The full frozen 100-record sample completed successfully. The independent pipeline processed all 9,200 paired windows and produced a parallel fixed-order Python `math.fsum` Pearson-correlation diagnostic for every window in all three bands.
+The follow-up full-sample independent reproduction completed successfully and achieved an **exact full-sample match** against the frozen EXP-018 baseline. This resolves the prior WP-C scalar-comparison blocker for the frozen sample.
 
-The result artifact passed the independent result verifier:
+Workflow #50261894476 ran on commit `811ae6523fc6cf64fadcbe59ec1a6f0002909fc4` and completed with conclusion `success`.
 
-- 742/742 structural, provenance, design, and endpoint checks passed.
-- 100/100 selected records and 9,200/9,200 paired windows.
-- 18,400 detector Q-map digests and 200 source-file SHA-256 values.
-- Frozen sample seed reproduced exactly: `e8b2406b98dbd6c05bbfde2c6a6e26e777dd97a050d9c374b2c309d208b7f638`.
-- 0/100 record-level exceedances of the frozen primary benchmark.
-- Equal-tail exact finite-frame 95% interval: 0–25 of 746 records, or [0, 3.351206%].
-- One-sided exact 95% finite-frame upper bound: 20/746, or 2.680965%.
+## Verified full-sample results
 
-The original `numpy.corrcoef` statistic and EXP-018 primary endpoint were not changed. The fsum values are a diagnostic sidecar only.
+The downloaded artifact `exp019-independent-full-sample-results` (artifact ID `17218191111`) was inspected directly. All four JSON result files parse successfully, including the comparison JSON whose newline serialization had been corrected.
 
-## Numerical comparison
+- Independent verifier: **742/742 checks passed**.
+- 100/100 frozen records and 9,200/9,200 paired windows.
+- 18,400/18,400 detector Q-map digests match the preserved baseline.
+- 9,200/9,200 window identity metadata match.
+- 200/200 source-file SHA-256 values match.
+- Frozen sample seed matches exactly: `e8b2406b98dbd6c05bbfde2c6a6e26e777dd97a050d9c374b2c309d208b7f638`.
+- 9,200/9,200 scalar correlations are bitwise equal in **each** of the three bands.
+- 100/100 record-level maxima are bitwise equal in each of the three bands.
+- 100/100 primary exceedance flags match.
+- Exact finite-frame interval matches.
+- Primary exceedances: 0/100.
 
-The independent full-sample comparison against the preserved EXP-018 baseline reports:
+The comparison artifact reports `status: exact_full_sample_match`, with maximum absolute scalar difference **0.0** for all three bands. No tolerance was applied.
 
-| Band | Windows | Bitwise-equal NumPy correlations | Maximum absolute difference |
-|---|---:|---:|---:|
-| 20–300 Hz | 9,200 | 902 | 1.4432899320127035e-15 |
-| 178–180 Hz | 9,200 | 853 | 5.551115123125783e-16 |
-| 54–55 Hz | 9,200 | 955 | 1.1102230246251565e-15 |
+## Primary endpoint
 
-All 18,400 Q-map archive digests, all 9,200 window identities, all 200 source hashes, the frozen sample seed, all primary exceedance flags, and the finite-frame interval match exactly. The scalar correlations and some record maxima are not bitwise identical. No tolerance was applied.
+The frozen primary statistic remains unchanged: maximum zero-lag H1/L1 band-trace correlation over 92 controls per record in the 20–300 Hz band, with the fixed event-reference benchmark 0.8607.
 
-The new fsum sidecar was also compared offline against both archived scalar result sets. It is not bitwise identical to either `numpy.corrcoef` result, as expected for a different summation procedure. Its maximum absolute displacement from the baseline values is 8.881784197001252e-16 (20–300 Hz), 4.440892098500626e-16 (178–180 Hz), and 7.771561172376096e-16 (54–55 Hz). Across the 9,200 windows, fsum is closer to the historical baseline than the independent NumPy scalar in 4,917 / 4,801 / 4,950 windows for the three bands respectively (ties excluded from those counts). This is descriptive only; it does not establish that fsum reproduces the historical algorithm.
+- 0/100 sampled record maxima reached the benchmark.
+- Equal-tail exact 95% finite-population interval: 0–25 of 746 records, or [0, 3.351206%].
+- One-sided exact 95% finite-population upper bound: 20/746, or 2.680965%.
 
-## Runtime fingerprint
+This is a finite-frame prevalence statement for the specified record-level statistic. It is not an event p-value, false-alarm rate, or astrophysical significance claim.
 
-The successful run captured:
+## What changed since the previous run
 
-- Python 3.12.16; NumPy 2.5.5.
-- Linux x86_64 runner.
-- NumPy OpenBLAS 0.3.34.237.2, four threads, pthreads, SkylakeX dispatch.
-- SciPy OpenBLAS 0.3.31.dev, four threads, pthreads, SkylakeX dispatch.
-- `threadpoolctl` 3.8.0.
+Workflow #50177150003 completed the same full-sample calculation and preserved all 18,400 Q-map digests, source hashes, window identities, and primary exceedance outcomes, but its scalar correlations differed from the historical baseline by up to approximately 1.44e-15. It also introduced a parallel fixed-order Python `math.fsum` diagnostic sidecar and runtime fingerprint.
 
-The original baseline job log confirms the same Python 3.12.16, NumPy 2.5.5, and SciPy 1.18.1 package versions, and the same Ubuntu 26.04 image family. However, the baseline used runner image release `20261129.15.1`, while this independent run used `20261214.36.1`. The baseline did not preserve an equivalent BLAS/CPU/thread-pool fingerprint, so the backend and hardware configuration cannot be compared directly. Package-version mismatch is therefore not supported as the explanation; runner-image, CPU dispatch, BLAS build/configuration, or reduction-order variation remain plausible but unproven causes.
+The follow-up #50261894476 ran the historical NumPy correlation path unchanged and matched the baseline scalar correlations bit-for-bit across all 9,200 windows. Its runtime fingerprint reports Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, and OpenBLAS thread pools using Haswell architecture dispatch. The earlier #50177150003 run reported SkylakeX dispatch.
 
-## Important limitation
+This is evidence that the earlier tiny roundoff discrepancy was not a stable property of the independent transform or frozen data: a subsequent full-sample execution reproduced the baseline exactly. However, the precise causal mechanism behind the earlier discrepancy is **not proven**. CPU dispatch, runner image, BLAS implementation/configuration, and floating-point reduction order remain possible contributors. Do not claim any one of these as the established cause.
 
-The diagnostic computes fsum on the independent run's maps. The historical baseline artifact preserves Q-map digests and scalar correlations, not the Q-map arrays. The exact matching Q-map digests establish byte-identical archived map outputs, but the baseline fsum values were not separately computed from a retained baseline array set. Therefore, this run alone does not constitute an empirical cross-run fsum reproduction.
+## fsum sidecar disposition
 
-## Artifact serialization correction
-
-The workflow run itself and its 742-check verifier passed. Post-run inspection found that the comparison JSON writer emitted a literal escaped newline suffix, making that one comparison artifact invalid JSON despite the underlying comparison data being present. This does not affect the independent result JSON, fsum diagnostic, or verifier. The writer has been corrected in commit `811ae6523fc6cf64fadcbe59ec1a6f0002909fc4`; the follow-up workflow is expected to confirm valid JSON serialization. No scientific result is upgraded on the basis of that code correction.
+The `math.fsum` diagnostic remains separate from the historical statistic. In #50261894476 it was computed for all 9,200 windows, and `primary_statistic_changed` is false. It is not needed to establish the exact baseline match, and it has not been shown to reproduce bit-for-bit across two independent fsum executions on the same retained arrays. It remains a diagnostic aid, not a replacement statistic.
 
 ## WP-C disposition
 
-**WP-C remains partial.** Full-sample independent Q-map and provenance agreement is reproduced; scalar roundoff remains unresolved. The fsum sidecar and runtime fingerprint improve diagnosis but do not yet identify the precise cause or provide an independently repeated full-sample fsum result.
+**WP-C: PASS for the frozen full-sample reproduction criterion.**
 
-Next controlled step: compare the fsum method across a second execution using the same frozen sample and map digests, while preserving the original `numpy.corrcoef` endpoint unchanged. If full arrays are not retained, the second run must regenerate and hash the maps again; do not infer missing arrays from digests.
+The independent Q-transform output, provenance, all scalar correlations, record maxima, primary flags, and finite-frame interval now match the frozen baseline exactly over the full 100-record sample. The strict comparison passed with zero tolerance.
+
+Open diagnostic question: why the earlier #50177150003 execution showed tiny scalar differences while #50261894476 did not. This unresolved explanation does not invalidate the successful exact reproduction in #50261894476, but should remain documented rather than retroactively attributed to a specific runtime component.
+
+## Scope and limitations
+
+- The result covers the frozen 100-record sample drawn from the 746-record finite frame, with 92 paired controls per record.
+- It does not establish a new astrophysical discovery or a general false-alarm rate.
+- The independent run retains Q-map hashes rather than the full Q-map arrays; exact digest agreement is strong byte-integrity evidence for the archived map outputs.
+- The fsum sidecar is diagnostic only and does not change the predeclared endpoint.
