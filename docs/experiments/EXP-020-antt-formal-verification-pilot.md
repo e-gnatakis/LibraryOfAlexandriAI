@@ -104,6 +104,36 @@ Stop or defer integration if:
 
 ## 7. Current outcome
 
-**Readiness assessment only.** Upstream documentation and repository metadata have been inspected. No AnTT executable has been built, no theorem has been checked, and no scientific result has been upgraded.
+**Decision:** retain AnTT as an optional, isolated formal-proof backend for selected mathematical claims and certificates. Do not integrate it into the Library runtime or required general-purpose CI. This is a bounded tooling decision, not a production endorsement.
 
-The next evidence-bearing milestone is EXP-020-A, followed by EXP-020-B only if A passes.
+### EXP-020-A — toolchain smoke test: PASS
+
+- Pinned upstream revision `3237c1496bb7566637d2bacf51c67d8c984d4e56` built successfully on a free GitHub-hosted x86-64 Linux runner.
+- Release build of `antt` and `antt-core` completed in 14m58s; peak resident memory was approximately 6.0 GiB.
+- A polymorphic identity theorem was accepted with zero rejected declarations and zero holes.
+- The ordinary checker and fresh-cache slow-kernel recheck both passed twice.
+- Each slow-kernel report checked 155 items; no native extensions and no axioms were reported.
+- Workflow: [#50360437980](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50360437980). General validation: [#50370003023](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50370003023).
+
+### EXP-020-B — finite F₂ algebra: PASS, bounded scope
+
+- Represented F₂ by Bool, with XOR addition and AND multiplication.
+- AnTT accepted 12 declarations, zero rejected declarations, and zero holes.
+- Three selected laws were slow-kernel rechecked twice with separate fresh caches: additive characteristic two, additive associativity, and left distributivity.
+- This is a finite-carrier law suite, not a packaged `Field` or `CommRing` instance. Multiplicative associativity and zero absorption were not included.
+- Workflow: [#50369910012](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50369910012).
+
+### EXP-020-C — AlphaTensor coefficient slice: IN PROGRESS
+
+- The selected coefficient is A[0,3] × B[3,0] → C[1,2], with source W coordinate 9 due to the catalog's output-coordinate transpose.
+- The standard-library source audit expects six contributing rank terms: zero-based indices 21, 22, 26, 27, 29, and 30; their parity is zero in F₂.
+- First workflow attempt [#50379281828](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379281828) stopped before AnTT build/check. The expected digest was a 40-character Git blob SHA-1 mistakenly labelled as SHA-256. This was an audit metadata defect, not a failed mathematical check.
+- The expected SHA-256 was corrected to `65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd`; the corrected workflow is [#50379899051](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379899051).
+- EXP-020-C must remain in progress until the fixture audit passes and the coefficient theorem is accepted by the ordinary checker and slow-kernel rechecked in two fresh caches.
+- Even on success, this proves only the selected coefficient identity and source-to-expression bridge, not all 4,096 tensor coefficients, the complete rank-47 decomposition, rank optimality, or any result outside F₂.
+
+### Integration boundary reaffirmed
+
+AnTT remains an optional, pinned, isolated toolchain. Proof artifacts should record source revision, toolchain fingerprint, exact proposition, assumptions, checker mode, fresh-cache status, and hashes. The Library's existing exact Python verifiers remain separate and useful. No AnTT dependency is added to the Library runtime, registry validation, or mandatory general CI.
+
+No scientific claim status has been upgraded by the AnTT pilot. A formal proof of a bounded proposition must not be presented as validation of a broader scientific interpretation.
