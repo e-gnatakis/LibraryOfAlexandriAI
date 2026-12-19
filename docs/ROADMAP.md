@@ -33,7 +33,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
 - [x] Add CLI record inspection for full evidence and limitations; browser views remain open.
-- [x] Add CLI traversal of sourced relations; a visual graph view remains open.
+- [x] Add CLI traversal of sourced relations.
 - [x] Add integration tests for AlphaEvolve identifier/relation lookup and AlphaFold 2 evidence inspection.
 
 ## Phase 4 — Research knowledge graph
@@ -43,6 +43,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Define typed external-identifier fields for DOI, arXiv, ORCID, and ROR; populate directly verified DOI/arXiv identifiers on the current paper records where available.
 - [ ] Expand identifier coverage across the catalogue, including ORCID, ROR, accession IDs, and authoritative source checks.
 - [x] Build lightweight local graph exploration using free tools ([local Knowledge Graph explorer](../web/graph.html)); nodes and edges are read directly from the canonical JSON registries.
+- [x] Add shortest directed evidence-path discovery between registered entities, exposing the basis, notes, and source URLs for every traversed relation; never infer missing edges.
 - [ ] Track provenance and source versions.
 
 ## Phase 5 — Reproducibility and analysis
