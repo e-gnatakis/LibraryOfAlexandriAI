@@ -28,7 +28,11 @@
           "type": "primary_manuscript",
           "url": "https://arxiv.org/abs/2506.13131",
           "source_date": "2025-06-16",
-          "supports": "The authors report a 48-multiplication algorithm for 4×4 complex matrix multiplication, compared with the 49 multiplications of the recursive Strassen construction in this setting."
+          "supports": "The authors report a 48-multiplication algorithm for 4×4 complex matrix multiplication, compared with the 49 multiplications of the recursive Strassen construction in this setting.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "multiply two $4 \\times 4$ complex-valued matrices using $48$ scalar multiplications"
+          }
         },
         {
           "id": "ev-alphaevolve-repo",
@@ -103,7 +107,11 @@
           "type": "primary_peer_reviewed_paper",
           "url": "https://doi.org/10.1038/s41586-021-03819-2",
           "source_date": "2021-07-15",
-          "supports": "The authors describe the AlphaFold 2 method, its blind CASP14 evaluation, the reported median backbone accuracy, comparison with the next-best method, and known limitations including reduced accuracy at low multiple-sequence-alignment depth and for certain inter-chain-contact-dependent targets."
+          "supports": "The authors describe the AlphaFold 2 method, its blind CASP14 evaluation, the reported median backbone accuracy, comparison with the next-best method, and known limitations including reduced accuracy at low multiple-sequence-alignment depth and for certain inter-chain-contact-dependent targets.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "median backbone accuracy of 0.96 Å r.m.s.d._{95}"
+          }
         },
         {
           "id": "ev-af2-casp14-assessment",
@@ -271,7 +279,11 @@
           "type": "research_preprint",
           "url": "https://hexagonmath.org/pdf/2612.00461v1",
           "source_date": "2026-12-05",
-          "supports": "Theorem 1.1 proves R_F₂(⟨3,4,4⟩) ≥ 32 and R_F₂(⟨4,4,4⟩) ≥ 39. The paper describes exact integer/rational counting arguments, including the contradictions 1136 > 900 and 33696 > 6750, and explicitly states that deciding whether a 39-term binary decomposition exists remains open."
+          "supports": "Theorem 1.1 proves R_F₂(⟨3,4,4⟩) ≥ 32 and R_F₂(⟨4,4,4⟩) ≥ 39. The paper describes exact integer/rational counting arguments, including the contradictions 1136 > 900 and 33696 > 6750, and explicitly states that deciding whether a 39-term binary decomposition exists remains open.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "R_{\\mathbb{F}_2}(\\langle 4,4,4\\rangle)\\geq 39"
+          }
         },
         {
           "id": "ev-wu-peng-lower-bound-39-code",
@@ -345,7 +357,11 @@
           "type": "research_preprint",
           "url": "https://hexagonmath.org/2611.00375v2",
           "source_date": "2026-11-29",
-          "supports": "Version 2 states that five pairwise inequivalent rank-47 F₂ schemes, including AlphaTensor and every public rank-47 scheme known to the author, are locally optimal to depth 18; a rank-46 decomposition can share at most 28 terms with any of those five classes. The paper says the local-optimality result is proved in Lean 4."
+          "supports": "Version 2 states that five pairwise inequivalent rank-47 F₂ schemes, including AlphaTensor and every public rank-47 scheme known to the author, are locally optimal to depth 18; a rank-46 decomposition can share at most 28 terms with any of those five classes. The paper says the local-optimality result is proved in Lean 4.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "five pairwise inequivalent decompositions of rank 47 over $\\mathbb{F}_2$ are locally optimal to depth 18"
+          }
         },
         {
           "id": "ev-tomar-rank47-local-optimality-zenodo",
