@@ -1,6 +1,6 @@
 # EXP-020-C — AlphaTensor F₂ coefficient slice
 
-**Status:** source audit implemented; first CI attempt blocked by a digest-algorithm mix-up; corrected rerun pending.  
+**Status:** PASS — fixture audit and one-coefficient AnTT proof completed; ordinary checker and slow-kernel rechecks passed in two fresh caches.  
 **Parent experiment:** EXP-020 AnTT formal-verification pilot.  
 **Pinned AnTT revision:** `3237c1496bb7566637d2bacf51c67d8c984d4e56`.
 
@@ -41,4 +41,6 @@ A successful pilot will establish only this one coefficient identity for the pin
 - Workflow run [#50379281828](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379281828) stopped at the independent fixture audit, before cloning/building AnTT or checking the theorem.
 - Cause: the expected 40-character value was the Git blob SHA-1, but the script computes SHA-256. The workflow reported the actual file SHA-256 as `65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd`.
 - This is a fixture-pinning metadata bug, not a failed coefficient calculation or failed AnTT proof. No mathematical conclusion was drawn from this run.
-- The expected SHA-256 has been corrected; the workflow must pass the fixture audit and then complete both fresh-cache slow-kernel checks before EXP-020-C can be marked passed.
+- The corrected run [#50431085632](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431085632) passed: the fixture audit found exactly six active terms with XOR parity 0; AnTT accepted 14 declarations with zero rejected declarations and zero holes; the coefficient-zero theorem passed and the slow kernel rechecked it twice using two fresh caches.
+- General registry validation [#50431090153](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431090153) also passed.
+- The result remains strictly one coefficient for the pinned fixture over F₂; it is not a full 4,096-coefficient or rank-47 decomposition proof.
