@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-19",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -597,6 +597,92 @@
         "formal_methods",
         "computational_complexity"
       ]
+    },
+    {
+      "id": "repo-z3-smt-solver",
+      "type": "repository",
+      "title": "Z3 Theorem Prover",
+      "canonical_url": "https://github.com/Z3Prover/z3",
+      "areas": [
+        "computer_science",
+        "mathematics",
+        "formal_methods",
+        "software_verification"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-lean4",
+      "type": "repository",
+      "title": "Lean 4",
+      "canonical_url": "https://github.com/leanprover/lean4",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-anthropic-formal-math",
+      "type": "repository",
+      "title": "Anthropic Formal Math",
+      "canonical_url": "https://github.com/anthropics/formal-math",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-inspect-ai",
+      "type": "repository",
+      "title": "Inspect AI",
+      "canonical_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "areas": [
+        "artificial_intelligence",
+        "evaluation",
+        "scientific_reproducibility"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-ro-crate",
+      "type": "repository",
+      "title": "RO-Crate",
+      "canonical_url": "https://github.com/researchobject/ro-crate",
+      "areas": [
+        "scientific_reproducibility",
+        "research_infrastructure",
+        "data_management"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-openalex-guts",
+      "type": "repository",
+      "title": "OpenAlex Guts",
+      "canonical_url": "https://github.com/ourresearch/openalex-guts",
+      "areas": [
+        "scientific_research",
+        "bibliometrics",
+        "research_infrastructure"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
     }
   ]
 }
