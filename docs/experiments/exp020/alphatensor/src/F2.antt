@@ -6,12 +6,12 @@ abbrev pub F2 : Type 0
 F2 = Bool
 
 -- Addition is XOR; multiplication is AND.
-pub f2_add : F2 → F2 → F2
+unfoldable pub f2_add : F2 → F2 → F2
 f2_add false y = y
 f2_add true false = true
 f2_add true true = false
 
-pub f2_mul : F2 → F2 → F2
+unfoldable pub f2_mul : F2 → F2 → F2
 f2_mul false y = false
 f2_mul true y = y
 
