@@ -1,6 +1,7 @@
-const state={entities:[],relations:[],selected:null,query:"",type:"all"};
+const state={entities:[],relations:[],selected:null,query:"",type:"all",pathResult:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const findDirectedPath=window.LibraryGraphPaths.findDirectedPath;
 function safeUrl(value){try{const url=new URL(value);return ["https:","http:"].includes(url.protocol)?url.href:null}catch{return null}}
 const palette={paper:"#2563eb",claim:"#d97706",repository:"#0f766e",artifact:"#7c3aed",dataset:"#be185d",review:"#64748b",person:"#475569",default:"#475569"};
 function layout(nodes,edges){
@@ -15,12 +16,13 @@ function layout(nodes,edges){
 function visible(){return state.entities.filter(e=>(state.type==="all"||e.type===state.type)&&(!state.query||[e.title,e.id,e.type,(e.areas||[]).join(" ")].join(" ").toLowerCase().includes(state.query)))}
 function render(){
  const nodes=visible(),ids=new Set(nodes.map(n=>n.id)),edges=state.relations.filter(e=>ids.has(e.subject)&&ids.has(e.object)),pos=layout(nodes,edges),svg=$("#graph");
- const neighbors=new Set();
+ const neighbors=new Set(),pathNodeIds=new Set(),pathRelationIds=new Set();
  if(state.selected){neighbors.add(state.selected);edges.forEach(e=>{if(e.subject===state.selected)neighbors.add(e.object);if(e.object===state.selected)neighbors.add(e.subject)})}
- const edgeMarkup=edges.map(e=>{const a=pos.get(e.subject),b=pos.get(e.object),active=!state.selected||neighbors.has(e.subject)&&neighbors.has(e.object),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return '<g class="edge-group '+(active?"connected":"dimmed")+'"><line class="edge" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" marker-end="url(#arrow)"><title>'+esc(e.predicate)+'</title></line><text class="edge-label" x="'+mx+'" y="'+(my-5)+'">'+esc(e.predicate||"related")+'</text></g>'}).join("");
- const nodeMarkup=nodes.map(n=>{const p=pos.get(n.id),r=state.selected===n.id?11:8,cls=state.selected===n.id?"selected":state.selected?(neighbors.has(n.id)?"connected":"dimmed"):"";return '<g class="node '+cls+'" transform="translate('+p.x+' '+p.y+')" tabindex="0" role="button" aria-label="Open '+esc(n.title)+'" data-node="'+esc(n.id)+'"><circle r="'+r+'" fill="'+(palette[n.type]||palette.default)+'"></circle><text x="13" y="4">'+esc(n.title.length>25?n.title.slice(0,23)+"…":n.title)+'</text></g>'}).join("");
+ if(state.pathResult&&!state.pathResult.notFound&&!state.pathResult.invalid){state.pathResult.nodes.forEach(n=>pathNodeIds.add(n.id));state.pathResult.relations.forEach(r=>pathRelationIds.add(r.id))}
+ const edgeMarkup=edges.map(e=>{const a=pos.get(e.subject),b=pos.get(e.object),active=!state.selected||neighbors.has(e.subject)&&neighbors.has(e.object),onPath=pathRelationIds.has(e.id),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return '<g class="edge-group '+(active?"connected":"dimmed")+(onPath?" path-edge":"")+'"><line class="edge" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" marker-end="url(#arrow)"><title>'+esc(e.predicate)+'</title></line><text class="edge-label" x="'+mx+'" y="'+(my-5)+'">'+esc(e.predicate||"related")+'</text></g>'}).join("");
+ const nodeMarkup=nodes.map(n=>{const p=pos.get(n.id),r=state.selected===n.id?11:8,cls=(state.selected===n.id?"selected":state.selected?(neighbors.has(n.id)?"connected":"dimmed"):"")+(pathNodeIds.has(n.id)?" path-node":"");return '<g class="node '+cls+'" transform="translate('+p.x+" "+p.y+')" tabindex="0" role="button" aria-label="Open '+esc(n.title)+'" data-node="'+esc(n.id)+'"><circle r="'+r+'" fill="'+(palette[n.type]||palette.default)+'"></circle><text x="13" y="4">'+esc(n.title.length>25?n.title.slice(0,23)+"…":n.title)+'</text></g>'}).join("");
  svg.innerHTML='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8293a8"></path></marker></defs><g class="edges">'+edgeMarkup+'</g><g class="nodes">'+nodeMarkup+'</g>';
- $("#graph-count").textContent=nodes.length+" entities · "+edges.length+" sourced relations"+(state.selected&&ids.has(state.selected)?" · 1-hop focus":"");
+ $("#graph-count").textContent=nodes.length+" entities · "+edges.length+" sourced relations"+(state.selected&&ids.has(state.selected)?" · 1-hop focus":"")+(pathRelationIds.size?" · "+pathRelationIds.size+" path steps":"");
  $("#empty").hidden=nodes.length>0;
  if(state.selected&&ids.has(state.selected))showDetails(state.selected);else if(!ids.has(state.selected)){$("#details").innerHTML='<p class="muted">Select a node to inspect its evidence trail and connected records.</p>';state.selected=null}
 }
@@ -32,13 +34,32 @@ function showDetails(id){
  const metadata=[e.record_status?'<p><strong>Record status:</strong> '+esc(e.record_status)+'</p>':"",e.publication_status?'<p><strong>Publication status:</strong> '+esc(e.publication_status)+'</p>':""].join("");
  $("#details").innerHTML='<p class="eyebrow">'+esc(e.type||"entity")+'</p><h2>'+esc(e.title)+'</h2><code>'+esc(e.id)+'</code>'+(e.description?'<p>'+esc(e.description)+'</p>':"")+'<p class="muted">'+esc((e.areas||[]).join(" · ")||"Research areas not recorded")+'</p>'+metadata+(canonical?'<p><a href="'+esc(canonical)+'" target="_blank" rel="noopener noreferrer">Canonical source ↗</a></p>':"")+'<h3>Registered relationships ('+rels.length+')</h3>'+(rels.length?'<ul class="relation-list">'+related+'</ul>':'<p class="muted">No sourced relationships recorded.</p>');
 }
+function renderPathResult(){
+ const panel=$("#path-result"),result=state.pathResult;
+ if(!result){panel.hidden=true;panel.innerHTML="";$("#clear-path").disabled=true;return}
+ panel.hidden=false;$("#clear-path").disabled=false;
+ if(result.invalid){panel.innerHTML='<p class="muted">Choose both a starting entity and a destination.</p>';return}
+ if(result.notFound){const start=state.entities.find(e=>e.id===result.startId),end=state.entities.find(e=>e.id===result.endId);panel.innerHTML='<p><strong>No recorded directed path found.</strong></p><p>No sequence of currently registered subject → object relationships connects <strong>'+esc(start?.title||result.startId)+'</strong> to <strong>'+esc(end?.title||result.endId)+'</strong>. This means no path is recorded in this registry; it does not establish that no scientific relationship exists.</p>';return}
+ const nodes=result.nodes,relations=result.relations;
+ const route=nodes.map((node,index)=>'<li><button class="path-node-link" type="button" data-node="'+esc(node.id)+'">'+esc(node.title)+'</button><span class="path-id">'+esc(node.id)+'</span></li>').join("");
+ const steps=relations.map((relation,index)=>{const from=nodes[index],to=nodes[index+1],sources=(relation.source_urls||[]).map(url=>{const safe=safeUrl(url);return safe?'<a href="'+esc(safe)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>':""}).filter(Boolean).join(" ");return '<li><p><strong>'+esc(from.title)+'</strong> <span class="predicate">— '+esc(relation.predicate)+' →</span> <strong>'+esc(to.title)+'</strong></p><p><span class="muted">Basis:</span> '+esc(relation.basis||"Not recorded")+'</p>'+(relation.notes?'<p>'+esc(relation.notes)+'</p>':"")+'<div class="path-sources">'+sources+'</div></li>'}).join("");
+ panel.innerHTML='<div class="path-summary"><strong>Recorded path found</strong><span>'+relations.length+' relationship step'+(relations.length===1?"":"s")+'</span></div><div class="path-columns"><div><h3>Route</h3><ol class="path-route">'+route+'</ol></div><div><h3>Evidence for each relationship</h3><ol class="path-steps">'+steps+'</ol></div></div><p class="muted path-footnote">This is the shortest path in the current registry, not a proof of the scientific claims represented by its nodes.</p>';
+}
+function populateEntitySelectors(){
+ const options=state.entities.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+' · '+esc(e.type)+'</option>').join("");
+ $("#path-start").innerHTML='<option value="">Choose a starting entity…</option>'+options;
+ $("#path-end").innerHTML='<option value="">Choose a destination entity…</option>'+options;
+}
 async function load(){
- try{const [a,b]=await Promise.all([fetch("../registry/entities.json"),fetch("../registry/relations.json")]);if(!a.ok||!b.ok)throw Error("Registry files could not be loaded.");const x=await a.json(),y=await b.json();state.entities=x.entities||[];state.relations=y.relations||[];$("#type-filter").innerHTML='<option value="all">All entity types</option>'+[...new Set(state.entities.map(e=>e.type).filter(Boolean))].sort().map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");render()}
+ try{const [a,b]=await Promise.all([fetch("../registry/entities.json"),fetch("../registry/relations.json")]);if(!a.ok||!b.ok)throw Error("Registry files could not be loaded.");const x=await a.json(),y=await b.json();state.entities=x.entities||[];state.relations=y.relations||[];$("#type-filter").innerHTML='<option value="all">All entity types</option>'+[...new Set(state.entities.map(e=>e.type).filter(Boolean))].sort().map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");populateEntitySelectors();renderPathResult();render()}
  catch(e){$("#error").hidden=false;$("#error").textContent=e.message+" Run a local server from the repository root: python -m http.server 8000."}
 }
 $("#search").addEventListener("input",e=>{state.query=e.target.value.trim().toLowerCase();render()});
 $("#type-filter").addEventListener("change",e=>{state.type=e.target.value;render()});
+$("#find-path").addEventListener("click",()=>{const startId=$("#path-start").value,endId=$("#path-end").value;if(!startId||!endId){state.pathResult={invalid:true};renderPathResult();return}const result=findDirectedPath(state.entities,state.relations,startId,endId);state.pathResult=result||{notFound:true,startId,endId};state.selected=null;if(result){state.query="";state.type="all";$("#search").value="";$("#type-filter").value="all"}renderPathResult();render()});
+$("#clear-path").addEventListener("click",()=>{state.pathResult=null;state.selected=null;renderPathResult();render()});
 $("#graph").addEventListener("click",e=>{const g=e.target.closest("[data-node]");if(g){state.selected=g.dataset.node;render()}});
 $("#graph").addEventListener("keydown",e=>{const g=e.target.closest("[data-node]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();state.selected=g.dataset.node;render()}});
 $("#details").addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(b){state.selected=b.dataset.node;render()}});
+$("#path-result").addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(b){state.selected=b.dataset.node;render()}});
 load();
