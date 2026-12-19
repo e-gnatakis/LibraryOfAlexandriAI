@@ -683,6 +683,22 @@
       "record_status": "candidate",
       "license_status": "confirmed",
       "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-anthropics-rattle",
+      "type": "repository",
+      "title": "Rattle and AnTT",
+      "canonical_url": "https://github.com/anthropics/rattle",
+      "areas": [
+        "computer_science",
+        "formal_methods",
+        "software_verification",
+        "programming_languages",
+        "mathematics"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-19"
     }
   ]
 }
