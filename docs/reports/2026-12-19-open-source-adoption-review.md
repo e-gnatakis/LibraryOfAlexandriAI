@@ -14,9 +14,9 @@ This review extends the 17 December ecosystem scan using current GitHub trending
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) | MIT — [LICENSE](https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE) | Reproducible evaluation of AI-assisted metadata extraction and citation grounding | Candidate record added; datasets and model inference have separate terms/costs. |
 | [RO-Crate](https://github.com/researchobject/ro-crate) | Apache-2.0 — [LICENSE](https://github.com/researchobject/ro-crate/blob/main/LICENSE) | Portable experiment and evidence provenance exports | Candidate record added; prototype export only. |
 | [OpenAlex Guts](https://github.com/ourresearch/openalex-guts) | MIT — [LICENSE](https://github.com/ourresearch/openalex-guts/blob/main/LICENSE) | Understand or optionally reproduce metadata-ingestion pipeline | Candidate record added; OpenAlex data/API terms are separate. |
-| [Rattle / AnTT](https://github.com/anthropics/rattle) | Apache-2.0 at repository root — [LICENSE](https://github.com/anthropics/rattle/blob/main/LICENSE); separate third-party notices | Research preview for verified systems programming and dependent-type proof checking | Candidate record added; research-only, not maintained, not accepting contributions, and explicitly not security audited. Do not use for production or untrusted code. |
+| [Rattle / AnTT](https://github.com/anthropics/rattle) | Apache-2.0 at repository root — [LICENSE](https://github.com/anthropics/rattle/blob/main/LICENSE); separate third-party notices | Research preview for verified systems programming and dependent-type proof checking | Candidate record added; research-only, not maintained, not accepting contributions, and explicitly not security audited. Do not use for production or untrusted code. The Library's separate EXP-020-A/B/C pilot already passed within a narrowly declared mathematical scope; that result does not promote the repository record or justify production use. |
 
-All six entries were added as **candidate** records to the repository and entity registries. A confirmed code license does not mean the tool has passed a technical review, that its dependencies are all permissively licensed, or that its datasets/models carry the same license.
+All seven entries were added as **candidate** records to the repository and entity registries. A confirmed code license does not mean the tool has passed a technical review, that its dependencies are all permissively licensed, or that its datasets/models carry the same license.
 
 ## Trending projects reviewed
 
@@ -46,7 +46,7 @@ Trending evidence: [weekly GitHub trend report](https://git-homed.org/digest/git
 
 ## What changed in this review
 
-- Added six source-backed candidate records to `registry/repositories.json` and matching typed repository entities to `registry/entities.json`.
+- Added seven source-backed candidate records to `registry/repositories.json` and matching typed repository entities to `registry/entities.json`.
 - No external code, dataset, model weights, or private material was copied into the Library.
 - No registry record is promoted to `reviewed`; candidate status is intentionally retained until technical evaluation and source-specific provenance checks are complete.
 
