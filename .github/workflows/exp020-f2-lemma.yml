@@ -4,9 +4,17 @@ on:
   push:
     branches:
       - experiment/exp020-antt-alpha-mainline
+    paths:
+      - 'docs/experiments/exp020/f2/**'
+      - 'docs/experiments/EXP-020-C-alphatensor-coefficient.md'
+      - 'scripts/verify_exp020_alphatensor_coefficient.py'
   pull_request:
     branches:
       - main
+    paths:
+      - 'docs/experiments/exp020/f2/**'
+      - 'docs/experiments/EXP-020-C-alphatensor-coefficient.md'
+      - 'scripts/verify_exp020_alphatensor_coefficient.py'
   workflow_dispatch:
 
 permissions:
