@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "discoveries": [
     {
       "id": "alphaevolve-4x4-complex-matmul-48",
@@ -61,7 +61,11 @@
           "type": "verification_notebook",
           "url": "https://github.com/google-deepmind/alphaevolve_results/blob/main/mathematical_results.ipynb",
           "source_date": "2026-12-15",
-          "supports": "Author-provided computational verification material; availability is not independent reproduction or machine-checked formal proof."
+          "supports": "Author-provided computational verification material; availability is not independent reproduction or machine-checked formal proof.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "This section contains several low-rank tensor decompositions, discovered by AlphaEvolve, and the code to verify their correctness."
+          }
         }
       ],
       "assessment": {
@@ -237,14 +241,22 @@
           "type": "community_submitted_verification_artifact_report",
           "url": "https://github.com/google-deepmind/alphatensor/issues/21",
           "source_date": "2026-12-14",
-          "supports": "An open issue contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation for the released rank-47 factorization. A later comment reports a 166-XOR circuit after changing the factor basis and says an independent coefficient check passed. These are contributor-reported results in an open issue; this Library has not downloaded, run, or independently reviewed the submitted package."
+          "supports": "An open issue contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation for the released rank-47 factorization. A later comment reports a 166-XOR circuit after changing the factor basis and says an independent coefficient check passed. These are contributor-reported results in an open issue; this Library has not downloaded, run, or independently reviewed the submitted package.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "An independent coefficient check (4096/4096) also passes."
+          }
         },
         {
           "id": "ev-alphatensor-library-verification",
           "type": "library_exact_reproduction",
           "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892",
           "source_date": "2026-12-15",
-          "supports": "The Library's two exact Python implementations passed on the ProofXiv extraction, and the independently maintained Matrix Multiplication Catalog's Java SymbolicVerifier returned OK F2: exact in F2 on the catalog JSON export. The external verifier rejected a one-bit-corrupted copy. This verifies the supplied rank-47 factorization but does not establish optimality."
+          "supports": "The Library's two exact Python implementations passed on the ProofXiv extraction, and the independently maintained Matrix Multiplication Catalog's Java SymbolicVerifier returned OK F2: exact in F2 on the catalog JSON export. The external verifier rejected a one-bit-corrupted copy. This verifies the supplied rank-47 factorization but does not establish optimality.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "Run exact F2 verification on the pinned catalog scheme"
+          }
         }
       ],
       "assessment": {
@@ -328,7 +340,11 @@
           "type": "library_reproduction_of_author_verification_scripts",
           "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689",
           "source_date": "2026-12-15",
-          "supports": "The Library ran the companion repository at pinned commit 82f799d1eafba087d35d9af66ea36a0067ac3538. The exact Python verifiers verify_rectangular_bootstrap.py, verify_rank36.py, and verify_rank37.py passed; the C++17 verify_capped_333.cpp check passed after verifying the SHA-256 of the pinned seeded334.tsv input. The C++ check rejected 80,096,448 candidate unions across three cases with zero survivors. This reproduces the authors' finite checks; it is not an independent derivation of the theorem."
+          "supports": "The Library ran the companion repository at pinned commit 82f799d1eafba087d35d9af66ea36a0067ac3538. The exact Python verifiers verify_rectangular_bootstrap.py, verify_rank36.py, and verify_rank37.py passed; the C++17 verify_capped_333.cpp check passed after verifying the SHA-256 of the pinned seeded334.tsv input. The C++ check rejected 80,096,448 candidate unions across three cases with zero survivors. This reproduces the authors' finite checks; it is not an independent derivation of the theorem.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "Reproduce the lower-bound paper's exact Python verifiers"
+          }
         }
       ],
       "assessment": {

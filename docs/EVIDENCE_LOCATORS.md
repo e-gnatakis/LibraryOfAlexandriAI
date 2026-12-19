@@ -62,4 +62,10 @@ For a text position, the character range must satisfy `0 <= start < end`. The W3
 
 ## Current migration state
 
-The five existing discoveries remain `candidate`. Their 20 evidence records have not been assigned invented locators. The next research task is to inspect the primary sources and add verified selectors gradually. This preserves the distinction between an evidence summary and a pinpoint citation.
+As of 2026-12-19, the registry contains five candidate discoveries and 20 evidence records. Seventeen records have source-inspected exact locators; three remain intentionally unlocated:
+
+- `ev-tomar-rank47-local-optimality-zenodo`
+- `ev-tomar-local-optimality-code-data-archive`
+- `ev-tomar-local-optimality-source-archive-integrity`
+
+All five discoveries remain `candidate`. The locator audit does not promote scientific status: a locator improves navigation and traceability but does not establish that a passage entails a claim, nor does it independently reproduce an artifact. Continue by inspecting the remaining primary archive materials and adding selectors only when the exact source fragment has been verified.
