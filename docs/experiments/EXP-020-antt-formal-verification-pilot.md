@@ -1,6 +1,6 @@
 # EXP-020 — AnTT formal-verification pilot
 
-**Status:** proposed pilot; no AnTT build or proof has yet been executed by this Library.  
+**Status:** EXP-020-A, B, and C completed successfully within their explicitly bounded scopes; AnTT remains an optional, isolated proof backend.  
 **Created:** 2026-12-18  
 **External tool:** [Anthropic Rattle](https://github.com/anthropics/rattle), specifically its AnTT proof assistant.  
 **Pinned source revision:** `3237c1496bb7566637d2bacf51c67d8c984d4e56` (Rattle repository `main` at the time of inspection).
@@ -123,14 +123,14 @@ Stop or defer integration if:
 - This is a finite-carrier law suite, not a packaged `Field` or `CommRing` instance. Multiplicative associativity and zero absorption were not included.
 - Workflow: [#50369910012](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50369910012).
 
-### EXP-020-C — AlphaTensor coefficient slice: IN PROGRESS
+### EXP-020-C — AlphaTensor coefficient slice: PASS, one coefficient only
 
 - The selected coefficient is A[0,3] × B[3,0] → C[1,2], with source W coordinate 9 due to the catalog's output-coordinate transpose.
-- The standard-library source audit expects six contributing rank terms: zero-based indices 21, 22, 26, 27, 29, and 30; their parity is zero in F₂.
-- First workflow attempt [#50379281828](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379281828) stopped before AnTT build/check. The expected digest was a 40-character Git blob SHA-1 mistakenly labelled as SHA-256. This was an audit metadata defect, not a failed mathematical check.
-- The expected SHA-256 was corrected to `65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd`; the corrected workflow is [#50379899051](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50379899051).
-- EXP-020-C must remain in progress until the fixture audit passes and the coefficient theorem is accepted by the ordinary checker and slow-kernel rechecked in two fresh caches.
-- Even on success, this proves only the selected coefficient identity and source-to-expression bridge, not all 4,096 tensor coefficients, the complete rank-47 decomposition, rank optimality, or any result outside F₂.
+- The independent source audit found exactly six contributing rank terms: zero-based indices 21, 22, 26, 27, 29, and 30; their XOR parity is zero in F₂.
+- AnTT accepted 14 declarations, with zero rejected declarations and zero holes. The named coefficient-zero theorem passed the ordinary checker and was slow-kernel rechecked twice using two separate fresh caches.
+- Workflow: [#50431085632](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431085632). General validation: [#50431090153](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431090153).
+- The earlier fixture-digest mismatch was an audit metadata defect and was corrected before the successful run; it was not a mathematical counterexample.
+- This proves only the selected coefficient identity for the pinned fixture and encoded expression. It does not prove all 4,096 tensor coefficients, the complete rank-47 decomposition, rank optimality, or any result outside F₂.
 
 ### Integration boundary reaffirmed
 
