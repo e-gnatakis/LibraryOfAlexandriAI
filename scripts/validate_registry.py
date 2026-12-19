@@ -158,20 +158,34 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
 
 
 def verification_record_errors(document, schema, entities):
-    """Validate imported AXIOM CVRs and their Library claim references."""
+    """Validate the CVR registry envelope, records, and Library claim references."""
+    errors = []
+    if not isinstance(document, dict):
+        return ["verification-records.json must be an object"]
+    if document.get("schema_version") != "0.1":
+        errors.append("verification-records.json: schema_version must be '0.1'")
+    try:
+        valid_date(document.get("last_updated"), "verification-records.json.last_updated")
+    except ValueError as exc:
+        errors.append(str(exc))
+    records = document.get("verification_records")
+    if not isinstance(records, list):
+        return errors + ["verification-records.json: verification_records must be an array"]
+
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    errors = [
-        f"verification-records.json at $/{'/'.join(map(str, error.absolute_path))}: {error.message}"
-        for error in sorted(
-            validator.iter_errors(document),
-            key=lambda error: (list(map(str, error.absolute_path)), error.message),
-        )
-    ]
-    if errors:
-        return errors
     entity_types = {entity["id"]: entity["type"] for entity in entities}
     seen = set()
-    for record in document["verification_records"]:
+    for index, record in enumerate(records):
+        record_errors = sorted(
+            validator.iter_errors(record),
+            key=lambda error: (list(map(str, error.absolute_path)), error.message),
+        )
+        errors.extend(
+            f"verification-records.json record {index} at $/{'/'.join(map(str, error.absolute_path))}: {error.message}"
+            for error in record_errors
+        )
+        if record_errors:
+            continue
         record_id = record["record_id"]
         if record_id in seen:
             errors.append(f"duplicate verification record id: {record_id}")
