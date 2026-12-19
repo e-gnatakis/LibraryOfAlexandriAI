@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-19  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -22,13 +22,13 @@ Percentages count completed checklist items within each phase; they are planning
 
 | Resource | Count |
 |---|---:|
-| Repository records | 27 |
+| Repository records | 34 |
 | Scientific discovery records | 5 |
-| Typed entities | 43 |
+| Typed entities | 50 |
 | Sourced relations | 21 |
 | Automated test methods | 117 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 117 discovered test methods are split across the lightweight general validation job and specialized scientific workflows; the latest general job ran 115 tests, with 10 explicitly skipped (105 passed, 0 failed). The three NumPy-dependent WP-D parity tests run in the dedicated scientific workflow.
+Seven additional source-backed open-source infrastructure candidates were added on 19 December; all remain `candidate` pending source-specific technical and provenance review. Counts describe checked-in records, not the number of fully audited or independently verified resources. The 117 discovered test methods are split across the lightweight general validation job and specialized scientific workflows; the latest general job ran 115 tests, with 10 explicitly skipped (105 passed, 0 failed). The three NumPy-dependent WP-D parity tests run in the dedicated scientific workflow.
 
 ## Knowledge graph explorer — 17 December 2026
 
