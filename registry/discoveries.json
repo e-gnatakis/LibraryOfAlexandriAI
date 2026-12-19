@@ -126,19 +126,31 @@
           "type": "independent_assessment_report",
           "url": "https://doi.org/10.1002/prot.26172",
           "source_date": "2021-07-23",
-          "supports": "Kinch et al., an assessment paper by researchers separate from the AlphaFold author team, report an official CASP14 ranking for difficult targets. AlphaFold2 outperformed other groups on all but two of the difficult targets and provided high-quality models (GDT_TS above 70) for 86% of them; the paper also notes challenges with flexible regions and obligate oligomeric assemblies."
+          "supports": "Kinch et al., an assessment paper by researchers separate from the AlphaFold author team, report an official CASP14 ranking for difficult targets. AlphaFold2 outperformed other groups on all but two of the difficult targets and provided high-quality models (GDT_TS above 70) for 86% of them; the paper also notes challenges with flexible regions and obligate oligomeric assemblies.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "The top performing AlphaFold2 group outperformed the rest of the prediction community on all but two of the difficult targets considered in this assessment."
+          }
         },
         {
           "id": "ev-af2-community-assessment",
           "type": "independent_community_review",
           "url": "https://www.nature.com/articles/s41594-022-00849-w",
-          "supports": "A structural-biology community assessment discusses independent validation and emphasizes remaining questions about coverage, limitations, and the suitability of predicted structures for specific biological applications."
+          "supports": "A structural-biology community assessment discusses independent validation and emphasizes remaining questions about coverage, limitations, and the suitability of predicted structures for specific biological applications.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "AF2 models can be used across diverse applications equally well compared with experimentally determined structures, when the confidence metrics are critically considered."
+          }
         },
         {
           "id": "ev-af2-ebi-validation",
           "type": "institutional_evidence_synthesis",
           "url": "https://www.ebi.ac.uk/training/online/courses/alphafold/validation-and-impact/how-have-alphafolds-predictions-of-protein-structure-been-validated/",
-          "supports": "The EMBL-EBI training resource summarizes validation through CASP and experimental structural-biology evidence, including X-ray crystallography, cryo-EM, and cross-linking mass spectrometry."
+          "supports": "The EMBL-EBI training resource summarizes validation through CASP and experimental structural-biology evidence, including X-ray crystallography, cryo-EM, and cross-linking mass spectrometry.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "validated by multiple lines of evidence from structural biology experiments, including studies of X-ray crystallography, cryogenic electron microscopy and cross-linking mass spectrometry."
+          }
         }
       ],
       "assessment": {
@@ -214,7 +226,11 @@
           "type": "open_full_text_copy",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534758/",
           "source_date": "2022-10-05",
-          "supports": "Open full-text version of the peer-reviewed paper, including the description of the 4×4 F₂ result and extended data figure."
+          "supports": "Open full-text version of the peer-reviewed paper, including the description of the 4×4 F₂ result and extended data figure.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "AlphaTensor finds an algorithm for multiplying 4 × 4 matrices using 47 multiplications in ${\\mathbb{Z}}_{2}$"
+          }
         },
         {
           "id": "ev-alphatensor-community-verifier-issue21",
