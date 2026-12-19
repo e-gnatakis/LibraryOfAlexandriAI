@@ -1,3 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the Library of AlexandriAI scientific knowledge graph and inspect sourced relationships."><title>Knowledge Graph — Library of AlexandriAI</title><link rel="stylesheet" href="./graph.css"><script src="./graph.js" defer></script></head>
-<body><header class="top"><a href="./index.html">← Research Explorer</a><strong>Library of AlexandriAI</strong><a href="https://github.com/e-gnatakis/LibraryOfAlexandriAI" target="_blank" rel="noopener noreferrer">Source repository ↗</a></header><main><section class="intro"><p class="eyebrow">KNOWLEDGE GRAPH · LOCAL EXPLORER</p><h1>Follow the evidence connections.</h1><p>Explore registered scientific entities and sourced relationships. Edges represent recorded evidence, not inferred similarity or endorsement.</p></section><div class="toolbar"><input id="search" type="search" placeholder="Filter by title, ID, type, or research area" aria-label="Filter graph entities"><select id="type-filter" aria-label="Filter entity type"><option value="all">All entity types</option></select><span id="graph-count" class="meta">Loading graph…</span></div><div id="error" class="notice" role="alert" hidden></div><section class="workspace"><div class="canvas"><svg id="graph" viewBox="0 0 1000 700" role="group" aria-label="Interactive scientific knowledge graph"></svg><div id="empty" class="meta" hidden>No entities match this filter.</div><div class="legend"><span><i class="dot" style="background:#2563eb"></i>Paper</span><span><i class="dot" style="background:#d97706"></i>Claim</span><span><i class="dot" style="background:#0f766e"></i>Repository</span><span><i class="dot" style="background:#7c3aed"></i>Artifact</span><span>Lines = sourced relationships</span></div></div><aside class="inspector" id="details" aria-live="polite"><p class="muted">Select a node to inspect its evidence trail and connected records.</p></aside></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the Library of AlexandriAI scientific knowledge graph and inspect sourced relationships.">
+  <title>Knowledge Graph — Library of AlexandriAI</title>
+  <link rel="stylesheet" href="./graph.css">
+  <script src="./graph-paths.js" defer></script>
+  <script src="./graph.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a href="./index.html">← Research Explorer</a>
+    <strong>Library of AlexandriAI</strong>
+    <a href="https://github.com/e-gnatakis/LibraryOfAlexandriAI" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">KNOWLEDGE GRAPH · LOCAL EXPLORER</p>
+      <h1>Follow the evidence connections.</h1>
+      <p>Explore registered scientific entities and sourced relationships. Edges represent recorded evidence, not inferred similarity or endorsement.</p>
+    </section>
+
+    <section class="path-finder" aria-labelledby="path-heading">
+      <div>
+        <p class="eyebrow">EVIDENCE PATH DISCOVERY · v0.3</p>
+        <h2 id="path-heading">How are two records connected?</h2>
+        <p class="muted">Find the shortest recorded directed path. Only explicit subject → object relationships are traversed.</p>
+      </div>
+      <div class="path-controls">
+        <label for="path-start">From</label>
+        <select id="path-start"><option value="">Choose a starting entity…</option></select>
+        <label for="path-end">To</label>
+        <select id="path-end"><option value="">Choose a destination entity…</option></select>
+        <button id="find-path" type="button">Find evidence path</button>
+        <button id="clear-path" class="secondary" type="button" disabled>Clear</button>
+      </div>
+      <div id="path-result" class="path-result" aria-live="polite" hidden></div>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Filter by title, ID, type, or research area" aria-label="Filter graph entities">
+      <select id="type-filter" aria-label="Filter entity type"><option value="all">All entity types</option></select>
+      <span id="graph-count" class="meta">Loading graph…</span>
+    </div>
+    <div id="error" class="notice" role="alert" hidden></div>
+    <section class="workspace">
+      <div class="canvas">
+        <svg id="graph" viewBox="0 0 1000 700" role="group" aria-label="Interactive scientific knowledge graph"></svg>
+        <div id="empty" class="meta" hidden>No entities match this filter.</div>
+        <div class="legend">
+          <span><i class="dot" style="background:#2563eb"></i>Paper</span>
+          <span><i class="dot" style="background:#d97706"></i>Claim</span>
+          <span><i class="dot" style="background:#0f766e"></i>Repository</span>
+          <span><i class="dot" style="background:#7c3aed"></i>Artifact</span>
+          <span>Lines = sourced relationships</span>
+          <span><i class="dot path-dot"></i>Discovered path</span>
+        </div>
+      </div>
+      <aside class="inspector" id="details" aria-live="polite">
+        <p class="muted">Select a node to inspect its evidence trail and connected records.</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
