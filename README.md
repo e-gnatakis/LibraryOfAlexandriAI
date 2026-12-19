@@ -53,7 +53,7 @@ Peer review, formal verification, empirical replication, and artifact availabili
 
 ## Explore the knowledge graph
 
-Open the [local Knowledge Graph](web/graph.html) to navigate typed research entities and explicitly sourced relationships. The explorer supports text/type filtering, directed relationship labels, one-hop neighbourhood focus, and inspection of relation bases, notes, source links, and record status. It is a read-only view over the checked-in JSON registries; it does not infer relationships or certify scientific claims. See [web/README.md](web/README.md) for local run instructions.
+Open the [local Knowledge Graph](web/graph.html) to navigate typed research entities and explicitly sourced relationships. The explorer supports text/type filtering, directed relationship labels, one-hop neighbourhood focus, and inspection of relation bases, notes, source links, and record status. Its evidence-path finder discovers shortest recorded directed paths between entities and exposes the provenance of every step; it never invents missing edges. It is a read-only view over the checked-in JSON registries and does not certify scientific claims. See [web/README.md](web/README.md) for local run instructions.
 
 ## Knowledge model
 
