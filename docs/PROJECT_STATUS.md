@@ -34,9 +34,9 @@ Counts describe checked-in records, not the number of fully audited or independe
 
 The repository catalogue now contains 38 candidate records and the typed registry contains 54 entities. Eleven additional resources were catalogued across two dated reviews: [project-state synchronization](reports/2026-12-18-project-state-sync.md) and [open-source adoption review](reports/2026-12-19-open-source-adoption-review.md). The additions are Google Anneal, LeanDojo-v2, Lean Copilot, Open Ontologies, Z3, Lean 4, Anthropic formal-math, Inspect AI, RO-Crate, OpenAlex Guts, and Rattle/AnTT. All remain candidates; catalogue inclusion is not an adoption, full technical review, or blanket license grant. Rattle/AnTT remains research-only and unsuitable for production or untrusted code.
 
-## Knowledge graph explorer — 17 December 2026
+## Knowledge graph explorer — 19 December 2026
 
-A dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, displays recorded edges, and exposes each selected entity's connected records, predicates, source URLs, and relation basis. The layout is a deterministic local force simulation and does not encode scientific importance. It does not infer relationships. The graph JavaScript syntax is checked by the general CI workflow; browser end-to-end and accessibility testing remain open.
+A dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, renders directed edges with predicate labels, and lets a selected node focus its one-hop neighbourhood. The inspector exposes connected records, relation bases, notes, source URLs, and entity record/publication status. Canonical and relation source links are restricted to HTTP(S). The layout is a deterministic local force simulation and does not encode scientific importance. The graph is read-only and does not infer relationships or verify claims. General CI checks graph JavaScript syntax; browser end-to-end and accessibility testing remain open. The v0.2 navigation update was merged in [PR #20](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/20).
 
 ## Typed identity and duplicate detection — 17 December 2026
 
