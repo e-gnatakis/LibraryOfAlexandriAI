@@ -1,4 +1,5 @@
-from exp020.F2 use F2, f2_add, f2_mul
+from exp020.F2 use F2
+unfoldable from exp020.F2 use f2_add, f2_mul
 from std.Bool use true, false
 from std.Path use refl, ◌≡◌
 
