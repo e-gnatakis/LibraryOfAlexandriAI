@@ -39,14 +39,22 @@
           "type": "official_research_repository",
           "url": "https://github.com/google-deepmind/alphaevolve",
           "source_date": "2026-12-15",
-          "supports": "Official project repository accompanying the paper. It contains code and materials for multiple research results; its contents should not be conflated with the separate results repository."
+          "supports": "Official project repository accompanying the paper. It contains code and materials for multiple research results; its contents should not be conflated with the separate results repository.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "This repository accompanies the paper:"
+          }
         },
         {
           "id": "ev-alphaevolve-results",
           "type": "author_provided_verification_material",
           "url": "https://github.com/google-deepmind/alphaevolve_results",
           "source_date": "2026-12-15",
-          "supports": "The companion repository describes a notebook containing mathematical results and corresponding code for checking correctness. The Library has not executed this notebook."
+          "supports": "The companion repository describes a notebook containing mathematical results and corresponding code for checking correctness. The Library has not executed this notebook.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "corresponding code for verifying their correctness."
+          }
         },
         {
           "id": "ev-alphaevolve-notebook",
@@ -195,7 +203,11 @@
           "type": "official_research_repository",
           "url": "https://github.com/google-deepmind/alphatensor",
           "source_date": "2026-12-15",
-          "supports": "The official companion repository publishes matrix-multiplication tensor factorizations, including algorithms in arithmetic modulo 2, along with notebooks for loading and inspecting them. It also provides nonequivalence-analysis and benchmarking materials."
+          "supports": "The official companion repository publishes matrix-multiplication tensor factorizations, including algorithms in arithmetic modulo 2, along with notebooks for loading and inspecting them. It also provides nonequivalence-analysis and benchmarking materials.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "factorizations of matrix multiplication tensors"
+          }
         },
         {
           "id": "ev-alphatensor-pmc",
@@ -289,7 +301,11 @@
           "id": "ev-wu-peng-lower-bound-39-code",
           "type": "reproducibility_repository",
           "url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
-          "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. The Library has not yet run these scripts."
+          "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. The Library has not yet run these scripts.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "All verifiers use exact integer or rational arithmetic"
+          }
         },
         {
           "id": "ev-wu-peng-lower-bound-library-reproduction",
