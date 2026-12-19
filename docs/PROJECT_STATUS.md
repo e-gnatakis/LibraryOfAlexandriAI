@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-19  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -22,13 +22,17 @@ Percentages count completed checklist items within each phase; they are planning
 
 | Resource | Count |
 |---|---:|
-| Repository records | 27 |
+| Repository records | 38 |
 | Scientific discovery records | 5 |
-| Typed entities | 43 |
+| Typed entities | 54 |
 | Sourced relations | 21 |
 | Automated test methods | 117 |
 
 Counts describe checked-in records, not the number of fully audited or independently verified resources. The 117 discovered test methods are split across the lightweight general validation job and specialized scientific workflows; the latest general job ran 115 tests, with 10 explicitly skipped (105 passed, 0 failed). The three NumPy-dependent WP-D parity tests run in the dedicated scientific workflow.
+
+## Open-source research infrastructure candidates — 19 December 2026
+
+The repository catalogue now contains 38 candidate records and the typed registry contains 54 entities. Eleven additional resources were catalogued across two dated reviews: [project-state synchronization](reports/2026-12-18-project-state-sync.md) and [open-source adoption review](reports/2026-12-19-open-source-adoption-review.md). The additions are Google Anneal, LeanDojo-v2, Lean Copilot, Open Ontologies, Z3, Lean 4, Anthropic formal-math, Inspect AI, RO-Crate, OpenAlex Guts, and Rattle/AnTT. All remain candidates; catalogue inclusion is not an adoption, full technical review, or blanket license grant. Rattle/AnTT remains research-only and unsuitable for production or untrusted code.
 
 ## Knowledge graph explorer — 17 December 2026
 

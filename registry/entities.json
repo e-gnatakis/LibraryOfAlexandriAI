@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-19",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -597,6 +597,164 @@
         "formal_methods",
         "computational_complexity"
       ]
+    },
+    {
+      "id": "repo-google-anneal",
+      "type": "repository",
+      "title": "Anneal",
+      "canonical_url": "https://github.com/google/anneal",
+      "areas": [
+        "formal_methods",
+        "computer_science",
+        "programming_languages"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-leandojo-v2",
+      "type": "repository",
+      "title": "LeanDojo-v2",
+      "canonical_url": "https://github.com/lean-dojo/LeanDojo-v2",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-lean-copilot",
+      "type": "repository",
+      "title": "Lean Copilot",
+      "canonical_url": "https://github.com/lean-dojo/LeanCopilot",
+      "areas": [
+        "mathematics",
+        "artificial_intelligence",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-open-ontologies",
+      "type": "repository",
+      "title": "Open Ontologies",
+      "canonical_url": "https://github.com/fabio-rovai/open-ontologies",
+      "areas": [
+        "knowledge_graphs",
+        "formal_methods",
+        "semantic_web"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-18"
+    },
+    {
+      "id": "repo-z3-smt-solver",
+      "type": "repository",
+      "title": "Z3 Theorem Prover",
+      "canonical_url": "https://github.com/Z3Prover/z3",
+      "areas": [
+        "computer_science",
+        "mathematics",
+        "formal_methods",
+        "software_verification"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-lean4",
+      "type": "repository",
+      "title": "Lean 4",
+      "canonical_url": "https://github.com/leanprover/lean4",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-anthropic-formal-math",
+      "type": "repository",
+      "title": "Anthropic Formal Math",
+      "canonical_url": "https://github.com/anthropics/formal-math",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods",
+        "artificial_intelligence"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-inspect-ai",
+      "type": "repository",
+      "title": "Inspect AI",
+      "canonical_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "areas": [
+        "artificial_intelligence",
+        "evaluation",
+        "scientific_reproducibility"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-ro-crate",
+      "type": "repository",
+      "title": "RO-Crate",
+      "canonical_url": "https://github.com/researchobject/ro-crate",
+      "areas": [
+        "scientific_reproducibility",
+        "research_infrastructure",
+        "data_management"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-openalex-guts",
+      "type": "repository",
+      "title": "OpenAlex Guts",
+      "canonical_url": "https://github.com/ourresearch/openalex-guts",
+      "areas": [
+        "scientific_research",
+        "bibliometrics",
+        "research_infrastructure"
+      ],
+      "record_status": "candidate",
+      "license_status": "confirmed",
+      "last_checked": "2026-12-19"
+    },
+    {
+      "id": "repo-anthropics-rattle",
+      "type": "repository",
+      "title": "Rattle and AnTT",
+      "canonical_url": "https://github.com/anthropics/rattle",
+      "areas": [
+        "computer_science",
+        "formal_methods",
+        "software_verification",
+        "programming_languages",
+        "mathematics"
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-19"
     }
   ]
 }
