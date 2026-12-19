@@ -30,3 +30,7 @@ jobs:
         run: node --check web/app.js
       - name: Check knowledge graph JavaScript syntax
         run: node --check web/graph.js
+      - name: Check graph path helper syntax
+        run: node --check web/graph-paths.js
+      - name: Test directed evidence path discovery
+        run: node --test tests/graph-paths.test.cjs
