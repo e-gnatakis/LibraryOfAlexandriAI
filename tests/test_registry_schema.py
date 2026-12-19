@@ -125,6 +125,8 @@ class RegistrySchemaTests(unittest.TestCase):
         document = self.load_registry("discoveries.json")
         discovery = copy.deepcopy(document["discoveries"][0])
         discovery["record_status"] = "reviewed"
+        for evidence in discovery["evidence"]:
+            evidence.pop("locator", None)
         self.assertTrue(validate_registry.discovery_evidence_errors(discovery))
 
         discovery["evidence"][0]["locator"] = {
