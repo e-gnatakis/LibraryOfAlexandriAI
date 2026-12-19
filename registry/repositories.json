@@ -1039,6 +1039,47 @@
       ],
       "last_checked": "2026-12-19",
       "review_notes": "Software license checked. OpenAlex data/API/snapshot terms and operational limits are separate from this code license."
+    },
+    {
+      "id": "anthropics-rattle",
+      "type": "repository",
+      "title": "Rattle and AnTT",
+      "canonical_url": "https://github.com/anthropics/rattle",
+      "owner": "anthropics",
+      "description": "Research-preview verified Rust-like programming language and dependent-type proof assistant (AnTT), with formal x86/Linux models and proof-checking infrastructure.",
+      "areas": [
+        "computer_science",
+        "formal_methods",
+        "software_verification",
+        "programming_languages",
+        "mathematics"
+      ],
+      "resource_type": "verification_toolchain",
+      "record_status": "candidate",
+      "license": {
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "repository project code; see root license",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/anthropics/rattle/blob/main/LICENSE"
+          },
+          {
+            "scope": "bundled third-party components; individual notices and licenses apply",
+            "spdx": "NOASSERTION",
+            "source_url": "https://github.com/anthropics/rattle/blob/main/NOTICE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/anthropics/rattle",
+        "https://github.com/anthropics/rattle/blob/main/LICENSE",
+        "https://github.com/anthropics/rattle/blob/main/NOTICE",
+        "https://github.com/anthropics/rattle/blob/main/antt/README.md",
+        "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Root LICENSE is Apache-2.0, but NOTICE lists separately licensed third-party components. Upstream explicitly says research preview, not maintained, not accepting contributions, and not security audited; do not use for production or untrusted/malicious code. AnTT trusted-base and cache limitations require separate review."
     }
   ]
 }
