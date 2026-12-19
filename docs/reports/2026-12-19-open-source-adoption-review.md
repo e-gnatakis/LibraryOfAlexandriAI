@@ -14,6 +14,7 @@ This review extends the 17 December ecosystem scan using current GitHub trending
 | [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) | MIT — [LICENSE](https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE) | Reproducible evaluation of AI-assisted metadata extraction and citation grounding | Candidate record added; datasets and model inference have separate terms/costs. |
 | [RO-Crate](https://github.com/researchobject/ro-crate) | Apache-2.0 — [LICENSE](https://github.com/researchobject/ro-crate/blob/main/LICENSE) | Portable experiment and evidence provenance exports | Candidate record added; prototype export only. |
 | [OpenAlex Guts](https://github.com/ourresearch/openalex-guts) | MIT — [LICENSE](https://github.com/ourresearch/openalex-guts/blob/main/LICENSE) | Understand or optionally reproduce metadata-ingestion pipeline | Candidate record added; OpenAlex data/API terms are separate. |
+| [Rattle / AnTT](https://github.com/anthropics/rattle) | Apache-2.0 at repository root — [LICENSE](https://github.com/anthropics/rattle/blob/main/LICENSE); separate third-party notices | Research preview for verified systems programming and dependent-type proof checking | Candidate record added; research-only, not maintained, not accepting contributions, and explicitly not security audited. Do not use for production or untrusted code. |
 
 All six entries were added as **candidate** records to the repository and entity registries. A confirmed code license does not mean the tool has passed a technical review, that its dependencies are all permissively licensed, or that its datasets/models carry the same license.
 
@@ -30,12 +31,13 @@ Trending evidence: [weekly GitHub trend report](https://git-homed.org/digest/git
 
 ## Adoption map
 
-- **AXIOM:** Z3 first for SMT/constraints; Lean 4 first for kernel-checked proofs; Trivy for security scanning when CI exists. Keep Superpowers external and optional. No third-party source code is copied by this review.
+- **AXIOM:** Z3 first for SMT/constraints; Lean 4 first for stable kernel-checked proof integration; Trivy for security scanning when CI exists. Study Rattle/AnTT only as a pinned experimental comparison, not as the production trust anchor. Keep Superpowers external and optional. No third-party source code is copied by this review.
 - **Library:** keep Crossref/OpenAlex as replaceable metadata sources; use Inspect AI only for a fixed, human-reviewed evaluation set; prototype RO-Crate for one completed experiment; retain JSON registries as canonical.
 - **NOEMA:** no language or protocol change is justified by these repositories. OpenUI-style compact serialization can be a comparative experiment, not a dependency or design replacement.
 
 ## Explicit non-adoptions and open checks
 
+- No Rattle/AnTT production integration: the upstream README labels it an unmaintained research preview, not security audited, and unsuitable for production or untrusted code. The documented trusted base includes kernels, serializer, elaborator, caches, native extensions and toolchain; use only for isolated research after a separate threat-model review.
 - No Hindsight integration until a concrete, consented memory use case and retention model exist.
 - No Orca dependency while zero-cost model execution cannot be guaranteed.
 - No GROBID or pySHACL code integration in this pass because the direct license-file retrieval was inconclusive; revisit after confirming the exact upstream license and dependency scope.
