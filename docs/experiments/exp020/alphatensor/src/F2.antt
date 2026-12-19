@@ -1,0 +1,79 @@
+from std.Bool use Bool, false, true
+from std.Path use refl, ◌≡◌
+
+-- The carrier of F₂ is the two-element type Bool.
+abbrev pub F2 : Type 0
+F2 = Bool
+
+-- Addition is XOR; multiplication is AND.
+unfoldable pub f2_add : F2 → F2 → F2
+f2_add false y = y
+f2_add true false = true
+f2_add true true = false
+
+unfoldable pub f2_mul : F2 → F2 → F2
+f2_mul false y = false
+f2_mul true y = y
+
+-- Additive identity and characteristic two.
+f2_add_zero_left : (x : F2) → f2_add false x ≡ x
+unfolding f2_add
+f2_add_zero_left x = refl
+
+f2_add_zero_right : (x : F2) → f2_add x false ≡ x
+unfolding f2_add
+f2_add_zero_right false = refl
+f2_add_zero_right true = refl
+
+f2_add_self_zero : (x : F2) → f2_add x x ≡ false
+unfolding f2_add
+f2_add_self_zero false = refl
+f2_add_self_zero true = refl
+
+-- Commutativity and associativity of addition.
+f2_add_comm : (x y : F2) → f2_add x y ≡ f2_add y x
+unfolding f2_add
+f2_add_comm false false = refl
+f2_add_comm false true = refl
+f2_add_comm true false = refl
+f2_add_comm true true = refl
+
+f2_add_assoc : (x y z : F2) → f2_add (f2_add x y) z ≡ f2_add x (f2_add y z)
+unfolding f2_add
+f2_add_assoc false false false = refl
+f2_add_assoc false false true = refl
+f2_add_assoc false true false = refl
+f2_add_assoc false true true = refl
+f2_add_assoc true false false = refl
+f2_add_assoc true false true = refl
+f2_add_assoc true true false = refl
+f2_add_assoc true true true = refl
+
+-- Multiplicative identity and commutativity.
+f2_mul_one_left : (x : F2) → f2_mul true x ≡ x
+unfolding f2_mul
+f2_mul_one_left x = refl
+
+f2_mul_one_right : (x : F2) → f2_mul x true ≡ x
+unfolding f2_mul
+f2_mul_one_right false = refl
+f2_mul_one_right true = refl
+
+f2_mul_comm : (x y : F2) → f2_mul x y ≡ f2_mul y x
+unfolding f2_mul
+f2_mul_comm false false = refl
+f2_mul_comm false true = refl
+f2_mul_comm true false = refl
+f2_mul_comm true true = refl
+
+-- Distributivity: x · (y + z) = (x · y) + (x · z).
+f2_mul_distrib_left : (x y z : F2) → f2_mul x (f2_add y z) ≡ f2_add (f2_mul x y) (f2_mul x z)
+unfolding f2_add f2_mul
+f2_mul_distrib_left false false false = refl
+f2_mul_distrib_left false false true = refl
+f2_mul_distrib_left false true false = refl
+f2_mul_distrib_left false true true = refl
+f2_mul_distrib_left true false false = refl
+f2_mul_distrib_left true false true = refl
+f2_mul_distrib_left true true false = refl
+f2_mul_distrib_left true true true = refl

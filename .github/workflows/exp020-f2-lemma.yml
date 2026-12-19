@@ -3,10 +3,10 @@ name: EXP-020 F2 algebra lemma
 on:
   push:
     branches:
-      - experiment/exp020-f2-algebra-lemma
+      - experiment/exp020-antt-alpha-mainline
   pull_request:
     branches:
-      - experiment/exp020-antt-free-runner-smoke
+      - main
   workflow_dispatch:
 
 permissions:
