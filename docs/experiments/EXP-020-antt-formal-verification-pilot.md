@@ -1,6 +1,6 @@
 # EXP-020 — AnTT formal-verification pilot
 
-**Status:** EXP-020-A toolchain smoke passed; EXP-020-B finite-field algebra pilot is in progress.  
+**Status:** EXP-020-A, B, and C completed successfully within their explicitly bounded scopes; AnTT remains an optional, isolated proof backend.  
 **Created:** 2026-12-18  
 **External tool:** [Anthropic Rattle](https://github.com/anthropics/rattle), specifically its AnTT proof assistant.  
 **Pinned source revision:** `3237c1496bb7566637d2bacf51c67d8c984d4e56` (Rattle repository `main` at the time of inspection).
@@ -51,8 +51,6 @@ Primary upstream references:
 
 ### EXP-020-A — toolchain and checker smoke test
 
-**Outcome: PASS (18 December 2026).** GitHub Actions run [#50360437980](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50360437980) built the pinned AnTT revision on `ubuntu-latest` in 14m 58s, with peak RSS 6,294,652 KiB. The polymorphic identity theorem was admitted with zero rejected declarations and zero holes. The ordinary checker and fresh-cache slow-kernel recheck passed twice; each slow-kernel report checked 155 items, reported no native extensions and `axioms: none`. The logs are preserved as artifact `exp020-antt-smoke-logs` (ID `17256745852`). This is a toolchain smoke result, not a proof about AlphaTensor.
-
 1. Check out the exact upstream revision above; do not track a floating `main`.
 2. Build AnTT on a supported x86-64 Linux environment, recording OS, Rust toolchain, compiler versions, peak memory, duration, and all build commands.
 3. Create a minimal standalone AnTT project following the upstream primer.
@@ -67,7 +65,7 @@ A build failure due to runner memory or platform limitations is an infrastructur
 
 ### EXP-020-B — finite-field lemma
 
-**Status: in progress.** Draft PR [#9](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/9) defines the carrier as `Bool`, addition as XOR and multiplication as AND. It states explicit laws for additive identity, characteristic two, additive commutativity/associativity, multiplicative identity/commutativity, and distributivity. The workflow builds the same pinned AnTT revision and rechecks three named theorems twice with separate fresh caches and the slow kernel. No pass is claimed until the corrected workflow completes successfully.
+If A passes, formalize a small, explicit lemma over the two-element field (or an equivalent bit-level representation), with all definitions and assumptions visible.
 
 The purpose is to test whether AnTT's available libraries and proof workflow are suitable for the algebra used by the Library's existing AlphaTensor F₂ verification.
 
@@ -106,8 +104,36 @@ Stop or defer integration if:
 
 ## 7. Current outcome
 
-- EXP-020-A: **PASS**, with the build and checker evidence recorded above.
-- EXP-020-B: **in progress**, pending the corrected full workflow and fresh-cache slow-kernel results.
-- EXP-020-C: not started; one bounded AlphaTensor coefficient identity will be selected only after B passes.
+**Decision:** retain AnTT as an optional, isolated formal-proof backend for selected mathematical claims and certificates. Do not integrate it into the Library runtime or required general-purpose CI. This is a bounded tooling decision, not a production endorsement.
 
-No AlphaTensor theorem has been formally checked, and no scientific record status has been upgraded.
+### EXP-020-A — toolchain smoke test: PASS
+
+- Pinned upstream revision `3237c1496bb7566637d2bacf51c67d8c984d4e56` built successfully on a free GitHub-hosted x86-64 Linux runner.
+- Release build of `antt` and `antt-core` completed in 14m58s; peak resident memory was approximately 6.0 GiB.
+- A polymorphic identity theorem was accepted with zero rejected declarations and zero holes.
+- The ordinary checker and fresh-cache slow-kernel recheck both passed twice.
+- Each slow-kernel report checked 155 items; no native extensions and no axioms were reported.
+- Workflow: [#50360437980](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50360437980). General validation: [#50370003023](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50370003023).
+
+### EXP-020-B — finite F₂ algebra: PASS, bounded scope
+
+- Represented F₂ by Bool, with XOR addition and AND multiplication.
+- AnTT accepted 12 declarations, zero rejected declarations, and zero holes.
+- Three selected laws were slow-kernel rechecked twice with separate fresh caches: additive characteristic two, additive associativity, and left distributivity.
+- This is a finite-carrier law suite, not a packaged `Field` or `CommRing` instance. Multiplicative associativity and zero absorption were not included.
+- Workflow: [#50369910012](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50369910012).
+
+### EXP-020-C — AlphaTensor coefficient slice: PASS, one coefficient only
+
+- The selected coefficient is A[0,3] × B[3,0] → C[1,2], with source W coordinate 9 due to the catalog's output-coordinate transpose.
+- The independent source audit found exactly six contributing rank terms: zero-based indices 21, 22, 26, 27, 29, and 30; their XOR parity is zero in F₂.
+- AnTT accepted 14 declarations, with zero rejected declarations and zero holes. The named coefficient-zero theorem passed the ordinary checker and was slow-kernel rechecked twice using two separate fresh caches.
+- Workflow: [#50431085632](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431085632). General validation: [#50431090153](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50431090153).
+- The earlier fixture-digest mismatch was an audit metadata defect and was corrected before the successful run; it was not a mathematical counterexample.
+- This proves only the selected coefficient identity for the pinned fixture and encoded expression. It does not prove all 4,096 tensor coefficients, the complete rank-47 decomposition, rank optimality, or any result outside F₂.
+
+### Integration boundary reaffirmed
+
+AnTT remains an optional, pinned, isolated toolchain. Proof artifacts should record source revision, toolchain fingerprint, exact proposition, assumptions, checker mode, fresh-cache status, and hashes. The Library's existing exact Python verifiers remain separate and useful. No AnTT dependency is added to the Library runtime, registry validation, or mandatory general CI.
+
+No scientific claim status has been upgraded by the AnTT pilot. A formal proof of a bounded proposition must not be presented as validation of a broader scientific interpretation.

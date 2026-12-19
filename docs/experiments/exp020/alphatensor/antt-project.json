@@ -1,0 +1,6 @@
+{
+  "name": "exp020",
+  "mounts": {
+    "std": "../rattle/antt/lib"
+  }
+}
