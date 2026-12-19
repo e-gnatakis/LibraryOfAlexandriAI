@@ -3,7 +3,7 @@
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -32,6 +32,9 @@ RELATION_TYPE_PAIRS = {
     "accompanied_by": {("paper", "artifact")},
     "contains": {("artifact", "dataset")},
 }
+
+VERIFICATION_REGISTRY = "verification-records.json"
+VERIFICATION_SCHEMA = "verification-record.schema.json"
 
 REGISTRY_FILES = (
     "repositories.json",
@@ -153,6 +156,41 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
     return errors
 
 
+
+def verification_record_errors(document, schema, entities):
+    """Validate imported AXIOM CVRs and their Library claim references."""
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = [
+        f"verification-records.json at $/{'/'.join(map(str, error.absolute_path))}: {error.message}"
+        for error in sorted(
+            validator.iter_errors(document),
+            key=lambda error: (list(map(str, error.absolute_path)), error.message),
+        )
+    ]
+    if errors:
+        return errors
+    entity_types = {entity["id"]: entity["type"] for entity in entities}
+    seen = set()
+    for record in document["verification_records"]:
+        record_id = record["record_id"]
+        if record_id in seen:
+            errors.append(f"duplicate verification record id: {record_id}")
+        seen.add(record_id)
+        reference = record["claim"]["reference"]
+        if reference["kind"] == "library_entity":
+            entity_id = reference["value"]
+            if entity_types.get(entity_id) != "claim":
+                errors.append(
+                    f"{record_id}: Library claim reference {entity_id!r} "
+                    "must resolve to an existing claim entity"
+                )
+        started = datetime.fromisoformat(record["verification"]["started_at"].replace("Z", "+00:00"))
+        completed = datetime.fromisoformat(record["verification"]["completed_at"].replace("Z", "+00:00"))
+        if completed < started:
+            errors.append(f"{record_id}: verification completes before it starts")
+    return errors
+
+
 def main():
     schema = load_schema()
     documents = {name: load(name) for name in REGISTRY_FILES}
@@ -166,6 +204,10 @@ def main():
     entities_doc = documents["entities.json"]
     relations_doc = documents["relations.json"]
     discoveries = documents["discoveries.json"]
+    verification_records = load(VERIFICATION_REGISTRY)
+    verification_schema = load(VERIFICATION_SCHEMA)
+    verification_errors = verification_record_errors(verification_records, verification_schema, entities_doc["entities"])
+    require(not verification_errors, "Verification record validation failed:\n" + "\n".join(verification_errors[:25]))
     ids = set()
 
     for item in repositories["repositories"]:
