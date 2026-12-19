@@ -2,7 +2,7 @@ from std.Bool use Bool, false, true
 from std.Path use refl, ◌≡◌
 
 -- The carrier of F₂ is the two-element type Bool.
-pub abbrev F2 : Type 0
+abbrev pub F2 : Type 0
 F2 = Bool
 
 -- Addition is XOR; multiplication is AND.
