@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-19",
   "repositories": [
     {
       "id": "alphageometry",
@@ -851,6 +851,194 @@
       ],
       "last_checked": "2026-12-15",
       "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. The Library has not yet executed the companion scripts."
+    },
+    {
+      "id": "z3-smt-solver",
+      "type": "repository",
+      "title": "Z3 Theorem Prover",
+      "canonical_url": "https://github.com/Z3Prover/z3",
+      "owner": "Z3Prover",
+      "description": "SMT solver for satisfiability, constraint solving, and counterexample search; useful as a bounded verification backend.",
+      "areas": [
+        "computer_science",
+        "mathematics",
+        "formal_methods",
+        "software_verification"
+      ],
+      "resource_type": "verification_tool",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "MIT",
+            "source_url": "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/Z3Prover/z3",
+        "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Repository license checked; solver conclusions remain relative to the encoded formula, theory, assumptions, and solver version."
+    },
+    {
+      "id": "lean4",
+      "type": "repository",
+      "title": "Lean 4",
+      "canonical_url": "https://github.com/leanprover/lean4",
+      "owner": "leanprover",
+      "description": "Programming language and theorem prover with a small proof-checking kernel; candidate formal-proof backend.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods"
+      ],
+      "resource_type": "formal_proof_assistant",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/leanprover/lean4/blob/master/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/leanprover/lean4",
+        "https://github.com/leanprover/lean4/blob/master/LICENSE"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Repository license checked; pin toolchain and imports for reproducible proof checking."
+    },
+    {
+      "id": "anthropic-formal-math",
+      "type": "repository",
+      "title": "Anthropic Formal Math",
+      "canonical_url": "https://github.com/anthropics/formal-math",
+      "owner": "anthropics",
+      "description": "Collection of machine-checked Lean 4 formalizations organized as separate projects; useful as a reference corpus and test material.",
+      "areas": [
+        "mathematics",
+        "computer_science",
+        "formal_methods",
+        "artificial_intelligence"
+      ],
+      "resource_type": "formalization_corpus",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/anthropics/formal-math/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/anthropics/formal-math",
+        "https://github.com/anthropics/formal-math/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Top-level repository license checked. Inspect per-project toolchain, dependencies, and provenance before reusing individual formalizations."
+    },
+    {
+      "id": "inspect-ai",
+      "type": "repository",
+      "title": "Inspect AI",
+      "canonical_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "owner": "UKGovernmentBEIS",
+      "description": "Open evaluation framework for reproducible AI evaluations, including multi-turn and tool-use tasks.",
+      "areas": [
+        "artificial_intelligence",
+        "evaluation",
+        "scientific_reproducibility"
+      ],
+      "resource_type": "evaluation_framework",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "MIT",
+            "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/UKGovernmentBEIS/inspect_ai",
+        "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Code license checked. Evaluation datasets, model access, and any hosted inference costs have separate terms and must be audited independently."
+    },
+    {
+      "id": "ro-crate",
+      "type": "repository",
+      "title": "RO-Crate",
+      "canonical_url": "https://github.com/researchobject/ro-crate",
+      "owner": "researchobject",
+      "description": "JSON-LD based packaging standard for research objects, files, metadata, workflows, inputs, outputs, and provenance.",
+      "areas": [
+        "scientific_reproducibility",
+        "research_infrastructure",
+        "data_management"
+      ],
+      "resource_type": "research_provenance_standard",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/researchobject/ro-crate/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/researchobject/ro-crate",
+        "https://github.com/researchobject/ro-crate/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Specification repository license checked. Prototype as an export format; do not replace the canonical JSON registries without evidence."
+    },
+    {
+      "id": "openalex-guts",
+      "type": "repository",
+      "title": "OpenAlex Guts",
+      "canonical_url": "https://github.com/ourresearch/openalex-guts",
+      "owner": "ourresearch",
+      "description": "Open-source pipeline code behind OpenAlex scholarly graph data; relevant to understanding and optionally reproducing metadata ingestion.",
+      "areas": [
+        "scientific_research",
+        "bibliometrics",
+        "research_infrastructure"
+      ],
+      "resource_type": "metadata_pipeline",
+      "record_status": "candidate",
+      "license": {
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "software or specification; see review notes",
+            "spdx": "MIT",
+            "source_url": "https://github.com/ourresearch/openalex-guts/blob/main/LICENSE"
+          }
+        ]
+      },
+      "source_urls": [
+        "https://github.com/ourresearch/openalex-guts",
+        "https://github.com/ourresearch/openalex-guts/blob/main/LICENSE"
+      ],
+      "last_checked": "2026-12-19",
+      "review_notes": "Software license checked. OpenAlex data/API/snapshot terms and operational limits are separate from this code license."
     }
   ]
 }
