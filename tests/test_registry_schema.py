@@ -136,5 +136,80 @@ class RegistrySchemaTests(unittest.TestCase):
         self.assertEqual([], validate_registry.discovery_evidence_errors(discovery))
 
 
+    def test_empty_verification_registry_validates(self):
+        registry = validate_registry.load("verification-records.json")
+        schema = json.loads(
+            (ROOT / "registry" / "verification-record.schema.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            [],
+            validate_registry.verification_record_errors(
+                registry, schema, self.load_registry("entities.json")["entities"]
+            ),
+        )
+
+    def test_rejects_non_claim_library_reference(self):
+        registry = {
+            "schema_version": "0.1",
+            "last_updated": "2026-12-19",
+            "verification_records": [{
+                "format": "AXIOM-VERIFICATION-RECORD/0.1",
+                "record_id": "cvr:test:1",
+                "created_at": "2026-12-19T12:00:00Z",
+                "claim": {
+                    "reference": {"kind": "library_entity", "value": "repo-lean4"},
+                    "statement_digest": "a" * 64
+                },
+                "verification": {
+                    "method": "formal_proof",
+                    "backend": {"name": "Lean", "version": "4.37.0"},
+                    "status": "ACCEPTED",
+                    "started_at": "2026-12-19T11:00:00Z",
+                    "completed_at": "2026-12-19T12:00:00Z",
+                    "subject": [{"role": "challenge", "path": "Challenge.lean", "sha256": "b" * 64}]
+                },
+                "provenance": {"producer": "AXIOM", "producer_version": "0.1.0"},
+                "limitations": ["Backend acceptance is not scientific truth."]
+            }]
+        }
+        schema = json.loads(
+            (ROOT / "registry" / "verification-record.schema.json").read_text(encoding="utf-8")
+        )
+        errors = validate_registry.verification_record_errors(
+            registry, schema, self.load_registry("entities.json")["entities"]
+        )
+        self.assertTrue(any("must resolve to an existing claim entity" in error for error in errors), errors)
+
+    def test_rejects_verification_that_completes_before_start(self):
+        registry = {
+            "schema_version": "0.1",
+            "last_updated": "2026-12-19",
+            "verification_records": [{
+                "format": "AXIOM-VERIFICATION-RECORD/0.1",
+                "record_id": "cvr:test:2",
+                "created_at": "2026-12-19T12:00:00Z",
+                "claim": {
+                    "reference": {"kind": "uri", "value": "https://example.org/claim"},
+                    "statement_digest": "a" * 64
+                },
+                "verification": {
+                    "method": "formal_proof",
+                    "backend": {"name": "Lean", "version": "4.37.0"},
+                    "status": "INCONCLUSIVE",
+                    "started_at": "2026-12-19T12:00:00Z",
+                    "completed_at": "2026-12-19T11:00:00Z",
+                    "subject": [{"role": "challenge", "path": "Challenge.lean", "sha256": "b" * 64}]
+                },
+                "provenance": {"producer": "AXIOM", "producer_version": "0.1.0"},
+                "limitations": ["Backend acceptance is not scientific truth."]
+            }]
+        }
+        schema = json.loads(
+            (ROOT / "registry" / "verification-record.schema.json").read_text(encoding="utf-8")
+        )
+        errors = validate_registry.verification_record_errors(registry, schema, [])
+        self.assertTrue(any("completes before it starts" in error for error in errors), errors)
+
+
 if __name__ == "__main__":
     unittest.main()
