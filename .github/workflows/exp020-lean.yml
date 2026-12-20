@@ -1,0 +1,79 @@
+name: EXP-020-C Lean coefficient and CVR
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/exp020-lean.yml'
+      - 'experiments/exp020-lean/**'
+      - 'experiments/fixtures/alphatensor-*'
+      - 'scripts/*exp020*.py'
+      - 'scripts/convert_alphatensor_text.py'
+      - 'scripts/import_lean_record.py'
+      - 'scripts/validate_registry.py'
+      - 'registry/verification-record.schema.json'
+      - 'tests/test_exp020_lean.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/exp020-lean.yml'
+      - 'experiments/exp020-lean/**'
+      - 'experiments/fixtures/alphatensor-*'
+      - 'scripts/*exp020*.py'
+      - 'scripts/convert_alphatensor_text.py'
+      - 'scripts/import_lean_record.py'
+      - 'scripts/validate_registry.py'
+      - 'registry/verification-record.schema.json'
+      - 'tests/test_exp020_lean.py'
+
+permissions:
+  contents: read
+
+jobs:
+  coefficient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AXIOM_COMMIT: 67cfa3a8c354d108fd4f68262aef9aa52f6ebc6c
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both encodings and the output orientation
+        run: |
+          python3 scripts/verify_exp020_alphatensor_coefficient.py
+          python3 -m unittest discover -s tests -p test_exp020_lean.py -v
+          test "$(cat experiments/exp020-lean/project/lean-toolchain)" = "leanprover/lean4:v4.37.0"
+      - uses: actions/checkout@v4
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: ${{ env.AXIOM_COMMIT }}
+          path: axiom-producer
+          persist-credentials: false
+      - name: Install AXIOM and the sandbox
+        run: |
+          test "$(git -C axiom-producer rev-parse HEAD)" = "$AXIOM_COMMIT"
+          python3 -m pip install -r requirements-ci.txt ./axiom-producer
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          lake-package-directory: experiments/exp020-lean/project
+      - name: Compare both proofs and stage the records separately
+        run: |
+          python3 scripts/run_exp020_lean.py "$RUNNER_TEMP/exp020" --axiom-commit "$AXIOM_COMMIT"
+          git diff --exit-code -- registry experiments/exp020-lean
+          git rev-parse HEAD > "$RUNNER_TEMP/exp020/library-commit.txt"
+          git -C axiom-producer rev-parse HEAD > "$RUNNER_TEMP/exp020/axiom-commit.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp020-lean-evidence
+          path: ${{ runner.temp }}/exp020/
+          if-no-files-found: error
+          retention-days: 30
