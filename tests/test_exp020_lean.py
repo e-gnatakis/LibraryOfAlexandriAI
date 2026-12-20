@@ -185,3 +185,16 @@ class BilinearTests(unittest.TestCase):
             for i, j in product(range(4), repeat=2):
                 ordinary = sum(xs.count(4*i+k) * ys.count(4*k+j) for k in range(4)) % 2
                 self.assertEqual(result >> (4*j+i) & 1, ordinary)
+
+    def test_exact_bilinear_dependency_profile_is_local_to_f(self):
+        import exp020_bilinear as f
+        from run_exp020_lean import check_dependencies
+        operator = b"'Nat.xor' depends on axioms: [propext, Classical.choice]\n"
+        theorem = b"'Exp020F.all_products' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        check_dependencies(operator + theorem, f.THEOREM, True)
+        for replacement in (b"sorryAx", b"Quot.sound, sorryAx"):
+            with self.assertRaises(ValueError):
+                check_dependencies(operator + theorem.replace(b"Quot.sound", replacement), f.THEOREM, True)
+        with self.assertRaises(ValueError):
+            check_dependencies(operator + theorem.replace(f.THEOREM.encode(), packed.THEOREM.encode()),
+                               packed.THEOREM, True)

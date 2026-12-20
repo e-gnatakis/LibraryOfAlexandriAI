@@ -30,7 +30,7 @@ theorem gateRight (x y z : Bool) (w : Nat) :
 theorem addLeft (ts : Masks) (a : Fin 16) (xs ys : Inputs) :
     scheme ts (a :: xs) ys = scheme ts [a] ys ^^^ scheme ts xs ys := by
   induction ts with
-  | nil => rfl
+  | nil => exact (Nat.zero_xor 0).symm
   | cons t ts ih =>
     simp only [scheme, List.foldr_cons] at ih ⊢
     rw [ih]
@@ -40,7 +40,7 @@ theorem addLeft (ts : Masks) (a : Fin 16) (xs ys : Inputs) :
 theorem addRight (ts : Masks) (b : Fin 16) (xs ys : Inputs) :
     scheme ts xs (b :: ys) = scheme ts xs [b] ^^^ scheme ts xs ys := by
   induction ts with
-  | nil => rfl
+  | nil => exact (Nat.zero_xor 0).symm
   | cons t ts ih =>
     simp only [scheme, List.foldr_cons] at ih ⊢
     rw [ih]

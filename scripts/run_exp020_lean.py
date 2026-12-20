@@ -16,7 +16,7 @@ GENERATORS = {"packed": packed, "basis": basis, "bilinear": bilinear}
 
 
 def check_dependencies(output, theorem, uses_xor):
-    # The coefficient and its negative control remain axiom-free. The D/E/F
+    # The coefficient and its negative control remain axiom-free. The D/E
     # proofs may inherit only the two dependencies of Lean's own Nat.xor.
     lines = output.decode().splitlines()
     if not uses_xor:
@@ -27,7 +27,11 @@ def check_dependencies(output, theorem, uses_xor):
         prefix = f"'{name}' depends on axioms: ["
         declarations = [line[len(prefix):-1] for line in lines
                         if line.startswith(prefix) and line.endswith("]")]
-        if len(declarations) != 1 or set(declarations[0].split(", ")) != {"propext", "Classical.choice"}:
+        expected = {"propext", "Classical.choice"}
+        # F uses the standard quotient principle in addition to the D/E dependencies.
+        if name == bilinear.THEOREM:
+            expected.add("Quot.sound")
+        if len(declarations) != 1 or set(declarations[0].split(", ")) != expected:
             raise ValueError(f"unexpected dependency set for {name}")
 
 
@@ -69,6 +73,10 @@ def execute(work, evidence, revision, mode):
     source = (project / "Solution.lean").read_bytes()
     if mode in GENERATORS:
         source += b"\n#print axioms Nat.xor\n"
+    if mode == "bilinear":
+        for helper in ("Nat.xor_assoc", "Nat.xor_comm", "Nat.xor_self", "Exp020F.scheme",
+                       "Exp020F.addLeft", "Exp020F.addRight", "Exp020F.extendPairs"):
+            source += f"#print axioms {helper}\n".encode()
     check = subprocess.run(["lean", "--stdin"], cwd=project, timeout=120,
                            input=source + f"\n#print axioms {theorem}\n".encode(),
                            stdout=subprocess.PIPE)
