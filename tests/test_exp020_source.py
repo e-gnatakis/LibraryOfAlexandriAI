@@ -51,3 +51,17 @@ class SourceTests(unittest.TestCase):
     def test_transposed_output_requires_conversion_for_row_major_verifier(self):
         with self.assertRaisesRegex(ValueError, "tensor mismatch"):
             source.verify_factorization(source.decode(self.data))
+
+    def test_graph_links_original_input_execution_and_reproduction(self):
+        registry = source.EXPERIMENT.parents[1] / "registry"
+        discoveries = json.loads((registry / "discoveries.json").read_bytes())["discoveries"]
+        claim = next(d for d in discoveries if d["id"] == "alphatensor-4x4-f2-rank47")
+        item = next(e for e in claim["evidence"] if e["id"] == "ev-alphatensor-exp020-source")
+        self.assertIn(item["id"], claim["assessment"]["reproduction_evidence_ids"])
+        self.assertNotIn(item["id"], claim["assessment"]["formal_evidence_ids"])
+        report = json.loads(source.RESULT.read_bytes())
+        links = json.loads((registry / "relations.json").read_bytes())["relations"]
+        edge = next(r for r in links if r["id"] == "rel-alphatensor-artifact-provides-material")
+        self.assertEqual(edge["object"], "claim-" + claim["id"])
+        self.assertTrue({report["source"], item["url"], item["archive_url"]} <= set(edge["source_urls"]))
+        self.assertRegex(item["archive_url"], r"/blob/[a-f0-9]{40}/experiments/exp020-lean/source/result\.json$")

@@ -135,7 +135,8 @@
       "source_urls": [
         "https://github.com/google-deepmind/alphatensor",
         "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz",
-        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/source/result.json"
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/5111f63b6d3b23621ae30480c854c57547253ef3/experiments/exp020-lean/source/result.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50686918092/job/156404999310"
       ],
       "basis": "author_provided_algorithm_data",
       "notes": "EXP-020-G reproduced the 4×4 F₂ tensor identity from the released member. Its 47 ordered triples regenerate the archived EXP-020-F Lean challenge."
@@ -159,7 +160,8 @@
       "source_urls": [
         "https://github.com/solven-eu/matmulcatalog",
         "https://github.com/solven-eu/matmulcatalog_schemes",
-        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/source/result.json"
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/5111f63b6d3b23621ae30480c854c57547253ef3/experiments/exp020-lean/source/result.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50686918092/job/156404999310"
       ],
       "basis": "repository_documentation",
       "notes": "The catalog documents alphatensor_F2-4x4x4_m47_a340.json. Its pinned factor arrays reconstruct exactly the reviewed upstream 4,4,4.npy member in EXP-020-G."

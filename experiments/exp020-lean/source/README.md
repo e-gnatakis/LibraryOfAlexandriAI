@@ -1,6 +1,6 @@
 # EXP-020-G · From the DeepMind release to the Lean theorem
 
-On 21 December 2026 the Library compared the [published F₂ archive](https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz)
+On 21 December 2026 in Athens (20 December UTC) the [source job](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50686918092/job/156404999310) compared the [published F₂ archive](https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz)
 with the [two EXP-001 fixtures](../../../docs/experiments/EXP-001-alphatensor-rank47-reproduction.md)
 and the [archived EXP-020-F challenge](../evidence/50685170744/bilinear/project/Challenge.lean).
 The [result](result.json) records the digests and counts. All 47 terms matched in order.

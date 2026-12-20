@@ -281,10 +281,10 @@
         {
           "id": "ev-alphatensor-exp020-source",
           "type": "library_exact_reproduction",
-          "url": "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz",
-          "source_date": "2026-12-21",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50686918092/job/156404999310",
+          "source_date": "2026-12-20",
           "supports": "EXP-020-G checked 4,4,4.npy in the pinned DeepMind archive. Both fixtures reconstructed its 18,176 bytes. Two exact methods verified the identity, and the 47 ordered triples regenerated the archived EXP-020-F challenge. The source comparison runs outside Lean.",
-          "archive_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/source/result.json"
+          "archive_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/5111f63b6d3b23621ae30480c854c57547253ef3/experiments/exp020-lean/source/result.json"
         }
       ],
       "assessment": {
