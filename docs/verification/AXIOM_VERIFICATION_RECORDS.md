@@ -2,9 +2,37 @@
 
 This registry stores portable `AXIOM-VERIFICATION-RECORD/0.1` documents produced by AXIOM or compatible verifiers.
 
-- Contract schema: [verification-record.schema.json](verification-record.schema.json)
+- Contract schema: [verification-record.schema.json](../../registry/verification-record.schema.json)
 - Canonical producer contract: [AXIOM Common Verification Record 0.1](https://github.com/e-gnatakis/AXIOM/blob/main/docs/COMMON_VERIFICATION_RECORD_0.1.md)
 
 The registry is deliberately empty until a complete record is produced and reviewed. Do not create placeholder outcomes or infer verification from a repository's existence.
 
 Library ingestion preserves backend statuses exactly. `ACCEPTED` is not automatically a claim-level proof or scientific truth. Claim references must resolve to an existing Library claim entity before a record is accepted into this registry.
+
+## Stage a Lean comparator record
+
+From the repository root, use a trusted registry and an immutable local copy
+of the project as it was verified. Keep the report, record and output outside
+the project. The command prints a candidate registry to stdout and never
+updates the catalogue. Choose a new output file.
+
+```sh
+python scripts/import_lean_record.py record.json adapter-result.json path/to/project > candidate.json
+```
+
+Before import, reviewers must add a binding in [lean-bindings.json](../../registry/lean-bindings.json)
+keyed by an existing claim ID. Record the SHA-256 of the entire reviewed UTF-8
+challenge module as `statement_digest` and an array of allowed comparator
+configuration SHA-256 values as `config_sha256`. Review the selected theorem
+names, axiom policy, transitive imports and their correspondence to the claim.
+Derive these hashes independently of the submission. No production claim
+has been bound yet. The [test registry](../../tests/fixtures/lean) is only for
+AXIOM's toy theorem and can be selected with `--registry tests/fixtures/lean`.
+
+Staging checks the full adapter JSON bytes, local source and configuration
+manifest, active comparator settings, execution metadata, status and claim
+binding. It preserves the CVR fields, including negative results. Keep the
+original bytes with the review evidence. The registry validator alone cannot
+recheck local evidence files. Digests do not authenticate the producer or
+prove the execution happened. Review the origin and reproduce the run before
+considering any change to scientific evidence.

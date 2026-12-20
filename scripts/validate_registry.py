@@ -157,6 +157,28 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
 
 
 
+def parse_timestamp(value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value, re.I):
+        raise ValueError("expected an offset-aware timestamp")
+    return datetime.fromisoformat(value.upper().replace("Z", "+00:00"))
+
+
+def check_lean_binding(record, bindings):
+    """Match the challenge and selected comparator policy to a reviewed Library claim."""
+    ref = record["claim"]["reference"]
+    require(ref["kind"] == "library_entity", "expected a Library claim")
+    binding = bindings.get(ref["value"])
+    require(binding is not None, "no reviewed Lean binding for this claim")
+    verification = record["verification"]
+    challenges = [s["sha256"] for s in verification["subject"] if s["role"] == "challenge"]
+    require(challenges == [binding["statement_digest"]]
+            and record["claim"]["statement_digest"] == challenges[0],
+            "challenge does not match the reviewed statement")
+    configs = {item["sha256"] for item in verification.get("configuration", [])}
+    require(configs.intersection(binding["config_sha256"]), "no reviewed comparator config")
+    require("report" in verification, "missing Lean report digest")
+
+
 def verification_record_errors(document, schema, entities):
     """Validate the CVR registry envelope, records, and Library claim references."""
     errors = []
@@ -198,10 +220,21 @@ def verification_record_errors(document, schema, entities):
                     f"{record_id}: Library claim reference {entity_id!r} "
                     "must resolve to an existing claim entity"
                 )
-        started = datetime.fromisoformat(record["verification"]["started_at"].replace("Z", "+00:00"))
-        completed = datetime.fromisoformat(record["verification"]["completed_at"].replace("Z", "+00:00"))
+        # jsonschema's date-time checker depends on optional packages.
+        try:
+            created, started, completed = (
+                parse_timestamp(value) for value in (
+                    record["created_at"], record["verification"]["started_at"],
+                    record["verification"]["completed_at"],
+                )
+            )
+        except ValueError:
+            errors.append(f"{record_id}: invalid timestamp or missing timezone")
+            continue
         if completed < started:
             errors.append(f"{record_id}: verification completes before it starts")
+        if created < completed:
+            errors.append(f"{record_id}: record created before verification completed")
     return errors
 
 
@@ -222,6 +255,10 @@ def main():
     verification_schema = load(VERIFICATION_SCHEMA)
     verification_errors = verification_record_errors(verification_records, verification_schema, entities_doc["entities"])
     require(not verification_errors, "Verification record validation failed:\n" + "\n".join(verification_errors[:25]))
+    bindings = load("lean-bindings.json")
+    for record in verification_records["verification_records"]:
+        if record["verification"]["backend"]["name"] == "Lean Lake comparator":
+            check_lean_binding(record, bindings)
     ids = set()
 
     for item in repositories["repositories"]:
