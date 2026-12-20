@@ -1,0 +1,83 @@
+"""Run the EXP-020-C comparator and a different-statement control in fresh copies."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_rows
+from import_lean_record import stage
+
+
+def execute(work, evidence, revision, control):
+    project = shutil.copytree(PROJECT, work / "project", ignore=shutil.ignore_patterns(".lake"))
+    evidence.mkdir()
+    if control:
+        # A true theorem about a different sum. Compile it before testing rejection.
+        rows = text_rows()
+        if rows[21] != (1, 1, 1):
+            raise ValueError("term 21 must be active")
+        rows[21] = (1, 1, 0)
+        (project / "Solution.lean").write_bytes(module(rows, "rfl", target=1))
+    # Exporting Lean's transitive environment requires the standard axiom policy.
+    # Check the proof's own dependencies separately, on the exact solution bytes.
+    source = (project / "Solution.lean").read_bytes()
+    check = subprocess.run(["lean", "--stdin"], cwd=project, check=True, timeout=120,
+                           input=source + b"\n#print axioms Exp020.coefficient_A03_B30_C12\n",
+                           stdout=subprocess.PIPE)
+    (evidence / "proof-axioms.txt").write_bytes(check.stdout)
+    print(check.stdout.decode(), flush=True)
+    if b"does not depend on any axioms" not in check.stdout:
+        raise ValueError("the solution must compile without axiom dependencies")
+    if control:
+        print("Control compiles with altered term 21 and parity 1", flush=True)
+
+    result = subprocess.run(["axiom-lean-verify", project, "--timeout-seconds", "300"],
+                            stdout=subprocess.PIPE, timeout=330)
+    report = evidence / "adapter.json"
+    report.write_bytes(result.stdout)
+    run = json.loads(result.stdout)
+    expected = "REJECTED" if control else "ACCEPTED"
+    if result.returncode != int(control) or run["status"] != expected:
+        raise RuntimeError(f"expected {expected}, got {run}")
+    stages = run["comparator_report"]["report"]
+    comparison = stages["compare_statements"]["judgement"]
+    if comparison != ("failure" if control else "success"):
+        raise ValueError(f"unexpected statement comparison: {comparison}")
+    print("Statement comparison:", comparison, flush=True)
+    if not control:
+        kernels = stages["kernel_reports"]
+        if not kernels or any(item["judgement"] != "success" for item in kernels.values()):
+            raise ValueError("all enabled kernels must accept the proof")
+        print("Successful checkers:", sorted(kernels), flush=True)
+    raw = subprocess.check_output(["axiom-lean-export", report, project, "--library-claim",
+                                   CLAIM, "--source-commit", revision])
+    (evidence / "record.json").write_bytes(raw)
+    record = json.loads(raw)
+    candidate = stage(record, result.stdout, project, EXPERIMENT / "registry")
+    if (candidate["verification_records"] != [record]
+            or record["verification"]["status"] != expected
+            or record["claim"]["reference"]["value"] != CLAIM):
+        raise ValueError("CVR round trip changed the record")
+    (evidence / "candidate.json").write_text(json.dumps(candidate, indent=2) + "\n")
+    shutil.copytree(project, evidence / "project", ignore=shutil.ignore_patterns(".lake"))
+    print(expected, record["record_id"], flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--axiom-commit", required=True)
+    args = parser.parse_args()
+    args.output.mkdir()
+    source = audit()
+    print(json.dumps(source), flush=True)
+    (args.output / "source-audit.json").write_text(json.dumps(source, indent=2) + "\n")
+    for mode in ("coefficient", "control"):
+        with tempfile.TemporaryDirectory() as tmp:
+            execute(Path(tmp), args.output / mode, args.axiom_commit, mode == "control")
+
+
+if __name__ == "__main__":
+    main()

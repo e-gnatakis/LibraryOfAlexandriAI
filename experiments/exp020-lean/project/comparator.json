@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Exp020.coefficient_A03_B30_C12"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

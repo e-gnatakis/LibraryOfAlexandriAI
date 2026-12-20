@@ -98,12 +98,23 @@ def check_report(record, raw):
             and record["limitations"] == report["limitations"]
             and all(verification[k] == report[k] for k in ("status", "started_at", "completed_at")),
             "CVR disagrees with adapter report")
-    judgement = (report["comparator_report"] or {}).get("judgement")
     status = "INCONCLUSIVE"
     if report["error"] is None and not report["stdout_truncated"]:
-        if report["exit_code"] == 0 and judgement == "accepted":
+        result = report["comparator_report"] or {}
+        judgement = result.get("judgement")
+        stages = result.get("report", {})
+        # A checker crash also gives exit 1. Only a statement or axiom
+        # rejection explains a generic failure as a negative verdict.
+        kernels = stages.get("kernel_reports", {})
+        allowed = ("success",) if judgement == "accepted" else ("success", "skipped")
+        reliable = all(item.get("judgement") in allowed for item in kernels.values())
+        failed = any(stages.get(key, {}).get("judgement") == "failure"
+                     for key in ("compare_statements", "check_axioms"))
+        if reliable and report["exit_code"] == 0 and judgement == "accepted" and not failed:
             status = "ACCEPTED"
-        elif report["exit_code"] == 1 and judgement in ("rejected", "failure"):
+        elif reliable and report["exit_code"] == 1 and (
+            judgement == "rejected" or (judgement == "failure" and failed)
+        ):
             status = "REJECTED"
     require(status == verification["status"], "inconsistent comparator judgement")
     return report
