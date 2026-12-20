@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-20  
+**Last updated:** 2026-12-21  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -29,10 +29,10 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Sourced relationships | 23 |
 | Entities touching at least one relationship | 27 |
 | Scientific discovery records | 5 |
-| Evidence records | 24 |
+| Evidence records | 25 |
 | Evidence records with pinpoint locators | 13 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 219 |
+| Python test methods defined in source | 224 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -40,7 +40,7 @@ Test counts describe definitions in source. See CI for executed tests and skips.
 
 ## Evidence and verification updates — 20 December 2026
 
-[EXP-020-C/D/E/F](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. The [bilinear proof](../experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) handles all input lists for the same masks. File extraction and optimality remain outside the statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
+[EXP-020-C/D/E/F](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. The [bilinear proof](../experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) handles all input lists for the same masks. [EXP-020-G](../experiments/exp020-lean/source/README.md) reconstructed the archived module from the original DeepMind array. File extraction and optimality remain outside the statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
 
 ## Open-source research infrastructure candidates — 19 December 2026
 
@@ -166,7 +166,7 @@ The largest within-record L1 control peaks are at GPS 1129730048 (4.3991e-6 at 5
 
 ## Remaining work
 
-1. Complete provenance and licensing review for the extracted AlphaTensor factorization; the original DeepMind NPZ has not been byte-compared by this Library.
+1. Review redistribution terms for the third-party AlphaTensor extractions. The original 4,4,4.npy member matched both reconstructions in EXP-020-G.
 2. Investigate the remaining rank interval [39,47] without claiming that the 47 upper bound is optimal.
 3. Continue auditing repository licenses and primary-source coverage.
 4. Stabilize the registry contract and browser inspection experience.

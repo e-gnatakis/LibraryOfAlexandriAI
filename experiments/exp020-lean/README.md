@@ -1,5 +1,7 @@
 # EXP-020 · Lean checks through AXIOM
 
+[EXP-020-G](source/README.md) connects the original DeepMind array to the archived EXP-020-F theorem. The source comparison runs separately from the proof.
+
 ## EXP-020-C · One coefficient
 
 See the [original AnTT coefficient experiment](../../docs/experiments/EXP-020-C-alphatensor-coefficient.md).

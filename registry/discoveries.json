@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "discoveries": [
     {
       "id": "alphaevolve-4x4-complex-matmul-48",
@@ -277,6 +277,14 @@
           "source_date": "2026-12-20",
           "supports": "EXP-020-F at Library 4f8f56127916c3059dab718fd740966b71a6e047 and AXIOM 09aee57b35063f24cc9282076df51de8452b51bb. Six checkers accepted the equality between the fixed 47-term parity algorithm and the XOR sum of matrix-unit products for any two lists of indices in Fin 16. The proof uses propext, Classical.choice and Quot.sound. The lists encode 4×4 inputs over F₂. The output bit for C(i,j) is 4j+i. Parsing, equivalence to the original DeepMind files, and rank optimality are outside this statement.",
           "archive_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50685170744/manifest.json"
+        },
+        {
+          "id": "ev-alphatensor-exp020-source",
+          "type": "library_exact_reproduction",
+          "url": "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz",
+          "source_date": "2026-12-21",
+          "supports": "EXP-020-G checked 4,4,4.npy in the pinned DeepMind archive. Both fixtures reconstructed its 18,176 bytes. Two exact methods verified the identity, and the 47 ordered triples regenerated the archived EXP-020-F challenge. The source comparison runs outside Lean.",
+          "archive_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/source/result.json"
         }
       ],
       "assessment": {
@@ -284,7 +292,8 @@
         "formal_verification": "scoped_library_check",
         "independent_reproduction": "factorization_identity",
         "reproduction_evidence_ids": [
-          "ev-alphatensor-library-verification"
+          "ev-alphatensor-library-verification",
+          "ev-alphatensor-exp020-source"
         ],
         "formal_evidence_ids": [
           "ev-alphatensor-exp020-lean",
@@ -307,7 +316,7 @@
         "The existence of a rank-47 decomposition establishes an upper bound for this tensor rank, not that 47 is optimal.",
         "The Library has not rerun the original notebooks or hardware benchmarks.",
         "The published paper reports other results in standard arithmetic and hardware-specific runtime optimization; those are distinct claims and are not covered by this record.",
-        "The Library has independently verified a traceable extracted factorization using two in-house exact methods and the Matrix Multiplication Catalog's external Java SymbolicVerifier; it has not byte-compared this extraction with the original DeepMind NPZ.",
+        "The comparison covers only the 4,4,4.npy member at the pinned revision. The Lean proof assumes the fixed masks. Decoding the source and generating the theorem remain computational checks.",
         "A December 2026 preprint reports a lower bound of 39 over F₂. The interval [39,47] assumes that result. Optimality remains open."
       ],
       "status_history": [
@@ -335,6 +344,11 @@
           "date": "2026-12-20",
           "record_status": "candidate",
           "note": "EXP-020-F checked the extension to arbitrary lists of matrix units in run 50685170744. The archive remains separate from the canonical verification registry."
+        },
+        {
+          "date": "2026-12-21",
+          "record_status": "candidate",
+          "note": "EXP-020-G matched both encodings and the archived challenge to the original numeric array. Rank optimality and the other archive members remain outside scope."
         }
       ]
     },

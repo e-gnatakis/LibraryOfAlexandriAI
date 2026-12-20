@@ -14,6 +14,7 @@ on:
       - 'scripts/validate_registry.py'
       - 'registry/verification-record.schema.json'
       - 'tests/test_exp020_lean.py'
+      - 'tests/test_exp020_source.py'
   push:
     branches: [main]
     paths:
@@ -27,6 +28,7 @@ on:
       - 'scripts/validate_registry.py'
       - 'registry/verification-record.schema.json'
       - 'tests/test_exp020_lean.py'
+      - 'tests/test_exp020_source.py'
 
 permissions:
   contents: read
@@ -79,3 +81,35 @@ jobs:
           path: ${{ runner.temp }}/exp020/
           if-no-files-found: error
           retention-days: 30
+
+  source:
+    name: EXP-020-G upstream NPZ to archived Lean challenge
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned data and reconstruct the challenge
+        run: |
+          python3 -m unittest discover -s tests -p test_exp020_source.py -v
+          curl --fail --location --retry 3 --max-time 60 \
+            https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz \
+            --output "$RUNNER_TEMP/factorizations_f2.npz"
+          python3 scripts/exp020_source.py "$RUNNER_TEMP/factorizations_f2.npz" \
+            --check --emit-challenge "$RUNNER_TEMP/Generated.lean"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: a0b7d4be11619bdba513dfaa20dcc74d994832b5
+          path: axiom-auditor
+          persist-credentials: false
+      - name: Recheck the historical record with the reconstructed input
+        run: |
+          python3 -m pip install -r requirements-ci.txt ./axiom-auditor
+          root=experiments/exp020-lean
+          sample=$root/evidence/50685170744/bilinear
+          axiom-lean-recheck "$sample/record.json" "$sample/adapter.json" "$sample/project" \
+            --library-claim claim-exp020-f-bilinear-f2 --bindings "$root/bilinear/lean-bindings.json" \
+            --source-commit 09aee57b35063f24cc9282076df51de8452b51bb --expect-status ACCEPTED \
+            --report-sha256 17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83 --reconstructed-challenge "$RUNNER_TEMP/Generated.lean"
