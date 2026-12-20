@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   coefficient:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
       AXIOM_COMMIT: fe1f10670370b60e85228f2016f5785dc4894d33
