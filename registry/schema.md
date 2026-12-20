@@ -15,7 +15,7 @@ A catalogue of research repositories and tools. Each record has:
 
 License status values: `unknown`, `confirmed`, `mixed`, and `confirmed_with_restrictions`. License components must identify their scope, SPDX identifier where applicable, and source URL. Restricted datasets or model artifacts must be described separately from repository code.
 
-For a revision-specific review, set `license.source_commit` to the full GitHub commit SHA. Every recorded component must then link to a file at that revision in the same repository and its unfragmented URL must appear in `source_urls`. Component scopes are limited to the named materials. A root license cannot resolve the terms of every external dependency, model or dataset.
+For the GitHub catalogue, keep unreviewed sources marked unknown. For a revision-specific review, set `license.source_commit` to the full GitHub commit SHA. Every recorded component must then link to a file at that revision in the same repository and its unfragmented URL must appear in `source_urls`. The current GitHub inventory test requires a revision for existing classified entries. Component scopes are limited to the named materials. A root license cannot resolve the terms of every external dependency, model or dataset.
 
 ### `entities.json`
 

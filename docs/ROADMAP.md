@@ -10,7 +10,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Define interoperable evidence locator selectors and a review gate for pinpoint evidence.
 - [x] Add a standard-library registry validator and pull-request workflow.
 - [ ] Audit every repository record against its canonical source; prioritize unknown and mixed license records.
-- [ ] Confirm license scope for every candidate.
+- [x] Pin upstream evidence for each catalogued license component in the initial 38 repositories.
+- [ ] Resolve remaining third-party, dataset and file-specific terms before adopting individual resources.
 - [ ] Select and publish the Library's own license and contribution reuse policy.
 - [ ] Add source snapshots or immutable commit/release references where useful.
 

@@ -13,7 +13,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-alphageometry2",
@@ -39,7 +39,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-alphaevolve-results",
@@ -53,7 +53,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-materials-discovery",
@@ -80,7 +80,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-physlib",
@@ -94,7 +94,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-physicsnemo",
@@ -108,7 +108,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-scienceevolve",
@@ -135,7 +135,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed_with_restrictions",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-deepmind-formal-conjectures",
@@ -148,8 +148,8 @@
         "artificial_intelligence"
       ],
       "record_status": "candidate",
-      "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-synthetic-sciences-openscience",
@@ -180,7 +180,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-alphaevolve-mathematical-problem-repository",
@@ -243,7 +243,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-alphafold2",
@@ -258,7 +258,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-deepmind-research",
@@ -272,7 +272,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-somd2",
@@ -287,7 +287,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-awesome-ai-for-science",
@@ -304,7 +304,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "paper-alphafold-2021",
@@ -335,7 +335,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-biopython",
@@ -350,7 +350,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-scanpy",
@@ -365,7 +365,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-astropy",
@@ -380,7 +380,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-qiskit",
@@ -394,7 +394,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "claim-alphafold2-casp14-accuracy",
@@ -439,7 +439,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "paper-alphatensor-2022",
@@ -502,7 +502,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "paper-wu-peng-binary-matmul-lower-bounds-2026",
@@ -534,7 +534,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-15"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "paper-tomar-rank47-local-optimality-2026",
@@ -617,7 +617,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-18"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-leandojo-v2",
@@ -631,7 +631,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-18"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-lean-copilot",
@@ -645,7 +645,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-18"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-open-ontologies",
@@ -659,7 +659,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-18"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-z3-smt-solver",
@@ -674,7 +674,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-lean4",
@@ -688,7 +688,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-anthropic-formal-math",
@@ -703,7 +703,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-inspect-ai",
@@ -717,7 +717,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-ro-crate",
@@ -730,8 +730,8 @@
         "data_management"
       ],
       "record_status": "candidate",
-      "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-openalex-guts",
@@ -745,7 +745,7 @@
       ],
       "record_status": "candidate",
       "license_status": "confirmed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-anthropics-rattle",
@@ -761,7 +761,7 @@
       ],
       "record_status": "candidate",
       "license_status": "mixed",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "artifact-alphatensor-exp020-basis",
