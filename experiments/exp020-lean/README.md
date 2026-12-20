@@ -36,13 +36,13 @@ the original challenge. A timeout or inconclusive result fails the run.
 Run the [isolated workflow](../../.github/workflows/exp020-lean.yml), or use
 Linux as a non-root user with bubblewrap, Lean 4.37.0, the dependencies in
 `requirements-ci.txt`, and AXIOM installed from an unmodified checkout of
-[86db0ef](https://github.com/e-gnatakis/AXIOM/commit/86db0ef009029729c1f26d3a644a207151c3ca40).
+[09aee57](https://github.com/e-gnatakis/AXIOM/commit/09aee57b35063f24cc9282076df51de8452b51bb).
 From the Library root, choose a new output directory.
 
 ```sh
 python3 scripts/check_exp020_lean.py
 python3 -m unittest discover -s tests -p test_exp020_lean.py -v
-python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit 86db0ef009029729c1f26d3a644a207151c3ca40
+python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit 09aee57b35063f24cc9282076df51de8452b51bb
 ```
 
 The workflow retains the source audit, revisions, both project snapshots,
@@ -159,3 +159,30 @@ Expect `consistent: true`, `recorded_status: ACCEPTED` and
 `proofs_executed: false`. Use the isolated workflow to execute the kernels.
 The archive test also regenerates all project files from the pinned sources
 and independently stages the record, without adding it to the canonical registry.
+
+## EXP-020-F · Arbitrary sums of matrix units
+
+The [proof template](bilinear/Proof.lean.in) represents an input by a list
+of indices from 0 to 15. Index 4i+k denotes E(i,k). A repeated entry toggles
+the corresponding bit again. Every binary matrix has a representation
+obtained by listing its nonzero entries. The empty list gives zero.
+
+Each of the 47 terms evaluates two parity functions against the respective
+lists, then includes its W mask when both parities are true. XOR combines
+the masks. The reference multiplies every pair of listed matrix units
+directly and accumulates their output bits in the catalog order 4j+i.
+
+The proof splits off one unit at a time in each input. A finite subgoal
+checks the 256 singleton products inside Lean. The generic extension
+argument then applies to lists of any length. This formulation compares
+two explicit functions without enumerating all 2³² pairs of binary matrices.
+The source audit reuses the two EXP-020-E encodings and checks the frozen
+challenge and comparator configuration. The recorded result is specific
+to those masks, the list representation and the transposed output convention.
+File parsing, the relationship to the original DeepMind files, minimum rank
+and runtime performance are outside the statement.
+
+Run `python3 scripts/exp020_bilinear.py` for the input audit. Add
+`--bilinear` to the Lean runner to check F. The CI workflow requests
+`--packed --basis --bilinear` and verifies the expected recorded status
+on all executions, including the rejected C control.

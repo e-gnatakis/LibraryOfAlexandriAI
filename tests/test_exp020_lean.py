@@ -141,3 +141,47 @@ class BasisTableTests(unittest.TestCase):
         for bits in ([0]*15, [0]*15 + [2], [True]*16):
             with self.assertRaises(ValueError):
                 basis.mask(bits)
+
+
+class BilinearTests(unittest.TestCase):
+    def test_explicit_statement_and_fixed_masks(self):
+        import exp020_bilinear as f
+        from run_exp020_lean import prepare_project
+        import re
+        with tempfile.TemporaryDirectory() as work:
+            project, audit = prepare_project(Path(work), "bilinear")
+            source = (project / "Challenge.lean").read_text()
+            self.assertEqual(source, (project / "Solution.lean").read_text())
+            self.assertEqual(audit["basis_source_audit"]["binding"], f.basis.reconstruct()[-1]["binding"])
+            self.assertIn("theorem all_products (xs ys : List (Fin 16))", source)
+            self.assertNotIn("native_decide", source)
+            self.assertNotIn("sorry", source)
+            masks = re.findall(r"\((0x[\da-f]+), (0x[\da-f]+), (0x[\da-f]+)\)", source)
+            self.assertEqual([tuple(int(x, 16) for x in t) for t in masks], f.basis.text_masks())
+            self.assertEqual(json.loads((project / "comparator.json").read_bytes())["theorem_names"],
+                             ["Exp020F.all_products"])
+
+    def test_dense_sparse_and_cancelling_inputs(self):
+        from itertools import product
+        import random
+        import exp020_basis as basis
+        masks = basis.catalog_masks()
+        rng = random.Random(20261220)
+        examples = [[], [0], [1], [4], [0, 5, 10, 15], list(range(16)), [1, 1, 4], [9, 9]]
+        pairs = list(product(examples, repeat=2))
+        pairs += [(rng.choices(range(16), k=31), rng.choices(range(16), k=26)) for _ in range(64)]
+        for xs, ys in pairs:
+            def vector(indices):
+                word = 0
+                for index in indices:
+                    word ^= 1 << index
+                return word
+
+            x, y = vector(xs), vector(ys)
+            result = 0
+            for u, v, w in masks:
+                if (x & u).bit_count() % 2 and (y & v).bit_count() % 2:
+                    result ^= w
+            for i, j in product(range(4), repeat=2):
+                ordinary = sum(xs.count(4*i+k) * ys.count(4*k+j) for k in range(4)) % 2
+                self.assertEqual(result >> (4*j+i) & 1, ordinary)

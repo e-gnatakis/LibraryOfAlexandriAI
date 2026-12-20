@@ -1,4 +1,4 @@
-"""Run EXP-020-C and optional D/E checks in fresh projects."""
+"""Run EXP-020-C and optional D/E/F checks in fresh projects."""
 import argparse
 import json
 from pathlib import Path
@@ -10,12 +10,13 @@ from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_ro
 from import_lean_record import PARANOID_KERNELS, stage
 import exp020_packed as packed
 import exp020_basis as basis
+import exp020_bilinear as bilinear
 
-GENERATORS = {"packed": packed, "basis": basis}
+GENERATORS = {"packed": packed, "basis": basis, "bilinear": bilinear}
 
 
 def check_dependencies(output, theorem, uses_xor):
-    # The coefficient and its negative control remain axiom-free. The D/E
+    # The coefficient and its negative control remain axiom-free. The D/E/F
     # proofs may inherit only the two dependencies of Lean's own Nat.xor.
     lines = output.decode().splitlines()
     if not uses_xor:
@@ -102,7 +103,7 @@ def execute(work, evidence, revision, mode):
     reviewed = json.loads(subprocess.check_output([
         "axiom-lean-recheck", evidence / "record.json", report, project,
         "--bindings", registry / "lean-bindings.json", "--library-claim", claim,
-        "--source-commit", revision,
+        "--source-commit", revision, "--expect-status", expected,
     ]))
     if (reviewed["consistent"] is not True or reviewed["recorded_status"] != expected
             or reviewed["proofs_executed"] is not False):
@@ -125,6 +126,7 @@ def main():
     parser.add_argument("--axiom-commit", required=True)
     parser.add_argument("--packed", action="store_true", help="also check the full packed identity")
     parser.add_argument("--basis", action="store_true", help="compare all 256 basis pairs directly")
+    parser.add_argument("--bilinear", action="store_true", help="prove the extension to lists of units")
     args = parser.parse_args()
     args.output.mkdir()
     source = audit()
@@ -135,6 +137,8 @@ def main():
         modes.append("packed")
     if args.basis:
         modes.append("basis")
+    if args.bilinear:
+        modes.append("bilinear")
     for mode in modes:
         print("Running", mode, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
