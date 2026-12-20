@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "repositories": [
     {
       "id": "alphageometry",
@@ -50,14 +50,29 @@
       "resource_type": "research_code",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "software",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/alphageometry2/blob/251e7e16f0bba8ac7c83cdea789fccc195d0c0c7/README.md#L147-L150"
+          },
+          {
+            "scope": "other repository materials",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/google-deepmind/alphageometry2/blob/251e7e16f0bba8ac7c83cdea789fccc195d0c0c7/README.md#L152-L154"
+          }
+        ],
+        "note": "The README distinguishes software from other materials. External downloads require a separate check.",
+        "source_commit": "251e7e16f0bba8ac7c83cdea789fccc195d0c0c7"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/alphageometry2"
+        "https://github.com/google-deepmind/alphageometry2",
+        "https://github.com/google-deepmind/alphageometry2/blob/251e7e16f0bba8ac7c83cdea789fccc195d0c0c7/LICENSE",
+        "https://github.com/google-deepmind/alphageometry2/blob/251e7e16f0bba8ac7c83cdea789fccc195d0c0c7/README.md"
       ],
-      "last_checked": "2026-12-15",
-      "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+      "last_checked": "2026-12-21",
+      "review_notes": "Recorded the upstream declarations at the pinned revision for the named components. Technical evaluation and reuse review remain open."
     },
     {
       "id": "alphaevolve",
@@ -144,14 +159,29 @@
       "resource_type": "research_code",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "Colab notebooks and associated code",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/materials_discovery/blob/29cf9852b7e11327fb3eccff6620e600add65169/README.md#L85-L87"
+          },
+          {
+            "scope": "Graph Networks for Materials Exploration Database",
+            "spdx": "CC-BY-NC-4.0",
+            "source_url": "https://github.com/google-deepmind/materials_discovery/blob/29cf9852b7e11327fb3eccff6620e600add65169/README.md#L89-L92"
+          }
+        ],
+        "note": "The database carries an explicit noncommercial designation. The README identifies VASP as an upstream calculation tool.",
+        "source_commit": "29cf9852b7e11327fb3eccff6620e600add65169"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/materials_discovery"
+        "https://github.com/google-deepmind/materials_discovery",
+        "https://github.com/google-deepmind/materials_discovery/blob/29cf9852b7e11327fb3eccff6620e600add65169/LICENSE",
+        "https://github.com/google-deepmind/materials_discovery/blob/29cf9852b7e11327fb3eccff6620e600add65169/README.md"
       ],
-      "last_checked": "2026-12-15",
-      "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+      "last_checked": "2026-12-21",
+      "review_notes": "Recorded the upstream declarations at the pinned revision for the named components. Technical evaluation and reuse review remain open."
     },
     {
       "id": "mathlib4",
@@ -256,14 +286,24 @@
       "resource_type": "research_code",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "confirmed",
+        "components": [
+          {
+            "scope": "OpenMOSS software covered by the root LICENSE",
+            "spdx": "MIT",
+            "source_url": "https://github.com/OpenMOSS/ScienceEvolve/blob/81e8a1d7da73e7ca3c066cf8594a7b9a9d2722da/LICENSE"
+          }
+        ],
+        "note": "The root notice covers the project software. The README names bundled skills from other sources and missing import commits for CCFA and Nature. Their terms remain unresolved here.",
+        "source_commit": "81e8a1d7da73e7ca3c066cf8594a7b9a9d2722da"
       },
       "source_urls": [
-        "https://github.com/OpenMOSS/ScienceEvolve"
+        "https://github.com/OpenMOSS/ScienceEvolve",
+        "https://github.com/OpenMOSS/ScienceEvolve/blob/81e8a1d7da73e7ca3c066cf8594a7b9a9d2722da/LICENSE",
+        "https://github.com/OpenMOSS/ScienceEvolve/blob/81e8a1d7da73e7ca3c066cf8594a7b9a9d2722da/README.md"
       ],
-      "last_checked": "2026-12-15",
-      "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+      "last_checked": "2026-12-21",
+      "review_notes": "Recorded the upstream declarations at the pinned revision for the named components. Technical evaluation and reuse review remain open."
     },
     {
       "id": "openphysics-bench",
@@ -343,14 +383,40 @@
       "resource_type": "platform",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "first-party OpenScience software",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/LICENSE"
+          },
+          {
+            "scope": "bundled three.js and KaTeX versions identified in NOTICE",
+            "spdx": "MIT",
+            "source_url": "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/NOTICE#L189-L190"
+          },
+          {
+            "scope": "bundled D3 version identified in NOTICE",
+            "spdx": "ISC",
+            "source_url": "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/NOTICE#L188"
+          },
+          {
+            "scope": "bundled CMU Concrete and Inter fonts",
+            "spdx": "OFL-1.1",
+            "source_url": "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/NOTICE#L197-L201"
+          }
+        ],
+        "note": "Selected components only. NOTICE and the skills attribution file identify further third-party materials. External services and acquired datasets remain outside this check.",
+        "source_commit": "fa1b986aab4145f62d0effc5d947261a54cf54df"
       },
       "source_urls": [
-        "https://github.com/synthetic-sciences/openscience"
+        "https://github.com/synthetic-sciences/openscience",
+        "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/LICENSE",
+        "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/README.md",
+        "https://github.com/synthetic-sciences/openscience/blob/fa1b986aab4145f62d0effc5d947261a54cf54df/NOTICE"
       ],
-      "last_checked": "2026-12-15",
-      "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+      "last_checked": "2026-12-21",
+      "review_notes": "Recorded the upstream declarations at the pinned revision for the named components. Technical evaluation and reuse review remain open."
     },
     {
       "id": "mujoco-warp",
@@ -397,14 +463,29 @@
       "resource_type": "dataset",
       "record_status": "candidate",
       "license": {
-        "status": "unknown",
-        "components": []
+        "status": "mixed",
+        "components": [
+          {
+            "scope": "software",
+            "spdx": "Apache-2.0",
+            "source_url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/README.md#L75-L78"
+          },
+          {
+            "scope": "other repository materials",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/README.md#L80-L82"
+          }
+        ],
+        "note": "The README separately attributes problem 65 to the IMO. Check third-party provenance before reuse.",
+        "source_commit": "8f447457957deac61e28bf1676746f0753b3b2f8"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/alphaevolve_repository_of_problems"
+        "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+        "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/LICENSE",
+        "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/README.md"
       ],
-      "last_checked": "2026-12-15",
-      "review_notes": "Repository availability was previously checked. License and technical contents still require inspection; public visibility alone does not establish an open-source license."
+      "last_checked": "2026-12-21",
+      "review_notes": "Recorded the upstream declarations at the pinned revision for the named components. Technical evaluation and reuse review remain open."
     },
     {
       "id": "formal-papers",

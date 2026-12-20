@@ -168,6 +168,19 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
             f"unmatched entity URLs={extra}"
         )
 
+    for item in repository_records:
+        license_info = item["license"]
+        revision = license_info.get("source_commit")
+        if revision is None:
+            continue
+        prefix = item["canonical_url"] + "/blob/" + revision + "/"
+        sources = set(item["source_urls"])
+        if not license_info["components"] or any(
+                not c["source_url"].startswith(prefix)
+                or c["source_url"].split("#", 1)[0] not in sources
+                for c in license_info["components"]):
+            errors.append(f"{item['id']}: license sources must match the pinned revision and source list")
+
     by_url = {item["canonical_url"]: item for item in repository_records}
     for mirror in repository_entities:
         source = by_url.get(mirror.get("canonical_url"))

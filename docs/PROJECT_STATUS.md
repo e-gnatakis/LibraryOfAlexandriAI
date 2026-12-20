@@ -25,6 +25,8 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Resource | Count |
 |---|---:|
 | Repository records | 38 |
+| Repositories with no license declaration catalogued | 0 |
+| Repository license reviews with a pinned source commit | 5 |
 | Typed entities | 61 |
 | Sourced relationships | 29 |
 | Entities touching at least one relationship | 32 |
@@ -33,13 +35,15 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 235 |
+| Python test methods defined in source | 236 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
 <!-- END generated project counts -->
 
 ## Evidence and verification updates — 21 December 2026
+
+The five previously unclassified repositories now have scoped declarations at pinned upstream commits. Materials Discovery distinguishes notebook code from the noncommercial database. ScienceEvolve has unresolved third-party skill provenance. The inventory counts recorded sources, without implying complete reuse clearance. The other 33 records still lack the new revision field.
 
 [EXP-019 WP-C replay](../experiments/exp019-replay/README.md) preserves the two original result files. All 18,400 Q-map digests agree. Of 27,600 correlations, 24,890 differ in binary64, with unchanged primary exceedance flags. Both test statements, including the rejected equality, can be inspected in the Explorer. The numerical cause and external review remain open.
 
