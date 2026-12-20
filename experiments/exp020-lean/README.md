@@ -1,4 +1,6 @@
-# EXP-020-C Lean replication through AXIOM
+# EXP-020 · Lean checks through AXIOM
+
+## EXP-020-C · One coefficient
 
 See the [original AnTT coefficient experiment](../../docs/experiments/EXP-020-C-alphatensor-coefficient.md).
 
@@ -34,13 +36,13 @@ the original challenge. A timeout or inconclusive result fails the run.
 Run the [isolated workflow](../../.github/workflows/exp020-lean.yml), or use
 Linux as a non-root user with bubblewrap, Lean 4.37.0, the dependencies in
 `requirements-ci.txt`, and AXIOM installed from an unmodified checkout of
-[fe1f106](https://github.com/e-gnatakis/AXIOM/commit/fe1f10670370b60e85228f2016f5785dc4894d33).
+[86db0ef](https://github.com/e-gnatakis/AXIOM/commit/86db0ef009029729c1f26d3a644a207151c3ca40).
 From the Library root, choose a new output directory.
 
 ```sh
 python3 scripts/check_exp020_lean.py
 python3 -m unittest discover -s tests -p test_exp020_lean.py -v
-python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit fe1f10670370b60e85228f2016f5785dc4894d33
+python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit 86db0ef009029729c1f26d3a644a207151c3ca40
 ```
 
 The workflow retains the source audit, revisions, both project snapshots,
@@ -93,3 +95,34 @@ The [20 December run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions
 Run `python -m unittest discover -s tests -p test_exp020_archive.py -v` after installing the CI requirements. The test regenerates the sources, checks their hashes and stages all three historical records in memory. It checks consistency without executing a proof kernel. The workflow above runs fresh Lean checks with the updated producer. Digests alone cannot authenticate a producer. The runner image, transitive actions and OS packages can still change.
 
 [The Ubuntu 24.04 attempt](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50604373820) stopped during dependency resolution. Bubblewrap could not set up its UID map. AXIOM returned `INCONCLUSIVE` and every kernel was skipped. The workflow now selects Ubuntu 26.04, the OS used by the archived run, and retains the required sandbox.
+
+## EXP-020-E · Direct basis products
+
+The [generator](../../scripts/exp020_basis.py) builds a separate theorem
+from 47 triples of 16-bit integers. Run `python3 scripts/exp020_basis.py` for
+the input audit. Add `--basis` to the runner command for the kernel checks.
+Inspect the generated `basis/project/Challenge.lean` and the [pinned hashes](basis/lean-bindings.json).
+Each run also invokes AXIOM's offline recheck and independently stages each
+record in memory. A successful recheck can preserve a rejected control.
+
+For each pair of input basis matrices E(i,k) and E(l,j), let a = 4i+k and
+b = 4l+j. The Lean expression selects bit a of u and bit b of v by integer
+division and reduction modulo two. Their product either retains the output
+mask w or makes it zero. Bitwise XOR adds the 47 contributions over F₂.
+
+The reference expression inside Lean uses the usual basis multiplication
+rule. It returns zero when k and l differ, otherwise a single bit at
+4j+i, the catalog position for C(i,j). Two nested tuples enumerate a and b
+from 0 to 15. The theorem compares the resulting tables by kernel reduction
+without a precomputed target integer. There are 256 pairs and 16 output
+bits per pair. The Python orientation control deliberately uses 4i+j
+instead, which must disagree on 48 pairs. E(0,0) times E(0,1) distinguishes
+the two layouts immediately.
+
+The JSON and text sources represent the same scheme. Their ordered masks
+must agree before either project is generated. The challenge and solution
+share the same expression generator and proof by reduction. The theorem
+concerns these fixed masks and this finite enumeration. Source parsing,
+the interpretation of bit vectors and the extension from basis pairs to
+arbitrary matrices by bilinearity remain outside this Lean statement.
+This experiment does not decide optimal rank or promote a canonical claim.

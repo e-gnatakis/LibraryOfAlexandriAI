@@ -92,3 +92,52 @@ class PackedTensorTests(unittest.TestCase):
                 check_dependencies(bad, packed.THEOREM, True)
         with self.assertRaises(ValueError):
             check_dependencies(operator + theorem, packed.THEOREM, False)
+
+
+class BasisTableTests(unittest.TestCase):
+    def test_exact_grid_and_semantics(self):
+        import exp020_basis as basis
+        from run_exp020_lean import prepare_project
+        import re
+        challenge, solution, config, report = basis.reconstruct()
+        self.assertEqual(challenge, solution)
+        self.assertEqual(json.loads(config)["theorem_names"], [basis.THEOREM])
+        self.assertEqual((report["basis_pairs"], report["output_bits"]), (256, 4096))
+        self.assertEqual((report["nonzero_outputs"], report["wrong_orientation_mismatches"]), (64, 48))
+        source = challenge.decode("ascii")
+        indices = list(range(16))
+        self.assertEqual([int(x) for x in re.findall(r"f a (\d+)", source)], indices)
+        self.assertEqual([int(x) for x in re.findall(r"row f (\d+)", source)], indices)
+        self.assertEqual(source.count("(term 0x"), 47)
+        self.assertIn("if a % 4 = b / 4 then (2 : Nat) ^ (4 * (b % 4) + a / 4) else 0", source)
+        with tempfile.TemporaryDirectory() as work:
+            project, audit = prepare_project(Path(work), "basis")
+            self.assertEqual(audit, report)
+            self.assertEqual((project / "Challenge.lean").read_bytes(), challenge)
+
+    def test_output_convention_and_noncommuting_inputs(self):
+        import exp020_basis as basis
+        terms = basis.catalog_masks()
+        self.assertEqual(basis.evaluate(terms, 0, 1), 16)  # E00 E01 = E01
+        self.assertEqual(basis.evaluate(terms, 1, 0), 0)   # E01 E00 = 0
+        self.assertEqual(basis.evaluate(terms, 4, 0), 2)   # E10 E00 = E10
+        for a in range(16):
+            for b in range(16):
+                value = basis.evaluate(terms, a, b)
+                for c in range(16):
+                    q = 4*(c % 4) + c//4
+                    bit = (packed.reference_word() >> (256*a+16*b+c)) & 1
+                    self.assertEqual((value >> q) & 1, bit)
+
+    def test_single_bit_damage_and_shared_extraction_error(self):
+        import exp020_basis as basis
+        terms = basis.catalog_masks()
+        u, v, w = terms[0]
+        terms[0] = (u, v, w ^ 1)
+        with self.assertRaisesRegex(ValueError, "ordered"):
+            basis.check_tables(terms, basis.text_masks())
+        with self.assertRaisesRegex(ValueError, "basis mismatch"):
+            basis.check_tables(terms, terms)
+        for bits in ([0]*15, [0]*15 + [2], [True]*16):
+            with self.assertRaises(ValueError):
+                basis.mask(bits)
