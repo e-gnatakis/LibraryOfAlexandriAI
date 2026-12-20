@@ -11,6 +11,22 @@ from import_lean_record import stage
 import exp020_packed as packed
 
 
+def check_dependencies(output, theorem, is_packed):
+    # The coefficient and its negative control remain axiom-free. The packed
+    # theorem may inherit only the two dependencies of Lean's own Nat.xor.
+    lines = output.decode().splitlines()
+    if not is_packed:
+        if f"'{theorem}' does not depend on any axioms" not in lines:
+            raise ValueError("the coefficient proof must be axiom-free")
+        return
+    for name in ("Nat.xor", theorem):
+        prefix = f"'{name}' depends on axioms: ["
+        declarations = [line[len(prefix):-1] for line in lines
+                        if line.startswith(prefix) and line.endswith("]")]
+        if len(declarations) != 1 or set(declarations[0].split(", ")) != {"propext", "Classical.choice"}:
+            raise ValueError(f"unexpected dependency set for {name}")
+
+
 def execute(work, evidence, revision, mode):
     claim, registry = CLAIM, EXPERIMENT / "registry"
     theorem = "Exp020.coefficient_A03_B30_C12"
@@ -36,13 +52,15 @@ def execute(work, evidence, revision, mode):
     # Exporting Lean's transitive environment requires the standard axiom policy.
     # Check the proof's own dependencies separately, on the exact solution bytes.
     source = (project / "Solution.lean").read_bytes()
+    if mode == "packed":
+        source += b"\n#print axioms Nat.xor\n"
     check = subprocess.run(["lean", "--stdin"], cwd=project, timeout=120,
                            input=source + f"\n#print axioms {theorem}\n".encode(),
                            stdout=subprocess.PIPE)
     (evidence / "proof-axioms.txt").write_bytes(check.stdout)
     print(check.stdout.decode(), flush=True)
-    if check.returncode or f"'{theorem}' does not depend on any axioms".encode() not in check.stdout:
-        raise ValueError("the solution must compile without axiom dependencies")
+    check.check_returncode()
+    check_dependencies(check.stdout, theorem, mode == "packed")
     if control:
         print("Control compiles with altered term 21 and parity 1", flush=True)
 

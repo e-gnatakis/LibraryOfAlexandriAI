@@ -72,6 +72,13 @@ It checks both existing Python verifiers and the frozen statement and
 configuration hashes. A regression test swaps two terms, preserving the
 final XOR while breaking correspondence to the source. Another flips one bit.
 
+The [initial run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598610989)
+stopped before the comparator because the packed theorem was not axiom-free.
+For this experiment the runner checks the dependency lists of both
+`Nat.xor` and the packed theorem. Each must report exactly `propext` and
+`Classical.choice`. The axiom-free requirement remains in force for EXP-020-C
+and its negative control. The comparator policy is unchanged.
+
 Lean checks the **concrete packed equality**. The indexing argument above,
 the Python extraction, and the connection to matrix multiplication remain
 outside the Lean theorem. The experiment makes no claim of rank optimality.

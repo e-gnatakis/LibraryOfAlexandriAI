@@ -81,3 +81,14 @@ class PackedTensorTests(unittest.TestCase):
         source = exp.pinned("alphatensor-4x4-f2-rank47.txt", exp.TEXT_SHA)
         with self.assertRaisesRegex(ValueError, "term 21"):
             packed.validate_words(terms, exp.parse_source(source.decode("ascii")))
+
+    def test_packed_theorem_cannot_add_axioms_to_xor(self):
+        from run_exp020_lean import check_dependencies
+        operator = b"'Nat.xor' depends on axioms: [propext, Classical.choice]\n"
+        theorem = b"'Exp020.packed_tensor' depends on axioms: [Classical.choice, propext]\n"
+        check_dependencies(operator + theorem, packed.THEOREM, True)
+        for bad in (theorem, operator, operator + theorem.replace(b"propext", b"propext, sorryAx")):
+            with self.assertRaises(ValueError):
+                check_dependencies(bad, packed.THEOREM, True)
+        with self.assertRaises(ValueError):
+            check_dependencies(operator + theorem, packed.THEOREM, False)
