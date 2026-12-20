@@ -14,8 +14,8 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 1. Reliable foundation | 5 / 9 | `██████░░░░` 56% |
 | 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
 | 3. Library v0.1 discovery workflow | 8 / 10 | `████████░░` 80% |
-| 4. Research knowledge graph | 4 / 7 | `██████░░░░` 57% |
-| 5. Reproducibility and analysis | 11 / 14 | `████████░░` 79% |
+| 4. Research knowledge graph | 5 / 8 | `██████░░░░` 62% |
+| 5. Reproducibility and analysis | 12 / 15 | `████████░░` 80% |
 | 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% |
 
 Each percentage counts checked items within one phase. Scientific quality needs separate review.
@@ -25,20 +25,23 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Resource | Count |
 |---|---:|
 | Repository records | 38 |
-| Typed entities | 56 |
-| Sourced relationships | 23 |
-| Entities touching at least one relationship | 27 |
+| Typed entities | 61 |
+| Sourced relationships | 29 |
+| Entities touching at least one relationship | 32 |
 | Scientific discovery records | 5 |
-| Evidence records | 25 |
-| Evidence records with pinpoint locators | 13 |
+| Explicit comparison targets | 2 |
+| Evidence records | 29 |
+| Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 225 |
+| Python test methods defined in source | 235 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
 <!-- END generated project counts -->
 
 ## Evidence and verification updates — 21 December 2026
+
+[EXP-019 WP-C replay](../experiments/exp019-replay/README.md) preserves the two original result files. All 18,400 Q-map digests agree. Of 27,600 correlations, 24,890 differ in binary64, with unchanged primary exceedance flags. Both test statements, including the rejected equality, can be inspected in the Explorer. The numerical cause and external review remain open.
 
 [EXP-020-C/D/E/F](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. The [bilinear proof](../experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) handles all input lists for the same masks. [EXP-020-G](../experiments/exp020-lean/source/README.md) reconstructed the archived module from the original DeepMind array. File extraction and optimality remain outside the statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
 

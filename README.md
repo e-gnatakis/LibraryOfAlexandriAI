@@ -4,7 +4,7 @@
 
 [Status & progress](docs/PROJECT_STATUS.md) · [Open-source adoption review](docs/reports/2026-12-19-open-source-adoption-review.md) · [Project-state sync](docs/reports/2026-12-18-project-state-sync.md) · [Research Explorer](web/README.md) · [How to inspect a claim](#inspect-a-claim-locally) · [Methodology](docs/METHODOLOGY.md) · [Evidence model](docs/EVIDENCE_LOCATORS.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-[EXP-020 proof checks and archived evidence](experiments/exp020-lean/README.md)
+[GW150914 output replay and discrepancies](experiments/exp019-replay/README.md) · [EXP-020 proof checks and archived evidence](experiments/exp020-lean/README.md)
 
 <details>
 <summary>Earlier reviews and gravitational-wave experiments</summary>
@@ -137,6 +137,7 @@ python scripts/search_registry.py "AlphaEvolve"
 python scripts/search_registry.py 2506.13131 --type paper
 python scripts/search_registry.py "protein structure" --json
 python scripts/search_registry.py --related claim-alphaevolve-4x4-48
+python scripts/search_registry.py --impact artifact-exp019-baseline
 python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 ```
 

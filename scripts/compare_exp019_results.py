@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import statistics
+import struct
 import sys
 from pathlib import Path
 
@@ -19,22 +22,67 @@ WINDOW_IDENTITY_FIELDS = (
 )
 
 
+def binary64(value):
+    """Compare decoded binary64 including the sign of zero."""
+    if type(value) not in (int, float) or not math.isfinite(value) or abs(value) > 1:
+        raise ValueError("expected a finite correlation in [-1, 1]")
+    return struct.pack(">d", value)
+
+
+def _check_design(result):
+    windows, records = result["window_results"], result["record_results"]
+    if not windows or not records:
+        raise ValueError("empty sample")
+    ids = set()
+    for entry in result["source_provenance"].values():
+        for detector in DETECTORS:
+            if not re.fullmatch(r"[a-f0-9]{64}", entry[detector]["sha256"]):
+                raise ValueError("invalid source digest")
+    for row in windows:
+        if any(row.get(key) is None for key in WINDOW_IDENTITY_FIELDS):
+            raise ValueError("missing window identity")
+        if not isinstance(row["window_id"], str) or not row["window_id"].strip():
+            raise ValueError("invalid window ID")
+        for detector in DETECTORS:
+            if not re.fullmatch(r"[a-f0-9]{64}", row[f"{detector}_qmap_sha256"]):
+                raise ValueError("invalid Q-map digest")
+        if row["window_id"] in ids:
+            raise ValueError("duplicate window ID")
+        ids.add(row["window_id"])
+        if type(row["lag_search_performed"]) is not bool:
+            raise ValueError("invalid lag flag")
+    starts = {r["record_gps_start"] for r in records}
+    if (len(starts) != len(records) or starts != {w["record_gps_start"] for w in windows}
+            or set(map(str, starts)) != set(result["source_provenance"])):
+        raise ValueError("inconsistent record identities")
+    if any(type(start) is not int for start in starts):
+        raise ValueError("invalid GPS start")
+    if any(type(r["primary_exceedance"]) is not bool for r in records):
+        raise ValueError("invalid exceedance flag")
+    count = result["primary_endpoint"]["sample_record_exceedances"]
+    if type(count) is not int or count != sum(r["primary_exceedance"] for r in records):
+        raise ValueError("inconsistent exceedance count")
+
+
 def _band_comparison(expected_rows, actual_rows, value_getter):
-    differences = [
-        float(value_getter(actual) - value_getter(expected))
-        for expected, actual in zip(expected_rows, actual_rows)
-    ]
-    absolute = [abs(value) for value in differences]
+    absolute = []
+    matches = 0
+    for expected, actual in zip(expected_rows, actual_rows, strict=True):
+        a, b = value_getter(expected), value_getter(actual)
+        matches += binary64(a) == binary64(b)
+        absolute.append(abs(b - a))
     return {
-        "count": len(differences),
-        "bitwise_equal": sum(value == 0.0 for value in differences),
-        "non_equal": sum(value != 0.0 for value in differences),
+        "count": len(absolute),
+        "bitwise_equal": matches,
+        "non_equal": len(absolute) - matches,
         "maximum_absolute_difference": max(absolute, default=0.0),
         "median_absolute_difference": statistics.median(absolute) if absolute else 0.0,
     }
 
 
 def compare_results(baseline: dict, independent: dict) -> dict:
+    _check_design(baseline)
+    _check_design(independent)
     expected_windows = baseline["window_results"]
     actual_windows = independent["window_results"]
     expected_records = baseline["record_results"]
@@ -45,7 +93,8 @@ def compare_results(baseline: dict, independent: dict) -> dict:
         raise ValueError("record result counts differ")
 
     window_identity_exact = sum(
-        all(expected.get(key) == actual.get(key) for key in WINDOW_IDENTITY_FIELDS)
+        all(type(expected[key]) is type(actual[key]) and expected[key] == actual[key]
+            for key in WINDOW_IDENTITY_FIELDS)
         for expected, actual in zip(expected_windows, actual_windows)
     )
 
@@ -76,7 +125,7 @@ def compare_results(baseline: dict, independent: dict) -> dict:
     }
 
     primary_record_maxima_exact = sum(
-        expected["primary_record_maximum"] == actual["primary_record_maximum"]
+        binary64(expected["primary_record_maximum"]) == binary64(actual["primary_record_maximum"])
         for expected, actual in zip(expected_records, actual_records)
     )
     primary_exceedances_exact = sum(
@@ -120,6 +169,8 @@ def compare_results(baseline: dict, independent: dict) -> dict:
     )
     design_exact = (
         window_identity_exact == len(expected_windows)
+        and all(a["record_gps_start"] == b["record_gps_start"]
+                for a, b in zip(expected_records, actual_records))
         and primary_count_exact
         and interval_exact
         and primary_exceedances_exact == len(expected_records)
@@ -134,7 +185,7 @@ def compare_results(baseline: dict, independent: dict) -> dict:
     if all_qmaps_exact and provenance_exact and design_exact and all_correlations_exact and all_record_maxima_exact:
         status = "exact_full_sample_match"
     elif all_qmaps_exact and provenance_exact and design_exact:
-        status = "exact_qmaps_scalar_roundoff_difference"
+        status = "exact_qmaps_scalar_difference"
     else:
         status = "full_sample_mismatch"
 
@@ -171,11 +222,9 @@ def compare_results(baseline: dict, independent: dict) -> dict:
         },
         "interpretation": (
             "All detector Q-map archive digests, window identities, source hashes, and frozen design "
-            "invariants match exactly. The final scalar correlations and record maxima are not bitwise "
-            "identical; their absolute differences are reported without applying a post-hoc tolerance. "
-            "This isolates the remaining discrepancy to post-transform scalar processing, but does not "
-            "yet identify its precise numerical cause."
-            if status == "exact_qmaps_scalar_roundoff_difference"
+            "invariants match exactly. At least one correlation or record maximum differs. No numerical cause is inferred. "
+            "No post-hoc tolerance was applied."
+            if status == "exact_qmaps_scalar_difference"
             else "See status and per-field comparison details."
         ),
         "limitations": [

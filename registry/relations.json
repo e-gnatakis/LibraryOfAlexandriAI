@@ -258,6 +258,82 @@
       ],
       "basis": "scoped_library_lean_execution",
       "notes": "The Lean proof rechecks all singleton products and extends the result to arbitrary input lists by induction. It applies to the 47 extracted mask triples. Optimality remains open."
+    },
+    {
+      "id": "rel-exp019-qmaps-baseline",
+      "subject": "claim-exp019-qmaps",
+      "predicate": "depends_on",
+      "object": "artifact-exp019-baseline",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+      ],
+      "basis": "frozen_comparison_input",
+      "notes": "The comparison requires this exact baseline result file. Changes require a new assessment."
+    },
+    {
+      "id": "rel-exp019-qmaps-independent",
+      "subject": "claim-exp019-qmaps",
+      "predicate": "depends_on",
+      "object": "artifact-exp019-independent",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+      ],
+      "basis": "frozen_comparison_input",
+      "notes": "The comparison requires this exact independent result file. Changes require a new assessment."
+    },
+    {
+      "id": "rel-exp019-qmaps-result",
+      "subject": "artifact-exp019-replay",
+      "predicate": "supports",
+      "object": "claim-exp019-qmaps",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json"
+      ],
+      "basis": "exact_keyed_output_comparison",
+      "notes": "All 18,400 digest pairs matched across 9,200 H1/L1 windows."
+    },
+    {
+      "id": "rel-exp019-correlations-baseline",
+      "subject": "claim-exp019-correlations",
+      "predicate": "depends_on",
+      "object": "artifact-exp019-baseline",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+      ],
+      "basis": "frozen_comparison_input",
+      "notes": "The comparison requires this exact baseline result file. Changes require a new assessment."
+    },
+    {
+      "id": "rel-exp019-correlations-independent",
+      "subject": "claim-exp019-correlations",
+      "predicate": "depends_on",
+      "object": "artifact-exp019-independent",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+      ],
+      "basis": "frozen_comparison_input",
+      "notes": "The comparison requires this exact independent result file. Changes require a new assessment."
+    },
+    {
+      "id": "rel-exp019-correlations-result",
+      "subject": "artifact-exp019-replay",
+      "predicate": "contradicts",
+      "object": "claim-exp019-correlations",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json"
+      ],
+      "basis": "exact_keyed_output_comparison",
+      "notes": "24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved."
     }
   ]
 }
