@@ -1,0 +1,20 @@
+{
+  "artifact_id": 17354494261,
+  "member_sha256": {
+    "axiom-commit.txt": "cf273576e0c81ce29f3681df9b1b471650861cd94ad8ffbbc9dabfb1d8237b08",
+    "coefficient/adapter.json": "3cc057898bbfba8d32a3f35e2a5c4b9dc51f3a656763474bcd074d07ee231b55",
+    "coefficient/proof-axioms.txt": "a9bd3151edfa117b616803dbd4ae9aae4f5f24c8554a9a11bc9e526e18c29bad",
+    "coefficient/record.json": "671a1025971916f0a4a795512ac26fcda4efd197a6c4227238201538e9e957ae",
+    "control/adapter.json": "4d8f4dfca1064f901608dec9a12456cb7b985afd3b13f5b368d625a7fc8e212c",
+    "control/proof-axioms.txt": "a9bd3151edfa117b616803dbd4ae9aae4f5f24c8554a9a11bc9e526e18c29bad",
+    "control/record.json": "4941d34163622518f52c46eeb7f5a9faabf7747e60113d894e7def017ba6f6f2",
+    "library-commit.txt": "05ee978073941b892b9c47469cf3bdef72c0bb4bede273e8b63798bd4619f1ee",
+    "packed/adapter.json": "9e0398098aedd523ae38084ca0dd3bca04962f66e0a499d3d23d353d8d0c5e5f",
+    "packed/proof-axioms.txt": "c7bb86cafc8b9a8d60987b362d600dc7e14d7b3c86d0dee17ebd3a0451d15f6f",
+    "packed/record.json": "72420cf39e8cb71f4de69564b3d4b9fd9d29322c5d4c6a7f381057bc56eb5bbf",
+    "packed/source-audit.json": "abea75f32faf556cd385ab684701d22cadb3084958e0134a75117c199699cf96",
+    "source-audit.json": "28605f8030e555fbaf30256996d7c1feda6898dd14c1deb4b06c2dd6618d5c33"
+  },
+  "original_zip_sha256": "288a89bf24a6be19025dfb5a8e2f994c8cc0c70573a751a2dee668272f86e880",
+  "run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042"
+}

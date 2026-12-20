@@ -67,3 +67,11 @@ The same standard-library-only validation runs automatically on pull requests. V
 Open an issue or pull request with the source supporting the correction. Do not silently erase material disputes, failed replications, corrections, or withdrawn results. Preserve the history.
 
 Inclusion in the Library is not endorsement.
+
+## Evidence and release checks
+
+Update each source record and its repository mirror together. Keep historical notes dated and correct the current scope in the evidence and limitations. Follow the [discovery contract](registry/schema.md) when changing an assessment. Include the run, inputs and limitations for each execution. Keep candidate records separate from reviewed claims.
+
+After changing a checklist, registry or Python tests, run `python scripts/sync_project_status.py` and inspect the generated block. CI checks the counts. Keep experiment-specific fixtures and immutable evidence under `experiments/`. Keep shared registry validation independent of proof tools.
+
+Identify the origin and license scope of code, data and quoted content separately. Link to third-party material when redistribution terms are unclear. A project-wide license decision is pending.

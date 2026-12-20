@@ -106,6 +106,42 @@ def discovery_evidence_errors(discovery):
         return [f"{discovery['id']}: reviewed discoveries require at least one exact evidence locator"]
     return []
 
+REPRODUCTION_TYPES = {
+    "factorization_identity": "library_exact_reproduction",
+    "author_checks": "library_reproduction_of_author_verification_scripts",
+    "single_certificate": "library_certificate_replay",
+}
+FORMAL_TYPES = {
+    "scoped_library_check": "library_scoped_formal_check",
+    "author_reported": "research_preprint",
+}
+
+
+def assessment_errors(discovery):
+    """Check that the evidence belongs to this claim and matches the stated scope."""
+    errors = []
+    history = discovery["status_history"]
+    dates = [entry["date"] for entry in history]
+    if not history or dates != sorted(dates) or history[-1]["record_status"] != discovery["record_status"]:
+        errors.append("history must be chronological and end at the current record status")
+    evidence = {item["id"]: item for item in discovery["evidence"]}
+    assessment = discovery["assessment"]
+    for field, refs, types in (
+        ("independent_reproduction", "reproduction_evidence_ids", REPRODUCTION_TYPES),
+        ("formal_verification", "formal_evidence_ids", FORMAL_TYPES),
+    ):
+        expected = types.get(assessment[field])
+        ids = assessment[refs]
+        if bool(ids) != bool(expected):
+            errors.append(f"{refs} inconsistent with {field}")
+        for key in ids:
+            item = evidence.get(key)
+            if (not item or item["type"] != expected or not item.get("url")
+                    or (expected and expected.startswith("library_") and not item.get("source_date"))):
+                errors.append(f"{refs} references missing or incompatible evidence {key}")
+    return errors
+
+
 def cross_collection_errors(repositories_doc, entities_doc, relations_doc, discoveries_doc):
     """Check identity mirrors and relation endpoint types across canonical registries."""
     errors = []
@@ -126,6 +162,17 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
             f"repository/entity mirrors differ: missing entity URLs={missing}; "
             f"unmatched entity URLs={extra}"
         )
+
+    by_url = {item["canonical_url"]: item for item in repository_records}
+    for mirror in repository_entities:
+        source = by_url.get(mirror.get("canonical_url"))
+        if source is None:
+            continue
+        expected = {key: source[key] for key in ("record_status", "areas", "last_checked")}
+        expected["license_status"] = source["license"]["status"]
+        for key, value in expected.items():
+            if mirror.get(key) != value:
+                errors.append(f"{mirror['id']}: repository mirror differs on {key}")
 
     claim_entities = [item for item in entities if item["type"] == "claim"]
     discovery_ids = {item["id"] for item in discoveries_doc["discoveries"]}
@@ -318,7 +365,7 @@ def main():
                 valid_date(ev["source_date"], f"{did}.{ev['id']}.source_date")
             locator_errors = evidence_locator_errors(ev)
             require(not locator_errors, "; ".join(locator_errors))
-        discovery_errors = discovery_evidence_errors(item)
+        discovery_errors = discovery_evidence_errors(item) + assessment_errors(item)
         require(not discovery_errors, "; ".join(discovery_errors))
         for event in item["status_history"]:
             valid_date(event["date"], f"{did}.status_history.date")

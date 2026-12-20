@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.0",
-  "last_updated": "2026-12-18",
+  "schema_version": "3.0",
+  "last_updated": "2026-12-20",
   "discoveries": [
     {
       "id": "alphaevolve-4x4-complex-matmul-48",
@@ -66,12 +66,16 @@
       ],
       "assessment": {
         "author_claim": "reported",
-        "artifact_availability": "available",
         "formal_verification": "not_assessed",
-        "independent_review": "not_recorded",
-        "independent_reproduction": "not_performed_by_library",
-        "peer_review": "not_established",
-        "optimality": "not_established"
+        "independent_reproduction": "not_performed",
+        "reproduction_evidence_ids": [],
+        "formal_evidence_ids": [],
+        "details": {
+          "artifact_availability": "available",
+          "independent_review": "not_recorded",
+          "peer_review": "not_established",
+          "optimality": "not_established"
+        }
       },
       "limitations": [
         "The entry records the authors' reported 4×4 complex-matrix construction; it does not establish that 48 is optimal.",
@@ -155,11 +159,15 @@
       ],
       "assessment": {
         "author_claim": "reported_in_peer_reviewed_paper",
-        "blind_benchmark": "CASP14 blind assessment",
-        "independent_assessment": "independent_CASP14_assessor_report_and_community_review_identified",
         "formal_verification": "not_applicable",
-        "independent_reproduction": "not_performed_by_this_Library",
-        "generalization": "not_established_for_all_proteins_or_biological_contexts"
+        "independent_reproduction": "not_performed",
+        "reproduction_evidence_ids": [],
+        "formal_evidence_ids": [],
+        "details": {
+          "blind_benchmark": "CASP14 blind assessment",
+          "independent_assessment": "independent_CASP14_assessor_report_and_community_review_identified",
+          "generalization": "not_established_for_all_proteins_or_biological_contexts"
+        }
       },
       "limitations": [
         "The headline accuracy figures apply to the CASP14 evaluation set and the metrics defined in the paper; they should not be generalized to every protein or biological setting.",
@@ -245,27 +253,44 @@
           "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892",
           "source_date": "2026-12-15",
           "supports": "The Library's two exact Python implementations passed on the ProofXiv extraction, and the independently maintained Matrix Multiplication Catalog's Java SymbolicVerifier returned OK F2: exact in F2 on the catalog JSON export. The external verifier rejected a one-bit-corrupted copy. This verifies the supplied rank-47 factorization but does not establish optimality."
+        },
+        {
+          "id": "ev-alphatensor-exp020-lean",
+          "type": "library_scoped_formal_check",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+          "source_date": "2026-12-20",
+          "supports": "EXP-020-C/D at Library 0fa0021b66748a01ba1ccc6907b9cc31fdd845e1 and AXIOM fcb526116e8b376802c730f908d3af543b228772. Six Lean checkers accepted the single coefficient and packed integer identity. The altered statement was rejected. Python checks the mapping of 4,096 coefficients. Lean does not prove that mapping or rank optimality. The packed proof uses propext and Classical.choice via Nat.xor.",
+          "archive_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50598855042/manifest.json"
         }
       ],
       "assessment": {
         "author_claim": "reported_in_peer_reviewed_paper",
-        "correctness_basis": "tensor_decomposition_described_as_provably_correct_by_authors",
-        "artifact_availability": "available",
-        "formal_verification": "exact_tensor_identity_checked_by_two_library_implementations_and_independent_Matrix_Multiplication_Catalog_Java_SymbolicVerifier",
-        "independent_review": "peer_reviewed_primary_publication_identified",
-        "independent_reproduction": "exact_factorization_identity_reproduced_by_library_and_independent_external_verifier",
-        "optimality": "not_established; best_recorded_lower_bound_is_39",
-        "community_verification_submission": "reported_in_open_upstream_issue",
-        "community_verification_independently_checked_by_library": false
+        "formal_verification": "scoped_library_check",
+        "independent_reproduction": "factorization_identity",
+        "reproduction_evidence_ids": [
+          "ev-alphatensor-library-verification"
+        ],
+        "formal_evidence_ids": [
+          "ev-alphatensor-exp020-lean"
+        ],
+        "details": {
+          "correctness_basis": "tensor_decomposition_described_as_provably_correct_by_authors",
+          "artifact_availability": "available",
+          "independent_review": "peer_reviewed_primary_publication_identified",
+          "optimality": "not_established; best_recorded_lower_bound_is_39",
+          "community_verification_submission": "reported_in_open_upstream_issue",
+          "community_verification_independently_checked_by_library": false,
+          "exact_checks": "exact_tensor_identity_checked_by_two_library_implementations_and_independent_Matrix_Multiplication_Catalog_Java_SymbolicVerifier"
+        }
       },
       "limitations": [
         "The 47-multiplication result is specifically over F₂ (arithmetic modulo 2); it must not be conflated with algorithms over the real or complex numbers.",
         "This is a finite 4×4 tensor-rank construction and does not alone establish a new asymptotic matrix multiplication exponent over the real or complex fields.",
         "The existence of a rank-47 decomposition establishes an upper bound for this tensor rank, not that 47 is optimal.",
-        "The Library has not independently run the notebooks, checked the data files, or reproduced the hardware benchmarks.",
+        "The Library has not rerun the original notebooks or hardware benchmarks.",
         "The published paper reports other results in standard arithmetic and hardware-specific runtime optimization; those are distinct claims and are not covered by this record.",
         "The Library has independently verified a traceable extracted factorization using two in-house exact methods and the Matrix Multiplication Catalog's external Java SymbolicVerifier; it has not byte-compared this extraction with the original DeepMind NPZ.",
-        "A December 2026 preprint proves a lower bound of 39 over F2, narrowing the known interval to [39,47]; rank 47 is still not proved optimal."
+        "A December 2026 preprint reports a lower bound of 39 over F₂. The interval [39,47] assumes that result. Optimality remains open."
       ],
       "status_history": [
         {
@@ -277,6 +302,11 @@
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Exact rank-47 tensor identity verified by two Library implementations and the independent Matrix Multiplication Catalog Java SymbolicVerifier. The external verifier also rejected a one-bit-corrupted copy. This establishes the supplied factorization's correctness, not rank optimality."
+        },
+        {
+          "date": "2026-12-20",
+          "record_status": "candidate",
+          "note": "Linked the scoped Lean checks and negative control in run 50598855042. Experiment records remain separate from canonical verification records."
         }
       ]
     },
@@ -317,7 +347,7 @@
           "id": "ev-wu-peng-lower-bound-39-code",
           "type": "reproducibility_repository",
           "url": "https://github.com/zxcipo753/binary-matmul-lower-bounds",
-          "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. The Library has not yet run these scripts.",
+          "supports": "The paper identifies this companion repository as the source for reproducible finite verifiers and hash-pinned inputs, including Python and C++ checking scripts. See ev-wu-peng-lower-bound-library-reproduction for the Library execution.",
           "locator": {
             "type": "TextQuoteSelector",
             "exact": "All verifiers use exact integer or rational arithmetic"
@@ -333,20 +363,26 @@
       ],
       "assessment": {
         "author_claim": "reported_in_preprint",
-        "mathematical_result": "lower_bound_39",
-        "upper_bound_source": "AlphaTensor rank-47 factorization",
-        "current_interval": "[39,47]",
-        "computational_verification": "authors_exact_integer_and_rational_verifiers_reproduced_by_library_CI_with_pinned_code_and_hash_checked_inputs",
-        "formal_verification": "not_claimed_for_this_new_39_bound",
-        "independent_reproduction": "author_companion_verification_scripts_reproduced_by_library; independent_new_proof_not_performed",
-        "peer_review": "not_established",
-        "optimality": "open"
+        "formal_verification": "not_claimed",
+        "independent_reproduction": "author_checks",
+        "reproduction_evidence_ids": [
+          "ev-wu-peng-lower-bound-library-reproduction"
+        ],
+        "formal_evidence_ids": [],
+        "details": {
+          "mathematical_result": "lower_bound_39",
+          "upper_bound_source": "AlphaTensor rank-47 factorization",
+          "current_interval": "[39,47]",
+          "computational_verification": "authors_exact_integer_and_rational_verifiers_reproduced_by_library_CI_with_pinned_code_and_hash_checked_inputs",
+          "peer_review": "not_established",
+          "optimality": "open"
+        }
       },
       "limitations": [
         "This is a preprint record; peer-reviewed publication status is not established.",
         "The result is a lower bound of 39, not an exact determination of the rank.",
         "The rank-47 AlphaTensor construction remains the upper bound; rank 46 and all ranks 39 through 46 are not excluded by this theorem.",
-        "The paper's companion verification scripts and pinned inputs have not yet been executed by this Library.",
+        "The Library reproduced the authors’ finite checks. An independent proof of the lower bound remains outside that execution.",
         "The paper's authors disclose AI assistance in proof development and verification; the contribution statement is attributed to the authors."
       ],
       "status_history": [
@@ -358,14 +394,19 @@
         {
           "date": "2026-12-15",
           "record_status": "candidate",
-          "note": "Library reproduced the pinned companion Python and C++ finite verification scripts in CI run #2. The record remains a preprint claim; reproduction of author code is not a new proof or peer review."
+          "note": "Library reproduced the pinned companion Python and C++ finite verification scripts in CI run 49495663689. The record remains a preprint claim; reproduction of author code is not a new proof or peer review."
+        },
+        {
+          "date": "2026-12-20",
+          "record_status": "candidate",
+          "note": "Reconciled the execution notes against run 49495663689. The evidence covers the authors’ pinned Python and C++ computations only."
         }
       ]
     },
     {
       "id": "alphatensor-rank47-local-optimality-depth18",
       "title": "Five rank-47 F₂ matrix-multiplication schemes are locally optimal to depth 18",
-      "claim": "Tomar proves that five pairwise inequivalent rank-47 decompositions of the 4×4 matrix-multiplication tensor over F₂ are locally optimal to depth 18: no subset of at most 18 rank-one terms in any of these decompositions can be replaced by fewer rank-one terms with the same combined contribution. The five classes include the AlphaTensor scheme and all public rank-47 F₂ decompositions known to the author at the time. Consequently, any rank-46 decomposition shares at most 28 terms with any of these five schemes.",
+      "claim": "Tomar reports a proof that five pairwise inequivalent rank-47 decompositions of the 4×4 matrix-multiplication tensor over F₂ are locally optimal to depth 18: no subset of at most 18 rank-one terms in any of these decompositions can be replaced by fewer rank-one terms with the same combined contribution. The five classes include the AlphaTensor scheme and all public rank-47 F₂ decompositions known to the author at the time. Consequently, any rank-46 decomposition shares at most 28 terms with any of these five schemes.",
       "scope": "Local replacement optimality for five specific equivalence classes of exact rank-47 decompositions of the 4×4×4 matrix-multiplication tensor over F₂. This is not a global lower bound of 47 and does not rule out a rank-46 decomposition that differs substantially from the known schemes.",
       "areas": [
         "mathematics",
@@ -415,16 +456,32 @@
           "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498589353",
           "source_date": "2026-12-15",
           "supports": "The Library downloaded the v2.0 code archive, verified its published MD5, tested ZIP integrity, and successfully checked every file against the archive's internal SHA256SUMS manifest. The README, license scope, build scripts, checker specification, and C++/Python checker sources were inspected. No research code was executed in this inspection run."
+        },
+        {
+          "id": "ev-tomar-exp002-set2-at47",
+          "type": "library_certificate_replay",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49498795483",
+          "source_date": "2026-12-15",
+          "supports": "EXP-002 replayed set2_at47.cert.zst from Zenodo record 23652770. The checker processed 175,777,921 nodes. This covers one archived subset of one scheme. The full theorem and Lean development remain outside this check."
         }
       ],
       "assessment": {
         "author_claim": "reported_in_preprint",
-        "formal_verification": "Lean_4_formalization_of_local_optimality_depth_18_with_compiled_native_decide_evaluations_for_some_checks; trusted_base_includes_compiler_and_runtime_for_those_evaluations",
-        "scope_of_formalization": "The paper states that Lean formalizes Theorems 3.1(a), 1.1 and 7.10 and local optimality through depth 16, with depth 17 and 18 development using compiled native_decide evaluations. The formalization does not cover pairwise inequivalence of the five schemes, their automorphism-group orders, distinctness of factors, or that the Lean AT47/KM47 data match the published schemes. The proof of local optimality to depth 8 for equivalent decompositions is kernel-only.",
-        "independent_reproduction": "not_performed_by_this_Library; versioned source and certificate archive identified",
-        "peer_review": "not_established",
-        "global_rank_lower_bound": "not_established",
-        "consequence_for_rank46_search": "any_rank46_scheme_shares_at_most_28_terms_with_each_of_the_five_listed_rank47_classes"
+        "formal_verification": "author_reported",
+        "independent_reproduction": "single_certificate",
+        "reproduction_evidence_ids": [
+          "ev-tomar-exp002-set2-at47"
+        ],
+        "formal_evidence_ids": [
+          "ev-tomar-rank47-local-optimality-hexagon"
+        ],
+        "details": {
+          "scope_of_formalization": "The paper states that Lean formalizes Theorems 3.1(a), 1.1 and 7.10 and local optimality through depth 16, with depth 17 and 18 development using compiled native_decide evaluations. The formalization does not cover pairwise inequivalence of the five schemes, their automorphism-group orders, distinctness of factors, or that the Lean AT47/KM47 data match the published schemes. The proof of local optimality to depth 8 for equivalent decompositions is kernel-only.",
+          "peer_review": "not_established",
+          "global_rank_lower_bound": "not_established",
+          "consequence_for_rank46_search": "any_rank46_scheme_shares_at_most_28_terms_with_each_of_the_five_listed_rank47_classes",
+          "author_formalization": "Lean_4_formalization_of_local_optimality_depth_18_with_compiled_native_decide_evaluations_for_some_checks; trusted_base_includes_compiler_and_runtime_for_those_evaluations"
+        }
       },
       "limitations": [
         "This is a preprint, not a peer-reviewed publication in this record.",
@@ -451,6 +508,11 @@
           "date": "2026-12-15",
           "record_status": "candidate",
           "note": "Archive integrity and source audit passed in CI run #4. The dedicated AlphaTensor set2_at47 certificate check has been started separately; its result is pending."
+        },
+        {
+          "date": "2026-12-20",
+          "record_status": "candidate",
+          "note": "Confirmed the completed EXP-002 replay of one set2_at47 certificate in run 49498795483. The full depth-18 claim remains a candidate."
         }
       ]
     }

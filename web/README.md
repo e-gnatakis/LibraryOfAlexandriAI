@@ -31,4 +31,10 @@ The browser loads the four JSON registries directly from ../registry/. No packag
 - Distinguish a missing recorded path from proof that no scientific relationship exists.
 - Open primary and supporting sources in a new tab; non-HTTP(S) URLs are not treated as links.
 
-This is an early prototype. It is not a hosted service, does not crawl external sources, and does not infer or verify scientific claims. Search and path discovery run in the browser over the checked-in JSON files. Path discovery returns one shortest path according to registry order; it is not an exhaustive enumeration of all paths. Browser end-to-end and accessibility testing remain future work.
+This is an early prototype. It is not a hosted service, does not crawl external sources, and does not infer or verify scientific claims. Search and path discovery run in the browser over the checked-in JSON files. Path discovery returns one shortest path according to registry order; it is not an exhaustive enumeration of all paths. Full screen-reader and accessibility review remains open.
+
+## Navigation checks
+
+Each repository occupies one row. Both stable IDs resolve to that row. Discovery records link to claims by `discovery_id`. Open a claim in the graph and use **Inspect evidence and limitations** to return. Pinpoint text, positions, fragments or XPath appear when available. Missing selectors are explicitly labelled.
+
+Run `node --test tests/*.test.cjs` from the repository root. The optional browser test needs Playwright Core and a Chrome or Chromium executable. Serve the root with `python3 -m http.server 8039 --bind 127.0.0.1` and run `CHROMIUM=/path/to/chrome node tests/explorer-browser.cjs` in a second terminal. The test visits only the local server.

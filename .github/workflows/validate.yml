@@ -10,10 +10,10 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.x"
       - name: Install pinned validation dependency
@@ -32,5 +32,17 @@ jobs:
         run: node --check web/graph.js
       - name: Check graph path helper syntax
         run: node --check web/graph-paths.js
-      - name: Test directed evidence path discovery
-        run: node --test tests/graph-paths.test.cjs
+      - name: Test Explorer navigation and directed graph paths
+        run: node --test tests/*.test.cjs
+      - name: Check generated roadmap and inventory counts
+        run: python scripts/sync_project_status.py --check
+      - name: Exercise local keyboard and evidence navigation in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          python -m http.server 8039 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8039/web/ >/dev/null
+          node tests/explorer-browser.cjs

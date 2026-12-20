@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -434,10 +434,12 @@
       "areas": [
         "mathematics",
         "computer_science",
-        "artificial_intelligence"
+        "artificial_intelligence",
+        "algorithmic_discovery"
       ],
       "record_status": "candidate",
-      "license_status": "mixed"
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
     },
     {
       "id": "paper-alphatensor-2022",
@@ -526,8 +528,12 @@
       "areas": [
         "mathematics",
         "computer_science",
+        "algorithmic_complexity",
         "formal_methods"
-      ]
+      ],
+      "record_status": "candidate",
+      "license_status": "mixed",
+      "last_checked": "2026-12-15"
     },
     {
       "id": "paper-tomar-rank47-local-optimality-2026",

@@ -41,3 +41,18 @@ Use the status vocabularies defined in `../docs/METHODOLOGY.md`. Unknown informa
 ## Validation boundary
 
 The validator checks JSON parsing, required fields, unique IDs, controlled values, and graph referential integrity. It cannot determine whether a scientific claim is true, whether a license interpretation is legally correct, or whether a source actually supports a claim. Those require human and technical review.
+
+## Discovery schema 3.0
+
+This is a breaking change from 2.0. Consumers should read the named fields under `assessment` and move domain-specific annotations to `assessment.details`. These annotations may be strings or booleans. The controlled fields separate the publication claim, formal verification and reproduction scope.
+
+| Reproduction scope | Required evidence type |
+|---|---|
+| `not_performed` | Empty reference list |
+| `author_checks` | `library_reproduction_of_author_verification_scripts` |
+| `single_certificate` | `library_certificate_replay` |
+| `factorization_identity` | `library_exact_reproduction` |
+
+`reproduction_evidence_ids` and `formal_evidence_ids` resolve within the same discovery. An author-reported formalization cites a research preprint in this version. A scoped Library check cites a dated `library_scoped_formal_check`. Other formal states have empty references. Extend the schema and validator together when adding new evidence classes. History is chronological and its final status agrees with the current record.
+
+Repository graph nodes mirror the catalogue's canonical URL, status, research areas, license status and last check date. Graph traversal uses the entity ID. A discovery resolves through the explicit claim foreign key.

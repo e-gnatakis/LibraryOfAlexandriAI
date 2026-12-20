@@ -74,6 +74,52 @@ def check_files(project, verification, report, binding):
             "CVR inputs differ from project")
 
 
+# Independently validate the pinned producer contract when staging offline.
+PARANOID_KERNELS = frozenset({
+    "Lean default", "Lean paranoid", "nanoda", "lean4lean", "con-leche", "con-ron",
+})
+
+
+def comparator_status(code, result, config):
+    unknown = "INCONCLUSIVE"
+    if (type(code) is not int or not isinstance(result, dict)
+            or result.get("version") != "0.1.0" or result.get("sandboxed") is not True):
+        return unknown
+    stages = result.get("report")
+    if not isinstance(stages, dict):
+        return unknown
+    actual = stages.get("config")
+    keys = ("challenge_module", "solution_module", "theorem_names", "permitted_axioms")
+    if (not isinstance(actual, dict) or actual.get("definition_names") not in (None, [])
+            or any(key not in config or actual.get(key) != config[key] for key in keys)):
+        return unknown
+
+    def outcome(stage):
+        return stage.get("judgement") if isinstance(stage, dict) else None
+
+    for key in ("resolve_dependencies", "build_challenge", "build_solution",
+                "export_challenge", "export_solution"):
+        if outcome(stages.get(key)) != "success":
+            return unknown
+    kernels = stages.get("kernel_reports")
+    if not isinstance(kernels, dict) or kernels.keys() != PARANOID_KERNELS:
+        return unknown
+    checks = [outcome(item) for item in kernels.values()]
+    statement = outcome(stages.get("compare_statements"))
+    axioms = outcome(stages.get("check_axioms"))
+    verdict = result.get("judgement")
+    if (code == 0 and verdict == "accepted" and statement == axioms == "success"
+            and all(value == "success" for value in checks)):
+        return "ACCEPTED"
+    # Exit 1 alone can indicate a checker crash. Require an explicit policy failure.
+    rejected = ((statement == "failure" and axioms in ("skipped", "success", "failure"))
+                or (statement == "success" and axioms == "failure"))
+    if (code == 1 and verdict in ("failure", "rejected") and rejected
+            and all(value in ("success", "skipped") for value in checks)):
+        return "REJECTED"
+    return unknown
+
+
 def check_report(record, raw):
     verification = record["verification"]
     require(verification["report"] == {"sha256": digest(raw), "media_type": "application/json"}
@@ -99,23 +145,9 @@ def check_report(record, raw):
             and all(verification[k] == report[k] for k in ("status", "started_at", "completed_at")),
             "CVR disagrees with adapter report")
     status = "INCONCLUSIVE"
-    if report["error"] is None and not report["stdout_truncated"]:
-        result = report["comparator_report"] or {}
-        judgement = result.get("judgement")
-        stages = result.get("report", {})
-        # A checker crash also gives exit 1. Only a statement or axiom
-        # rejection explains a generic failure as a negative verdict.
-        kernels = stages.get("kernel_reports", {})
-        allowed = ("success",) if judgement == "accepted" else ("success", "skipped")
-        reliable = all(item.get("judgement") in allowed for item in kernels.values())
-        failed = any(stages.get(key, {}).get("judgement") == "failure"
-                     for key in ("compare_statements", "check_axioms"))
-        if reliable and report["exit_code"] == 0 and judgement == "accepted" and not failed:
-            status = "ACCEPTED"
-        elif reliable and report["exit_code"] == 1 and (
-            judgement == "rejected" or (judgement == "failure" and failed)
-        ):
-            status = "REJECTED"
+    if report["error"] is None and report["stdout_truncated"] is False:
+        status = comparator_status(report["exit_code"], report["comparator_report"],
+                                   report["comparator_config"])
     require(status == verification["status"], "inconsistent comparator judgement")
     return report
 

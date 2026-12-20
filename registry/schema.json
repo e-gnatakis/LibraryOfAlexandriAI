@@ -290,6 +290,11 @@
         },
         "locator": {
           "$ref": "#/$defs/selector"
+        },
+        "archive_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
         }
       },
       "additionalProperties": false
@@ -362,10 +367,76 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/evidence"
-          }
+          },
+          "minItems": 1
         },
         "assessment": {
-          "type": "object"
+          "type": "object",
+          "required": [
+            "author_claim",
+            "formal_verification",
+            "independent_reproduction",
+            "reproduction_evidence_ids",
+            "formal_evidence_ids",
+            "details"
+          ],
+          "properties": {
+            "author_claim": {
+              "enum": [
+                "reported",
+                "reported_in_peer_reviewed_paper",
+                "reported_in_preprint"
+              ]
+            },
+            "formal_verification": {
+              "enum": [
+                "not_assessed",
+                "not_applicable",
+                "not_claimed",
+                "scoped_library_check",
+                "author_reported"
+              ]
+            },
+            "independent_reproduction": {
+              "enum": [
+                "not_performed",
+                "factorization_identity",
+                "author_checks",
+                "single_certificate"
+              ]
+            },
+            "reproduction_evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "formal_evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "details": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
         },
         "limitations": {
           "type": "array",
@@ -395,7 +466,8 @@
               }
             },
             "additionalProperties": false
-          }
+          },
+          "minItems": 1
         }
       },
       "additionalProperties": false
@@ -481,7 +553,7 @@
       ],
       "properties": {
         "schema_version": {
-          "type": "string"
+          "const": "3.0"
         },
         "last_updated": {
           "type": "string",

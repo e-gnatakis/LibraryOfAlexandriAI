@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from import_lean_record import decode, stage
+from lean_reports import report_for
 
 
 def sha(data):
@@ -53,7 +54,7 @@ class LeanImportTests(unittest.TestCase):
                    claim_outcome=None, axiom_outcome=None, error=None, stdout_truncated=False,
                    command=["lake", "comparator", "--paranoid", "--json"],
                    sandbox=dict(required=True, available=True, mechanism=sandbox),
-                   comparator_config=config, comparator_report=dict(judgement="accepted"),
+                   comparator_config=config, comparator_report=report_for(settings),
                    project_source_manifest=manifest, lake_manifest_sha256=sha(b"{}"),
                    project_source_manifest_sha256=sha(json.dumps(
                        manifest, sort_keys=True, separators=(",", ":")).encode()),
@@ -134,6 +135,33 @@ class LeanImportTests(unittest.TestCase):
         verification["report"]["sha256"] = sha(self.raw)
         with self.assertRaisesRegex(ValueError, "inconsistent comparator judgement"):
             self.candidate()
+
+    def test_incomplete_or_relabelled_comparator_cannot_pass_even_after_rehash(self):
+        for fault in ("summary", "empty", "missing", "extra", "skipped", "axioms",
+                      "config", "preparation", "sandbox", "version", "statement"):
+            run = decode(self.raw)
+            result = run["comparator_report"]
+            stages = result["report"]
+            kernels = stages["kernel_reports"]
+            mutations = {
+                "summary": lambda: run.update(comparator_report={"judgement": "accepted"}),
+                "empty": kernels.clear,
+                "missing": lambda: kernels.pop("nanoda"),
+                "extra": lambda: kernels.update(other={"judgement": "success"}),
+                "skipped": lambda: kernels["nanoda"].update(judgement="skipped"),
+                "axioms": lambda: stages.pop("check_axioms"),
+                "statement": lambda: stages.pop("compare_statements"),
+                "config": lambda: stages["config"].update(theorem_names=["other"]),
+                "preparation": lambda: stages["export_solution"].update(judgement="failure"),
+                "sandbox": lambda: result.update(sandboxed=False),
+                "version": lambda: result.update(version="unknown"),
+            }
+            mutations[fault]()
+            raw = json.dumps(run).encode()
+            self.record["record_id"] = "cvr:lean:" + sha(raw)
+            self.record["verification"]["report"]["sha256"] = sha(raw)
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, "judgement"):
+                stage(self.record, raw, self.project, self.registry)
 
     def test_rejects_duplicate_keys(self):
         with self.assertRaises(ValueError):
