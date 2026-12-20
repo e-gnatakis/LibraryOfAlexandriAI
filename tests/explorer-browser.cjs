@@ -60,13 +60,17 @@ async function check(browser, width) {
     await page.locator(".detail-id").innerText(),
     discoveries.at(-1).id,
   );
-  await page.locator('[data-record-id="alphatensor-4x4-f2-rank47"]').click();
-  await page.locator('.relation-item [data-entity-id="artifact-alphatensor-exp020-basis"]').click();
-  const link = page.getByRole("link", { name: /Open canonical source/ });
-  assert.equal(
-    await link.getAttribute("href"),
-    "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean",
-  );
+  for (const [mode, run] of [["basis", "50606046735"], ["bilinear", "50685170744"]]) {
+    await page.locator('[data-record-id="alphatensor-4x4-f2-rank47"]').click();
+    const id = "artifact-alphatensor-exp020-" + mode;
+    await page.locator('.relation-item [data-entity-id="' + id + '"]').click();
+    const link = page.getByRole("link", { name: /Open canonical source/ });
+    assert.equal(
+      await link.getAttribute("href"),
+      "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/" +
+        run + "/" + mode + "/project/Challenge.lean",
+    );
+  }
   await page.getByRole("searchbox").fill("____no_such_record____");
   assert.equal(await rows.count(), 0);
   assert.equal(await page.locator(".detail-id").count(), 0);

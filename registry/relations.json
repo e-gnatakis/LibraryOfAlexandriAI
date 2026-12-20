@@ -241,6 +241,18 @@
       ],
       "basis": "scoped_library_lean_execution",
       "notes": "The archived statement checks all basis pairs for the extracted masks. The two input encodings describe the same scheme and share a theorem generator. Rank optimality remains open."
+    },
+    {
+      "id": "rel-exp020-bilinear-material-for-rank47",
+      "subject": "artifact-alphatensor-exp020-bilinear",
+      "predicate": "provides_verification_material_for",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50685170744",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50685170744/manifest.json"
+      ],
+      "basis": "scoped_library_lean_execution",
+      "notes": "The Lean proof rechecks all singleton products and extends the result to arbitrary input lists by induction. It applies to the 47 extracted mask triples. Optimality remains open."
     }
   ]
 }

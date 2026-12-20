@@ -773,6 +773,18 @@
       ],
       "artifact_type": "lean_proof_and_execution_record",
       "description": "EXP-020-E at Library 33ccc3fe3cb262cd699cdfd5493cedfc7639fda0 and AXIOM 86db0ef009029729c1f26d3a644a207151c3ca40. Six checkers accepted the Lean equality of two tables covering 256 input basis pairs. The 47 fixed mask triples yield the expected 16 output bits on each pair. The proof uses propext and Classical.choice. File extraction, extension to arbitrary matrices by bilinearity and rank optimality are outside this theorem."
+    },
+    {
+      "id": "artifact-alphatensor-exp020-bilinear",
+      "type": "artifact",
+      "title": "EXP-020-F · Lean proof for arbitrary sums of binary matrix units",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean",
+      "areas": [
+        "mathematics",
+        "formal_methods"
+      ],
+      "artifact_type": "lean_proof_and_execution_record",
+      "description": "EXP-020-F at Library 4f8f56127916c3059dab718fd740966b71a6e047 and AXIOM 09aee57b35063f24cc9282076df51de8452b51bb. Six checkers accepted the equality between the fixed 47-term parity algorithm and the XOR sum of matrix-unit products for any two lists of indices in Fin 16. The proof uses propext, Classical.choice and Quot.sound. The lists encode 4×4 inputs over F₂. The output bit for C(i,j) is 4j+i. Parsing, equivalence to the original DeepMind files, and rank optimality are outside this statement."
     }
   ]
 }

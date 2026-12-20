@@ -1,0 +1,11 @@
+{
+  "consistent": true,
+  "record_id": "cvr:lean:17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+  "claim_id": "claim-exp020-f-bilinear-f2",
+  "recorded_status": "ACCEPTED",
+  "external_report_digest_checked": false,
+  "source_commit_field_checked": true,
+  "proofs_executed": false,
+  "producer_authenticated": false,
+  "truth_established": false
+}
