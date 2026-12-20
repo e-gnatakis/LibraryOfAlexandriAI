@@ -53,6 +53,19 @@ class CrossRegistryInvariantTests(unittest.TestCase):
         item["status_history"][-1].update(date="2026-12-20", record_status="reviewed")
         self.assertTrue(validate_registry.assessment_errors(item))
 
+    def test_reviewed_snapshot_scopes_and_version_corrections(self):
+        rows = self.documents()["repositories"]["repositories"]
+        by_id = {r["id"]: r["license"] for r in rows}
+        for item in rows:
+            if item["license"]["status"] != "unknown":
+                self.assertIn("source_commit", item["license"], item["id"])
+        def labels(rid):
+            return {part["spdx"] for part in by_id[rid]["components"]}
+        self.assertIn("BSD-2-Clause OR Apache-2.0 OR MIT", labels("google-anneal"))
+        self.assertEqual(labels("somd2"), {"GPL-3.0-or-later"})
+        self.assertIn("LGPL-3.0-or-later", labels("openmm"))
+        self.assertEqual(labels("ro-crate"), {"Apache-2.0", "CC0-1.0"})
+
     def test_license_evidence_must_resolve_to_the_declared_snapshot(self):
         for mutation in ("main", "foreign", "unlisted"):
             docs = self.documents()

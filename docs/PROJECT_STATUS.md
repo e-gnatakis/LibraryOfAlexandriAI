@@ -11,7 +11,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 
 | Phase | Completed | Progress |
 |---|---:|---|
-| 1. Reliable foundation | 5 / 9 | `██████░░░░` 56% |
+| 1. Reliable foundation | 6 / 10 | `██████░░░░` 60% |
 | 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
 | 3. Library v0.1 discovery workflow | 8 / 10 | `████████░░` 80% |
 | 4. Research knowledge graph | 5 / 8 | `██████░░░░` 62% |
@@ -26,7 +26,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 |---|---:|
 | Repository records | 38 |
 | Repositories with no license declaration catalogued | 0 |
-| Repository license reviews with a pinned source commit | 5 |
+| Repository license reviews with a pinned source commit | 38 |
 | Typed entities | 61 |
 | Sourced relationships | 29 |
 | Entities touching at least one relationship | 32 |
@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 236 |
+| Python test methods defined in source | 237 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -43,7 +43,7 @@ Test counts describe definitions in source. See CI for executed tests and skips.
 
 ## Evidence and verification updates — 21 December 2026
 
-The five previously unclassified repositories now have scoped declarations at pinned upstream commits. Materials Discovery distinguishes notebook code from the noncommercial database. ScienceEvolve has unresolved third-party skill provenance. The inventory counts recorded sources, without implying complete reuse clearance. The other 33 records still lack the new revision field.
+All 38 repository records now cite specific commits for the named license components. The review found and corrected version labels for Anneal, SOMD2 and two OpenMM platform headers. It separates RO-Crate contexts and examples from the specification and GNoME database terms from notebook code. Third-party notices and file-specific exceptions remain relevant. This review records upstream declarations only. Project-wide licensing and unresolved third-party scope remain open.
 
 [EXP-019 WP-C replay](../experiments/exp019-replay/README.md) preserves the two original result files. All 18,400 Q-map digests agree. Of 27,600 correlations, 24,890 differ in binary64, with unchanged primary exceedance flags. Both test statements, including the rejected equality, can be inspected in the Explorer. The numerical cause and external review remain open.
 

@@ -21,19 +21,22 @@
           {
             "scope": "software",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/alphageometry"
+            "source_url": "https://github.com/google-deepmind/alphageometry/blob/6777cb586cbb46beed28db12dc72c69770b68337/README.md#L427-L434"
           },
           {
             "scope": "non-software materials",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/google-deepmind/alphageometry"
+            "source_url": "https://github.com/google-deepmind/alphageometry/blob/6777cb586cbb46beed28db12dc72c69770b68337/README.md#L427-L434"
           }
-        ]
+        ],
+        "source_commit": "6777cb586cbb46beed28db12dc72c69770b68337"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/alphageometry"
+        "https://github.com/google-deepmind/alphageometry",
+        "https://github.com/google-deepmind/alphageometry/blob/6777cb586cbb46beed28db12dc72c69770b68337/LICENSE",
+        "https://github.com/google-deepmind/alphageometry/blob/6777cb586cbb46beed28db12dc72c69770b68337/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -93,20 +96,23 @@
           {
             "scope": "software",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/alphaevolve"
+            "source_url": "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/README.md#L177-L184"
           },
           {
             "scope": "non-software materials",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/google-deepmind/alphaevolve"
+            "source_url": "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/README.md#L177-L184"
           }
-        ]
+        ],
+        "source_commit": "c42694909d50f92cb01c2d50916f022b1c7e74d1"
       },
       "source_urls": [
         "https://github.com/google-deepmind/alphaevolve",
-        "https://arxiv.org/abs/2506.13131"
+        "https://arxiv.org/abs/2506.13131",
+        "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/LICENSE",
+        "https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -129,19 +135,22 @@
           {
             "scope": "software",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/alphaevolve_results"
+            "source_url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/README.md#L48-L55"
           },
           {
             "scope": "non-software materials",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/google-deepmind/alphaevolve_results"
+            "source_url": "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/README.md#L48-L55"
           }
-        ]
+        ],
+        "source_commit": "4226acbf237ff9ad10ba7673a2af127a2d8a5971"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/alphaevolve_results"
+        "https://github.com/google-deepmind/alphaevolve_results",
+        "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/LICENSE",
+        "https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -200,16 +209,18 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/leanprover-community/mathlib4"
+            "source_url": "https://github.com/leanprover-community/mathlib4/blob/04958f34a63780af8d46fd73b06d781d9dfabf60/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "04958f34a63780af8d46fd73b06d781d9dfabf60"
       },
       "source_urls": [
-        "https://github.com/leanprover-community/mathlib4"
+        "https://github.com/leanprover-community/mathlib4",
+        "https://github.com/leanprover-community/mathlib4/blob/04958f34a63780af8d46fd73b06d781d9dfabf60/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -230,16 +241,18 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/leanprover-community/physlib"
+            "source_url": "https://github.com/leanprover-community/physlib/blob/8af70c435a859848281452494c6a483405cf372d/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "8af70c435a859848281452494c6a483405cf372d"
       },
       "source_urls": [
-        "https://github.com/leanprover-community/physlib"
+        "https://github.com/leanprover-community/physlib",
+        "https://github.com/leanprover-community/physlib/blob/8af70c435a859848281452494c6a483405cf372d/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -260,16 +273,18 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/NVIDIA/PhysicsNeMo"
+            "source_url": "https://github.com/NVIDIA/physicsnemo/blob/c34108443f3bb5f491d4e4d587606cfcb1ad3322/LICENSE.txt"
           }
-        ]
+        ],
+        "source_commit": "c34108443f3bb5f491d4e4d587606cfcb1ad3322"
       },
       "source_urls": [
-        "https://github.com/NVIDIA/physicsnemo"
+        "https://github.com/NVIDIA/physicsnemo",
+        "https://github.com/NVIDIA/physicsnemo/blob/c34108443f3bb5f491d4e4d587606cfcb1ad3322/LICENSE.txt"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -325,15 +340,18 @@
           {
             "scope": "repository code",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/OpenRSI-Foundation/openphysics-bench"
+            "source_url": "https://github.com/OpenRSI-Foundation/openphysics-bench/blob/9a842eb4f16b91a69af855ba56f23c50eaad7a2e/README.md#L349-L350"
           }
         ],
-        "note": "Task packages are hosted separately on Hugging Face and require access approval and acceptance of dataset terms; do not assume they share the repository code license."
+        "note": "Task packages are hosted separately on Hugging Face and require access approval and acceptance of dataset terms; do not assume they share the repository code license.",
+        "source_commit": "9a842eb4f16b91a69af855ba56f23c50eaad7a2e"
       },
       "source_urls": [
-        "https://github.com/OpenRSI-Foundation/openphysics-bench"
+        "https://github.com/OpenRSI-Foundation/openphysics-bench",
+        "https://github.com/OpenRSI-Foundation/openphysics-bench/blob/9a842eb4f16b91a69af855ba56f23c50eaad7a2e/LICENSE",
+        "https://github.com/OpenRSI-Foundation/openphysics-bench/blob/9a842eb4f16b91a69af855ba56f23c50eaad7a2e/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Task packages are hosted separately on Hugging Face and require access approval and acceptance of dataset terms; do not assume they share the repository code license."
     },
     {
@@ -351,19 +369,33 @@
       "resource_type": "formal_library",
       "record_status": "candidate",
       "license": {
-        "status": "confirmed",
+        "status": "mixed",
         "components": [
           {
-            "scope": "repository",
+            "scope": "software",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/formal-conjectures"
+            "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/daa7111b30e488af33b96f5d0b11922a2a83d446/README.md#L128-L132"
+          },
+          {
+            "scope": "other original project materials",
+            "spdx": "CC-BY-4.0",
+            "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/daa7111b30e488af33b96f5d0b11922a2a83d446/README.md#L133-L135"
+          },
+          {
+            "scope": "cited Wikipedia, MathOverflow and OEIS material",
+            "spdx": "CC-BY-SA-4.0",
+            "source_url": "https://github.com/google-deepmind/formal-conjectures/blob/daa7111b30e488af33b96f5d0b11922a2a83d446/README.md#L142-L143"
           }
-        ]
+        ],
+        "note": "The README also identifies separate third-party terms, including per-paper arXiv licenses. Check the original URL in each conjecture.",
+        "source_commit": "daa7111b30e488af33b96f5d0b11922a2a83d446"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/formal-conjectures"
+        "https://github.com/google-deepmind/formal-conjectures",
+        "https://github.com/google-deepmind/formal-conjectures/blob/daa7111b30e488af33b96f5d0b11922a2a83d446/LICENSE",
+        "https://github.com/google-deepmind/formal-conjectures/blob/daa7111b30e488af33b96f5d0b11922a2a83d446/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -437,16 +469,18 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/mujoco_warp"
+            "source_url": "https://github.com/google-deepmind/mujoco_warp/blob/e0dedc0b22b5ed59d4de7940fd3c308792b2414a/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "e0dedc0b22b5ed59d4de7940fd3c308792b2414a"
       },
       "source_urls": [
-        "https://github.com/google-deepmind/mujoco_warp"
+        "https://github.com/google-deepmind/mujoco_warp",
+        "https://github.com/google-deepmind/mujoco_warp/blob/e0dedc0b22b5ed59d4de7940fd3c308792b2414a/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "License information recorded from the official repository page or project materials. This is not a full technical review."
     },
     {
@@ -505,17 +539,20 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository code and documentation",
+            "scope": "project code and documentation",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/formal-papers/blob/main/LICENSE"
+            "source_url": "https://github.com/google-deepmind/formal-papers/blob/a3e4347d2b7bb56d2ce731b661b1faa28e080304/README.md#L184"
           }
-        ]
+        ],
+        "source_commit": "a3e4347d2b7bb56d2ce731b661b1faa28e080304"
       },
       "source_urls": [
         "https://github.com/google-deepmind/formal-papers",
-        "https://github.com/google-deepmind/formal-papers/blob/main/README.md"
+        "https://github.com/google-deepmind/formal-papers/blob/main/README.md",
+        "https://github.com/google-deepmind/formal-papers/blob/a3e4347d2b7bb56d2ce731b661b1faa28e080304/LICENSE",
+        "https://github.com/google-deepmind/formal-papers/blob/a3e4347d2b7bb56d2ce731b661b1faa28e080304/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README and LICENSE inspected. Formalizations are Lean artifacts; inspect each paper's formalization.yaml and axiom status individually. This repository is a shared library, while formalized works are distributed across period repositories."
     },
     {
@@ -539,20 +576,23 @@
           {
             "scope": "source code",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/alphafold/blob/main/LICENSE"
+            "source_url": "https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/README.md#L244-L247"
           },
           {
             "scope": "model parameters and CASP15 prediction data",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/google-deepmind/alphafold#model-parameters"
+            "source_url": "https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/README.md#L244-L247"
           }
-        ]
+        ],
+        "source_commit": "c77e5d2a8961d1a353632c462914ff0a32a950f6"
       },
       "source_urls": [
         "https://github.com/google-deepmind/alphafold",
-        "https://doi.org/10.1038/s41586-021-03819-2"
+        "https://doi.org/10.1038/s41586-021-03819-2",
+        "https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/LICENSE",
+        "https://github.com/google-deepmind/alphafold/blob/c77e5d2a8961d1a353632c462914ff0a32a950f6/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README explicitly distinguishes Apache-2.0 code from CC-BY-4.0 model parameters and CASP15 prediction data. Other downloaded databases have their own provenance and terms; do not assume all dependencies inherit either license."
     },
     {
@@ -575,15 +615,17 @@
           {
             "scope": "repository root code and documentation",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/deepmind-research/blob/master/LICENSE"
+            "source_url": "https://github.com/google-deepmind/deepmind-research/blob/f5de0ede8430809180254ee957abf36ed62579ef/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "f5de0ede8430809180254ee957abf36ed62579ef"
       },
       "source_urls": [
         "https://github.com/google-deepmind/deepmind-research",
-        "https://github.com/google-deepmind/deepmind-research/blob/master/README.md"
+        "https://github.com/google-deepmind/deepmind-research/blob/master/README.md",
+        "https://github.com/google-deepmind/deepmind-research/blob/f5de0ede8430809180254ee957abf36ed62579ef/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README and root LICENSE inspected. Individual projects, datasets, environments, and linked external resources may have separate terms; check each subproject before reuse."
     },
     {
@@ -605,17 +647,21 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository software",
-            "spdx": "GPL-3.0-only",
-            "source_url": "https://github.com/OpenBioSim/somd2/blob/main/LICENSE"
+            "scope": "project software as declared in package metadata",
+            "spdx": "GPL-3.0-or-later",
+            "source_url": "https://github.com/OpenBioSim/somd2/blob/7ec299fea2168b7c2edb1073b124d3eae52be6c2/pyproject.toml#L16"
           }
-        ]
+        ],
+        "note": "Corrected the earlier version-only label using the package metadata.",
+        "source_commit": "7ec299fea2168b7c2edb1073b124d3eae52be6c2"
       },
       "source_urls": [
         "https://github.com/OpenBioSim/somd2",
-        "https://github.com/OpenBioSim/somd2/blob/main/README.md"
+        "https://github.com/OpenBioSim/somd2/blob/main/README.md",
+        "https://github.com/OpenBioSim/somd2/blob/7ec299fea2168b7c2edb1073b124d3eae52be6c2/LICENSE",
+        "https://github.com/OpenBioSim/somd2/blob/7ec299fea2168b7c2edb1073b124d3eae52be6c2/pyproject.toml"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README and LICENSE inspected. The repository states that SOMD2 is built on Sire and OpenMM; dependency licenses and compatibility must be assessed separately for redistributed combinations."
     },
     {
@@ -639,17 +685,19 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "repository contents",
+            "scope": "first-party material under the root license",
             "spdx": "MIT",
-            "source_url": "https://github.com/ai4s-research/awesome-ai-for-science/blob/master/LICENSE"
+            "source_url": "https://github.com/ai4s-research/awesome-ai-for-science/blob/2ff4437fa38d16ca8547123c0431c661a7c9a07e/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "2ff4437fa38d16ca8547123c0431c661a7c9a07e"
       },
       "source_urls": [
         "https://github.com/ai4s-research/awesome-ai-for-science",
-        "https://github.com/ai4s-research/awesome-ai-for-science/blob/master/README.md"
+        "https://github.com/ai4s-research/awesome-ai-for-science/blob/master/README.md",
+        "https://github.com/ai4s-research/awesome-ai-for-science/blob/2ff4437fa38d16ca8547123c0431c661a7c9a07e/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Included strictly as a discovery index. Its entries must be independently checked against primary sources before being imported into this Library."
     },
     {
@@ -673,20 +721,31 @@
           {
             "scope": "API, Reference Platform, CPU Platform",
             "spdx": "MIT",
-            "source_url": "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt"
+            "source_url": "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/docs-source/licenses/Licenses.txt#L11-L36"
           },
           {
-            "scope": "CUDA and OpenCL platforms",
-            "spdx": "LGPL-3.0-only",
-            "source_url": "https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt"
+            "scope": "CUDA platform implementation header in CudaPlatform.cpp",
+            "spdx": "LGPL-3.0-or-later",
+            "source_url": "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/platforms/cuda/src/CudaPlatform.cpp#L1-L35"
+          },
+          {
+            "scope": "OpenCL platform implementation header in OpenCLPlatform.cpp",
+            "spdx": "LGPL-3.0-or-later",
+            "source_url": "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/platforms/opencl/src/OpenCLPlatform.cpp#L1-L35"
           }
-        ]
+        ],
+        "note": "Both inspected platform headers permit later versions. The top-level platform inventory alone did not determine that distinction. Review other files individually.",
+        "source_commit": "efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec"
       },
       "source_urls": [
         "https://github.com/openmm/openmm",
-        "https://github.com/openmm/openmm/blob/master/README.md"
+        "https://github.com/openmm/openmm/blob/master/README.md",
+        "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/docs-source/licenses/Licenses.txt",
+        "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/platforms/cuda/src/CudaPlatform.cpp",
+        "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/platforms/opencl/src/OpenCLPlatform.cpp",
+        "https://github.com/openmm/openmm/blob/efdc5bd8e9ea2dc465f424c9a79ef93458ac11ec/docs-source/licenses/LGPL.txt"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README and detailed license inventory inspected. The project is explicitly multi-licensed by component; check third-party bundled components and platform-specific obligations before redistribution."
     },
     {
@@ -710,15 +769,17 @@
           {
             "scope": "repository files unless individual file headers state otherwise",
             "spdx": "LicenseRef-Biopython-License-Agreement",
-            "source_url": "https://github.com/biopython/biopython/blob/master/LICENSE"
+            "source_url": "https://github.com/biopython/biopython/blob/b038c32321c045aeefaada169a257ecc4b8a55de/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "b038c32321c045aeefaada169a257ecc4b8a55de"
       },
       "source_urls": [
         "https://github.com/biopython/biopython",
-        "https://github.com/biopython/biopython/blob/master/LICENSE"
+        "https://github.com/biopython/biopython/blob/master/LICENSE",
+        "https://github.com/biopython/biopython/blob/b038c32321c045aeefaada169a257ecc4b8a55de/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "The repository's own license file states the Biopython License Agreement applies unless individual file headers say otherwise; some files are dual-licensed under that agreement or BSD-3-Clause. This is a custom license, not a blanket SPDX BSD license."
     },
     {
@@ -742,15 +803,17 @@
           {
             "scope": "repository software",
             "spdx": "BSD-3-Clause",
-            "source_url": "https://github.com/scverse/scanpy/blob/main/LICENSE"
+            "source_url": "https://github.com/scverse/scanpy/blob/ae75be718cf30d69d6a1cef0090098c28f53fb9c/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "ae75be718cf30d69d6a1cef0090098c28f53fb9c"
       },
       "source_urls": [
         "https://github.com/scverse/scanpy",
-        "https://scanpy.readthedocs.io/"
+        "https://scanpy.readthedocs.io/",
+        "https://github.com/scverse/scanpy/blob/ae75be718cf30d69d6a1cef0090098c28f53fb9c/LICENSE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official repository README and BSD 3-Clause license inspected. Scientific conclusions from analyses using Scanpy depend on datasets, preprocessing, parameters, and statistical assumptions; software inclusion is not validation of downstream results."
     },
     {
@@ -774,15 +837,17 @@
           {
             "scope": "core repository",
             "spdx": "BSD-3-Clause",
-            "source_url": "https://github.com/astropy/astropy/blob/main/LICENSE.rst"
+            "source_url": "https://github.com/astropy/astropy/blob/859c5de8489f6e115d2672aff21be24dacd377b3/LICENSE.rst"
           }
-        ]
+        ],
+        "source_commit": "859c5de8489f6e115d2672aff21be24dacd377b3"
       },
       "source_urls": [
         "https://github.com/astropy/astropy",
-        "https://www.astropy.org/"
+        "https://www.astropy.org/",
+        "https://github.com/astropy/astropy/blob/859c5de8489f6e115d2672aff21be24dacd377b3/LICENSE.rst"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README.rst and LICENSE.rst inspected. This record covers the core Astropy repository; affiliated packages and data products may have separate terms."
     },
     {
@@ -805,15 +870,17 @@
           {
             "scope": "repository code",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/Qiskit/qiskit/blob/main/LICENSE.txt"
+            "source_url": "https://github.com/Qiskit/qiskit/blob/d609a28f057b06b3309e27f74d62ebd394e9c446/LICENSE.txt"
           }
-        ]
+        ],
+        "source_commit": "d609a28f057b06b3309e27f74d62ebd394e9c446"
       },
       "source_urls": [
         "https://github.com/Qiskit/qiskit",
-        "https://github.com/Qiskit/qiskit/blob/main/README.md"
+        "https://github.com/Qiskit/qiskit/blob/main/README.md",
+        "https://github.com/Qiskit/qiskit/blob/d609a28f057b06b3309e27f74d62ebd394e9c446/LICENSE.txt"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README license badge and LICENSE.txt inspected. Qiskit is quantum-computing infrastructure; its presence does not imply experimental validation of algorithms or hardware claims."
     },
     {
@@ -837,20 +904,23 @@
           {
             "scope": "software",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google-deepmind/alphatensor/blob/main/README.md"
+            "source_url": "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/README.md#L84-L91"
           },
           {
             "scope": "other repository materials and algorithm data",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/google-deepmind/alphatensor/blob/main/README.md"
+            "source_url": "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/README.md#L84-L91"
           }
-        ]
+        ],
+        "source_commit": "1949163da3bef7e3eb268a3ac015fd1c2dbfc767"
       },
       "source_urls": [
         "https://github.com/google-deepmind/alphatensor",
-        "https://www.nature.com/articles/s41586-022-05172-4"
+        "https://www.nature.com/articles/s41586-022-05172-4",
+        "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/LICENSE",
+        "https://github.com/google-deepmind/alphatensor/blob/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README inspected. The repository states that software is Apache-2.0 and other materials are CC-BY-4.0. It contains factorization data and notebooks as well as benchmarking and recombination code. This Library has not independently executed its notebooks or benchmarking code."
     },
     {
@@ -872,28 +942,33 @@
         "status": "mixed",
         "components": [
           {
-            "scope": "software",
+            "scope": "project software",
             "spdx": "MIT",
-            "source_url": "https://github.com/solven-eu/matmulcatalog"
+            "source_url": "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/LICENSE"
           },
           {
-            "scope": "catalog data and documentation",
+            "scope": "project-generated data and documentation",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/solven-eu/matmulcatalog"
+            "source_url": "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/README.md#L393-L399"
           },
           {
-            "scope": "paper",
+            "scope": "catalog paper",
             "spdx": "CC-BY-NC-SA-4.0",
-            "source_url": "https://github.com/solven-eu/matmulcatalog"
+            "source_url": "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/README.md#L400"
           }
         ],
-        "note": "Imported schemes and third-party archives retain their respective upstream licenses; inspect each scheme's provenance and license before reuse."
+        "note": "Imported schemes and third-party archives retain their respective upstream licenses; inspect each scheme's provenance and license before reuse.",
+        "source_commit": "d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88"
       },
       "source_urls": [
         "https://github.com/solven-eu/matmulcatalog",
-        "https://github.com/solven-eu/matmulcatalog_schemes"
+        "https://github.com/solven-eu/matmulcatalog_schemes",
+        "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/LICENSE",
+        "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/README.md",
+        "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/LICENSE-DATA",
+        "https://github.com/solven-eu/matmulcatalog/blob/d5b1b94985cefaad3a8a60f7f0ad3ee9d2fb1e88/NOTICE"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "README documents an AlphaTensor F₂ 4×4 rank-47 JSON scheme in the separate matmulcatalog_schemes repository and describes exact verification tooling. The Library has not retrieved that JSON file or independently assessed this catalog's verification claims. Candidate entry; license scope is recorded from the repository README and must be checked at file level."
     },
     {
@@ -917,20 +992,23 @@
           {
             "scope": "verification programs",
             "spdx": "MIT",
-            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/main/LICENSE"
+            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/82f799d1eafba087d35d9af66ea36a0067ac3538/README.md#L73"
           },
           {
             "scope": "manuscript, notes, and witness data",
             "spdx": "CC-BY-4.0",
-            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds#license"
+            "source_url": "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/82f799d1eafba087d35d9af66ea36a0067ac3538/README.md#L73"
           }
-        ]
+        ],
+        "source_commit": "82f799d1eafba087d35d9af66ea36a0067ac3538"
       },
       "source_urls": [
         "https://github.com/zxcipo753/binary-matmul-lower-bounds",
-        "https://hexagonmath.org/pdf/2612.00461v1"
+        "https://hexagonmath.org/pdf/2612.00461v1",
+        "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/82f799d1eafba087d35d9af66ea36a0067ac3538/LICENSE",
+        "https://github.com/zxcipo753/binary-matmul-lower-bounds/blob/82f799d1eafba087d35d9af66ea36a0067ac3538/README.md"
       ],
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-21",
       "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. Library run 49495663689 reproduced the pinned Python and C++ finite checks. See ev-wu-peng-lower-bound-library-reproduction for inputs and scope."
     },
     {
@@ -951,30 +1029,30 @@
         "status": "mixed",
         "components": [
           {
-            "scope": "repository components marked Apache-2.0",
-            "spdx": "Apache-2.0",
-            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-APACHE"
+            "scope": "Anneal first-party distribution, alternative terms",
+            "spdx": "BSD-2-Clause OR Apache-2.0 OR MIT",
+            "source_url": "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/README.md#L224-L228"
           },
           {
-            "scope": "repository components marked BSD-3-Clause",
-            "spdx": "BSD-3-Clause",
-            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-BSD"
-          },
-          {
-            "scope": "repository components marked MIT",
-            "spdx": "MIT",
-            "source_url": "https://github.com/google/anneal/blob/main/LICENSE-MIT"
+            "scope": "vendored code and static assets, see separate notices",
+            "spdx": "NOASSERTION",
+            "source_url": "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/README.md#L233-L238"
           }
-        ]
+        ],
+        "source_commit": "694bbfacf0d2e21181de4801a125525951070bff"
       },
       "source_urls": [
         "https://github.com/google/anneal",
         "https://github.com/google/anneal/blob/main/LICENSE-APACHE",
         "https://github.com/google/anneal/blob/main/LICENSE-BSD",
-        "https://github.com/google/anneal/blob/main/LICENSE-MIT"
+        "https://github.com/google/anneal/blob/main/LICENSE-MIT",
+        "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/README.md",
+        "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/LICENSE-BSD",
+        "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/LICENSE-APACHE",
+        "https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/LICENSE-MIT"
       ],
-      "last_checked": "2026-12-18",
-      "review_notes": "The GitHub repository metadata reports Apache-2.0, but the root contains separate LICENSE-APACHE, LICENSE-BSD and LICENSE-MIT files; therefore the catalogue records mixed licensing rather than treating the entire repository as Apache-2.0. The README describes Anneal as alpha quality and not yet a trustworthy oracle for program correctness. Candidate for studying machine-readable verification receipts and explicit trust boundaries; not a current Library dependency."
+      "last_checked": "2026-12-21",
+      "review_notes": "The README lists three alternatives for Anneal and carves out third-party components. The earlier catalogue incorrectly listed BSD-3-Clause. Anneal remains a research candidate."
     },
     {
       "id": "leandojo-v2",
@@ -996,16 +1074,18 @@
           {
             "scope": "repository code",
             "spdx": "MIT",
-            "source_url": "https://github.com/lean-dojo/LeanDojo-v2/blob/main/LICENSE"
+            "source_url": "https://github.com/lean-dojo/LeanDojo-v2/blob/bb0f4cb486f47e15eb817373d9e38029c0683a47/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "bb0f4cb486f47e15eb817373d9e38029c0683a47"
       },
       "source_urls": [
         "https://github.com/lean-dojo/LeanDojo-v2",
         "https://arxiv.org/abs/2611.09048",
-        "https://github.com/lean-dojo/LeanDojo-v2/blob/main/LICENSE"
+        "https://github.com/lean-dojo/LeanDojo-v2/blob/main/LICENSE",
+        "https://github.com/lean-dojo/LeanDojo-v2/blob/bb0f4cb486f47e15eb817373d9e38029c0683a47/LICENSE"
       ],
-      "last_checked": "2026-12-18",
+      "last_checked": "2026-12-21",
       "review_notes": "Official repository metadata reports MIT. README describes repository tracing, theorem/proof-state/premise extraction, retrieval-augmented agents, local Hugging Face agents and external inference APIs. Full training/deployment stack may require substantial compute and optional hosted inference; no free unlimited inference is implied. Candidate only."
     },
     {
@@ -1028,16 +1108,18 @@
           {
             "scope": "repository code",
             "spdx": "MIT",
-            "source_url": "https://github.com/lean-dojo/LeanCopilot/blob/main/LICENSE"
+            "source_url": "https://github.com/lean-dojo/LeanCopilot/blob/4e12e03b20a97a65a595c8a68770ec7f1c308665/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "4e12e03b20a97a65a595c8a68770ec7f1c308665"
       },
       "source_urls": [
         "https://github.com/lean-dojo/LeanCopilot",
         "https://arxiv.org/abs/2404.12534",
-        "https://github.com/lean-dojo/LeanCopilot/blob/main/LICENSE"
+        "https://github.com/lean-dojo/LeanCopilot/blob/main/LICENSE",
+        "https://github.com/lean-dojo/LeanCopilot/blob/4e12e03b20a97a65a595c8a68770ec7f1c308665/LICENSE"
       ],
-      "last_checked": "2026-12-18",
+      "last_checked": "2026-12-21",
       "review_notes": "Official repository metadata reports MIT. README documents model-backed tactic suggestion, proof search and premise selection, with local or cloud model options. Model weights, inference services, CUDA and build dependencies have separate operational/licensing considerations; candidate only, not a required dependency."
     },
     {
@@ -1060,15 +1142,17 @@
           {
             "scope": "open-source engine in this repository",
             "spdx": "MIT",
-            "source_url": "https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE"
+            "source_url": "https://github.com/fabio-rovai/open-ontologies/blob/fa0a10f2f8bdbd0d1d1b0f8863907576abe2a24c/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "fa0a10f2f8bdbd0d1d1b0f8863907576abe2a24c"
       },
       "source_urls": [
         "https://github.com/fabio-rovai/open-ontologies",
-        "https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE"
+        "https://github.com/fabio-rovai/open-ontologies/blob/main/LICENSE",
+        "https://github.com/fabio-rovai/open-ontologies/blob/fa0a10f2f8bdbd0d1d1b0f8863907576abe2a24c/LICENSE"
       ],
-      "last_checked": "2026-12-18",
+      "last_checked": "2026-12-21",
       "review_notes": "Official README describes a Rust engine, SHACL-related validation and independently checkable certificates; it distinguishes the MIT engine from a hosted commercial platform. Candidate for a bounded prototype around graph-change validation and provenance certificates, not yet tested or adopted. Verify current implementation, dependencies and certificate trust boundary before use."
     },
     {
@@ -1090,17 +1174,19 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "first-party material under the root license",
             "spdx": "MIT",
-            "source_url": "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt"
+            "source_url": "https://github.com/Z3Prover/z3/blob/b79f20fc61d045371c3130208c5599d36b771be7/LICENSE.txt"
           }
-        ]
+        ],
+        "source_commit": "b79f20fc61d045371c3130208c5599d36b771be7"
       },
       "source_urls": [
         "https://github.com/Z3Prover/z3",
-        "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt"
+        "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt",
+        "https://github.com/Z3Prover/z3/blob/b79f20fc61d045371c3130208c5599d36b771be7/LICENSE.txt"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Repository license checked; solver conclusions remain relative to the encoded formula, theory, assumptions, and solver version."
     },
     {
@@ -1121,17 +1207,21 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/leanprover/lean4/blob/master/LICENSE"
+            "source_url": "https://github.com/leanprover/lean4/blob/d308e21cfdc42f90167ef4a8766a203cf6938ea5/LICENSE"
           }
-        ]
+        ],
+        "note": "The companion LICENSES file lists third-party notices separately.",
+        "source_commit": "d308e21cfdc42f90167ef4a8766a203cf6938ea5"
       },
       "source_urls": [
         "https://github.com/leanprover/lean4",
-        "https://github.com/leanprover/lean4/blob/master/LICENSE"
+        "https://github.com/leanprover/lean4/blob/master/LICENSE",
+        "https://github.com/leanprover/lean4/blob/d308e21cfdc42f90167ef4a8766a203cf6938ea5/LICENSE",
+        "https://github.com/leanprover/lean4/blob/d308e21cfdc42f90167ef4a8766a203cf6938ea5/LICENSES"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Repository license checked; pin toolchain and imports for reproducible proof checking."
     },
     {
@@ -1153,17 +1243,19 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "first-party material under the root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/anthropics/formal-math/blob/main/LICENSE"
+            "source_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
       },
       "source_urls": [
         "https://github.com/anthropics/formal-math",
-        "https://github.com/anthropics/formal-math/blob/main/LICENSE"
+        "https://github.com/anthropics/formal-math/blob/main/LICENSE",
+        "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/LICENSE"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Top-level repository license checked. Inspect per-project toolchain, dependencies, and provenance before reusing individual formalizations."
     },
     {
@@ -1184,17 +1276,19 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "first-party material under the root license",
             "spdx": "MIT",
-            "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+            "source_url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/c0bd84e0b78a8eed03ca03259cfad1ae22718173/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "c0bd84e0b78a8eed03ca03259cfad1ae22718173"
       },
       "source_urls": [
         "https://github.com/UKGovernmentBEIS/inspect_ai",
-        "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+        "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE",
+        "https://github.com/UKGovernmentBEIS/inspect_ai/blob/c0bd84e0b78a8eed03ca03259cfad1ae22718173/LICENSE"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Code license checked. Evaluation datasets, model access, and any hosted inference costs have separate terms and must be audited independently."
     },
     {
@@ -1212,20 +1306,28 @@
       "resource_type": "research_provenance_standard",
       "record_status": "candidate",
       "license": {
-        "status": "confirmed",
+        "status": "mixed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "specification and documentation",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/researchobject/ro-crate/blob/main/LICENSE"
+            "source_url": "https://github.com/researchobject/ro-crate/blob/acc972ded9a0c2550fc3da957a1ffd1e61c6cece/README.md#L31-L33"
+          },
+          {
+            "scope": "JSON-LD contexts and examples in the specification",
+            "spdx": "CC0-1.0",
+            "source_url": "https://github.com/researchobject/ro-crate/blob/acc972ded9a0c2550fc3da957a1ffd1e61c6cece/README.md#L35"
           }
-        ]
+        ],
+        "source_commit": "acc972ded9a0c2550fc3da957a1ffd1e61c6cece"
       },
       "source_urls": [
         "https://github.com/researchobject/ro-crate",
-        "https://github.com/researchobject/ro-crate/blob/main/LICENSE"
+        "https://github.com/researchobject/ro-crate/blob/main/LICENSE",
+        "https://github.com/researchobject/ro-crate/blob/acc972ded9a0c2550fc3da957a1ffd1e61c6cece/LICENSE",
+        "https://github.com/researchobject/ro-crate/blob/acc972ded9a0c2550fc3da957a1ffd1e61c6cece/README.md"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Specification repository license checked. Prototype as an export format; do not replace the canonical JSON registries without evidence."
     },
     {
@@ -1246,17 +1348,19 @@
         "status": "confirmed",
         "components": [
           {
-            "scope": "software or specification; see review notes",
+            "scope": "first-party material under the root license",
             "spdx": "MIT",
-            "source_url": "https://github.com/ourresearch/openalex-guts/blob/main/LICENSE"
+            "source_url": "https://github.com/ourresearch/openalex-guts/blob/8b0e87d0589abb75e03b66dbc7e6b6a00896688f/LICENSE"
           }
-        ]
+        ],
+        "source_commit": "8b0e87d0589abb75e03b66dbc7e6b6a00896688f"
       },
       "source_urls": [
         "https://github.com/ourresearch/openalex-guts",
-        "https://github.com/ourresearch/openalex-guts/blob/main/LICENSE"
+        "https://github.com/ourresearch/openalex-guts/blob/main/LICENSE",
+        "https://github.com/ourresearch/openalex-guts/blob/8b0e87d0589abb75e03b66dbc7e6b6a00896688f/LICENSE"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Software license checked. OpenAlex data/API/snapshot terms and operational limits are separate from this code license."
     },
     {
@@ -1281,23 +1385,27 @@
           {
             "scope": "repository project code; see root license",
             "spdx": "Apache-2.0",
-            "source_url": "https://github.com/anthropics/rattle/blob/main/LICENSE"
+            "source_url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md#L111"
           },
           {
             "scope": "bundled third-party components; individual notices and licenses apply",
             "spdx": "NOASSERTION",
-            "source_url": "https://github.com/anthropics/rattle/blob/main/NOTICE"
+            "source_url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/NOTICE"
           }
-        ]
+        ],
+        "source_commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
       },
       "source_urls": [
         "https://github.com/anthropics/rattle",
         "https://github.com/anthropics/rattle/blob/main/LICENSE",
         "https://github.com/anthropics/rattle/blob/main/NOTICE",
         "https://github.com/anthropics/rattle/blob/main/antt/README.md",
-        "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md"
+        "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md",
+        "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/LICENSE",
+        "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
+        "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/NOTICE"
       ],
-      "last_checked": "2026-12-19",
+      "last_checked": "2026-12-21",
       "review_notes": "Root LICENSE is Apache-2.0, but NOTICE lists separately licensed third-party components. Upstream explicitly says research preview, not maintained, not accepting contributions, and not security audited; do not use for production or untrusted/malicious code. AnTT trusted-base and cache limitations require separate review."
     }
   ]
