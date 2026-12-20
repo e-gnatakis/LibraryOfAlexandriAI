@@ -117,6 +117,24 @@ class LeanImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifest"):
             self.candidate()
 
+    def test_external_checker_failure_cannot_be_imported_as_rejection(self):
+        run = decode(self.raw)
+        run.update(exit_code=1, status="REJECTED", comparator_report={
+            "judgement": "failure", "report": {
+                "check_axioms": {"judgement": "success"},
+                "compare_statements": {"judgement": "success"},
+                "kernel_reports": {"nanoda": {"judgement": "failure"}},
+            },
+        })
+        self.raw = json.dumps(run).encode()
+        self.record["record_id"] = "cvr:lean:" + sha(self.raw)
+        verification = self.record["verification"]
+        verification["status"] = "REJECTED"
+        verification["execution"]["exit_code"] = 1
+        verification["report"]["sha256"] = sha(self.raw)
+        with self.assertRaisesRegex(ValueError, "inconsistent comparator judgement"):
+            self.candidate()
+
     def test_rejects_duplicate_keys(self):
         with self.assertRaises(ValueError):
             decode(b'{"status":"ACCEPTED", "status":"REJECTED"}')

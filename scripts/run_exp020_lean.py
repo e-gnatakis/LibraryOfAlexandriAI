@@ -20,7 +20,17 @@ def execute(work, evidence, revision, control):
             raise ValueError("term 21 must be active")
         rows[21] = (1, 1, 0)
         (project / "Solution.lean").write_bytes(module(rows, "rfl", target=1))
-        subprocess.run(["lean", "Solution.lean"], cwd=project, check=True, timeout=120)
+    # Exporting Lean's transitive environment requires the standard axiom policy.
+    # Check the proof's own dependencies separately, on the exact solution bytes.
+    source = (project / "Solution.lean").read_bytes()
+    check = subprocess.run(["lean", "--stdin"], cwd=project, check=True, timeout=120,
+                           input=source + b"\n#print axioms Exp020.coefficient_A03_B30_C12\n",
+                           stdout=subprocess.PIPE)
+    (evidence / "proof-axioms.txt").write_bytes(check.stdout)
+    print(check.stdout.decode(), flush=True)
+    if b"does not depend on any axioms" not in check.stdout:
+        raise ValueError("the solution must compile without axiom dependencies")
+    if control:
         print("Control compiles with altered term 21 and parity 1", flush=True)
 
     result = subprocess.run(["axiom-lean-verify", project, "--timeout-seconds", "300"],
@@ -31,6 +41,16 @@ def execute(work, evidence, revision, control):
     expected = "REJECTED" if control else "ACCEPTED"
     if result.returncode != int(control) or run["status"] != expected:
         raise RuntimeError(f"expected {expected}, got {run}")
+    stages = run["comparator_report"]["report"]
+    comparison = stages["compare_statements"]["judgement"]
+    if comparison != ("failure" if control else "success"):
+        raise ValueError(f"unexpected statement comparison: {comparison}")
+    print("Statement comparison:", comparison, flush=True)
+    if not control:
+        kernels = stages["kernel_reports"]
+        if not kernels or any(item["judgement"] != "success" for item in kernels.values()):
+            raise ValueError("all enabled kernels must accept the proof")
+        print("Successful checkers:", sorted(kernels), flush=True)
     raw = subprocess.check_output(["axiom-lean-export", report, project, "--library-claim",
                                    CLAIM, "--source-commit", revision])
     (evidence / "record.json").write_bytes(raw)

@@ -65,7 +65,8 @@ def audit(project=PROJECT):
             raise ValueError(f"{name} differs from reconstructed source")
     config = (project / "comparator.json").read_bytes()
     if json.loads(config) != dict(challenge_module="Challenge", solution_module="Solution",
-                                  theorem_names=["Exp020.coefficient_A03_B30_C12"], permitted_axioms=[]):
+                                  theorem_names=["Exp020.coefficient_A03_B30_C12"],
+                                  permitted_axioms=["propext", "Quot.sound", "Classical.choice"]):
         raise ValueError("unexpected comparator policy")
     bindings = json.loads((EXPERIMENT / "registry/lean-bindings.json").read_bytes())
     if bindings != {CLAIM: {"statement_digest": hashlib.sha256(module(challenge, "decide")).hexdigest(),

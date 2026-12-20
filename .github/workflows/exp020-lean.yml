@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      AXIOM_COMMIT: 67cfa3a8c354d108fd4f68262aef9aa52f6ebc6c
+      AXIOM_COMMIT: fcb526116e8b376802c730f908d3af543b228772
     steps:
       - uses: actions/checkout@v4
         with:
