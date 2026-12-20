@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "relations": [
     {
       "id": "rel-alphaevolve-paper-reports-claim",
@@ -229,6 +229,18 @@
       ],
       "basis": "Zenodo_archive_description_and_MANIFEST",
       "notes": "The archive includes three large substitution certificates and four DAG certificates; the manifest records their hashes, subset identifiers, and prior checker outcomes."
+    },
+    {
+      "id": "rel-exp020-basis-material-for-rank47",
+      "subject": "artifact-alphatensor-exp020-basis",
+      "predicate": "provides_verification_material_for",
+      "object": "claim-alphatensor-4x4-f2-rank47",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50606046735",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50606046735/manifest.json"
+      ],
+      "basis": "scoped_library_lean_execution",
+      "notes": "The archived statement checks all basis pairs for the extracted masks. The two input encodings describe the same scheme and share a theorem generator. Rank optimality remains open."
     }
   ]
 }

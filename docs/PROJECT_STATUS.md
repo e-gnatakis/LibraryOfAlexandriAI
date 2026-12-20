@@ -25,14 +25,14 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Resource | Count |
 |---|---:|
 | Repository records | 38 |
-| Typed entities | 54 |
-| Sourced relationships | 21 |
-| Entities touching at least one relationship | 25 |
+| Typed entities | 55 |
+| Sourced relationships | 22 |
+| Entities touching at least one relationship | 26 |
 | Scientific discovery records | 5 |
-| Evidence records | 22 |
+| Evidence records | 23 |
 | Evidence records with pinpoint locators | 13 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 214 |
+| Python test methods defined in source | 215 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -40,7 +40,7 @@ Test counts describe definitions in source. See CI for executed tests and skips.
 
 ## Evidence and verification updates — 20 December 2026
 
-[EXP-020-C/D](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The packed equality has a narrower scope than the scientific claim. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
+[EXP-020-C/D/E](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. File extraction, the general bilinear argument and optimality remain outside this statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
 
 ## Open-source research infrastructure candidates — 19 December 2026
 

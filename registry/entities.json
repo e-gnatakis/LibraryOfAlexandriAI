@@ -761,6 +761,18 @@
       "record_status": "candidate",
       "license_status": "mixed",
       "last_checked": "2026-12-19"
+    },
+    {
+      "id": "artifact-alphatensor-exp020-basis",
+      "type": "artifact",
+      "title": "EXP-020-E · Lean basis-product table and verification record",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean",
+      "areas": [
+        "mathematics",
+        "formal_methods"
+      ],
+      "artifact_type": "lean_proof_and_execution_record",
+      "description": "EXP-020-E at Library 33ccc3fe3cb262cd699cdfd5493cedfc7639fda0 and AXIOM 86db0ef009029729c1f26d3a644a207151c3ca40. Six checkers accepted the Lean equality of two tables covering 256 input basis pairs. The 47 fixed mask triples yield the expected 16 output bits on each pair. The proof uses propext and Classical.choice. File extraction, extension to arbitrary matrices by bilinearity and rank optimality are outside this theorem."
     }
   ]
 }
