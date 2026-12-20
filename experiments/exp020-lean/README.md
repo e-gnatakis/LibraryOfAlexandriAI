@@ -186,3 +186,41 @@ Run `python3 scripts/exp020_bilinear.py` for the input audit. Add
 `--bilinear` to the Lean runner to check F. The CI workflow requests
 `--packed --basis --bilinear` and verifies the expected recorded status
 on all executions, including the rejected C control.
+
+### Result and evidence for EXP-020-F
+
+[Run 50685170744](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50685170744)
+on [Library 4f8f561](https://github.com/e-gnatakis/LibraryOfAlexandriAI/commit/4f8f56127916c3059dab718fd740966b71a6e047)
+accepted the [exact statement and proof](evidence/50685170744/bilinear/project/Challenge.lean)
+with all six checkers. The C negative control was rejected. The
+[dependency report](evidence/50685170744/bilinear/proof-axioms.txt) records
+`propext`, `Classical.choice` and `Quot.sound` for the general result.
+The extra dependency compared with E is already present in the library
+lemmas for associativity, commutativity and self-cancellation of XOR.
+The C, D and E dependency checks remain unchanged.
+
+The [first attempt](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50684868251)
+failed before the comparator. Two induction base cases needed an explicit
+application of `Nat.zero_xor`. The repaired proof rechecks each singleton
+pair with `decide +kernel`. It does not import a verdict from the earlier
+experiment. Both generated modules share one proof template. The six checkers
+check the same proof, so agreement cannot establish that the scientific
+interpretation or the extraction of the input data is correct.
+
+The [archive manifest](evidence/50685170744/manifest.json) identifies the original
+ZIP and each preserved file. The project includes both generated modules.
+For an offline check of the record, run the following from the Library root
+with AXIOM 09aee57 installed.
+
+```sh
+root=experiments/exp020-lean
+sample=$root/evidence/50685170744/bilinear
+axiom-lean-recheck "$sample/record.json" "$sample/adapter.json" "$sample/project" \
+  --library-claim claim-exp020-f-bilinear-f2 --bindings "$root/bilinear/lean-bindings.json" \
+  --source-commit 09aee57b35063f24cc9282076df51de8452b51bb --expect-status ACCEPTED \
+  --report-sha256 17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83
+```
+
+This checks the externally recorded digest and the expected outcome.
+The separate Lean workflow performs the proof check. To regenerate and
+compare archived sources locally, use the archive tests described above.

@@ -1,0 +1,20 @@
+{
+  "artifact_id": 17390275870,
+  "member_sha256": {
+    "axiom-commit.txt": "7d2c8d7c66434fc9d28c7366b379319aace74807f5e40f333e1846c32a55ec85",
+    "bilinear/adapter.json": "17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+    "bilinear/project/Challenge.lean": "55f10b6c39f544fc68d4d9ed5b4649cc18f3985fa13d0f30452b0aeac8ff5941",
+    "bilinear/project/Solution.lean": "55f10b6c39f544fc68d4d9ed5b4649cc18f3985fa13d0f30452b0aeac8ff5941",
+    "bilinear/project/comparator.json": "9b78651c1d86526634a0df033a93e71f851fb7fc400a023de05fd34892531e3b",
+    "bilinear/project/lake-manifest.json": "ba4d637e0fd258099104422cfedb4f63648f9c1cc97a7e66a901d4e444432832",
+    "bilinear/project/lakefile.toml": "2760497a793537dad1151f3fe9493afc226fc833621c53dad9f776250c23fa42",
+    "bilinear/project/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "bilinear/proof-axioms.txt": "910b802f0399f1478089f3b5ac64e0106324e7e1b4f7b04587676e471846144d",
+    "bilinear/recheck.json": "daf40b49c1c9ab44a0c6fa897d849b9856f12195580ee5c3f15209aa1e6df42e",
+    "bilinear/record.json": "eb62bb50695ed0451c714d08f23df5c0924e5417876abb7aa4458b91ec01929e",
+    "bilinear/source-audit.json": "2cff8fbc48f34e488d049e9bbc8dca35c0f964902aa66eb09dce2af5253fdd75",
+    "library-commit.txt": "a910393cbcac6dcc071902fad28ea90ccf3e7579e800b75b19e8bbdba9dc9712"
+  },
+  "original_zip_sha256": "7612e3ed7ab45df3343ba1548be782dd9124340f2894e47759dfb2770c1f4305",
+  "run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50685170744"
+}

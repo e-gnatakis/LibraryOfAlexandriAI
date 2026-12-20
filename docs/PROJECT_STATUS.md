@@ -25,14 +25,14 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Resource | Count |
 |---|---:|
 | Repository records | 38 |
-| Typed entities | 55 |
-| Sourced relationships | 22 |
-| Entities touching at least one relationship | 26 |
+| Typed entities | 56 |
+| Sourced relationships | 23 |
+| Entities touching at least one relationship | 27 |
 | Scientific discovery records | 5 |
-| Evidence records | 23 |
+| Evidence records | 24 |
 | Evidence records with pinpoint locators | 13 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 218 |
+| Python test methods defined in source | 219 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -40,7 +40,7 @@ Test counts describe definitions in source. See CI for executed tests and skips.
 
 ## Evidence and verification updates — 20 December 2026
 
-[EXP-020-C/D/E](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. File extraction, the general bilinear argument and optimality remain outside this statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
+[EXP-020-C/D/E/F](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The [basis table](../experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean) checks 256 basis pairs in Lean. The [bilinear proof](../experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) handles all input lists for the same masks. File extraction and optimality remain outside the statement. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
 
 ## Open-source research infrastructure candidates — 19 December 2026
 

@@ -1,0 +1,32 @@
+{
+  "claim": "claim-exp020-f-bilinear-f2",
+  "binding": {
+    "claim-exp020-f-bilinear-f2": {
+      "statement_digest": "55f10b6c39f544fc68d4d9ed5b4649cc18f3985fa13d0f30452b0aeac8ff5941",
+      "config_sha256": [
+        "9b78651c1d86526634a0df033a93e71f851fb7fc400a023de05fd34892531e3b"
+      ]
+    }
+  },
+  "basis_source_audit": {
+    "claim": "claim-exp020-e-basis-f2",
+    "catalog_sha256": "65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd",
+    "text_sha256": "7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e",
+    "ordered_mask_triples": 47,
+    "binding": {
+      "claim-exp020-e-basis-f2": {
+        "statement_digest": "0716d137c2eb706d9053d49ebbd45b2dd47fc3b40d7060e26ef2519dcaa8921b",
+        "config_sha256": [
+          "31a440711233f2c0283aacc770a50a9532c403f4df23434c0032913311b92e6c"
+        ]
+      }
+    },
+    "basis_pairs": 256,
+    "output_bits": 4096,
+    "nonzero_outputs": 64,
+    "wrong_orientation_mismatches": 48
+  },
+  "input_representation": "two arbitrary lists of Fin 16, added over F2",
+  "output_index": "4*j+i",
+  "term_count": 47
+}
