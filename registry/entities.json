@@ -807,7 +807,7 @@
       "id": "artifact-exp019-replay",
       "type": "artifact",
       "title": "EXP-019 WP-C · exact output comparisons",
-      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp019-replay/audit.json",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json",
       "artifact_type": "output_comparison",
       "description": "Two archived AXIOM comparisons of O1 calibration outputs for the GW150914 background study. No new strain analysis."
     },
