@@ -22,13 +22,13 @@ The factorization source is the plain-text artifact attached to the ProofXiv pap
 - Published content-address identifier: `7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e`
 - Preserved Library fixture: `experiments/fixtures/alphatensor-4x4-f2-rank47.txt`
 
-The source paper's author states that the text scheme matches the original AlphaTensor NPZ scheme element-by-element and in the same order. That statement is attributed provenance, not a byte-level comparison performed by this Library. The original DeepMind NPZ has not been independently downloaded or compared; its Python object serialization was deliberately not unpickled.
+The source paper reports elementwise agreement with AlphaTensor in the same order. [EXP-020-G](../../experiments/exp020-lean/source/README.md) checked that statement directly on 21 December 2026. The 4,4,4.npy member contains numeric data and requires no unpickling. Both fixtures reconstructed the exact member bytes.
 
 A second representation is preserved at `experiments/fixtures/alphatensor-matmulcatalog-scheme.json`, from `solven-eu/matmulcatalog_schemes` commit `fa2ae5f8e81bbc70333ec1a3234a565020f53fc8`, Git blob `857b61f1e0b0d18b4d2e3401e7f4aebc5be95b8f`. Its U/V/W arrays agree element-by-element and term-by-term with the ProofXiv text source. The catalog identifies the scheme as F₂, shape [4,4,4], rank 47.
 
 The source uses a transposed-C convention. The parser `scripts/convert_alphatensor_text.py` applies the documented transpose to W when mapping into the Library's output-index convention. No coefficient is rounded, dropped, or recomputed.
 
-**Remaining provenance gap:** the original NPZ bytes have not been compared against the extracted text file, and the extracted data's separate redistribution license has not yet been established.
+Redistribution terms for the separate extractions remain under review.
 
 ## 3. Exact identity checks
 
@@ -116,6 +116,6 @@ Related records:
 
 ## 7. Next work
 
-1. Complete provenance and licensing review for the extracted upper-bound artifact; seek a safe, byte-level comparison with the official NPZ.
+1. Complete the redistribution review for the extracted upper-bound artifact.
 2. Study the remaining rank interval [39,47], including published local-optimality results and possible routes to stronger lower bounds.
 3. Preserve all future independent checks, failed attempts, and discrepancies as separate evidence records.

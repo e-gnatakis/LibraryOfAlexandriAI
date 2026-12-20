@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -475,7 +475,8 @@
       "title": "AlphaTensor released matrix-multiplication factorizations",
       "canonical_url": "https://github.com/google-deepmind/alphatensor/tree/main/algorithms",
       "artifact_type": "algorithm_factorization_data",
-      "availability": "available_not_independently_checked"
+      "availability": "available",
+      "description": "EXP-020-G checked the 4,4,4.npy member of factorizations_f2.npz at commit 1949163da3bef7e3eb268a3ac015fd1c2dbfc767. Other members remain outside this check."
     },
     {
       "id": "artifact-alphatensor-community-rank47-verifier",

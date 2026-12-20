@@ -125,7 +125,7 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Add and execute a second exact verification implementation using basis-input products; check all 4,096 output bits and reject a corrupted factorization.
 - [x] Check all 256 basis products with the reference rule inside Lean. Archive the [statement and evidence](../experiments/exp020-lean/evidence/50606046735/manifest.json) and recheck the record offline.
 - [x] Prove the extension from singleton pairs to arbitrary sums of 4×4 matrix units over F₂ for the 47 fixed mask triples in [EXP-020-F](../experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean).
-- [ ] Compare the extracted scheme against the original published factorization data and document any transformations needed to match the conventions.
+- [x] Compare the extracted scheme against the original published factorization data and document the [axis and output conventions in EXP-020-G](../experiments/exp020-lean/source/README.md).
 - [x] Execute the Matrix Multiplication Catalog's Java `SymbolicVerifier` against the pinned scheme; it returns `OK F2 : exact in F2` and rejects a one-bit-corrupted copy (Library CI run #1).
 - [x] Execute the companion exact Python/C++ scripts for the new lower bound R_F₂(⟨4,4,4⟩) ≥ 39 using pinned code and hash-checked inputs (CI run #2 passed).
 - [x] Retrieve, hash-check, and inspect the v2.0 source archive for the rank-47 local-optimality proof without executing its research code.

@@ -1,7 +1,7 @@
 # Case study: AlphaTensor and 4×4 matrix multiplication over F₂
 
 **Record:** `alphatensor-4x4-f2-rank47`  
-**Assessment:** Candidate claim record; peer-reviewed primary paper and official algorithm repository identified. This Library has not independently checked the released factorization.
+The record remains a candidate. [EXP-020-G](../../experiments/exp020-lean/source/README.md) checked the original 4×4 F₂ array and linked it to the archived Lean statement.
 
 ## 1. Claim
 
@@ -27,9 +27,6 @@ The paper formulates matrix multiplication as a tensor-decomposition problem and
 
 ## 4. What this Library has not established
 
-- The Library has not independently parsed and checked the released factorization file.
-- No independent reproduction is recorded here.
-- No proof-assistant formalization is recorded here.
 - The record does not establish that rank 47 is optimal.
 - The F₂ result does not imply the same multiplication count over ℝ or ℂ.
 - The finite 4×4 result does not alone establish a new asymptotic exponent over ℝ or ℂ.
@@ -43,9 +40,9 @@ These are explicit limits on this Library's assessment, not objections to the pu
 |---|---|---|
 | Publication | Peer-reviewed paper identified | The primary result appears in *Nature*. |
 | Algorithm artifact | Available | The official repository publishes factorization data. |
-| Correctness basis | Tensor decomposition described by authors as provably correct | This Library has not independently checked the released factorization. |
-| Formal verification | Not assessed by this Library | No proof-assistant check is claimed. |
-| Independent reproduction | Not performed by this Library | No independent rerun is recorded. |
+| Correctness basis | Exact tensor identity | Two Python checks agree on the published array. |
+| Formal verification | [EXP-020-F](../../experiments/exp020-lean/README.md) | Lean covers arbitrary sums of matrix units for the fixed masks. |
+| Independent reproduction | [EXP-001](../experiments/EXP-001-alphatensor-rank47-reproduction.md) and EXP-020-G | The fixtures reproduce all 47 ordered terms. The source comparison runs outside Lean. |
 | Optimality | Not established | A rank-47 construction is an upper bound, not a proof of minimality. |
 | Domain | F₂ only for this claim | Do not transfer the multiplication count to ℝ or ℂ. |
 
@@ -62,16 +59,9 @@ The coefficient field changes the tensor and the admissible decompositions. The 
 
 An open issue in the official AlphaTensor repository contains a contributor submission reporting an exact tensor verifier and a 178-XOR implementation of the released rank-47 factorization. A comment dated 2026-12-14 reports a 166-XOR circuit after changing the factor basis, with a stated coefficient-by-coefficient check. These are community-reported results in an open issue, not an official release or a global optimality result. The Library has not independently downloaded, executed, or reviewed the submitted package. See [upstream issue #21](https://github.com/google-deepmind/alphatensor/issues/21).
 
-The Library has now added a separate standard-library Python verifier for JSON factor matrices. Its unit tests currently validate the verifier on a known 2×2 schoolbook decomposition and corrupted negative fixtures. The 4×4 rank-47 AlphaTensor artifact has **not** yet been run through this verifier.
+## 8. Next verification step
 
-## 8. Next verification steps
-
-1. Pin the exact factorization file and repository commit used for assessment.
-2. Write a small independent checker using exact arithmetic in F₂.
-3. Verify that the tensor reconstructed from the 47 rank-one terms equals the 4×4 matrix-multiplication tensor.
-4. Include negative tests by perturbing one factor and confirming that the checker rejects the altered decomposition.
-5. Have an independent reviewer inspect the checker, inputs, and output.
-6. Record hashes, code, environment, reviewer, and date before changing any evidence status.
+An independent reviewer should inspect the source conversion, theorem and evidence before any change in review status. Record the review scope, reviewer and date.
 
 ## 9. Registry links
 
@@ -83,8 +73,8 @@ The Library has now added a separate standard-library Python verifier for JSON f
 - [Exact F₂ tensor verifier](../verification/EXACT_TENSOR_VERIFIER.md)
 
 
-## 9. Additional independent catalog lead
+## 10. Matrix Multiplication Catalog
 
 The [solven-eu/matmulcatalog](https://github.com/solven-eu/matmulcatalog) project documents a scheme named `alphatensor_F2-4x4x4_m47_a340.json` in its separate [matmulcatalog_schemes data repository](https://github.com/solven-eu/matmulcatalog_schemes). Its README describes dense factor matrices `u`, `v`, and `w`, the F₂ field marker, and an exact residual verifier for small schemes.
 
-This is a useful independent retrieval and cross-check lead. The Library has **not** retrieved the named JSON file, inspected its coefficients, or run either verifier on that file. The external catalog's description is therefore recorded as repository documentation, not as independent confirmation by this Library. Its README also states that imported schemes retain their upstream licenses; inspect the individual scheme metadata before reuse.
+The Library checked the pinned JSON export against both the ProofXiv text and the published DeepMind array. The [Java verifier run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495323892) accepted the catalog scheme and rejected a corrupted copy. Redistribution terms for the separate extractions remain under review.
