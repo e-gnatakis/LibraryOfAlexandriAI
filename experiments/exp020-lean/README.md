@@ -126,3 +126,36 @@ concerns these fixed masks and this finite enumeration. Source parsing,
 the interpretation of bit vectors and the extension from basis pairs to
 arbitrary matrices by bilinearity remain outside this Lean statement.
 This experiment does not decide optimal rank or promote a canonical claim.
+
+### Recheck the archived EXP-020-E result
+
+[Run 50606046735](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50606046735)
+used [Library 33ccc3f](https://github.com/e-gnatakis/LibraryOfAlexandriAI/commit/33ccc3fe3cb262cd699cdfd5493cedfc7639fda0)
+and [AXIOM 86db0ef](https://github.com/e-gnatakis/AXIOM/commit/86db0ef009029729c1f26d3a644a207151c3ca40).
+All six checkers accepted the [table equality](evidence/50606046735/basis/project/Challenge.lean).
+The [dependency output](evidence/50606046735/basis/proof-axioms.txt) reports
+`propext` and `Classical.choice` for both Nat.xor and the theorem.
+The grid has 64 nonzero entries. The separate Python test found 48
+disagreements when it reversed the output layout.
+
+The [manifest](evidence/50606046735/manifest.json) lists the retained
+basis files and the original workflow ZIP digest. The archive includes the
+exact Lean project, report, CVR and recheck output. The original workflow
+checked the record immediately after export. The following offline command
+additionally pins the raw report hash from the run log.
+
+With the linked AXIOM revision installed, run from the Library root
+
+```sh
+root=experiments/exp020-lean
+sample=$root/evidence/50606046735/basis
+axiom-lean-recheck "$sample/record.json" "$sample/adapter.json" "$sample/project" \
+  --library-claim claim-exp020-e-basis-f2 --bindings "$root/basis/lean-bindings.json" \
+  --source-commit 86db0ef009029729c1f26d3a644a207151c3ca40 \
+  --report-sha256 61e43607457cd2eaca9d0620fa1b74db747b0837b006e94dc2dbb4c3b5ce380a
+```
+
+Expect `consistent: true`, `recorded_status: ACCEPTED` and
+`proofs_executed: false`. Use the isolated workflow to execute the kernels.
+The archive test also regenerates all project files from the pinned sources
+and independently stages the record, without adding it to the canonical registry.

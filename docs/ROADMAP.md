@@ -123,6 +123,8 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] Add a deliberate corruption test proving that a changed coefficient is rejected.
 - [x] Cross-check the source U/V/W arrays element-by-element against the independent Matrix Multiplication Catalog export.
 - [x] Add and execute a second exact verification implementation using basis-input products; check all 4,096 output bits and reject a corrupted factorization.
+- [x] Check all 256 basis products with the reference rule inside Lean. Archive the [statement and evidence](../experiments/exp020-lean/evidence/50606046735/manifest.json) and recheck the record offline.
+- [ ] Formalize why agreement on the matrix-unit pairs implies agreement for arbitrary pairs of 4×4 matrices over F₂, and bind that argument to the checked scheme.
 - [x] Execute the Matrix Multiplication Catalog's Java `SymbolicVerifier` against the pinned scheme; it returns `OK F2 : exact in F2` and rejects a one-bit-corrupted copy (Library CI run #1).
 - [x] Execute the companion exact Python/C++ scripts for the new lower bound R_F₂(⟨4,4,4⟩) ≥ 39 using pinned code and hash-checked inputs (CI run #2 passed).
 - [x] Retrieve, hash-check, and inspect the v2.0 source archive for the rank-47 local-optimality proof without executing its research code.
