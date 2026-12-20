@@ -786,6 +786,54 @@
       ],
       "artifact_type": "lean_proof_and_execution_record",
       "description": "EXP-020-F at Library 4f8f56127916c3059dab718fd740966b71a6e047 and AXIOM 09aee57b35063f24cc9282076df51de8452b51bb. Six checkers accepted the equality between the fixed 47-term parity algorithm and the XOR sum of matrix-unit products for any two lists of indices in Fin 16. The proof uses propext, Classical.choice and Quot.sound. The lists encode 4×4 inputs over F₂. The output bit for C(i,j) is 4j+i. Parsing, equivalence to the original DeepMind files, and rank optimality are outside this statement."
+    },
+    {
+      "id": "artifact-exp019-baseline",
+      "type": "artifact",
+      "title": "O1 baseline result JSON",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+      "artifact_type": "preserved_result_json",
+      "description": "Losslessly compressed output of the baseline run. The independent job preserved its output before the strict equality check failed."
+    },
+    {
+      "id": "artifact-exp019-independent",
+      "type": "artifact",
+      "title": "O1 independent result JSON",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+      "artifact_type": "preserved_result_json",
+      "description": "Losslessly compressed output of the independent run. The independent job preserved its output before the strict equality check failed."
+    },
+    {
+      "id": "artifact-exp019-replay",
+      "type": "artifact",
+      "title": "EXP-019 WP-C · exact output comparisons",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp019-replay/audit.json",
+      "artifact_type": "output_comparison",
+      "description": "Two archived AXIOM comparisons of O1 calibration outputs for the GW150914 background study. No new strain analysis."
+    },
+    {
+      "id": "claim-exp019-qmaps",
+      "type": "claim",
+      "title": "O1 calibration · Q-map digest agreement",
+      "areas": [
+        "physics",
+        "gravitational_wave_astronomy",
+        "reproducibility"
+      ],
+      "discovery_id": "exp019-qmaps",
+      "description": "Comparison target. All 18,400 digest pairs matched across 9,200 H1/L1 windows."
+    },
+    {
+      "id": "claim-exp019-correlations",
+      "type": "claim",
+      "title": "O1 calibration · Scalar equality test failed",
+      "areas": [
+        "physics",
+        "gravitational_wave_astronomy",
+        "reproducibility"
+      ],
+      "discovery_id": "exp019-correlations",
+      "description": "Comparison target. 24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved."
     }
   ]
 }

@@ -115,6 +115,8 @@ function match(item, q) {
 
 function summary(item) {
   const r = item.record;
+  if (r.assessment?.author_claim === "comparison_target")
+    return r.assessment.details.comparison_status + " · " + r.scope;
   return (
     r.claim ||
     r.description ||
@@ -398,7 +400,13 @@ function repositoryHtml(r) {
 function discoveryHtml(r) {
   const { details, ...assessment } = r.assessment;
   return (
-    section("Claim", "<p>" + esc(r.claim) + "</p>") +
+    (assessment.author_claim === "comparison_target"
+      ? section(
+          "Equality test · " + details.comparison_status,
+          "<p>Tested statement</p><p>" + esc(r.claim) + "</p>" +
+            "<p>This result concerns the archived outputs only.</p>",
+        )
+      : section("Claim", "<p>" + esc(r.claim) + "</p>")) +
     section("Scope", "<p>" + esc(r.scope || "Not recorded.") + "</p>") +
     section("Research areas", list(r.areas)) +
     section("Evidence", evidenceHtml(r.evidence)) +

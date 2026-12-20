@@ -48,6 +48,7 @@ This is a breaking change from 2.0. Consumers should read the named fields under
 
 | Reproduction scope | Required evidence type |
 |---|---|
+| `preserved_output_comparison` | `library_preserved_output_comparison` |
 | `not_performed` | Empty reference list |
 | `author_checks` | `library_reproduction_of_author_verification_scripts` |
 | `single_certificate` | `library_certificate_replay` |
@@ -56,3 +57,18 @@ This is a breaking change from 2.0. Consumers should read the named fields under
 `reproduction_evidence_ids` and `formal_evidence_ids` resolve within the same discovery. An author-reported formalization cites a research preprint in this version. A scoped Library check cites a dated `library_scoped_formal_check`. Other formal states have empty references. Extend the schema and validator together when adding new evidence classes. History is chronological and its final status agrees with the current record.
 
 Repository graph nodes mirror the catalogue's canonical URL, status, research areas, license status and last check date. Graph traversal uses the entity ID. A discovery resolves through the explicit claim foreign key.
+
+## Comparison targets and dependencies
+
+The discovery collection can also express a testable equality with
+`assessment.author_claim` set to `comparison_target`. Its statement is the
+question under test. Read `assessment.details.comparison_status` together
+with the evidence and scope. The inventory counts these targets separately.
+
+A `depends_on` edge points from a claim to a necessary input artifact or
+claim. Cycles are invalid. Run `python scripts/search_registry.py --impact ID`
+to follow only these edges in reverse. Each affected claim has one shortest
+sourced trail and requires reassessment if the input changes. No verdict
+propagates. The `supports` and `contradicts` edges point from an artifact to
+the precise claim assessed. Register a contradiction only when the evidence
+directly conflicts with the statement. A failed proof alone is insufficient.

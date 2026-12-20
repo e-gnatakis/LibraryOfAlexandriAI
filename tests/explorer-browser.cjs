@@ -32,6 +32,10 @@ async function check(browser, width) {
       await page.evaluate(() => document.activeElement.id),
       "detail-content",
     );
+    if (d.assessment.author_claim === "comparison_target") {
+      const expected = d.id === "exp019-qmaps" ? "ACCEPTED" : "REJECTED";
+      assert.equal(await page.getByText("Equality test · " + expected, { exact: true }).count(), 1);
+    }
     const count = await page.locator(".relation-item").count();
     counts.push(count);
     assert.equal(

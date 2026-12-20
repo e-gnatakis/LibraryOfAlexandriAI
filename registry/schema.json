@@ -237,7 +237,10 @@
             "proves_local_optimality_for",
             "constrains_search_near",
             "accompanied_by",
-            "contains"
+            "contains",
+            "depends_on",
+            "supports",
+            "contradicts"
           ]
         },
         "object": {
@@ -385,6 +388,7 @@
               "enum": [
                 "reported",
                 "reported_in_peer_reviewed_paper",
+                "comparison_target",
                 "reported_in_preprint"
               ]
             },
@@ -402,6 +406,7 @@
                 "not_performed",
                 "factorization_identity",
                 "author_checks",
+                "preserved_output_comparison",
                 "single_certificate"
               ]
             },

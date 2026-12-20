@@ -32,6 +32,7 @@ def inventory():
     touched = {r[key] for r in relations for key in ("subject", "object")}
     discoveries = read("discoveries")
     evidence = [ev for d in discoveries for ev in d["evidence"]]
+    targets = sum(d["assessment"]["author_claim"] == "comparison_target" for d in discoveries)
     methods = sum(
         1 for path in (ROOT / "tests").glob("test_*.py")
         for cls in ast.walk(ast.parse(path.read_bytes())) if isinstance(cls, ast.ClassDef)
@@ -43,7 +44,8 @@ def inventory():
         "Typed entities": len(entities),
         "Sourced relationships": len(relations),
         "Entities touching at least one relationship": len(touched),
-        "Scientific discovery records": len(discoveries),
+        "Scientific discovery records": len(discoveries) - targets,
+        "Explicit comparison targets": targets,
         "Evidence records": len(evidence),
         "Evidence records with pinpoint locators": sum(bool(ev.get("locator")) for ev in evidence),
         "Canonical verification records": len(read("verification-records")),

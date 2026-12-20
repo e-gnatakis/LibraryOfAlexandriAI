@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Search the version-controlled Library registries using only Python stdlib."""
 import argparse
+from collections import defaultdict, deque
 import json
 import sys
 from pathlib import Path
@@ -91,12 +92,41 @@ def related_records(registries, entity_id):
         relations.append({'relation': relation, 'subject': subject, 'object': obj})
     return relations
 
+def review_impact(registries, entity_id):
+    """Shortest recorded dependency trail to each claim that may need review."""
+    entities = {e["id"]: e for e in registries["entities"]}
+    if entity_id not in entities:
+        aliases = {e["discovery_id"]: e["id"] for e in entities.values() if e.get("discovery_id")}
+        if entity_id not in aliases:
+            raise ValueError(f"Unknown entity or discovery: {entity_id}")
+        entity_id = aliases[entity_id]
+    reverse = defaultdict(list)
+    for edge in registries["relations"]:
+        if edge["predicate"] == "depends_on":
+            reverse[edge["object"]].append(edge)
+    queue = deque([(entity_id, [])])
+    seen = {entity_id}
+    output = []
+    while queue:
+        node, path = queue.popleft()
+        for edge in sorted(reverse[node], key=lambda r: r["id"]):
+            claim = edge["subject"]
+            if claim in seen:
+                continue
+            seen.add(claim)
+            trail = [*path, edge]
+            queue.append((claim, trail))
+            output.append({"claim": claim, "action": "reassess", "trail": trail})
+    return output
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Search the Library of AlexandriAI local JSON registries.')
     parser.add_argument('query', nargs='?', help='Text, stable ID, DOI/arXiv identifier, or URL to search for.')
     parser.add_argument('--type', dest='record_type', help='Filter by record type (repository, paper, claim, artifact, dataset, review, discovery, etc.).')
     parser.add_argument('--limit', type=int, default=20, help='Maximum results to return (default: 20).')
     parser.add_argument('--json', action='store_true', help='Emit machine-readable JSON.')
+    parser.add_argument('--impact', metavar='ID', help='Follow recorded dependencies backwards to claims needing review.')
     parser.add_argument('--related', metavar='RECORD_ID', help='Show sourced relations touching a discovery, repository or entity ID.')
     parser.add_argument('--show', metavar='RECORD_ID', help='Display the complete record, including evidence and limitations.')
     parser.add_argument('--registry-dir', type=Path, default=DEFAULT_REGISTRY, help=argparse.SUPPRESS)
@@ -105,7 +135,9 @@ def main(argv=None):
         parser.error('--limit must be at least 1')
     try:
         registries = load_registries(args.registry_dir)
-        if args.show:
+        if args.impact:
+            output = review_impact(registries, args.impact)
+        elif args.show:
             output = find_record(registries, args.show)
         elif args.related:
             output = related_records(registries, args.related)
@@ -115,6 +147,13 @@ def main(argv=None):
             output = search_records(registries, args.query, args.record_type, args.limit)
         if args.json:
             print(json.dumps(output, indent=2, ensure_ascii=False))
+        elif args.impact:
+            if not output:
+                print("No registered dependents.")
+            for item in output:
+                print("Reassess", item["claim"])
+                for edge in item["trail"]:
+                    print(" ", edge["subject"], "depends on", edge["object"], *edge["source_urls"])
         elif args.show:
             if output is None:
                 print(f'No record found with ID {args.show}.')
@@ -136,7 +175,7 @@ def main(argv=None):
                 url = item['record'].get('canonical_url')
                 if url:
                     print(f'  {url}')
-    except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError) as exc:
         print(f'Registry search failed: {exc}', file=sys.stderr)
         return 1
     return 0

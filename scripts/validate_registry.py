@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate Library of AlexandriAI registries with semantic and JSON Schema checks."""
 import json
+from graphlib import CycleError, TopologicalSorter
 import re
 import sys
 from datetime import date, datetime
@@ -31,6 +32,9 @@ RELATION_TYPE_PAIRS = {
     "constrains_search_near": {("claim", "claim")},
     "accompanied_by": {("paper", "artifact")},
     "contains": {("artifact", "dataset")},
+    "depends_on": {("claim", "artifact"), ("claim", "claim")},
+    "supports": {("artifact", "claim")},
+    "contradicts": {("artifact", "claim")},
 }
 
 VERIFICATION_REGISTRY = "verification-records.json"
@@ -107,6 +111,7 @@ def discovery_evidence_errors(discovery):
     return []
 
 REPRODUCTION_TYPES = {
+    "preserved_output_comparison": "library_preserved_output_comparison",
     "factorization_identity": "library_exact_reproduction",
     "author_checks": "library_reproduction_of_author_verification_scripts",
     "single_certificate": "library_certificate_replay",
@@ -189,7 +194,15 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
         )
 
     entity_types = {item["id"]: item["type"] for item in entities}
+    dependencies = TopologicalSorter()
+    discoveries_by_id = {d["id"]: d for d in discoveries_doc["discoveries"]}
+    comparisons = {}
     for relation in relations_doc["relations"]:
+        if relation["predicate"] == "depends_on":
+            dependencies.add(relation["subject"], relation["object"])
+        if relation["predicate"] in ("supports", "contradicts"):
+            comparisons.setdefault((relation["object"], relation["predicate"]), set()).update(
+                relation["source_urls"])
         subject_type = entity_types.get(relation["subject"])
         object_type = entity_types.get(relation["object"])
         allowed_pairs = RELATION_TYPE_PAIRS.get(relation["predicate"])
@@ -200,8 +213,24 @@ def cross_collection_errors(repositories_doc, entities_doc, relations_doc, disco
                 f"{relation['id']}: predicate {relation['predicate']!r} does not allow "
                 f"{subject_type!r} -> {object_type!r}"
             )
+    try:
+        dependencies.prepare()
+    except CycleError:
+        errors.append("circular depends_on path")
+    for entity in claim_entities:
+        entity_id = entity["id"]
+        discovery = discoveries_by_id.get(entity.get("discovery_id"), {})
+        assessment = discovery.get("assessment", {})
+        if assessment.get("author_claim") != "comparison_target":
+            continue
+        outcome = assessment.get("details", {}).get("comparison_status")
+        direction = {"ACCEPTED": "supports", "REJECTED": "contradicts"}.get(outcome)
+        urls = {e["url"] for e in discovery["evidence"]
+                if e["id"] in assessment.get("reproduction_evidence_ids", [])}
+        if (assessment.get("independent_reproduction") != "preserved_output_comparison"
+                or direction is None or not urls.intersection(comparisons.get((entity_id, direction), set()))):
+            errors.append(f"{entity_id}: comparison target requires a matching evidence relation")
     return errors
-
 
 
 def parse_timestamp(value):
@@ -374,10 +403,13 @@ def main():
     invariant_errors = cross_collection_errors(repositories, entities_doc, relations_doc, discoveries)
     require(not invariant_errors, "Cross-collection validation failed:\\n" + "\\n".join(invariant_errors))
 
+    targets = sum(d["assessment"]["author_claim"] == "comparison_target"
+                  for d in discoveries["discoveries"])
     print(
         f"Registry validation passed: {len(repositories['repositories'])} repositories, "
         f"{len(entities_doc['entities'])} entities, {len(relations_doc['relations'])} relations, "
-        f"{len(discoveries['discoveries'])} discoveries (JSON Schema + semantic checks)."
+        f"{len(discoveries['discoveries']) - targets} discoveries, "
+        f"{targets} comparison targets (JSON Schema + semantic checks)."
     )
     return 0
 

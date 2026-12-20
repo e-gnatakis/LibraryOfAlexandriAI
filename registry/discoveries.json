@@ -557,6 +557,122 @@
           "note": "Confirmed the completed EXP-002 replay of one set2_at47 certificate in run 49498795483. The full depth-18 claim remains a candidate."
         }
       ]
+    },
+    {
+      "id": "exp019-qmaps",
+      "title": "O1 calibration · Q-map digest agreement",
+      "claim": "All 18,400 corresponding H1 and L1 Q-map archive digests in the frozen EXP-018 and EXP-019 WP-C outputs agree.",
+      "scope": "Equality test on two preserved O1 control samples for the GW150914 analysis. All 18,400 digest pairs matched across 9,200 H1/L1 windows.",
+      "areas": [
+        "physics",
+        "gravitational_wave_astronomy",
+        "reproducibility"
+      ],
+      "publication_status": "unknown",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-exp019-qmaps-replay",
+          "type": "library_preserved_output_comparison",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp019-replay/audit.json",
+          "source_date": "2026-12-21",
+          "supports": "All 18,400 digest pairs matched across 9,200 H1/L1 windows.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "\"matched\": 18400"
+          }
+        },
+        {
+          "id": "ev-exp019-qmaps-original",
+          "type": "historical_comparison",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+          "source_date": "2026-12-17",
+          "supports": "Original full-sample comparison and source archive digests. The historical status label does not establish a numerical cause."
+        }
+      ],
+      "assessment": {
+        "author_claim": "comparison_target",
+        "formal_verification": "not_applicable",
+        "independent_reproduction": "preserved_output_comparison",
+        "reproduction_evidence_ids": [
+          "ev-exp019-qmaps-replay"
+        ],
+        "formal_evidence_ids": [],
+        "details": {
+          "comparison_status": "ACCEPTED",
+          "raw_pipeline_rerun": false,
+          "independent_external_review": false
+        }
+      },
+      "limitations": [
+        "This compares archived outputs. It does not rerun the raw strain pipelines or estimate event significance.",
+        "The same project produced both outputs with shared processing stages. External review remains open."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-21",
+          "record_status": "candidate",
+          "note": "Registered an equality test. All 18,400 digest pairs matched across 9,200 H1/L1 windows."
+        }
+      ]
+    },
+    {
+      "id": "exp019-correlations",
+      "title": "O1 calibration · Scalar equality test failed",
+      "claim": "All 27,600 corresponding zero-lag correlations in the three bands of the frozen EXP-018 and EXP-019 WP-C outputs have identical binary64 encodings.",
+      "scope": "Equality test on two preserved O1 control samples for the GW150914 analysis. 24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved.",
+      "areas": [
+        "physics",
+        "gravitational_wave_astronomy",
+        "reproducibility"
+      ],
+      "publication_status": "unknown",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-exp019-correlations-replay",
+          "type": "library_preserved_output_comparison",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/experiments/exp019-replay/audit.json",
+          "source_date": "2026-12-21",
+          "supports": "24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "\"matched\": 2710"
+          }
+        },
+        {
+          "id": "ev-exp019-correlations-original",
+          "type": "historical_comparison",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+          "source_date": "2026-12-17",
+          "supports": "Original full-sample comparison and source archive digests. The historical status label does not establish a numerical cause."
+        }
+      ],
+      "assessment": {
+        "author_claim": "comparison_target",
+        "formal_verification": "not_applicable",
+        "independent_reproduction": "preserved_output_comparison",
+        "reproduction_evidence_ids": [
+          "ev-exp019-correlations-replay"
+        ],
+        "formal_evidence_ids": [],
+        "details": {
+          "comparison_status": "REJECTED",
+          "raw_pipeline_rerun": false,
+          "independent_external_review": false
+        }
+      },
+      "limitations": [
+        "This compares archived outputs. It does not rerun the raw strain pipelines or estimate event significance.",
+        "The same project produced both outputs with shared processing stages. External review remains open."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-21",
+          "record_status": "candidate",
+          "note": "Registered an equality test. 24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved."
+        }
+      ]
     }
   ]
 }
