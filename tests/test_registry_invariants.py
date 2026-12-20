@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import search_registry
 import validate_registry  # noqa: E402
 
 
@@ -29,6 +30,45 @@ class CrossRegistryInvariantTests(unittest.TestCase):
 
     def test_current_cross_registry_contract_is_consistent(self):
         self.assertEqual([], self.errors(self.documents()))
+
+    def test_assessment_scope_and_evidence_cannot_drift(self):
+        items = self.documents()["discoveries"]["discoveries"]
+        item = next(d for d in items if d["id"] == "alphatensor-f2-rank-lower-bound-39")
+        for value in ([], ["missing"], [item["evidence"][0]["id"]],
+                      ["ev-alphatensor-library-verification"]):
+            item["assessment"]["reproduction_evidence_ids"] = value
+            with self.subTest(value=value):
+                self.assertTrue(validate_registry.assessment_errors(item))
+
+    def test_missing_or_unrecognized_assessment_is_invalid(self):
+        doc = self.documents()["discoveries"]
+        for value in ({}, dict(doc["discoveries"][0]["assessment"], formal_verification="verified")):
+            doc["discoveries"][0]["assessment"] = value
+            self.assertTrue(validate_registry.schema_errors(doc))
+
+    def test_history_must_match_current_status_and_date_order(self):
+        item = self.documents()["discoveries"]["discoveries"][0]
+        item["status_history"].append(dict(date="2026-01-01", record_status="candidate"))
+        self.assertTrue(validate_registry.assessment_errors(item))
+        item["status_history"][-1].update(date="2026-12-20", record_status="reviewed")
+        self.assertTrue(validate_registry.assessment_errors(item))
+
+    def test_mirror_metadata_matches_the_source(self):
+        docs = self.documents()
+        mirror = next(m for m in docs["entities"]["entities"] if m["type"] == "repository")
+        mirror["license_status"] = "changed"
+        self.assertTrue(any("license_status" in e for e in self.errors(docs)))
+
+    def test_cli_links_discoveries_and_repositories_by_explicit_keys(self):
+        data = search_registry.load_registries()
+        urls = {r["canonical_url"]: r["id"] for r in data["repositories"]}
+        for entity in data["entities"]:
+            if entity["type"] not in ("repository", "claim"):
+                continue
+            alias = entity.get("discovery_id") or urls[entity["canonical_url"]]
+            with self.subTest(alias=alias):
+                self.assertEqual(search_registry.related_records(data, entity["id"]),
+                                 search_registry.related_records(data, alias))
 
     def test_rejects_missing_repository_entity_mirror(self):
         docs = self.documents()

@@ -1,0 +1,229 @@
+{
+  "format": "AXIOM-LEAN-COMPARATOR-RESULT/0.1",
+  "backend": "Lean Lake comparator",
+  "backend_version": "leanprover/lean4:v4.37.0",
+  "mode": "paranoid",
+  "status": "ACCEPTED",
+  "claim_outcome": null,
+  "axiom_outcome": null,
+  "scope": "The named solution theorems are compared with the trusted challenge statements, checked against the declared permitted-axiom list, and replayed by Lean's kernel and the paranoid external checkers bundled with this toolchain.",
+  "project_source_manifest_sha256": "a2a1ce62a06e3534c679c9a20b4c7441a14cd76beebee8b0b7f322aff6afb6f3",
+  "project_source_manifest": [
+    {
+      "path": "Challenge.lean",
+      "sha256": "abcde5436dc2cc2dd3295bc28d1240b2d436216e1c00ec181cd82cb0d1fcee8f",
+      "bytes": 36252
+    },
+    {
+      "path": "Solution.lean",
+      "sha256": "91350a427f3ab8b8ad0be9fa4d1df5e30cf0f449eed1ceb11ed65e38af0ab1bf",
+      "bytes": 36249
+    },
+    {
+      "path": "comparator.json",
+      "sha256": "1cbac21038d2b4c701b23d1808cea97f849b1e28415d59de049c9ef29ea28fcb",
+      "bytes": 209
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "ba4d637e0fd258099104422cfedb4f63648f9c1cc97a7e66a901d4e444432832",
+      "bytes": 158
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "2760497a793537dad1151f3fe9493afc226fc833621c53dad9f776250c23fa42",
+      "bytes": 153
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "bytes": 25
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "lake_executable_path": "/home/runner/.elan/bin/lake",
+  "lake_manifest_sha256": "ba4d637e0fd258099104422cfedb4f63648f9c1cc97a7e66a901d4e444432832",
+  "comparator_config": {
+    "path": "comparator.json",
+    "sha256": "1cbac21038d2b4c701b23d1808cea97f849b1e28415d59de049c9ef29ea28fcb",
+    "challenge_module": "Challenge",
+    "challenge_source_path": "Challenge.lean",
+    "challenge_source_sha256": "abcde5436dc2cc2dd3295bc28d1240b2d436216e1c00ec181cd82cb0d1fcee8f",
+    "solution_source_path": "Solution.lean",
+    "solution_source_sha256": "91350a427f3ab8b8ad0be9fa4d1df5e30cf0f449eed1ceb11ed65e38af0ab1bf",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "Exp020.packed_tensor"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "sandbox": {
+    "required": true,
+    "available": true,
+    "mechanism": "Lake comparator bubblewrap sandbox"
+  },
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid",
+    "--json"
+  ],
+  "exit_code": 0,
+  "timeout_seconds": 300,
+  "elapsed_seconds": 2.671,
+  "started_at": "2026-12-20T07:55:31.117214+00:00",
+  "completed_at": "2026-12-20T07:55:33.787941+00:00",
+  "comparator_report": {
+    "version": "0.1.0",
+    "sandboxed": true,
+    "report": {
+      "resolve_dependencies": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "kernel_reports": {
+        "nanoda": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "lean4lean": {
+          "output": {
+            "proc": {
+              "stdout": "checked 455 declarations\n",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "con-ron": {
+          "output": {
+            "proc": {
+              "stdout": "con-ron: accepted 458 declarations (--verified)\n",
+              "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+            }
+          },
+          "judgement": "success"
+        },
+        "con-leche": {
+          "output": {
+            "proc": {
+              "stdout": "con-leche: accepted 458 declarations (--verified)\n",
+              "stderr": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s\ncon-leche: stats: check pool: 0.068s wall, 4 workers, 459 records, busy 0.231s (84.9%); tail 0.018s after the last start, 4 busy then, 0.038s worker-time in it (51.4%)\ncon-leche: stats: peak RSS 0.03 GiB\n"
+            }
+          },
+          "judgement": "success"
+        },
+        "Lean paranoid": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "Lean default": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        }
+      },
+      "export_solution": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "export_challenge": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "config": {
+        "theorem_names": [
+          "Exp020.packed_tensor"
+        ],
+        "solution_module": "Solution",
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "definition_names": null,
+        "challenge_module": "Challenge"
+      },
+      "compare_statements": {
+        "output": {
+          "str": {
+            "string": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "check_axioms": {
+        "output": {
+          "str": {
+            "string": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "build_solution": {
+        "output": {
+          "proc": {
+            "stdout": "\u2714 [3/5] Built Solution (242ms)\nBuild completed successfully (5 jobs).\n",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "build_challenge": {
+        "output": {
+          "proc": {
+            "stdout": "\u2714 [3/5] Built Challenge (246ms)\nBuild completed successfully (5 jobs).\n",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      }
+    },
+    "judgement": "accepted"
+  },
+  "stderr": "",
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "error": null,
+  "limitations": [
+    "ACCEPTED means the named Lean statements match the trusted challenge and pass the declared axiom policy and configured kernels; it is not an AXIOM claim verdict.",
+    "The challenge statements, lakefile, manifest, and all transitive challenge imports must be trusted and reviewed for intended meaning.",
+    "The result does not establish that a formal theorem statement captures the intended informal or scientific claim.",
+    "The adapter requires Linux, bubblewrap, a non-privileged user, a clean Lake workspace, and the pinned Lean toolchain.",
+    "The timeout is a wall-clock bound; deployments handling hostile submissions should also enforce OS-level CPU and memory quotas.",
+    "The local source manifest hashes Lean sources and project/lock/config files; dependency revisions are pinned by lake-manifest.json."
+  ]
+}

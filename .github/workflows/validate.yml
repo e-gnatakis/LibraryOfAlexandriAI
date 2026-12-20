@@ -32,5 +32,17 @@ jobs:
         run: node --check web/graph.js
       - name: Check graph path helper syntax
         run: node --check web/graph-paths.js
-      - name: Test directed evidence path discovery
-        run: node --test tests/graph-paths.test.cjs
+      - name: Test Explorer navigation and directed graph paths
+        run: node --test tests/*.test.cjs
+      - name: Check generated roadmap and inventory counts
+        run: python scripts/sync_project_status.py --check
+      - name: Exercise local keyboard and evidence navigation in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          python -m http.server 8039 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8039/web/ >/dev/null
+          node tests/explorer-browser.cjs

@@ -4,7 +4,37 @@
 
 [Status & progress](docs/PROJECT_STATUS.md) · [Open-source adoption review](docs/reports/2026-12-19-open-source-adoption-review.md) · [Project-state sync](docs/reports/2026-12-18-project-state-sync.md) · [Research Explorer](web/README.md) · [How to inspect a claim](#inspect-a-claim-locally) · [Methodology](docs/METHODOLOGY.md) · [Evidence model](docs/EVIDENCE_LOCATORS.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-[Project status & progress](docs/PROJECT_STATUS.md) · [Project progress & technical/scientific audit — 17 Dec 2026](docs/reports/2026-12-17-project-progress-and-audit.md) · [EXP-016 full O1 census — protocol](docs/experiments/EXP-016-gw150914-full-o1-control-census.md) · [EXP-016 results — 16 Dec 2026](docs/experiments/EXP-016-results-2026-12-16.md) · [EXP-017 O1 holdout results — 16 Dec 2026](docs/experiments/EXP-017-results-2026-12-16.md) · [EXP-018 record-level calibration results](docs/experiments/EXP-018-results-2026-12-16.md) · [EXP-018 protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md) · [EXP-019 full-sample WP-C comparison](docs/experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md) · [EXP-015 O1 cross-detector results — 16 Dec 2026](docs/experiments/EXP-015-results-2026-12-16.md) · [Research progress report — 16 Dec 2026](docs/reports/2026-12-16-research-progress-report.md) · [Project audit — 16 Dec 2026](docs/reports/2026-12-16-project-audit.md) · [Research Explorer](web/README.md) · [Product specification](docs/MVP.md) · [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md) · [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) · [EXP-002 certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) · [GW150914 timing reproduction](docs/experiments/EXP-003-gw150914-open-strain.md) · [GW150914 case study](docs/case-studies/gw150914-open-strain-timing.md) · [Methodology](docs/METHODOLOGY.md) · [Metadata enrichment](docs/METADATA_ENRICHMENT.md) · [Open-source ecosystem scan](docs/reports/2026-12-17-open-source-ecosystem-scan.md) · [Registry schema](registry/schema.md) · [Evidence locators](docs/EVIDENCE_LOCATORS.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md)
+[EXP-020 proof checks and archived evidence](experiments/exp020-lean/README.md)
+
+<details>
+<summary>Earlier reviews and gravitational-wave experiments</summary>
+
+- [Project progress & technical/scientific audit — 17 Dec 2026](docs/reports/2026-12-17-project-progress-and-audit.md)
+- [EXP-016 full O1 census — protocol](docs/experiments/EXP-016-gw150914-full-o1-control-census.md)
+- [EXP-016 results — 16 Dec 2026](docs/experiments/EXP-016-results-2026-12-16.md)
+- [EXP-017 O1 holdout results — 16 Dec 2026](docs/experiments/EXP-017-results-2026-12-16.md)
+- [EXP-018 record-level calibration results](docs/experiments/EXP-018-results-2026-12-16.md)
+- [EXP-018 protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md)
+- [EXP-019 full-sample WP-C comparison](docs/experiments/EXP-019-WP-C-full-sample-comparison-2026-12-17.md)
+- [EXP-015 O1 cross-detector results — 16 Dec 2026](docs/experiments/EXP-015-results-2026-12-16.md)
+- [Research progress report — 16 Dec 2026](docs/reports/2026-12-16-research-progress-report.md)
+- [Project audit — 16 Dec 2026](docs/reports/2026-12-16-project-audit.md)
+- [Research Explorer](web/README.md)
+- [Product specification](docs/MVP.md)
+- [First reproducibility pilot](docs/experiments/EXP-001-alphatensor-rank47-reproduction.md)
+- [Rank-47 local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md)
+- [EXP-002 certificate reproduction](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md)
+- [GW150914 timing reproduction](docs/experiments/EXP-003-gw150914-open-strain.md)
+- [GW150914 case study](docs/case-studies/gw150914-open-strain-timing.md)
+- [Methodology](docs/METHODOLOGY.md)
+- [Metadata enrichment](docs/METADATA_ENRICHMENT.md)
+- [Open-source ecosystem scan](docs/reports/2026-12-17-open-source-ecosystem-scan.md)
+- [Registry schema](registry/schema.md)
+- [Evidence locators](docs/EVIDENCE_LOCATORS.md)
+- [Contributing](CONTRIBUTING.md)
+- [Roadmap](docs/ROADMAP.md)
+
+</details>
 
 ## Project progress
 
@@ -79,9 +109,16 @@ No paid API, hosted database, cloud subscription, or commercial AI provider is r
 
 ## Initial contents and limitations
 
-The repository catalogue currently contains 38 candidate records, alongside 54 typed entities and 21 sourced relationships (see the [current project inventory](docs/PROJECT_STATUS.md)). Their presence in the catalogue means they were identified for inspection; it does not mean they have passed a full technical review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
+The [generated project inventory](docs/PROJECT_STATUS.md) counts catalogue entries, typed entities and sourced relationships. Candidate resources await review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
 
-The initial evidence catalogue contains five scientific claim records. The AlphaEvolve case study records an author-reported 48-multiplication construction for 4×4 complex matrix multiplication; its notebook has not been independently executed by this Library. The AlphaFold 2 case study records the peer-reviewed CASP14 performance claim alongside independent assessment literature, while clearly limiting the claim to the benchmark and metrics studied. Neither record is presented as a universal guarantee or as independently reproduced by this Library. See [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md), [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md), and [AlphaTensor](docs/case-studies/alphatensor-4x4-f2-matrix-multiplication.md). The AlphaTensor record is specifically about 4×4 matrices over F₂ and must not be conflated with AlphaEvolve's complex-number result. The Library has now independently checked the AlphaTensor rank-47 F₂ factorization with two exact Python implementations and the Matrix Multiplication Catalog's Java SymbolicVerifier. The external verifier also rejected a deliberately corrupted copy. A separate December 2026 preprint establishes a lower bound of 39, narrowing the known interval to [39,47]; rank 47 is not proved optimal. See the [rank-39 lower-bound case study](docs/case-studies/binary-matrix-multiplication-lower-bound-39.md). A second preprint proves that five known rank-47 schemes are locally optimal to depth 18 and that any rank-46 scheme can share at most 28 terms with each of them; this constrains local search but does not prove rank 47 optimal. See the [local-optimality case study](docs/case-studies/alphatensor-rank47-local-optimality.md). The Library has also reproduced the authors' companion Python/C++ finite checks from pinned code and hash-checked inputs in CI; this is reproduction of the published computational checks, not an independent derivation of the theorem. In a separate physics pilot, the Library downloaded and hash-pinned the official GWOSC v3 GW150914 H1/L1 strain files, checked data-quality masks, and recovered a stable +7.324 ms inter-detector lag across nine whitened cross-correlation configurations. The L1 excerpt contains a documented continuous-wave hardware injection; its contribution to this simple cross-correlation remains unquantified, and the pipeline now reports the injection flags explicitly. This is a bounded timing reproduction, not a matched-filter significance analysis; see the [EXP-003 case study](docs/case-studies/gw150914-open-strain-timing.md).
+| Case | What the Library can currently support |
+|---|---|
+| [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md) | The authors report 48 multiplications for complex 4×4 matrices. The notebook has not been rerun here. |
+| [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md) | Primary and independent assessments concern CASP14. The Library has not reproduced the benchmark. |
+| [AlphaTensor](docs/case-studies/alphatensor-4x4-f2-matrix-multiplication.md) | Two Python checks and a Java verifier agree on the supplied 47-term factorization over F₂. [EXP-020](experiments/exp020-lean/README.md) adds two scoped Lean checks. Optimality remains open. |
+| [Reported lower bound of 39](docs/case-studies/binary-matrix-multiplication-lower-bound-39.md) | [Run 49495663689](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689) reproduced the authors’ pinned Python and C++ computations. An independent proof remains outside that scope. |
+| [Local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) | [EXP-002](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) replayed one certificate. The depth-18 result across all five schemes remains an author claim here. |
+| [GW150914](docs/case-studies/gw150914-open-strain-timing.md) | Nine cross-correlation configurations gave a +7.324 ms lag on pinned H1/L1 excerpts. The continuous-wave hardware injection in L1 has an unquantified contribution. This is a timing study only. |
 
 ## Current GW150914 holdout study
 

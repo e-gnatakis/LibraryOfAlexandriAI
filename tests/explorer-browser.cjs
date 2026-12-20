@@ -1,0 +1,83 @@
+// Optional end-to-end check. Serve the repository root locally before running.
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+const { discoveries } = require("../registry/discoveries.json");
+const { entities } = require("../registry/entities.json");
+const { relations } = require("../registry/relations.json");
+const { repositories } = require("../registry/repositories.json");
+
+async function check(browser, width) {
+  const page = await browser.newPage({ viewport: { width, height: 860 } });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("http://127.0.0.1:8039/web/");
+  const rows = page.locator(".result-item");
+  await rows.first().waitFor();
+  assert.equal(await rows.count(), entities.length + discoveries.length);
+  const filter = page.getByLabel("Record type");
+  await filter.selectOption("repository");
+  assert.equal(await rows.count(), repositories.length);
+  await filter.selectOption("discovery");
+  assert.equal(await rows.count(), discoveries.length);
+  const counts = [];
+  let quotes = 0;
+  for (const d of discoveries) {
+    const claim = entities.find((e) => e.discovery_id === d.id);
+    const button = page.locator('[data-record-id="' + d.id + '"]');
+    await button.focus();
+    await button.press("Enter");
+    assert.equal(await page.locator(".detail-id").innerText(), d.id);
+    assert.equal(
+      await page.evaluate(() => document.activeElement.id),
+      "detail-content",
+    );
+    const count = await page.locator(".relation-item").count();
+    counts.push(count);
+    assert.equal(
+      count,
+      relations.filter((r) => [r.subject, r.object].includes(claim.id)).length,
+    );
+    const expected = d.evidence.filter(
+      (e) => e.locator?.type === "TextQuoteSelector",
+    );
+    assert.deepEqual(
+      await page.locator("blockquote mark").allTextContents(),
+      expected.map((e) => e.locator.exact),
+    );
+    quotes += expected.length;
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
+  }
+  await page.getByRole("button", { name: /Open claim/ }).click();
+  await page.getByRole("button", { name: /Open discovery/ }).click();
+  await page.getByRole("link", { name: "Open in graph" }).click();
+  await page.getByText("Inspect evidence and limitations").click();
+  await page.locator(".detail-id").waitFor();
+  assert.equal(
+    await page.locator(".detail-id").innerText(),
+    discoveries.at(-1).id,
+  );
+  await page.getByRole("searchbox").fill("____no_such_record____");
+  assert.equal(await rows.count(), 0);
+  assert.equal(await page.locator(".detail-id").count(), 0);
+  assert.deepEqual(errors, []);
+  console.log({ width, counts, quotes });
+  await page.close();
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM || undefined,
+  });
+  try {
+    for (const width of [1280, 390]) await check(browser, width);
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

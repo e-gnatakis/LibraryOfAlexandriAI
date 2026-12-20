@@ -34,13 +34,13 @@ the original challenge. A timeout or inconclusive result fails the run.
 Run the [isolated workflow](../../.github/workflows/exp020-lean.yml), or use
 Linux as a non-root user with bubblewrap, Lean 4.37.0, the dependencies in
 `requirements-ci.txt`, and AXIOM installed from an unmodified checkout of
-[fcb5261](https://github.com/e-gnatakis/AXIOM/commit/fcb526116e8b376802c730f908d3af543b228772).
+[fe1f106](https://github.com/e-gnatakis/AXIOM/commit/fe1f10670370b60e85228f2016f5785dc4894d33).
 From the Library root, choose a new output directory.
 
 ```sh
 python3 scripts/check_exp020_lean.py
 python3 -m unittest discover -s tests -p test_exp020_lean.py -v
-python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit fcb526116e8b376802c730f908d3af543b228772
+python3 scripts/run_exp020_lean.py ../exp020-evidence --axiom-commit fe1f10670370b60e85228f2016f5785dc4894d33
 ```
 
 The workflow retains the source audit, revisions, both project snapshots,
@@ -85,3 +85,9 @@ outside the Lean theorem. The experiment makes no claim of rank optimality.
 The [packed claim](packed/entities.json) has a separate experimental registry.
 The workflow saves generated sources and evidence under `packed/` in its
 artifact. Recreate these sources from the pinned input files after expiry.
+
+## Archived execution and offline checks
+
+The [20 December run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042) used Library `0fa0021` and AXIOM `fcb5261`. Its [manifest](evidence/50598855042/manifest.json) records the original ZIP digest from the job log and SHA-256 for each retained file. The archive keeps exact comparator and CVR bytes, dependency outputs, source audits and commit IDs. Generated project files can be reconstructed from the pinned fixtures. Staging wrappers are omitted.
+
+Run `python -m unittest discover -s tests -p test_exp020_archive.py -v` after installing the CI requirements. The test regenerates the sources, checks their hashes and stages all three historical records in memory. It checks consistency without executing a proof kernel. The workflow above runs fresh Lean checks with the updated producer. Digests alone cannot authenticate a producer. The runner image, transitive actions and OS packages can still change.

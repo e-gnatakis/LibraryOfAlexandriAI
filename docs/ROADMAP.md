@@ -29,10 +29,11 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Define the first user journey and product boundary in [MVP specification](MVP.md).
 - [ ] Stabilize the registry contract and search fields.
 - [x] Enforce the machine-readable JSON Schema in CI; extend cross-collection ID/URL validation.
-- [ ] Add browser end-to-end and accessibility tests for the Research Explorer.
+- [x] Add end-to-end Explorer tests for evidence navigation, keyboard selection, focus and narrow screens.
+- [ ] Review screen-reader behaviour and complete an accessibility audit.
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
-- [x] Add CLI record inspection for full evidence and limitations; browser views remain open.
+- [x] Add CLI record inspection for full evidence and limitations.
 - [x] Add CLI traversal of sourced relations.
 - [x] Add integration tests for AlphaEvolve identifier/relation lookup and AlphaFold 2 evidence inspection.
 
@@ -50,7 +51,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Add reproducibility protocols and environment descriptions.
 - [x] Run the first exact reproduction and cross-check it with an independently maintained verifier.
-- [ ] Integrate formal proof artifacts where appropriate.
+- [x] Integrate scoped formal proof artifacts with replayable checks in [EXP-020](../experiments/exp020-lean/README.md). Canonical promotion remains separate.
 - [x] Add a reproducibility record from a second scientific domain (GW150914 H1/L1 timing); independent external review remains open.
 - [x] Add a quality-screened long-baseline Q-transform background comparison for GW150914 using two contiguous 4096-second H1/L1 file pairs, with a direct overlap check against the pinned 32-second v3 event files; this is descriptive, not calibrated significance.
 - [ ] Explore cross-disciplinary candidate connections with explicit uncertainty and source trails.
@@ -60,7 +61,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Extend the segment-local PSD and within-record time-slide pilot to four additional EXP-006 candidates (five matched O1 records total); verify pinned source hashes, per-sample quality, injection strata, 9,310 same-file pairs, and per-record summaries ([EXP-009 full-data run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49704787520), [time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193)).
 - [x] Complete a pre-registered 100-record finite-frame O1 calibration with an outcome-blind eligibility preflight, 92 fixed controls per record, 9,200 paired windows, 18,400 hashed Q maps, and exact hypergeometric prevalence bounds; report 0/100 record-level exceedances without interpreting the interval as an event p-value or false-alarm rate ([EXP-018 run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848), [results](experiments/EXP-018-results-2026-12-16.md)).
 - [ ] Resolve the EXP-019 WP-C scalar-correlation roundoff discrepancy with a pre-specified deterministic float64 correlation contract; preserve the exact Q-map match and all failed comparisons.
-- [ ] Complete the independent 100-record EXP-019 WP-D DQ/injection-mask audit and preserve its machine-readable result artifact.
+- [x] Complete the independent 100-record EXP-019 WP-D DQ/injection-mask audit and preserve its machine-readable result artifact ([run 50141584418](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50141584418)).
 - [ ] Obtain independent external gravitational-wave analyst review of the EXP-018/019 sampling frame, DQ masks, injection treatment, and interpretation.
 
 ## Phase 6 — Open research infrastructure
@@ -138,7 +139,7 @@ The first end-to-end pilot is an exact, finite mathematical reproduction rather 
 - [x] WP-A: close the provenance chain with the pinned outcome-blind preflight, 200/200 source hashes, frozen sample identity, and corrected verifier (742/742 checks passed).
 - [x] WP-B: exact replay of the same frozen pipeline; all 9,200 window values in each of three bands, 100 record maxima, 18,400 Q-map digests, 200 source checksums, and sample seed match the original EXP-018 artifact exactly ([run #49936416732](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732); [results](experiments/EXP-019-results-2026-12-17.md)).
 - [ ] WP-C: implement an independent mathematically equivalent Q-transform, validate it on frozen synthetic fixtures, then compare the predeclared raw-data subset.
-- [ ] WP-D: perform independent sample-level DATA/CBC_CAT1/CBC_CAT2 mask checks and injection-flag accounting.
+- [x] WP-D: perform independent sample-level DATA/CBC_CAT1/CBC_CAT2 mask checks and injection-flag accounting.
 - [ ] Obtain external gravitational-wave methodological review before making stronger scientific claims.
 
 The exact replay confirms computational repeatability of the existing code path; it is not an independent signal-processing implementation or astrophysical significance test.

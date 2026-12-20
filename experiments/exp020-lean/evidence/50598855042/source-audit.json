@@ -1,0 +1,16 @@
+{
+  "claim": "claim-exp020-c-a03-b30-c12",
+  "active_terms": [
+    21,
+    22,
+    26,
+    27,
+    29,
+    30
+  ],
+  "parity": 0,
+  "catalog_sha256": "65724d9a6faa74454621c9cab76a8e34685e8ce29c7f0000250b93bb79b70acd",
+  "text_sha256": "7672f28059a586d377031b8e4e9141dcb1e4a24232c6c8084b5b573d3f988b0e",
+  "triples_checked": 47,
+  "coefficients_checked": 1
+}

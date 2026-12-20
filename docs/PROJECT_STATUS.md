@@ -1,34 +1,46 @@
 # Project Status
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-20  
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
 
+<!-- BEGIN generated project counts -->
+
 ## Roadmap progress
 
-| Phase | Completed | Progress | Current state |
-|---|---:|---|---|
-| 1. Reliable foundation | 4 / 7 | `██████░░░░` 57% | Core structure, evidence model, validator, and CI exist; source-by-source and license audits remain. |
-| 2. Evidence-led catalogue | 3 / 6 | `█████░░░░░` 50% | Initial interdisciplinary repository set and six evidence-led case studies exist; broader scientific coverage remains. |
-| 3. Library v0.1 discovery workflow | 6 / 7 | `█████████░` 86% | CLI search/inspection, relation traversal, browser prototype, and tests exist; registry contract stabilization remains. |
-| 4. Research knowledge graph | 4 / 7 | `██████░░░░` 57% | Local graph exploration, shortest directed evidence-path discovery, conservative duplicate detection, and typed DOI/arXiv/ORCID/ROR identifier fields with initial DOI/arXiv population are implemented; broader identifier coverage and provenance versioning remain open. |
-| 5. Reproducibility and analysis | 6 / 7 | `████████░░` 86% | Exact factorization and certificate reproductions are recorded; GW150914 now has segment-local PSD and time-slide pilots through EXP-010, followed by paired cross-detector morphology studies, the ten-record source holdout, and the 100-record finite-frame calibration in EXP-011–018. Formal proof integration and independent external review remain open. |
-| 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% | Stable public data/API and contributor infrastructure are future work. |
+| Phase | Completed | Progress |
+|---|---:|---|
+| 1. Reliable foundation | 5 / 9 | `██████░░░░` 56% |
+| 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
+| 3. Library v0.1 discovery workflow | 8 / 10 | `████████░░` 80% |
+| 4. Research knowledge graph | 4 / 7 | `██████░░░░` 57% |
+| 5. Reproducibility and analysis | 11 / 14 | `████████░░` 79% |
+| 6. Open research infrastructure | 0 / 4 | `░░░░░░░░░░` 0% |
 
-Percentages count completed checklist items within each phase; they are planning indicators, not measures of scientific quality.
+Each percentage counts checked items within one phase. Scientific quality needs separate review.
 
 ## Current inventory
 
 | Resource | Count |
 |---|---:|
 | Repository records | 38 |
-| Scientific discovery records | 5 |
 | Typed entities | 54 |
-| Sourced relations | 21 |
-| Automated test methods | 117 |
+| Sourced relationships | 21 |
+| Entities touching at least one relationship | 25 |
+| Scientific discovery records | 5 |
+| Evidence records | 22 |
+| Evidence records with pinpoint locators | 13 |
+| Canonical verification records | 0 |
+| Python test methods defined in source | 211 |
 
-Counts describe checked-in records, not the number of fully audited or independently verified resources. The 117 discovered test methods are split across the lightweight general validation job and specialized scientific workflows; the latest general job ran 115 tests, with 10 explicitly skipped (105 passed, 0 failed). The three NumPy-dependent WP-D parity tests run in the dedicated scientific workflow.
+Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
+
+<!-- END generated project counts -->
+
+## Evidence and verification updates — 20 December 2026
+
+[EXP-020-C/D](../experiments/exp020-lean/README.md) includes archived comparator reports, a negative control and offline input reconstruction. The packed equality has a narrower scope than the scientific claim. The registry links each reproduction to its own evidence. The Explorer follows the claim key to the graph and back, and renders available pinpoint selectors. Keyboard and mobile navigation have automated checks. A full accessibility audit remains open.
 
 ## Open-source research infrastructure candidates — 19 December 2026
 
@@ -36,7 +48,7 @@ The repository catalogue now contains 38 candidate records and the typed registr
 
 ## Knowledge graph explorer — 19 December 2026
 
-A dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, renders directed edges with predicate labels, and lets a selected node focus its one-hop neighbourhood. The inspector exposes connected records, relation bases, notes, source URLs, and entity record/publication status. Canonical and relation source links are restricted to HTTP(S). The layout is a deterministic local force simulation and does not encode scientific importance. The graph is read-only and does not infer relationships or verify claims. General CI checks graph JavaScript syntax; browser end-to-end and accessibility testing remain open. The v0.2 navigation update was merged in [PR #20](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/20). The v0.3 evidence-path discovery work adds shortest directed path search over recorded relations only, with per-edge bases, notes, and source URLs; missing paths are explicitly reported as missing registry paths, not proof of no scientific connection. The path algorithm has focused Node.js unit tests in CI. Browser end-to-end and accessibility testing remain open.
+A dedicated local graph view is available at [web/graph.html](../web/graph.html). It loads the canonical entity and relation registries, filters nodes by text and entity type, renders directed edges with predicate labels, and lets a selected node focus its one-hop neighbourhood. The inspector exposes connected records, relation bases, notes, source URLs, and entity record/publication status. Canonical and relation source links are restricted to HTTP(S). The layout is a deterministic local force simulation and does not encode scientific importance. The graph is read-only and does not infer relationships or verify claims. CI checks graph JavaScript syntax. The v0.2 navigation update was merged in [PR #20](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/20). The v0.3 evidence-path discovery work adds shortest directed path search over recorded relations only, with per-edge bases, notes, and source URLs; missing paths are explicitly reported as missing registry paths, not proof of no scientific connection. The path algorithm has focused Node.js unit tests in CI.
 
 ## Typed identity and duplicate detection — 17 December 2026
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "repositories": [
     {
       "id": "alphageometry",
@@ -850,7 +850,7 @@
         "https://hexagonmath.org/pdf/2612.00461v1"
       ],
       "last_checked": "2026-12-15",
-      "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. The Library has not yet executed the companion scripts."
+      "review_notes": "README and LICENSE inspected. Verification programs are MIT; manuscript, notes, and witness data are CC-BY-4.0. The authors identify the repository as the reproducibility source for the lower-bound paper. Library run 49495663689 reproduced the pinned Python and C++ finite checks. See ev-wu-peng-lower-bound-library-reproduction for inputs and scope."
     },
     {
       "id": "google-anneal",

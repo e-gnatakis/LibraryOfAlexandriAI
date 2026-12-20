@@ -74,6 +74,14 @@ def find_record(registries, record_id):
 
 def related_records(registries, entity_id):
     entities = {item['id']: item for item in registries['entities']}
+    if entity_id not in entities:
+        repo = next((r for r in registries['repositories'] if r['id'] == entity_id), None)
+        for node in entities.values():
+            if ((node['type'] == 'claim' and node.get('discovery_id') == entity_id)
+                    or (repo and node['type'] == 'repository'
+                        and node.get('canonical_url') == repo['canonical_url'])):
+                entity_id = node['id']
+                break
     relations = []
     for relation in registries['relations']:
         if entity_id not in (relation['subject'], relation['object']):
@@ -89,7 +97,7 @@ def main(argv=None):
     parser.add_argument('--type', dest='record_type', help='Filter by record type (repository, paper, claim, artifact, dataset, review, discovery, etc.).')
     parser.add_argument('--limit', type=int, default=20, help='Maximum results to return (default: 20).')
     parser.add_argument('--json', action='store_true', help='Emit machine-readable JSON.')
-    parser.add_argument('--related', metavar='ENTITY_ID', help='Show sourced relations touching an entity ID instead of searching.')
+    parser.add_argument('--related', metavar='RECORD_ID', help='Show sourced relations touching a discovery, repository or entity ID.')
     parser.add_argument('--show', metavar='RECORD_ID', help='Display the complete record, including evidence and limitations.')
     parser.add_argument('--registry-dir', type=Path, default=DEFAULT_REGISTRY, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -103,7 +111,7 @@ def main(argv=None):
             output = related_records(registries, args.related)
         else:
             if not args.query:
-                parser.error('provide a search query or --related ENTITY_ID')
+                parser.error('provide a search query or --related RECORD_ID')
             output = search_records(registries, args.query, args.record_type, args.limit)
         if args.json:
             print(json.dumps(output, indent=2, ensure_ascii=False))

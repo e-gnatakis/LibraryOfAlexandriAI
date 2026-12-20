@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_rows
-from import_lean_record import stage
+from import_lean_record import PARANOID_KERNELS, stage
 import exp020_packed as packed
 
 
@@ -27,27 +27,37 @@ def check_dependencies(output, theorem, is_packed):
             raise ValueError(f"unexpected dependency set for {name}")
 
 
-def execute(work, evidence, revision, mode):
-    claim, registry = CLAIM, EXPERIMENT / "registry"
-    theorem = "Exp020.coefficient_A03_B30_C12"
-    control = mode == "control"
+def prepare_project(work, mode):
+    """Rebuild the exact inputs for execution or offline archive validation."""
+    if mode not in ("coefficient", "control", "packed"):
+        raise ValueError(f"unknown experiment mode {mode}")
     project = shutil.copytree(PROJECT, work / "project", ignore=shutil.ignore_patterns(".lake"))
-    evidence.mkdir()
     if mode == "packed":
-        claim, registry, theorem = packed.CLAIM, packed.REGISTRY, packed.THEOREM
         challenge, solution, config, audit_report = packed.reconstruct()
         (project / "Challenge.lean").write_bytes(challenge)
         (project / "Solution.lean").write_bytes(solution)
         (project / "comparator.json").write_bytes(config)
-        (evidence / "source-audit.json").write_text(json.dumps(audit_report, indent=2) + "\n")
-        print(json.dumps(audit_report), flush=True)
-    elif control:
+        return project, audit_report
+    elif mode == "control":
         # A true theorem about a different sum. Compile it before testing rejection.
         rows = text_rows()
         if rows[21] != (1, 1, 1):
             raise ValueError("term 21 must be active")
         rows[21] = (1, 1, 0)
         (project / "Solution.lean").write_bytes(module(rows, "rfl", target=1))
+    return project, None
+
+
+def execute(work, evidence, revision, mode):
+    claim, registry = CLAIM, EXPERIMENT / "registry"
+    theorem = "Exp020.coefficient_A03_B30_C12"
+    control = mode == "control"
+    evidence.mkdir()
+    project, audit_report = prepare_project(work, mode)
+    if mode == "packed":
+        claim, registry, theorem = packed.CLAIM, packed.REGISTRY, packed.THEOREM
+        (evidence / "source-audit.json").write_text(json.dumps(audit_report, indent=2) + "\n")
+        print(json.dumps(audit_report), flush=True)
     shutil.copytree(project, evidence / "project", ignore=shutil.ignore_patterns(".lake"))
     # Exporting Lean's transitive environment requires the standard axiom policy.
     # Check the proof's own dependencies separately, on the exact solution bytes.
@@ -79,7 +89,7 @@ def execute(work, evidence, revision, mode):
     print("Statement comparison:", comparison, flush=True)
     if not control:
         kernels = stages["kernel_reports"]
-        if not kernels or any(item["judgement"] != "success" for item in kernels.values()):
+        if kernels.keys() != PARANOID_KERNELS or any(item["judgement"] != "success" for item in kernels.values()):
             raise ValueError("all enabled kernels must accept the proof")
         print("Successful checkers:", sorted(kernels), flush=True)
     raw = subprocess.check_output(["axiom-lean-export", report, project, "--library-claim",

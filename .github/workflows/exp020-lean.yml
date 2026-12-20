@@ -33,12 +33,12 @@ permissions:
 
 jobs:
   coefficient:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      AXIOM_COMMIT: fcb526116e8b376802c730f908d3af543b228772
+      AXIOM_COMMIT: fe1f10670370b60e85228f2016f5785dc4894d33
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Check both encodings and the output orientation
@@ -46,7 +46,7 @@ jobs:
           python3 scripts/verify_exp020_alphatensor_coefficient.py
           python3 -m unittest discover -s tests -p test_exp020_lean.py -v
           test "$(cat experiments/exp020-lean/project/lean-toolchain)" = "leanprover/lean4:v4.37.0"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: e-gnatakis/AXIOM
           ref: ${{ env.AXIOM_COMMIT }}
@@ -58,7 +58,7 @@ jobs:
           python3 -m pip install -r requirements-ci.txt ./axiom-producer
           sudo apt-get update
           sudo apt-get install --yes bubblewrap
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           auto-config: false
           build: false
@@ -72,7 +72,7 @@ jobs:
           git diff --exit-code -- registry experiments/exp020-lean
           git rev-parse HEAD > "$RUNNER_TEMP/exp020/library-commit.txt"
           git -C axiom-producer rev-parse HEAD > "$RUNNER_TEMP/exp020/axiom-commit.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: exp020-lean-evidence
