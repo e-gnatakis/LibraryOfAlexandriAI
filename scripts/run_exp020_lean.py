@@ -1,4 +1,4 @@
-"""Run EXP-020-C and optional D/E checks in fresh projects."""
+"""Run EXP-020-C and optional D/E/F checks in fresh projects."""
 import argparse
 import json
 from pathlib import Path
@@ -10,8 +10,9 @@ from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_ro
 from import_lean_record import PARANOID_KERNELS, stage
 import exp020_packed as packed
 import exp020_basis as basis
+import exp020_bilinear as bilinear
 
-GENERATORS = {"packed": packed, "basis": basis}
+GENERATORS = {"packed": packed, "basis": basis, "bilinear": bilinear}
 
 
 def check_dependencies(output, theorem, uses_xor):
@@ -26,7 +27,11 @@ def check_dependencies(output, theorem, uses_xor):
         prefix = f"'{name}' depends on axioms: ["
         declarations = [line[len(prefix):-1] for line in lines
                         if line.startswith(prefix) and line.endswith("]")]
-        if len(declarations) != 1 or set(declarations[0].split(", ")) != {"propext", "Classical.choice"}:
+        expected = {"propext", "Classical.choice"}
+        # F uses the standard quotient principle in addition to the D/E dependencies.
+        if name == bilinear.THEOREM:
+            expected.add("Quot.sound")
+        if len(declarations) != 1 or set(declarations[0].split(", ")) != expected:
             raise ValueError(f"unexpected dependency set for {name}")
 
 
@@ -68,6 +73,10 @@ def execute(work, evidence, revision, mode):
     source = (project / "Solution.lean").read_bytes()
     if mode in GENERATORS:
         source += b"\n#print axioms Nat.xor\n"
+    if mode == "bilinear":
+        for helper in ("Nat.xor_assoc", "Nat.xor_comm", "Nat.xor_self", "Exp020F.scheme",
+                       "Exp020F.addLeft", "Exp020F.addRight", "Exp020F.extendPairs"):
+            source += f"#print axioms {helper}\n".encode()
     check = subprocess.run(["lean", "--stdin"], cwd=project, timeout=120,
                            input=source + f"\n#print axioms {theorem}\n".encode(),
                            stdout=subprocess.PIPE)
@@ -102,7 +111,7 @@ def execute(work, evidence, revision, mode):
     reviewed = json.loads(subprocess.check_output([
         "axiom-lean-recheck", evidence / "record.json", report, project,
         "--bindings", registry / "lean-bindings.json", "--library-claim", claim,
-        "--source-commit", revision,
+        "--source-commit", revision, "--expect-status", expected,
     ]))
     if (reviewed["consistent"] is not True or reviewed["recorded_status"] != expected
             or reviewed["proofs_executed"] is not False):
@@ -125,6 +134,7 @@ def main():
     parser.add_argument("--axiom-commit", required=True)
     parser.add_argument("--packed", action="store_true", help="also check the full packed identity")
     parser.add_argument("--basis", action="store_true", help="compare all 256 basis pairs directly")
+    parser.add_argument("--bilinear", action="store_true", help="prove the extension to lists of units")
     args = parser.parse_args()
     args.output.mkdir()
     source = audit()
@@ -135,6 +145,8 @@ def main():
         modes.append("packed")
     if args.basis:
         modes.append("basis")
+    if args.bilinear:
+        modes.append("bilinear")
     for mode in modes:
         print("Running", mode, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
