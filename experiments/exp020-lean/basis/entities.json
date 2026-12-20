@@ -1,0 +1,9 @@
+{
+  "entities": [
+    {
+      "id": "claim-exp020-e-basis-f2",
+      "type": "claim",
+      "title": "The 47 fixed triples of 16-bit masks give the same output as the 4×4 matrix basis rule on all 256 input pairs, with C[i,j] stored at bit 4*j+i."
+    }
+  ]
+}

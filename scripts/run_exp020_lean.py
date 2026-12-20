@@ -1,4 +1,4 @@
-"""Run EXP-020-C and optionally the packed EXP-020-D in fresh projects."""
+"""Run EXP-020-C and optional D/E checks in fresh projects."""
 import argparse
 import json
 from pathlib import Path
@@ -9,13 +9,16 @@ import tempfile
 from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_rows
 from import_lean_record import PARANOID_KERNELS, stage
 import exp020_packed as packed
+import exp020_basis as basis
+
+GENERATORS = {"packed": packed, "basis": basis}
 
 
-def check_dependencies(output, theorem, is_packed):
-    # The coefficient and its negative control remain axiom-free. The packed
-    # theorem may inherit only the two dependencies of Lean's own Nat.xor.
+def check_dependencies(output, theorem, uses_xor):
+    # The coefficient and its negative control remain axiom-free. The D/E
+    # proofs may inherit only the two dependencies of Lean's own Nat.xor.
     lines = output.decode().splitlines()
-    if not is_packed:
+    if not uses_xor:
         if f"'{theorem}' does not depend on any axioms" not in lines:
             raise ValueError("the coefficient proof must be axiom-free")
         return
@@ -29,11 +32,11 @@ def check_dependencies(output, theorem, is_packed):
 
 def prepare_project(work, mode):
     """Rebuild the exact inputs for execution or offline archive validation."""
-    if mode not in ("coefficient", "control", "packed"):
+    if mode not in ("coefficient", "control", *GENERATORS):
         raise ValueError(f"unknown experiment mode {mode}")
     project = shutil.copytree(PROJECT, work / "project", ignore=shutil.ignore_patterns(".lake"))
-    if mode == "packed":
-        challenge, solution, config, audit_report = packed.reconstruct()
+    if mode in GENERATORS:
+        challenge, solution, config, audit_report = GENERATORS[mode].reconstruct()
         (project / "Challenge.lean").write_bytes(challenge)
         (project / "Solution.lean").write_bytes(solution)
         (project / "comparator.json").write_bytes(config)
@@ -54,15 +57,16 @@ def execute(work, evidence, revision, mode):
     control = mode == "control"
     evidence.mkdir()
     project, audit_report = prepare_project(work, mode)
-    if mode == "packed":
-        claim, registry, theorem = packed.CLAIM, packed.REGISTRY, packed.THEOREM
+    if mode in GENERATORS:
+        generator = GENERATORS[mode]
+        claim, registry, theorem = generator.CLAIM, generator.REGISTRY, generator.THEOREM
         (evidence / "source-audit.json").write_text(json.dumps(audit_report, indent=2) + "\n")
         print(json.dumps(audit_report), flush=True)
     shutil.copytree(project, evidence / "project", ignore=shutil.ignore_patterns(".lake"))
     # Exporting Lean's transitive environment requires the standard axiom policy.
     # Check the proof's own dependencies separately, on the exact solution bytes.
     source = (project / "Solution.lean").read_bytes()
-    if mode == "packed":
+    if mode in GENERATORS:
         source += b"\n#print axioms Nat.xor\n"
     check = subprocess.run(["lean", "--stdin"], cwd=project, timeout=120,
                            input=source + f"\n#print axioms {theorem}\n".encode(),
@@ -70,7 +74,7 @@ def execute(work, evidence, revision, mode):
     (evidence / "proof-axioms.txt").write_bytes(check.stdout)
     print(check.stdout.decode(), flush=True)
     check.check_returncode()
-    check_dependencies(check.stdout, theorem, mode == "packed")
+    check_dependencies(check.stdout, theorem, mode in GENERATORS)
     if control:
         print("Control compiles with altered term 21 and parity 1", flush=True)
 
@@ -95,6 +99,16 @@ def execute(work, evidence, revision, mode):
     raw = subprocess.check_output(["axiom-lean-export", report, project, "--library-claim",
                                    claim, "--source-commit", revision])
     (evidence / "record.json").write_bytes(raw)
+    reviewed = json.loads(subprocess.check_output([
+        "axiom-lean-recheck", evidence / "record.json", report, project,
+        "--bindings", registry / "lean-bindings.json", "--library-claim", claim,
+        "--source-commit", revision,
+    ]))
+    if (reviewed["consistent"] is not True or reviewed["recorded_status"] != expected
+            or reviewed["proofs_executed"] is not False):
+        raise ValueError("offline recheck disagrees with execution")
+    (evidence / "recheck.json").write_text(json.dumps(reviewed, indent=2) + "\n")
+    print("Offline record check:", reviewed["recorded_status"], flush=True)
     record = json.loads(raw)
     candidate = stage(record, result.stdout, project, registry)
     if (candidate["verification_records"] != [record]
@@ -110,6 +124,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--axiom-commit", required=True)
     parser.add_argument("--packed", action="store_true", help="also check the full packed identity")
+    parser.add_argument("--basis", action="store_true", help="compare all 256 basis pairs directly")
     args = parser.parse_args()
     args.output.mkdir()
     source = audit()
@@ -118,6 +133,8 @@ def main():
     modes = ["coefficient", "control"]
     if args.packed:
         modes.append("packed")
+    if args.basis:
+        modes.append("basis")
     for mode in modes:
         print("Running", mode, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
