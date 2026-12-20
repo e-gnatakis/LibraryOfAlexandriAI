@@ -49,3 +49,39 @@ Compare statement and input hashes and statuses across runs. Report hashes
 vary with execution metadata. Only the [experiment registry](../../experiments/exp020-lean/registry)
 knows this coefficient claim. Neither candidate is published to the main
 registry, and neither changes the evidence level for the whole decomposition.
+
+## EXP-020-D · All 4,096 coordinates as one packed identity
+
+Use the same environment and add `--packed` to the runner command. To reproduce
+the input checks without Lean, run `python3 scripts/exp020_packed.py`. The
+[generator](../../scripts/exp020_packed.py) creates two Lean modules in a clean
+project. Their statement is a closed equality of natural numbers. The left
+side uses 47 multiplications of three factors, combined with bitwise XOR.
+The right side comes directly from the usual matrix product rule.
+
+For each term let a, b and c be row-major indices from 0 to 15. Pack the three
+binary vectors as sums of powers of two with exponents 256a, 16b and c,
+respectively. In the product the bit for (a,b,c) has index 256a + 16b + c.
+These are the three digits of a base-16 integer. Every triple has a unique
+index, so different triples in one product cannot cause a carry. Across
+products XOR computes addition modulo two at each position. The reference
+word has 64 set bits, one for each (i,k,j) with a = 4i+k, b = 4k+j, c = 4i+j.
+
+The generator compares 192,512 term bits with the text encoding before XOR.
+It checks both existing Python verifiers and the frozen statement and
+configuration hashes. A regression test swaps two terms, preserving the
+final XOR while breaking correspondence to the source. Another flips one bit.
+
+The [initial run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598610989)
+stopped before the comparator because the packed theorem was not axiom-free.
+For this experiment the runner checks the dependency lists of both
+`Nat.xor` and the packed theorem. Each must report exactly `propext` and
+`Classical.choice`. The axiom-free requirement remains in force for EXP-020-C
+and its negative control. The comparator policy is unchanged.
+
+Lean checks the **concrete packed equality**. The indexing argument above,
+the Python extraction, and the connection to matrix multiplication remain
+outside the Lean theorem. The experiment makes no claim of rank optimality.
+The [packed claim](packed/entities.json) has a separate experimental registry.
+The workflow saves generated sources and evidence under `packed/` in its
+artifact. Recreate these sources from the pinned input files after expiry.

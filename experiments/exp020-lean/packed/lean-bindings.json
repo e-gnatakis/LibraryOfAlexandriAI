@@ -1,0 +1,8 @@
+{
+  "claim-exp020-d-packed-f2": {
+    "statement_digest": "abcde5436dc2cc2dd3295bc28d1240b2d436216e1c00ec181cd82cb0d1fcee8f",
+    "config_sha256": [
+      "1cbac21038d2b4c701b23d1808cea97f849b1e28415d59de049c9ef29ea28fcb"
+    ]
+  }
+}
