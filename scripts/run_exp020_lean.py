@@ -1,4 +1,4 @@
-"""Run the EXP-020-C comparator and a different-statement control in fresh copies."""
+"""Run EXP-020-C and optionally the packed EXP-020-D in fresh projects."""
 import argparse
 import json
 from pathlib import Path
@@ -8,27 +8,40 @@ import tempfile
 
 from check_exp020_lean import CLAIM, EXPERIMENT, PROJECT, audit, module, text_rows
 from import_lean_record import stage
+import exp020_packed as packed
 
 
-def execute(work, evidence, revision, control):
+def execute(work, evidence, revision, mode):
+    claim, registry = CLAIM, EXPERIMENT / "registry"
+    theorem = "Exp020.coefficient_A03_B30_C12"
+    control = mode == "control"
     project = shutil.copytree(PROJECT, work / "project", ignore=shutil.ignore_patterns(".lake"))
     evidence.mkdir()
-    if control:
+    if mode == "packed":
+        claim, registry, theorem = packed.CLAIM, packed.REGISTRY, packed.THEOREM
+        challenge, solution, config, audit_report = packed.reconstruct()
+        (project / "Challenge.lean").write_bytes(challenge)
+        (project / "Solution.lean").write_bytes(solution)
+        (project / "comparator.json").write_bytes(config)
+        (evidence / "source-audit.json").write_text(json.dumps(audit_report, indent=2) + "\n")
+        print(json.dumps(audit_report), flush=True)
+    elif control:
         # A true theorem about a different sum. Compile it before testing rejection.
         rows = text_rows()
         if rows[21] != (1, 1, 1):
             raise ValueError("term 21 must be active")
         rows[21] = (1, 1, 0)
         (project / "Solution.lean").write_bytes(module(rows, "rfl", target=1))
+    shutil.copytree(project, evidence / "project", ignore=shutil.ignore_patterns(".lake"))
     # Exporting Lean's transitive environment requires the standard axiom policy.
     # Check the proof's own dependencies separately, on the exact solution bytes.
     source = (project / "Solution.lean").read_bytes()
-    check = subprocess.run(["lean", "--stdin"], cwd=project, check=True, timeout=120,
-                           input=source + b"\n#print axioms Exp020.coefficient_A03_B30_C12\n",
+    check = subprocess.run(["lean", "--stdin"], cwd=project, timeout=120,
+                           input=source + f"\n#print axioms {theorem}\n".encode(),
                            stdout=subprocess.PIPE)
     (evidence / "proof-axioms.txt").write_bytes(check.stdout)
     print(check.stdout.decode(), flush=True)
-    if b"does not depend on any axioms" not in check.stdout:
+    if check.returncode or f"'{theorem}' does not depend on any axioms".encode() not in check.stdout:
         raise ValueError("the solution must compile without axiom dependencies")
     if control:
         print("Control compiles with altered term 21 and parity 1", flush=True)
@@ -52,16 +65,15 @@ def execute(work, evidence, revision, control):
             raise ValueError("all enabled kernels must accept the proof")
         print("Successful checkers:", sorted(kernels), flush=True)
     raw = subprocess.check_output(["axiom-lean-export", report, project, "--library-claim",
-                                   CLAIM, "--source-commit", revision])
+                                   claim, "--source-commit", revision])
     (evidence / "record.json").write_bytes(raw)
     record = json.loads(raw)
-    candidate = stage(record, result.stdout, project, EXPERIMENT / "registry")
+    candidate = stage(record, result.stdout, project, registry)
     if (candidate["verification_records"] != [record]
             or record["verification"]["status"] != expected
-            or record["claim"]["reference"]["value"] != CLAIM):
+            or record["claim"]["reference"]["value"] != claim):
         raise ValueError("CVR round trip changed the record")
     (evidence / "candidate.json").write_text(json.dumps(candidate, indent=2) + "\n")
-    shutil.copytree(project, evidence / "project", ignore=shutil.ignore_patterns(".lake"))
     print(expected, record["record_id"], flush=True)
 
 
@@ -69,14 +81,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--axiom-commit", required=True)
+    parser.add_argument("--packed", action="store_true", help="also check the full packed identity")
     args = parser.parse_args()
     args.output.mkdir()
     source = audit()
     print(json.dumps(source), flush=True)
     (args.output / "source-audit.json").write_text(json.dumps(source, indent=2) + "\n")
-    for mode in ("coefficient", "control"):
+    modes = ["coefficient", "control"]
+    if args.packed:
+        modes.append("packed")
+    for mode in modes:
+        print("Running", mode, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
-            execute(Path(tmp), args.output / mode, args.axiom_commit, mode == "control")
+            execute(Path(tmp), args.output / mode, args.axiom_commit, mode)
 
 
 if __name__ == "__main__":
