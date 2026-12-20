@@ -53,6 +53,23 @@ class CrossRegistryInvariantTests(unittest.TestCase):
         item["status_history"][-1].update(date="2026-12-20", record_status="reviewed")
         self.assertTrue(validate_registry.assessment_errors(item))
 
+    def test_license_evidence_must_resolve_to_the_declared_snapshot(self):
+        for mutation in ("main", "foreign", "unlisted"):
+            docs = self.documents()
+            item = next(r for r in docs["repositories"]["repositories"] if r["id"] == "materials-discovery")
+            lic = item["license"]
+            self.assertEqual({c["spdx"] for c in lic["components"]}, {"Apache-2.0", "CC-BY-NC-4.0"})
+            component = lic["components"][0]
+            url = component["source_url"]
+            if mutation == "main":
+                component["source_url"] = url.replace(lic["source_commit"], "main")
+            elif mutation == "foreign":
+                component["source_url"] = url.replace(item["canonical_url"], "https://example.org")
+            else:
+                item["source_urls"].remove(url.split("#")[0])
+            with self.subTest(mutation=mutation):
+                self.assertTrue(any("pinned revision" in e for e in self.errors(docs)))
+
     def test_mirror_metadata_matches_the_source(self):
         docs = self.documents()
         mirror = next(m for m in docs["entities"]["entities"] if m["type"] == "repository")

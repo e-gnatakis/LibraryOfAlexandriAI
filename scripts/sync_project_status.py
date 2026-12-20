@@ -30,6 +30,7 @@ def read(name):
 def inventory():
     entities, relations = read("entities"), read("relations")
     touched = {r[key] for r in relations for key in ("subject", "object")}
+    repositories = read("repositories")
     discoveries = read("discoveries")
     evidence = [ev for d in discoveries for ev in d["evidence"]]
     targets = sum(d["assessment"]["author_claim"] == "comparison_target" for d in discoveries)
@@ -40,7 +41,11 @@ def inventory():
         and node.name.startswith("test_")
     )
     return {
-        "Repository records": len(read("repositories")),
+        "Repository records": len(repositories),
+        "Repositories with no license declaration catalogued": sum(
+            r["license"]["status"] == "unknown" for r in repositories),
+        "Repository license reviews with a pinned source commit": sum(
+            "source_commit" in r["license"] for r in repositories),
         "Typed entities": len(entities),
         "Sourced relationships": len(relations),
         "Entities touching at least one relationship": len(touched),

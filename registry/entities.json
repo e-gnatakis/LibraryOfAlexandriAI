@@ -25,8 +25,8 @@
         "artificial_intelligence"
       ],
       "record_status": "candidate",
-      "license_status": "unknown",
-      "last_checked": "2026-12-15"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-alphaevolve",
@@ -66,8 +66,8 @@
         "artificial_intelligence"
       ],
       "record_status": "candidate",
-      "license_status": "unknown",
-      "last_checked": "2026-12-15"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-mathlib4",
@@ -120,8 +120,8 @@
         "scientific_discovery"
       ],
       "record_status": "candidate",
-      "license_status": "unknown",
-      "last_checked": "2026-12-15"
+      "license_status": "confirmed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-openphysics-bench",
@@ -164,8 +164,8 @@
         "physics"
       ],
       "record_status": "candidate",
-      "license_status": "unknown",
-      "last_checked": "2026-12-15"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "repo-mujoco-warp",
@@ -192,8 +192,8 @@
         "artificial_intelligence"
       ],
       "record_status": "candidate",
-      "license_status": "unknown",
-      "last_checked": "2026-12-15"
+      "license_status": "mixed",
+      "last_checked": "2026-12-21"
     },
     {
       "id": "paper-alphaevolve-2025",
