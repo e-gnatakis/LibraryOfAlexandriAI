@@ -332,3 +332,34 @@ format, **not reviewer identity, independence, truth, or authorization**. It doe
 not save a decision, clear any review obligation, or write canonical records.
 Reviewers must independently inspect underlying evidence; any later canonical
 admission requires a separate explicitly reviewed process.
+
+### Receive a completed decision locally
+
+If an actual reviewer returns a completed packet, explicitly preserve it in a
+private dedicated local directory **outside every Git worktree**, for example:
+
+```sh
+python scripts/stage_exp020_review.py status --staging-dir /path/to/private/staged-reviews
+python scripts/stage_exp020_review.py stage /path/to/completed-review.json --staging-dir /path/to/private/staged-reviews
+python scripts/stage_exp020_review.py status --staging-dir /path/to/private/staged-reviews
+```
+
+The parent directory must already exist. `status` never creates the store;
+`stage` rejects pending blank templates and invalid packets before creating it.
+Each completed packet is preserved as an unsigned staged record named by the
+SHA-256 of its canonical JSON (formatting-only duplicates keep the first file).
+Exclusive creation prevents replacement. Distinct responses remain separate;
+different submitted dispositions for the same candidate are flagged as
+`conflicting_unsigned_dispositions`, not resolved by the software. The receipt
+summary deliberately does not disclose reviewer names or rationale; the private
+record retains the self-reported designation and exact submitted decision.
+
+Every status read revalidates the immutable candidate scope, packet binding,
+staged filename and record content. Unknown, changed, or incomplete files fail
+closed; preserve the original before investigating such an error. This is a
+local receipt mechanism, not a signature, identity check, independence check,
+security sandbox, scientific adjudication, canonical approval or verified
+reviewer count. A self-consistent forged unsigned packet is not authenticated.
+All original review obligations remain unresolved, and the public evidence
+snapshot and canonical registry are never edited by receipt. Protect the local
+folder yourself; no review is uploaded or shared by these commands.
