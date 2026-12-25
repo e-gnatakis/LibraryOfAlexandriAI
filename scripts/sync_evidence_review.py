@@ -3,6 +3,7 @@
 import argparse
 import json
 from inspect_evidence import ROOT, PINS, inspect, read_local, read_json
+from exp020_review_packet import template
 
 OUTPUT = ROOT / 'web/evidence-review.json'
 
@@ -48,6 +49,8 @@ def snapshot():
                             graph_links=[{'subject': edge['relation']['subject'], 'predicate': edge['relation']['predicate'],
                                           'object': edge['relation']['object'], 'sources': edge['relation']['source_urls']}
                                          for edge in row['recorded_relations']], canonical_promotion_authorized=False))
+        if candidate:
+            records[-1]['review_packet'] = template(row)
     return {'format': 'LIBRARY-EVIDENCE-REVIEW/0.1', 'scope': 'Pinned experimental evidence inspection, not proof replay or adjudication',
             'source_pins': PINS, 'canonical_verification_records': canonical,
             'canonical_promotion_authorized': False, 'records': records}
