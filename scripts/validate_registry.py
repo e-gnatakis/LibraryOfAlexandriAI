@@ -268,8 +268,27 @@ def check_lean_binding(record, bindings):
     require("report" in verification, "missing Lean report digest")
 
 
-def verification_record_errors(document, schema, entities):
-    """Validate the CVR registry envelope, records, and Library claim references."""
+
+def check_canonical_admission(record, bindings):
+    """Fail closed outside implemented canonical method-specific intake policy.
+
+    This validates the declared binding and report identity, not proof execution
+    or independent human review. Generic portability is intentionally separate.
+    """
+    verification = record["verification"]
+    require(verification["backend"]["name"] == "Lean Lake comparator"
+            and verification["method"] == "formal_proof",
+            "canonical verification requires a supported reviewed backend and method; "
+            "exact-pairs and other methods have no canonical admission policy yet")
+    report = verification.get("report", {})
+    require(report.get("media_type") == "application/json"
+            and record["record_id"] == "cvr:lean:" + report.get("sha256", ""),
+            "canonical Lean record requires the reviewed report-digest identity")
+    check_lean_binding(record, bindings)
+
+
+def verification_record_errors(document, schema, entities, *, require_library_claim=False):
+    """Validate portable CVRs; the canonical path additionally requires a Library claim."""
     errors = []
     if not isinstance(document, dict):
         return ["verification-records.json must be an object"]
@@ -309,6 +328,11 @@ def verification_record_errors(document, schema, entities):
                     f"{record_id}: Library claim reference {entity_id!r} "
                     "must resolve to an existing claim entity"
                 )
+        elif require_library_claim:
+            errors.append(
+                f"{record_id}: canonical verification registry requires a resolved Library claim "
+                "(reference.kind must be library_entity)"
+            )
         # jsonschema's date-time checker depends on optional packages.
         try:
             created, started, completed = (
@@ -342,12 +366,13 @@ def main():
     discoveries = documents["discoveries.json"]
     verification_records = load(VERIFICATION_REGISTRY)
     verification_schema = load(VERIFICATION_SCHEMA)
-    verification_errors = verification_record_errors(verification_records, verification_schema, entities_doc["entities"])
+    verification_errors = verification_record_errors(
+        verification_records, verification_schema, entities_doc["entities"], require_library_claim=True
+    )
     require(not verification_errors, "Verification record validation failed:\n" + "\n".join(verification_errors[:25]))
     bindings = load("lean-bindings.json")
     for record in verification_records["verification_records"]:
-        if record["verification"]["backend"]["name"] == "Lean Lake comparator":
-            check_lean_binding(record, bindings)
+        check_canonical_admission(record, bindings)
     ids = set()
 
     for item in repositories["repositories"]:
