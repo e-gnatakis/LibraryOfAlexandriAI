@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 14244)
+Total output lines: 310
+
 # Project Status
 
 **Last updated:** 2026-12-25
@@ -35,7 +38,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 260 |
+| Python test methods defined in source | 268 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -135,51 +138,7 @@ The [full-data workflow](https://github.com/e-gnatakis/LibraryOfAlexandriAI/acti
 
 The event is ranked only against the 121 controls in its own record. H1's event peak is 1.0253× its largest same-record control; L1's is 1.9398×. Both rank first among those controls, but the H1 margin is only 2.5%. Injection masks remain stratified: L1 CW injection is present in the event and GPS 1129037824 records; CW injection is present in both detectors at GPS 1133129728; the early two candidates are clear of the five inspected injection classes.
 
-The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is 0.98047, with zero pairs at or above the event. Per-record pair counts are 1,848 / 1,976 / 1,912 / 1,630 / 1,944. Windows are reused up to 16 times; empirical ranks are based on only 116–128 controls per detector per record. These are exploratory dependent-pair diagnostics, not calibrated significance. The workflow preserves the [EXP-009 result artifacts](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193/artifacts/16958422476). See [EXP-009 protocol and results](experiments/EXP-009-gw150914-o1-expanded-candidate-pilot.md).
-
-### EXP-015 — Larger O1 cross-detector control study
-
-The [EXP-015 protocol](experiments/EXP-015-gw150914-o1-cross-detector-control-study.md) is now specified and committed. It freezes the ten EXP-006 candidate records, keeps the event record as a separate reference/control stratum, and defines a deterministic systematic selection of 16 valid paired H1/L1 centres per each of 11 records (176 paired controls), selected only by GPS order and validity masks before inspecting Q maps. The protocol also pre-specifies injection-mask stratification, the EXP-011 Q-map configuration, zero-lag primary morphology correlations, secondary ±10 ms lag scans, provenance hashes, and strict limits against treating dependent windows as independent trials or reporting uncalibrated significance. The standard-library selection/injection helper and its dedicated tests are implemented. GitHub Actions run [#1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728315965) passed all nine deterministic tests; registry validation also passed in [run #496](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728316058). The HDF5-backed [manifest workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082) then downloaded all 22 official H1/L1 files, validated 1,358 eligible common centres across the 11 frozen records, and produced the exact 176-window manifest (16 per record). Its [artifact #16966019483](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49728554082/artifacts/16966019483) has ZIP SHA-256 `d775aefe943eb032495ffd2a2509b022d93cd329d8b7edfbf053482fd40f25c6`; the manifest JSON SHA-256 is `180bcc1bbf2c7b16ba4d62460e507eeb3f2d6948c4b4db251a20ad6f06177768`. Injection strata among the selected controls are 32 both absent, 32 H1-absent/L1-present, 112 both present, and zero H1-present/L1-absent or mixed/unknown. The event reference target separately has H1 CW injection absent and L1 CW injection present. The full paired Q-map analysis is now implemented. The first full attempt [run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49729117122) exposed a real H1/L1 Q-map shape mismatch: identical GWpy settings did not guarantee identical returned coordinate lengths. The implementation was revised to compare only the monotonic coordinate intersection within explicit tolerances (1 μs GPS, 1 nHz frequency), require at least 95% coverage of the smaller grid, record matched/discarded bins, and perform no interpolation. The first retry [run #5](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49742148773) passed the new coordinate-alignment tests but failed two test-message regex assertions; those assertions were corrected. The current [run #6](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49742239834) has passed all nine selection tests and all seven Q-map analysis tests, and is downloading the 22 source files before the full 354-map computation. Scientific execution and artifact inspection remain pending; no EXP-015 Q-map findings are claimed yet.
-
-### EXP-014 — Q-map morphology and cross-detector coincidence audit
-
-[EXP-014 protocol and results](experiments/EXP-014-gw150914-qmap-coincidence-audit.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp014-qmap-coincidence.yml) are complete. [Workflow run #2](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49722228794) passed all four deterministic tests, downloaded the immutable EXP-011 artifact from run #3, verified all 30 Q-map hashes, and processed 15 paired H1/L1 windows. The [machine-readable artifact #16964516371](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49722228794/artifacts/16964516371) was downloaded and inspected.
-
-- Event reference: paired H1/L1 trace correlations 0.938 (178–180 Hz, −6 ms), 0.878 (full 20–300 Hz, −4 ms), and 0.824 (54–55 Hz, −8 ms), all above four nearby event-record controls.
-- Candidate GPS 1129732720: global peaks H1 235 Hz/+162 ms and L1 54 Hz/0 ms; low paired correspondence (9.5% and 1.2% counterpart fractions).
-- Candidate GPS 1135873488: global peaks H1 52 Hz/0 ms and L1 178 Hz/−234 ms; low paired correspondence (8.6% and 1.3% counterpart fractions).
-- These are descriptive Q-map correlations over a short selected window, not calibrated detection statistics. Detector-specific PSD whitening and only four local controls limit interpretation.
-
-The two candidate anomalies are detector-local in these Q maps, unlike the stronger event-reference paired morphology. This does not prove astrophysical origin or rule it out. The next step is a pre-specified larger O1 control-window study of paired H1/L1 time-frequency morphology. EXP-010 through EXP-013 remain unchanged.
-
-
-### EXP-013 — Same-window fixed-frequency projection cross-check
-
-[EXP-013 protocol and results](experiments/EXP-013-gw150914-fixed-frequency-projection.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp013-fixed-frequency.yml) are complete. [Workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211) passed all four deterministic tests, processed 30 paired H1/L1 contexts, and excluded zero controls. The [machine-readable artifact #16963843685](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721816211/artifacts/16963843685) was downloaded and inspected.
-
-- The 178.7/179.2 Hz templates have normalized Hann overlap **0.9433** over 0.6 seconds and cannot be treated as independently resolved.
-- The L1 54.1 Hz projection at GPS 1129732720 is 0.20× the largest local-control coherent power; the 178.7/179.2 Hz projections at GPS 1135873488 are 0.52×/0.47×.
-- The latter candidate instead has elevated 54.1 Hz and 52.8083 Hz projections (4.26× and 5.83×), while H1 shows higher 178.7/179.2 Hz projection powers than its local controls (2.43×/1.90×).
-- These amplitude-only projections do not test inter-detector phase coherence. No astrophysical or significance claim is supported.
-
-The line-catalog frequency match does not explain the Q-map peak amplitudes by itself. The current question is the mismatch between Q-transform maxima and same-window fixed-frequency projections; EXP-010 through EXP-012 remain unchanged.
-
-
-### EXP-012 — Time-resolved O1 line-catalog cross-check
-
-[EXP-012 protocol and results](experiments/EXP-012-gw150914-time-resolved-line-catalog-crosscheck.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp012-line-catalog.yml) are complete. [Workflow run #1](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721369358) passed all four deterministic tests, verified the official L1 line-catalog entries at 54.1, 178.7, and 179.2 Hz, processed 30 paired H1/L1 contexts, and excluded zero controls. The [machine-readable artifact #16963976769](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49721369358/artifacts/16963976769) was downloaded and inspected.
-
-- Eight-second L1 periodograms confirm peaks close to the official catalog frequencies.
-- The eight-second and one-second raw-PSD comparisons do not consistently reproduce the same-centre Q-map excess: e.g. the 54.1 Hz one-second centre band at GPS 1129732720 is 0.45× the largest local-control value; the 178–179 Hz centre band at GPS 1135873488 is 0.44×.
-- The second candidate does show a 5.62× local-control 54 Hz one-second band at its centre, while its 178–179 Hz band is not elevated in the same one-second comparison.
-- CW injection conditions remain present in both candidate detector contexts and event L1.
-
-The frequency-level instrumental-comb match is credible, but the time-local Q-map amplitude remains unexplained by the simpler spectral envelopes. No causal attribution or significance claim is made. The next step is a same-window, short-duration spectral cross-check of the 0.6-second Q-transform target intervals. EXP-010 and EXP-011 remain unchanged.
-
-
-### EXP-011 — Targeted injection-aware Q-map morphology
-
-[EXP-011 protocol and results](experiments/EXP-011-gw150914-targeted-qmap-morphology.md) and its dedicated [workflow](../.github/workflows/reproduce-gw150914-exp011-targeted-qmaps.yml) are complete. [Workflow run #3](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850) passed all four deterministic tests, processed the event reference and two EXP-010 extreme-window records, generated 30 full Q maps across 15 paired H1/L1 windows, and excluded zero local controls. The [machine-readable results and Q-map artifact #16963606637](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850/artifacts/16963606637) were downloaded and inspected.
+The dedicated [EXP-009 time-slide run](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49707768193) passed all 13 deterministic tests, verified the pinned source artifact and JSON hashes, and produced 9,310 exact-GPS, same-file pairs across five records and 16 nonzero shifts. The event's within-record H1/L1 percentiles are both 1.0000; the maximum slide joint statistic is…2244 tokens truncated…ed the event reference and two EXP-010 extreme-window records, generated 30 full Q maps across 15 paired H1/L1 windows, and excluded zero local controls. The [machine-readable results and Q-map artifact #16963606637](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49720758850/artifacts/16963606637) were downloaded and inspected.
 
 - At GPS 1129732720, the L1 54 Hz target peak is 4.3991e-6, 8.97× the largest 54–55 Hz band maximum in four nearby L1 controls. The band itself is present in all four controls.
 - At GPS 1135873488, the L1 178 Hz peak is 5.3913e-6, approximately 73.9× the largest 178–180 Hz band maximum in four nearby L1 controls; it occurs about 234 ms before the window centre.
