@@ -9,6 +9,19 @@ The registry is deliberately empty until a complete record is produced and revie
 
 Library ingestion preserves backend statuses exactly. `ACCEPTED` is not automatically a claim-level proof or scientific truth. Claim references must use `library_entity` and resolve to an existing Library claim entity before a record is accepted into this registry. The portable schema still accepts AXIOM-local and URI references for noncanonical interchange; the canonical validator rejects them.
 
+Canonical admission is stricter than portable record validation. The only
+implemented method-specific admission path is the reviewed **Lean Lake
+comparator / formal proof** binding check, including the Lean report-digest
+record identity. The canonical validator denies exact-pairs and every other
+backend/method without a reviewed admission policy. Renaming a backend or
+record identifier cannot create a reviewed binding. A future numerical
+admission policy must independently bind the exact claim statement, comparison
+design/expected keys, raw input and report digests, and explicit reviewer
+evidence. Even the current Lean binding check is not independent proof
+execution or authentication of a reviewer; provenance and scientific-scope
+review remain separate.
+
+
 ## Stage a Lean comparator record
 
 From the repository root, use a trusted registry and an immutable local copy

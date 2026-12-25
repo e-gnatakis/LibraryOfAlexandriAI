@@ -138,3 +138,45 @@ class SyntheticExactIntakeTests(unittest.TestCase):
         self.assertEqual([], validate_registry.verification_record_errors(
             synthetic, self.schema, [{"id": "test-scoped-claim", "type": "claim"}],
             require_library_claim=True))
+
+    def test_canonical_relabelled_exact_pairs_blocked_despite_existing_claim(self):
+        before = (ROOT / "registry/verification-records.json").read_bytes()
+        load = validate_registry.load
+        for disguise in ("unchanged", "renamed", "lean-name", "lean-method-id"):
+            with self.subTest(disguise=disguise):
+                record = json.loads(json.dumps(self.record))
+                record["claim"]["reference"] = {
+                    "kind": "library_entity", "value": "claim-alphatensor-4x4-f2-rank47"}
+                if disguise == "renamed":
+                    record["verification"]["backend"]["name"] = "Unreviewed comparison engine"
+                elif disguise in ("lean-name", "lean-method-id"):
+                    record["verification"]["backend"]["name"] = "Lean Lake comparator"
+                record.pop("record_id")
+                record["record_id"] = ("cvr:renamed:" if disguise == "renamed" else "cvr:exact:") + digest(canonical(record))
+                if disguise == "lean-method-id":
+                    record["verification"]["method"] = "formal_proof"
+                    record["record_id"] = "cvr:lean:" + record["verification"]["report"]["sha256"]
+                candidate = dict(self.registry, verification_records=[record])
+                # Portability and syntactic identity are necessary, not canonical admission.
+                Draft202012Validator(self.schema).validate(record)
+                self.assertEqual([], validate_registry.verification_record_errors(
+                    candidate, self.schema, self.entities, require_library_claim=True))
+                def in_memory(name):
+                    return candidate if name == "verification-records.json" else load(name)
+                with patch.object(validate_registry, "load", side_effect=in_memory), redirect_stdout(io.StringIO()):
+                    with self.assertRaisesRegex(ValueError, "canonical.*reviewed|no reviewed Lean binding"):
+                        validate_registry.main()
+        self.assertEqual((ROOT / "registry/verification-records.json").read_bytes(), before)
+
+    def test_existing_lean_admission_path_preserves_exact_binding_checks(self):
+        exp = ROOT / "experiments/exp020-lean"
+        record = decode((exp / "evidence/50598855042/coefficient/record.json").read_bytes())
+        bindings = decode((exp / "registry/lean-bindings.json").read_bytes())
+        # Experiment-local binding is used here as a positive policy fixture;
+        # it is never promoted into the canonical binding registry.
+        validate_registry.check_canonical_admission(record, bindings)
+        with self.assertRaisesRegex(ValueError, "no reviewed Lean binding"):
+            validate_registry.check_canonical_admission(record, {})
+        record["claim"]["statement_digest"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "reviewed statement"):
+            validate_registry.check_canonical_admission(record, bindings)

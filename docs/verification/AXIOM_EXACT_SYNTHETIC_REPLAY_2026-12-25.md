@@ -36,9 +36,17 @@ accepted a portable `axiom_claim` or `uri` reference even if no corresponding
 Library claim existed. The regression inserts neither into disk; it checks
 that the standard validator now rejects these reference kinds when validating
 the canonical registry. Generic portable schema validation still accepts them.
-A real canonical record must use a resolved `library_entity` claim, plus
-the applicable method-specific review. Reference validation alone is not
-meaningful scientific adjudication.
+A second red test demonstrated that merely relabeling the same synthetic
+comparison to an unrelated existing AlphaTensor claim passed the old identity
+gate. The canonical path now also checks the supported method/backend allowlist:
+only Lean Lake comparator formal proofs with their report-digest identity and
+existing reviewed binding are eligible for the implemented path. Exact-pairs
+and other unreviewed methods fail closed, including renamed backends/record
+IDs or a fabricated Lean label without an independently reviewed binding.
+The portable validation helper still accepts this negative control, but
+reference/schema validity alone is never canonical admission or scientific
+adjudication. A numerical admission policy must separately bind statement,
+expected-key design, raw artifacts, report and reviewer evidence.
 
 No proof execution, upstream-data independence, historical producer
 authentication or scientific truth was established. No verification record

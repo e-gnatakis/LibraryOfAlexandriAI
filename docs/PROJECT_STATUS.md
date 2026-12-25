@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 255 |
+| Python test methods defined in source | 257 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -68,7 +68,7 @@ A [separate synthetic AXIOM interoperability replay](verification/AXIOM_EXACT_SY
 independently matched one of two keyed observations and reproduced the raw
 REJECTED report. It also exposed and fixed a canonical validator gap: portable
 AXIOM-local/URI references must not enter the canonical registry without an
-resolved Library claim identity. The fixture is test-only.
+resolved Library claim identity. Relabeling the synthetic comparison to an unrelated existing claim is also blocked by a method-specific canonical allowlist; only the currently implemented reviewed Lean binding path is supported. Numerical intake awaits a separately reviewed statement/design/report binding. The fixture is test-only.
 
 
 ## Evidence and verification updates — 21 December 2026
