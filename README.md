@@ -69,6 +69,58 @@ python scripts/audit_exp020_archive.py --review-preflight
 
 The archive audit checks local pinned manifests, rebuilt inputs and archived verdicts; it does not rerun Lean or change the canonical registry. See the [experiment-specific review and reproduction instructions](experiments/exp020-lean/README.md) for original ZIP checks and scoped-candidate replay.
 
+### Try the three-project local demo
+
+The [integrated AXIOM → Library → NOEMA demo](examples/integrated_demo/README.md)
+walks through regenerating the preserved EXP-019 comparisons, linking them to
+Library evidence, and encoding a correlated NOEMA reply. The guide includes
+exact Git revisions, a fresh local-worktree setup and explicit record pinning.
+It is a deterministic scripted replay, not an independent-agent exchange,
+scientific proof or model-efficiency benchmark. No paid service is required.
+
+### Prepare or receive a scoped review
+
+Evidence Review offers a downloadable unsigned JSON template for each of the
+four pending EXP-020 candidates. From the repository root, you can also export
+and validate a template locally in a fresh temporary directory outside Git:
+
+```bash
+review_dir=$(mktemp -d /tmp/library-review-XXXXXX) && \
+python scripts/exp020_review_packet.py export claim-exp020-f-bilinear-f2 > "$review_dir/review-packet.json" && \
+python scripts/exp020_review_packet.py validate "$review_dir/review-packet.json"
+```
+
+After an actual reviewer returns a completed packet, the local receipt tool can
+preserve it without replacing previous submissions. Use a private, dedicated
+folder outside every Git worktree (its parent must exist):
+
+```bash
+python scripts/stage_exp020_review.py status --staging-dir /path/to/private/staged-reviews
+python scripts/stage_exp020_review.py stage /path/to/completed-review.json --staging-dir /path/to/private/staged-reviews
+```
+
+The [EXP-020 review guide](experiments/exp020-lean/README.md#offline-scoped-reviewer-decision-packet)
+explains the editable fields and [local receipt](experiments/exp020-lean/README.md#receive-a-completed-decision-locally).
+Neither receipt nor validation authenticates the reviewer or clears a review
+obligation. The canonical registry remains unchanged. Do not stage a blank
+template or invent a reviewer response.
+
+### Optional scientific dependencies
+
+`requirements-ci.txt` provides JSON Schema validation only; its transitive
+dependencies are sufficient for the preserved-data demo and catalogue checks.
+Numerical reprocessing workflows are separate. For workflows that explicitly
+require these packages, the documented installation pattern is:
+
+```bash
+python -m pip install numpy scipy h5py matplotlib gwpy==4.2.0
+```
+
+See the [workflow definitions](.github/workflows/) for the appropriate
+Python environment, package versions, verified source-data prerequisites and
+Lean/AXIOM revisions. Installing these packages alone does not reproduce a
+scientific result. The preserved-data demo does not rerun raw strain or Lean.
+
 ## Knowledge model
 
 ```text
