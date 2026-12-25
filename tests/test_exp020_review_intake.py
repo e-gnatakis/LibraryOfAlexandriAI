@@ -115,6 +115,25 @@ class LocalReviewIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'symlinks'):
                 intake.staging_path(store/'alias')
 
+    def test_self_referential_staging_symlink_fails_without_traceback_or_writes(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work).resolve(); loop = root/'loop'; source = root/'packet.json'
+            loop.symlink_to(loop, target_is_directory=True)
+            source.write_bytes(canonical(synthetic()))
+            script = ROOT/'scripts/stage_exp020_review.py'
+            before = {p.name for p in root.iterdir()}
+            original = source.read_bytes()
+            for command in (('status',), ('stage', str(source))):
+                result = subprocess.run([sys.executable, str(script), *command, '--staging-dir', str(loop)],
+                                        cwd=ROOT, capture_output=True, timeout=3)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b'')
+                self.assertNotIn(b'Traceback', result.stderr)
+                self.assertIn(b'symlinks', result.stderr)
+                self.assertEqual({p.name for p in root.iterdir()}, before)
+                self.assertEqual(source.read_bytes(), original)
+                self.assertTrue(loop.is_symlink())
+
     def test_cli_completed_packet_and_status_never_modify_canonical(self):
         before = (ROOT / 'registry/verification-records.json').read_bytes()
         with tempfile.TemporaryDirectory() as work:
