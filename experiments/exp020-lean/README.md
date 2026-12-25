@@ -226,3 +226,60 @@ axiom-lean-recheck "$sample/record.json" "$sample/adapter.json" "$sample/project
 This checks the externally recorded digest and the expected outcome.
 The separate Lean workflow performs the proof check. To regenerate and
 compare archived sources locally, use the archive tests described above.
+
+## Offline archive audit
+
+From the repository root, with the pinned CI Python dependencies installed:
+
+```sh
+python scripts/audit_exp020_archive.py
+```
+
+The standard output is a machine-readable audit of the **fixed** three-run
+archive, including the recorded comparator verdicts, claim IDs, adapter hashes,
+artifact IDs and source revisions. It checks all 39 preserved members against
+three manifest byte digests pinned in the independent audit index. It
+rejects missing, extra or changed files, rewritten manifests, symlinks, source
+reconstruction mismatches and invalid staged CVRs. Expected inventory: five
+records, four recorded ACCEPTED and one REJECTED negative control. The latter
+uses a deliberately altered statement, so it is not evidence against the
+original mathematical claim.
+
+The audit is offline and read-only with respect to the repository; regenerated
+projects are temporary. It does not retrieve the original ZIPs, download
+run logs, execute Lean or prove the underlying scientific interpretation.
+It neither promotes the archive records to the canonical registry nor edits
+its contents. The existing pinned Lean workflow remains the way to execute
+the proof kernels. Any new archived run needs explicit review and a new pinned
+manifest digest rather than silently updating the current snapshot.
+
+### Candidate review intake
+
+The same audit can prepare an immutable-by-comparison review docket:
+
+```sh
+python scripts/audit_exp020_archive.py --review-bundle > exp020-review-bundle.json
+python scripts/audit_exp020_archive.py --check-review-bundle exp020-review-bundle.json
+```
+
+The docket wraps the exact five parsed CVR records with their source-byte SHA-256,
+manifest and adapter digests, original run IDs and recorded source commits.
+The four accepted experiments remain `pending_review`; the deliberately
+rejected comparison remains `negative_control_only`. The external run
+provenance, canonical claim binding and independent scientific-scope review gates
+are all `not_reviewed`. No record has permission to promote. Treat this
+as preparation for review, not evidence that these gates passed.
+
+The bundle digest is the SHA-256 of compact, UTF-8, key-sorted JSON before
+inserting the digest field. The recheck **regenerates** the complete expected
+docket from the pinned archive and compares normalized JSON, including field
+types, source records and the conservative review states. Duplicate JSON keys and
+self-rehashed changes to gates, status, record contents or control disposition
+are rejected. This is not a signature, adjudication, execution of proofs or
+approval mechanism, and the canonical registry is never written.
+
+Future AXIOM numerical replay intake should require a separately reviewed
+expected-key manifest, bind its byte digest to the specific CVR, pin the input
+artifacts and independently replay under the declared comparison policy. That
+is a prospective interface requirement, not an integration with an unmerged
+AXIOM command or a part of this EXP-020-only implementation.
