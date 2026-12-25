@@ -34,6 +34,10 @@ jobs:
         run: node --check web/graph-paths.js
       - name: Test Explorer navigation and directed graph paths
         run: node --test tests/*.test.cjs
+      - name: Check Evidence Review snapshot and JavaScript
+        run: |
+          python scripts/sync_evidence_review.py --check
+          node --check web/evidence-review.js
       - name: Check generated roadmap and inventory counts
         run: python scripts/sync_project_status.py --check
       - name: Exercise local keyboard and evidence navigation in Chrome
@@ -46,3 +50,4 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8039/web/ >/dev/null
           node tests/explorer-browser.cjs
+          node tests/evidence-review-browser.cjs
