@@ -1,13 +1,14 @@
 // Real local browser entrypoint: no remote fetches, no scientific adjudication.
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
 const snapshot = require('../web/evidence-review.json');
 const base = 'http://127.0.0.1:8039';
 async function check(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [], external = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('request', r => { if (!r.url().startsWith(base + '/')) external.push(r.url()); });
+  page.on('request', r => { if (!r.url().startsWith(base + '/') && !r.url().startsWith('blob:' + base + '/')) external.push(r.url()); });
   await page.goto(base + '/web/');
   await page.getByRole('link', {name: /Evidence Review/}).click();
   const rows = page.locator('#review-results button'); await rows.first().waitFor();
@@ -36,11 +37,20 @@ async function check(browser, width) {
   assert.equal(await page.getByText(/independent human\/external review pending/i).count() >= 1, true);
   assert.equal(await page.getByText(/F sample controls are not substitutes/).count(), 1);
   assert.equal(await page.getByText('Theorem: Exp020F.all_products', {exact: true}).count(), 1);
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', {name: 'Download pending review packet (JSON)', exact: true}).click();
+  const file = await downloaded;
+  assert.equal(file.suggestedFilename(), 'claim-exp020-f-bilinear-f2-review-packet.json');
+  const packet = JSON.parse(await fs.readFile(await file.path(), 'utf8'));
+  assert.deepEqual(packet, snapshot.records.find(r => r.id === 'claim-exp020-f-bilinear-f2').review_packet);
+  assert.equal(packet.decision.disposition, 'pending');
+  assert.equal(packet.reviewer_authenticated, false);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   await page.getByRole('button', {name: 'Clear'}).click();
   await select.selectOption('REJECTED'); await page.getByRole('combobox', {name: 'Experiment', exact: true}).selectOption('EXP-020');
   assert.equal(await rows.count(), 1);
   assert.equal(await page.locator('#review-detail').getByText(/Negative control only/).count(), 1);
+  assert.equal(await page.getByRole('button', {name: 'Download pending review packet (JSON)', exact: true}).count(), 0);
   await search.fill('no-such-source'); assert.equal(await rows.count(), 0);
   assert.equal(await page.getByRole('heading', {name: 'No matching evidence'}).count(), 1);
   await page.goto(base + '/web/graph.html'); await page.getByRole('link', {name: /Evidence Review/}).click();
