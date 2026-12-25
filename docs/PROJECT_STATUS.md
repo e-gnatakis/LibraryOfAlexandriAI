@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 252 |
+| Python test methods defined in source | 255 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -63,6 +63,12 @@ and checks 39/39 preserved members directly against their original ZIPs.
 The preflight identifies the exact remaining gaps: all four scoped CVR
 claim IDs and canonical binding entries are absent; independent scientific
 scope review and explicit authorization remain pending.
+
+A [separate synthetic AXIOM interoperability replay](verification/AXIOM_EXACT_SYNTHETIC_REPLAY_2026-12-25.md)
+independently matched one of two keyed observations and reproduced the raw
+REJECTED report. It also exposed and fixed a canonical validator gap: portable
+AXIOM-local/URI references must not enter the canonical registry without an
+resolved Library claim identity. The fixture is test-only.
 
 
 ## Evidence and verification updates — 21 December 2026

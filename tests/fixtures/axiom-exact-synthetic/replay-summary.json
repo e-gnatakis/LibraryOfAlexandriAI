@@ -1,0 +1,14 @@
+{
+  "consistent": true,
+  "record_id": "cvr:exact:5593a489ccac1ef1f1d1a2eb05fe1c6e59a5f4049c41474c6395b058e58912f0",
+  "claim_id": "exact-fixture",
+  "recorded_status": "REJECTED",
+  "comparison_recomputed": true,
+  "expected_keyset_checked": true,
+  "expected_keys_sha256": "3cec87c9dcf562921e5fe4c6dd73a6e977666d58593771546c8b1e7216a3639e",
+  "external_report_digest_checked": true,
+  "source_commit_field_checked": true,
+  "proofs_executed": false,
+  "producer_authenticated": false,
+  "truth_established": false
+}

@@ -7,7 +7,7 @@ This registry stores portable `AXIOM-VERIFICATION-RECORD/0.1` documents produced
 
 The registry is deliberately empty until a complete record is produced and reviewed. Do not create placeholder outcomes or infer verification from a repository's existence.
 
-Library ingestion preserves backend statuses exactly. `ACCEPTED` is not automatically a claim-level proof or scientific truth. Claim references must resolve to an existing Library claim entity before a record is accepted into this registry.
+Library ingestion preserves backend statuses exactly. `ACCEPTED` is not automatically a claim-level proof or scientific truth. Claim references must use `library_entity` and resolve to an existing Library claim entity before a record is accepted into this registry. The portable schema still accepts AXIOM-local and URI references for noncanonical interchange; the canonical validator rejects them.
 
 ## Stage a Lean comparator record
 
@@ -46,3 +46,11 @@ change, run the preflight documented there. A matching archived origin is not
 a substitute for independent scientific-scope review or a canonical claim
 binding; each obligation is tracked separately. The negative control is not
 positive evidence for the original claim.
+
+## Synthetic exact-pairs interoperability
+
+The [independent synthetic negative replay](AXIOM_EXACT_SYNTHETIC_REPLAY_2026-12-25.md)
+preserves an AXIOM-local comparison control as a test-only fixture. The
+portable schema accepts it, whereas the canonical validator correctly rejects
+its unbound reference. This path does not provide canonical intake approval
+for numerical or scientific CVRs.
