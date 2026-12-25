@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -59,6 +60,59 @@ class EvidenceInspectionTests(unittest.TestCase):
                 view.checked(root, 'alias', view.sha256(b'actual').hexdigest())
             with self.assertRaisesRegex(ValueError, 'unsafe evidence path'):
                 view.checked(root, '../source', '0' * 64)
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'POSIX FIFO test')
+    def test_fifo_rejected_in_bounded_subprocess(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            path = root / view.HANDOFF
+            path.parent.mkdir(parents=True)
+            os.mkfifo(path)
+            program = ("import inspect_evidence as v; from pathlib import Path; "
+                       "v.checked(Path(__import__('sys').argv[1]), v.HANDOFF, v.PINS[v.HANDOFF])")
+            result = subprocess.run([sys.executable, '-c', program, parent],
+                                    cwd=ROOT / 'scripts', capture_output=True, text=True, timeout=3)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('not a regular evidence file', result.stderr)
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo') and hasattr(os, 'O_NONBLOCK'), 'POSIX FIFO test')
+    def test_fifo_swapped_after_lstat_fails_without_hang(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            (root / 'source').write_bytes(b'test')
+            program = r"""
+import inspect_evidence as v
+from pathlib import Path
+from sys import argv
+from unittest.mock import patch
+import os
+root = Path(argv[1]); original = Path.lstat
+def swap(path):
+    info = original(path)
+    if path == root / 'source':
+        path.unlink(); os.mkfifo(path)
+    return info
+with patch.object(Path, 'lstat', swap):
+    v.read_local(root, 'source')
+"""
+            result = subprocess.run([sys.executable, '-c', program, parent],
+                                    cwd=ROOT / 'scripts', capture_output=True, text=True, timeout=3)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('not a regular evidence file', result.stderr)
+
+    def test_directory_size_and_ancestor_symlink_rejected(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            (root / 'folder').mkdir()
+            (root / 'folder' / 'source').write_bytes(b'test')
+            with self.assertRaisesRegex(ValueError, 'not a regular'):
+                view.read_local(root, 'folder')
+            (root / 'alias').symlink_to(root / 'folder', target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, 'symlinked evidence'):
+                view.read_local(root, 'alias/source')
+            with patch.object(view, 'MAX_FILE_BYTES', 3):
+                with self.assertRaisesRegex(ValueError, 'size limit'):
+                    view.read_local(root, 'folder/source')
 
     def test_rewritten_handoff_pin_rejected(self):
         with patch.dict(view.PINS, {view.HANDOFF: '0' * 64}):
