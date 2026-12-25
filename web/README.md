@@ -19,7 +19,7 @@ The browser loads the four JSON registries directly from ../registry/. No packag
 - **Research Explorer** — search and inspect claims, papers, repositories, artifacts, evidence, limitations, and record metadata.
 - **Knowledge Graph** — open http://localhost:8000/web/graph.html to explore registered entities and sourced relationships. Filter by text or entity type, select nodes to focus their one-hop neighbourhood, inspect directed predicate labels, source URLs and relation bases, navigate to connected entities, and discover shortest recorded directed evidence paths between any two entities.
 
-- **Evidence Review** — open http://localhost:8000/web/evidence-review.html to search experimental records by claim, source or theorem and filter by recorded verdict. Inspect exact scope, hashes, review obligations and limitations; the canonical count is separate. The static view is derived from the pinned inspector with `python scripts/sync_evidence_review.py` (use `--check` to verify freshness). It performs no browser proof/replay or scientific approval.
+- **Evidence Review** — open http://localhost:8000/web/evidence-review.html to search experimental records by claim, source or theorem and filter by recorded verdict. Inspect exact scope, hashes, review obligations and limitations; the canonical count is separate. The static view is derived from the pinned inspector with `python scripts/sync_evidence_review.py` (use `--check` to verify freshness). Pending EXP020 candidates offer a downloadable unsigned review decision template; see the [offline scope validation instructions](../experiments/exp020-lean/README.md#offline-scoped-reviewer-decision-packet). It performs no browser proof/replay or scientific approval.
 
 ## Current capabilities
 
