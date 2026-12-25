@@ -28,7 +28,13 @@ def stage_record(document):
 
 def staging_path(path):
     path = path.absolute()
-    require(path.resolve() == path, 'staging directory must not traverse symlinks or parent aliases')
+    require(not path.is_symlink(), 'staging directory must not traverse symlinks or parent aliases')
+    try:
+        resolved = path.resolve()
+    except RuntimeError as exc:
+        # Older pathlib versions raise RuntimeError for a symlink loop.
+        raise ValueError('staging directory must not traverse symlinks or parent aliases') from exc
+    require(resolved == path, 'staging directory must not traverse symlinks or parent aliases')
     require(not path.is_relative_to(ROOT.resolve()) and not ROOT.resolve().is_relative_to(path),
             'choose a dedicated staging directory outside the Library repository')
     require(not any((p / '.git').exists() for p in (path, *path.parents)), 'do not stage reviewer data inside a Git worktree')
