@@ -36,3 +36,13 @@ original bytes with the review evidence. The registry validator alone cannot
 recheck local evidence files. Digests do not authenticate the producer or
 prove the execution happened. Review the origin and reproduce the run before
 considering any change to scientific evidence.
+
+## EXP-020 original artifact and candidate preflight
+
+The [25 December origin review](EXP020_ORIGIN_REVIEW_2026-12-25.md) corroborates
+the three archived runs with the GitHub artifact metadata, workflow job logs,
+original ZIP bytes and the 39 preserved members. Before considering a canonical
+change, run the preflight documented there. A matching archived origin is not
+a substitute for independent scientific-scope review or a canonical claim
+binding; each obligation is tracked separately. The negative control is not
+positive evidence for the original claim.

@@ -166,6 +166,19 @@ This supplies four records for independent review and preserves the rejected
 control separately. The explicit review gates must not be interpreted as
 satisfied, and no canonical promotion is authorized.
 
+The review preflight also identifies missing canonical claim references and
+Lean bindings. Supply the original run ZIPs, where available, to independently
+check their bytes and the complete preserved subset:
+
+```bash
+python scripts/audit_exp020_archive.py --review-preflight
+python scripts/audit_exp020_archive.py --review-preflight --origin-zip-dir /path/to/original-zips
+```
+
+See the [25 December origin review](docs/verification/EXP020_ORIGIN_REVIEW_2026-12-25.md)
+for the three historical run and artifact identities, actual checks and open gates.
+
+
 
 ## Principles
 

@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 247 |
+| Python test methods defined in source | 252 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -56,6 +56,13 @@ review and one is explicitly negative-control-only. The recheck rebuilds
 the docket from pinned evidence and rejects forged authorization, altered
 CVRs or control disposition even if the submitted bundle has a fresh digest.
 Canonical promotion remains unauthorized.
+
+The [origin review](verification/EXP020_ORIGIN_REVIEW_2026-12-25.md) now
+corroborates all three historical workflow jobs and original ZIP hashes,
+and checks 39/39 preserved members directly against their original ZIPs.
+The preflight identifies the exact remaining gaps: all four scoped CVR
+claim IDs and canonical binding entries are absent; independent scientific
+scope review and explicit authorization remain pending.
 
 
 ## Evidence and verification updates — 21 December 2026

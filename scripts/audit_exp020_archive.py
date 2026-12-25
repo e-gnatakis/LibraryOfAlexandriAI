@@ -3,10 +3,13 @@ import argparse
 from collections import Counter
 import hashlib
 import json
-from pathlib import Path
+from io import BytesIO
+from pathlib import Path, PurePosixPath
 import tempfile
+import zipfile
 
 from import_lean_record import decode, stage
+from validate_registry import check_lean_binding
 from run_exp020_lean import (
     CLAIM, EXPERIMENT, GENERATORS, audit, check_dependencies, prepare_project,
 )
@@ -240,6 +243,120 @@ def check_review_bundle(raw, evidence=EVIDENCE):
         "canonical_registry_modified": False,
     }
 
+
+def check_origin_zip(path, manifest):
+    """Check original ZIP bytes and the preserved subset, without extracting."""
+    require(path.is_file() and not path.is_symlink(),
+            f"origin ZIP missing, nonregular or symlink: {path.name}")
+    require(path.stat().st_size <= 10 * 1024 * 1024, "origin ZIP exceeds check limit")
+    raw = path.read_bytes()
+    actual_digest = sha256(raw)
+    require(actual_digest == manifest["original_zip_sha256"], f"{path.name}: origin ZIP digest mismatch")
+    with zipfile.ZipFile(BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        names = [entry.filename for entry in entries]
+        require(len(names) == len(set(names)), f"{path.name}: duplicate ZIP member")
+        for entry in entries:
+            parsed = PurePosixPath(entry.filename)
+            require(not parsed.is_absolute() and ".." not in parsed.parts
+                    and "\\" not in entry.filename,
+                    f"{path.name}: unsafe ZIP member name")
+        files = {entry.filename: entry for entry in entries if not entry.is_dir()}
+        require(sum(entry.file_size for entry in entries) <= 64 * 1024 * 1024,
+                f"{path.name}: original ZIP expanded size exceeds check limit")
+        require(manifest["member_sha256"].keys() <= files.keys(),
+                f"{path.name}: preserved archive member missing in original ZIP")
+        require(archive.testzip() is None, f"{path.name}: ZIP CRC check failed")
+        for name, digest in manifest["member_sha256"].items():
+            require(sha256(archive.read(files[name])) == digest,
+                    f"{path.name}: preserved member digest mismatch: {name}")
+    return {
+        "original_zip_sha256": actual_digest,
+        "original_zip_sha256_matches": True,
+        "preserved_members_checked": len(manifest["member_sha256"]),
+        "total_zip_files": len(files),
+        "zip_crc_checked": True,
+    }
+
+
+def review_preflight(evidence=EVIDENCE, origins=None, registry=EXPERIMENT.parents[1] / "registry"):
+    """Assess explicit local intake obligations without marking review gates passed."""
+    bundle = review_bundle(evidence)
+    entities = {e["id"]: e for e in decode((registry / "entities.json").read_bytes())["entities"]}
+    discoveries = {d["id"]: d for d in decode((registry / "discoveries.json").read_bytes())["discoveries"]}
+    bindings = decode((registry / "lean-bindings.json").read_bytes())
+    registered = decode((registry / "verification-records.json").read_bytes())["verification_records"]
+    registered_by_id = {r["record_id"]: r for r in registered}
+    require(len(registered_by_id) == len(registered), "duplicate canonical verification record")
+    origin_checks = {}
+    if origins is not None:
+        require(origins.is_dir() and not origins.is_symlink(), "invalid origin ZIP directory")
+        for run_id, (digest, _, _, _) in RUNS.items():
+            raw_manifest = (evidence / run_id / "manifest.json").read_bytes()
+            require(sha256(raw_manifest) == digest, f"{run_id}: manifest digest mismatch")
+            origin_checks[run_id] = check_origin_zip(origins / (run_id + ".zip"), decode(raw_manifest))
+    candidates = []
+    for candidate in bundle["candidates"]:
+        cid = candidate["claim_id"]
+        run_id = candidate["source"]["record_path"].split("/", 1)[0]
+        obligations = []
+        if candidate["review_state"] == "negative_control_only":
+            obligations.append("negative_control_not_positive_evidence")
+        entity = entities.get(cid)
+        if entity is None:
+            obligations.append("canonical_claim_missing")
+        elif entity.get("type") != "claim" or entity.get("discovery_id") not in discoveries:
+            obligations.append("canonical_claim_reference_invalid")
+        if cid not in bindings:
+            obligations.append("canonical_lean_binding_missing")
+        else:
+            try:
+                check_lean_binding(candidate["record"], bindings)
+            except (ValueError, KeyError, TypeError):
+                obligations.append("canonical_lean_binding_mismatch")
+        previous = registered_by_id.get(candidate["record_id"])
+        if previous is not None and canonical_bytes(previous) != canonical_bytes(candidate["record"]):
+            obligations.append("canonical_record_id_conflict")
+        if run_id not in origin_checks:
+            obligations.append("original_zip_not_checked")
+        # A checksum cannot attest to an external execution, an independently
+        # reviewed statement, scientific scope, or a reviewer's authorization.
+        obligations += ["external_run_provenance_review_pending",
+                        "canonical_claim_binding_review_pending",
+                        "independent_scientific_scope_review_pending"]
+        candidates.append({
+            "claim_id": cid,
+            "record_id": candidate["record_id"],
+            "review_state": candidate["review_state"],
+            "recorded_status": candidate["record"]["verification"]["status"],
+            "origin_zip_checked": run_id in origin_checks,
+            "canonical_claim_exists": entity is not None,
+            "canonical_binding_exists": cid in bindings,
+            "canonical_record_exists": previous is not None,
+            "blocking_obligations": obligations,
+            "canonical_promotion_authorized": False,
+        })
+    return {
+        "format": "LIBRARY-EXP020-REVIEW-PREFLIGHT/0.1",
+        "bundle_sha256": bundle["bundle_sha256"],
+        "canonical_verification_records": len(registered),
+        "positive_candidates": bundle["candidate_counts"]["pending_review"],
+        "negative_controls": bundle["candidate_counts"]["negative_control_only"],
+        "origin_zips_checked": len(origin_checks),
+        "origin_preserved_members_checked": sum(x["preserved_members_checked"] for x in origin_checks.values()),
+        "origin_checks": origin_checks,
+        "candidates": candidates,
+        "proofs_executed": False,
+        "truth_established": False,
+        "canonical_registry_modified": False,
+        "canonical_promotion_authorized": False,
+        "limitations": [
+            "The original ZIP bytes may be independently supplied and matched to pinned manifests.",
+            "Offline agreement does not authenticate the producer, execute proof kernels, or settle scientific scope.",
+            "Reviewers must adjudicate all remaining obligations explicitly before any separate registry change.",
+        ],
+    }
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE,
@@ -249,16 +366,24 @@ def main():
                       help="export exact archived CVRs for review, not canonical promotion")
     mode.add_argument("--check-review-bundle", type=Path, metavar="BUNDLE",
                       help="rebuild and recheck a review bundle offline")
+    mode.add_argument("--review-preflight", action="store_true",
+                      help="report current canonical intake obligations, never promote")
+    parser.add_argument("--origin-zip-dir", type=Path,
+                        help="optional original run ZIPs named <run_id>.zip; requires --review-preflight")
     args = parser.parse_args()
+    if args.origin_zip_dir is not None and not args.review_preflight:
+        parser.error("--origin-zip-dir requires --review-preflight")
     try:
-        if args.review_bundle:
+        if args.review_preflight:
+            report = review_preflight(args.evidence, args.origin_zip_dir)
+        elif args.review_bundle:
             report = review_bundle(args.evidence)
         elif args.check_review_bundle:
             report = check_review_bundle(args.check_review_bundle.read_bytes(), args.evidence)
         else:
             report = audit_all(args.evidence)
         print(json.dumps(report, indent=2, allow_nan=False))
-    except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Archive audit failed: {exc}\n")
 
 
