@@ -306,3 +306,29 @@ The original ZIPs are not duplicated in the repository. Their full pinned
 hashes, exact declaration/report digests, theorem names, recorded proof
 dependencies and remaining review obligations are referenced by the ledger.
 This check does not execute Lean or access the original external factor data.
+
+### Offline scoped reviewer decision packet
+
+The Evidence Review page now offers a downloadable JSON packet for each of the
+four positive scoped candidates (not for the rejected control). It can also be
+exported without the browser:
+
+```sh
+python scripts/exp020_review_packet.py export claim-exp020-f-bilinear-f2 > review-packet.json
+python scripts/exp020_review_packet.py validate review-packet.json
+```
+
+The initial template contains **no reviewer and no decision**. A reviewer may
+edit only `decision`: choose a self-reported `reviewer_designation` and
+`reviewer_kind` (`human` or `external_reviewer`), choose `disposition`
+(`supports_exact_scope`, `requests_changes`, `rejects_exact_scope`, or
+`inconclusive`), provide rationale, list the cited keys from `packet.source_refs`,
+and acknowledge the limitations (`true`). Do not change the pinned `packet` or
+its digest. The [closed schema](../../registry/scoped-review-packet.schema.json)
+and CLI check exact immutable content against the current pinned inspector,
+including statement, configuration, archive/report hashes and review obligations;
+a self-rehashed altered packet is rejected. Validation checks scope binding and
+format, **not reviewer identity, independence, truth, or authorization**. It does
+not save a decision, clear any review obligation, or write canonical records.
+Reviewers must independently inspect underlying evidence; any later canonical
+admission requires a separate explicitly reviewed process.
