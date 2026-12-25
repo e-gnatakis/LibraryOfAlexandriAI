@@ -82,11 +82,12 @@ scientific proof or model-efficiency benchmark. No paid service is required.
 
 Evidence Review offers a downloadable unsigned JSON template for each of the
 four pending EXP-020 candidates. From the repository root, you can also export
-and validate a template locally:
+and validate a template locally in a fresh temporary directory outside Git:
 
 ```bash
-python scripts/exp020_review_packet.py export claim-exp020-f-bilinear-f2 > review-packet.json
-python scripts/exp020_review_packet.py validate review-packet.json
+review_dir=$(mktemp -d /tmp/library-review-XXXXXX) && \
+python scripts/exp020_review_packet.py export claim-exp020-f-bilinear-f2 > "$review_dir/review-packet.json" && \
+python scripts/exp020_review_packet.py validate "$review_dir/review-packet.json"
 ```
 
 After an actual reviewer returns a completed packet, the local receipt tool can
