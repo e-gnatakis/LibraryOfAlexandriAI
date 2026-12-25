@@ -155,6 +155,18 @@ negative control. It does not rerun Lean, retrieve the original CI artifacts,
 establish scientific truth or change the canonical verification registry.
 See the [EXP-020 archive audit](experiments/exp020-lean/README.md#offline-archive-audit).
 
+Prepare the review docket, then independently reconstruct it for comparison:
+
+```bash
+python scripts/audit_exp020_archive.py --review-bundle > exp020-review-bundle.json
+python scripts/audit_exp020_archive.py --check-review-bundle exp020-review-bundle.json
+```
+
+This supplies four records for independent review and preserves the rejected
+control separately. The explicit review gates must not be interpreted as
+satisfied, and no canonical promotion is authorized.
+
+
 ## Principles
 
 1. Provenance first: every important claim and relationship points to a source.

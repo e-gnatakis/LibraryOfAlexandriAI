@@ -252,3 +252,34 @@ It neither promotes the archive records to the canonical registry nor edits
 its contents. The existing pinned Lean workflow remains the way to execute
 the proof kernels. Any new archived run needs explicit review and a new pinned
 manifest digest rather than silently updating the current snapshot.
+
+### Candidate review intake
+
+The same audit can prepare an immutable-by-comparison review docket:
+
+```sh
+python scripts/audit_exp020_archive.py --review-bundle > exp020-review-bundle.json
+python scripts/audit_exp020_archive.py --check-review-bundle exp020-review-bundle.json
+```
+
+The docket wraps the exact five parsed CVR records with their source-byte SHA-256,
+manifest and adapter digests, original run IDs and recorded source commits.
+The four accepted experiments remain `pending_review`; the deliberately
+rejected comparison remains `negative_control_only`. The external run
+provenance, canonical claim binding and independent scientific-scope review gates
+are all `not_reviewed`. No record has permission to promote. Treat this
+as preparation for review, not evidence that these gates passed.
+
+The bundle digest is the SHA-256 of compact, UTF-8, key-sorted JSON before
+inserting the digest field. The recheck **regenerates** the complete expected
+docket from the pinned archive and compares normalized JSON, including field
+types, source records and the conservative review states. Duplicate JSON keys and
+self-rehashed changes to gates, status, record contents or control disposition
+are rejected. This is not a signature, adjudication, execution of proofs or
+approval mechanism, and the canonical registry is never written.
+
+Future AXIOM numerical replay intake should require a separately reviewed
+expected-key manifest, bind its byte digest to the specific CVR, pin the input
+artifacts and independently replay under the declared comparison policy. That
+is a prospective interface requirement, not an integration with an unmerged
+AXIOM command or a part of this EXP-020-only implementation.

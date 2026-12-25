@@ -70,8 +70,12 @@ def check_manifest(folder, run_id, expected_digest):
     return manifest, len(paths)
 
 
-def check_record(folder, run_id, mode, manifest, library_commit, axiom_commit):
-    record = decode((folder / "record.json").read_bytes())
+def check_record(folder, run_id, mode, manifest, library_commit, axiom_commit,
+                 include_review_record=False):
+    record_bytes = (folder / "record.json").read_bytes()
+    record = decode(record_bytes)
+    require(sha256(record_bytes) == manifest["member_sha256"][f"{mode}/record.json"],
+            f"{run_id}/{mode}: record changed after manifest audit")
     raw_report = (folder / "adapter.json").read_bytes()
     generator = GENERATORS.get(mode)
     claim = generator.CLAIM if generator else CLAIM
@@ -105,7 +109,7 @@ def check_record(folder, run_id, mode, manifest, library_commit, axiom_commit):
                 and check["claim_id"] == claim and check["recorded_status"] == expected_status
                 and check["proofs_executed"] is False and check["truth_established"] is False,
                 f"{run_id}/{mode}: archived offline recheck mismatch")
-    return {
+    result = {
         "mode": mode,
         "negative_control": mode == "control",
         "claim_id": claim,
@@ -120,9 +124,14 @@ def check_record(folder, run_id, mode, manifest, library_commit, axiom_commit):
         "record_path": f"{run_id}/{mode}/record.json",
         "limitations": record["limitations"],
     }
+    if include_review_record:
+        result["record"] = record
+        result["record_sha256"] = sha256(record_bytes)
+        result["manifest_sha256"] = RUNS[run_id][0]
+    return result
 
 
-def audit_all(evidence=EVIDENCE):
+def audit_all(evidence=EVIDENCE, include_review_records=False):
     require(evidence.is_dir() and not evidence.is_symlink(), "invalid evidence directory or symlink")
     entries = {path.name: path for path in evidence.iterdir()}
     require(entries.keys() == RUNS.keys(), "archive run set differs from pinned index")
@@ -140,7 +149,8 @@ def audit_all(evidence=EVIDENCE):
             require(audit() == decode((folder / "source-audit.json").read_bytes()),
                     f"{run_id}: coefficient source audit mismatch")
         for mode in modes:
-            records.append(check_record(folder / mode, run_id, mode, manifest, library_commit, axiom_commit))
+            records.append(check_record(folder / mode, run_id, mode, manifest,
+                                        library_commit, axiom_commit, include_review_records))
     require(len({record["record_id"] for record in records}) == len(records),
             "duplicate archived CVR ID")
     return {
@@ -162,13 +172,91 @@ def audit_all(evidence=EVIDENCE):
     }
 
 
+
+def canonical_bytes(document):
+    """Stable JSON encoding for the review payload, not a signature."""
+    return json.dumps(document, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def review_bundle(evidence=EVIDENCE):
+    """Export a preparation-only review queue from independently pinned input."""
+    report = audit_all(evidence, include_review_records=True)
+    candidates = []
+    for item in report["records"]:
+        # An intentionally rejected statement can never be offered as a
+        # verification candidate supporting the original mathematical claim.
+        state = "negative_control_only" if item["negative_control"] else "pending_review"
+        source = {key: item[key] for key in (
+            "record_path", "record_sha256", "manifest_sha256", "adapter_sha256",
+            "run_url", "artifact_id", "library_commit", "axiom_commit"
+        )}
+        candidates.append({
+            "review_state": state,
+            "canonical_promotion_authorized": False,
+            "mode": item["mode"],
+            "claim_id": item["claim_id"],
+            "record_id": item["record_id"],
+            "source": source,
+            "offline_consistency": item["offline_consistency"],
+            "record": item["record"],
+            "review_gates": [
+                {"id": "external_run_provenance", "status": "not_reviewed"},
+                {"id": "canonical_claim_binding", "status": "not_reviewed"},
+                {"id": "independent_scientific_scope", "status": "not_reviewed"},
+            ],
+        })
+    bundle = {
+        "format": "LIBRARY-EXP020-REVIEW-BUNDLE/0.1",
+        "candidates": candidates,
+        "candidate_counts": dict(sorted(Counter(c["review_state"] for c in candidates).items())),
+        "proofs_executed": False,
+        "truth_established": False,
+        "canonical_registry_modified": False,
+        "limitations": report["limitations"] + [
+            "The bundle is a docket for review, not a canonical verification registry.",
+            "All review gates remain unreviewed and no promotion is authorized.",
+            "The bundle hash is an integrity identifier, not reviewer identity or proof.",
+        ],
+    }
+    bundle["bundle_sha256"] = sha256(canonical_bytes(bundle))
+    return bundle
+
+
+def check_review_bundle(raw, evidence=EVIDENCE):
+    supplied = decode(raw)
+    expected = review_bundle(evidence)
+    # Rebuild from the pin and compare exact normalized JSON. A caller cannot
+    # attest a modified gate, claim, or status simply by recalculating the hash.
+    require(canonical_bytes(supplied) == canonical_bytes(expected),
+            "review bundle differs from reconstructed pinned archive")
+    return {
+        "format": "LIBRARY-EXP020-REVIEW-BUNDLE-CHECK/0.1",
+        "consistent": True,
+        "bundle_sha256": expected["bundle_sha256"],
+        "candidates_checked": len(expected["candidates"]),
+        "proofs_executed": False,
+        "truth_established": False,
+        "canonical_registry_modified": False,
+    }
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE,
                         help="copy of the pinned evidence directory (default: checked-in archive)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--review-bundle", action="store_true",
+                      help="export exact archived CVRs for review, not canonical promotion")
+    mode.add_argument("--check-review-bundle", type=Path, metavar="BUNDLE",
+                      help="rebuild and recheck a review bundle offline")
     args = parser.parse_args()
     try:
-        report = audit_all(args.evidence)
+        if args.review_bundle:
+            report = review_bundle(args.evidence)
+        elif args.check_review_bundle:
+            report = check_review_bundle(args.check_review_bundle.read_bytes(), args.evidence)
+        else:
+            report = audit_all(args.evidence)
         print(json.dumps(report, indent=2, allow_nan=False))
     except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
         parser.exit(1, f"Archive audit failed: {exc}\n")

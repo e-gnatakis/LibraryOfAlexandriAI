@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-21  
+**Last updated:** 2026-12-25
 **Source of truth:** checked items in [Roadmap](ROADMAP.md), plus the checked-in registries and CI runs.
 
 This dashboard reports progress by phase. It does not combine phases into one overall percentage.
@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 243 |
+| Python test methods defined in source | 247 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
@@ -49,6 +49,14 @@ against three pinned manifests and rebuilt project inputs. It preserves four
 recorded acceptances and one deliberately rejected control without promoting
 records to the canonical registry. Original remote artifacts, live Lean proof
 execution and scientific interpretation remain outside this offline check.
+
+A review-docket export preserves the same five archived CVRs, exact byte
+digests and source revisions. Four candidates remain pending independent
+review and one is explicitly negative-control-only. The recheck rebuilds
+the docket from pinned evidence and rejects forged authorization, altered
+CVRs or control disposition even if the submitted bundle has a fresh digest.
+Canonical promotion remains unauthorized.
+
 
 ## Evidence and verification updates — 21 December 2026
 
