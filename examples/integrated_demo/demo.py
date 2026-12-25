@@ -22,12 +22,12 @@ CODEC_SHA256 = "4dd3c40912c99a87ee554aa2a16317bf3c0bcdd50f7b8d116b7632268f0c808f
 LIBRARY_BASE = "92ec058054efc23428c21075283a540b3f8d7027"
 
 
-def load_codec(source):
+def load_codec(source, *, commit=NOEMA_COMMIT, tree=NOEMA_TREE):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(source), *args],
                                        text=True, timeout=30).strip()
-    require(git("rev-parse", "HEAD") == NOEMA_COMMIT and
-            git("rev-parse", "HEAD^{tree}") == NOEMA_TREE and
+    require(git("rev-parse", "HEAD") == commit and
+            git("rev-parse", "HEAD^{tree}") == tree and
             not git("status", "--porcelain"), "expected clean pinned NOEMA checkout")
     verified = checked(source, CODEC, CODEC_SHA256)
     # Load EXACT reviewed source bytes, not a potentially stale local pyc.

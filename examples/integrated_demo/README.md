@@ -145,3 +145,50 @@ The example trusts controlled local checkouts and independently reviewed
 artifacts; it is not an untrusted-code or concurrent-filesystem sandbox.
 The fixed NOEMA source is loaded from its verified bytes rather than a
 local cached bytecode file; received messages are inert.
+
+## Current-version registry metadata handoff
+
+A separate small example exercises the current merged saved-envelope method,
+without depending on historical EXP-019 CVRs. It uses public Library metadata
+at `16a06c384ba00ed540a53e887404e52b17d42f11`: the independent discovery ID
+list defines the expected keys and value `1`; the typed claim entities define
+actual counts of matching `discovery_id` links. Unknown or non-claim references
+fail closed. This is a **metadata consistency check, not a scientific claim**.
+
+Use the Library CI dependencies, a clean AXIOM checkout at
+`e7c28670a71136b3a86d9448c7e7154790060cda` and clean NOEMA checkout at
+`5396667dfac21fa31629523bf61d1c6bb1dee374`. As above, prepare exact detached
+worktrees explicitly from local repositories; no executable fetches remote code.
+Choose a fresh output directory outside every checkout:
+
+```sh
+python examples/integrated_demo/registry_metadata.py \
+  --axiom-source /path/to/clean/AXIOM-e7c2867 \
+  --noema-source /path/to/clean/NOEMA-5396667 \
+  --output-dir /path/to/new/metadata-handoff
+```
+
+The independently derived projection and expected report digest precede AXIOM's
+execution. The example runs AXIOM, pins the newly emitted local CVR bytes, saves
+its router envelope and rechecks it via the actual saved-envelope method using
+all six independent/local raw artifact pins. The scoped Library attribution
+(`library-attribution.json`) validates portability but explicitly denies
+canonical admission. Current NOEMA 0.3 encodes and decodes the correlated reply
+with exact report/envelope hashes and limits. Observed result: **7/7 exact
+metadata links, 0 mismatches, ACCEPTED comparison and CONSISTENT replay**;
+canonical verification count remains 0. Newly emitted CVR/envelope/wire
+hashes vary with timestamps; no proof, truth or producer authentication is
+claimed. Output is local only, not a scientific review or network call.
+
+Run the actual negative and tamper acceptance tests with the same checkouts:
+
+```sh
+python examples/integrated_demo/test_registry_metadata.py \
+  --axiom-source /path/to/clean/AXIOM-e7c2867 \
+  --noema-source /path/to/clean/NOEMA-5396667
+```
+
+The test uses temporary outputs, changes a saved-envelope verdict to ensure
+independent replay rejects the tampering, and removes one synthetic metadata
+link while preserving the original independent seven-key design (6/7 match,
+1 mismatch, REJECTED). Original public registry files are never altered.
