@@ -226,3 +226,29 @@ axiom-lean-recheck "$sample/record.json" "$sample/adapter.json" "$sample/project
 This checks the externally recorded digest and the expected outcome.
 The separate Lean workflow performs the proof check. To regenerate and
 compare archived sources locally, use the archive tests described above.
+
+## Offline archive audit
+
+From the repository root, with the pinned CI Python dependencies installed:
+
+```sh
+python scripts/audit_exp020_archive.py
+```
+
+The standard output is a machine-readable audit of the **fixed** three-run
+archive, including the recorded comparator verdicts, claim IDs, adapter hashes,
+artifact IDs and source revisions. It checks all 39 preserved members against
+three manifest byte digests pinned in the independent audit index. It
+rejects missing, extra or changed files, rewritten manifests, symlinks, source
+reconstruction mismatches and invalid staged CVRs. Expected inventory: five
+records, four recorded ACCEPTED and one REJECTED negative control. The latter
+uses a deliberately altered statement, so it is not evidence against the
+original mathematical claim.
+
+The audit is offline and read-only with respect to the repository; regenerated
+projects are temporary. It does not retrieve the original ZIPs, download
+run logs, execute Lean or prove the underlying scientific interpretation.
+It neither promotes the archive records to the canonical registry nor edits
+its contents. The existing pinned Lean workflow remains the way to execute
+the proof kernels. Any new archived run needs explicit review and a new pinned
+manifest digest rather than silently updating the current snapshot.

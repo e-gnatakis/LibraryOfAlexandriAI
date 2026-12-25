@@ -143,6 +143,18 @@ python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
 
 The search command reports which fields matched; record inspection exposes the claim, evidence, status, and limitations; relation traversal shows only explicitly sourced links. To validate the complete local registry and its cross-record invariants, run `python scripts/validate_registry.py`. The [Research Explorer](web/README.md) provides a lightweight browser interface, and the [exact-arithmetic F₂ verifier](docs/verification/EXACT_TENSOR_VERIFIER.md) demonstrates a deeper computational check. These tools read versioned files directly and require no paid service. This remains an early local prototype, not a hosted search service or public API.
 
+To audit the five archived EXP-020 verification records against their pinned
+local manifests, regenerated inputs and reviewed experiment bindings:
+
+```bash
+python scripts/audit_exp020_archive.py
+```
+
+The JSON report checks four recorded acceptances and the intentionally rejected
+negative control. It does not rerun Lean, retrieve the original CI artifacts,
+establish scientific truth or change the canonical verification registry.
+See the [EXP-020 archive audit](experiments/exp020-lean/README.md#offline-archive-audit).
+
 ## Principles
 
 1. Provenance first: every important claim and relationship points to a source.

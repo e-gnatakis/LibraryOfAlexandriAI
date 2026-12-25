@@ -35,11 +35,20 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 237 |
+| Python test methods defined in source | 243 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
 <!-- END generated project counts -->
+
+## Offline EXP-020 archive audit — 25 December 2026
+
+The [offline archive audit](../experiments/exp020-lean/README.md#offline-archive-audit)
+exposes all five preserved comparator records and checks 39 archive members
+against three pinned manifests and rebuilt project inputs. It preserves four
+recorded acceptances and one deliberately rejected control without promoting
+records to the canonical registry. Original remote artifacts, live Lean proof
+execution and scientific interpretation remain outside this offline check.
 
 ## Evidence and verification updates — 21 December 2026
 
