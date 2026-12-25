@@ -1,0 +1,171 @@
+{
+  "format": "LIBRARY-EXP020-SCOPED-CLAIM-REVIEW/0.1",
+  "classification": "independent declaration-content review; candidate decision ledger only",
+  "source_basis": "original archived Lean Challenge/Solution/config/adapter/record bytes from three previously verified ZIPs",
+  "checks": {
+    "four_record_bindings_verified": 4,
+    "six_recorded_kernels_per_candidate": true,
+    "ordered_mask_triples_match_across_D_E_F": 47,
+    "C_literal_triples_match_mask_positions": 47,
+    "C_active_term_indices_zero_based": [
+      21,
+      22,
+      26,
+      27,
+      29,
+      30
+    ],
+    "C_parity": 0,
+    "D_exact_packed_word_matches": true,
+    "D_reference_word_set_bits": 64,
+    "E_basis_pairs_direct_schoolbook": 256,
+    "E_output_bits_direct_schoolbook": 4096,
+    "F_sampled_list_pairs_direct_schoolbook": 69,
+    "F_sampling_seed": 20261225,
+    "F_sampled_list_pairs_proof": false
+  },
+  "candidates": [
+    {
+      "candidate_claim_id": "claim-exp020-c-a03-b30-c12",
+      "theorem": "Exp020.coefficient_A03_B30_C12",
+      "proposed_exact_scope": "For the exact 47 literal binary triples in the archived declaration, their product sum is congruent to zero modulo two. In the archived mask encoding these are the positions A[0,3], B[3,0], and C[1,2].",
+      "recorded_status": "ACCEPTED",
+      "review_disposition": "pending_human_or_external_independent_scoped_claim_review",
+      "statement_sha256": "6fcdc769fe23fce7078051b7fbe19635c277084c006f661aa4c7b9b3c9c9e82a",
+      "solution_sha256": "5f61665a157334fb2d75eb29bdbfc56a123b12ba84100943cffd29dd530d9d4d",
+      "configuration_sha256": "a18736f7df0c9a19867c9fa080b51add5768bd590a98fd83e89cd52f12811fdf",
+      "record_id": "cvr:lean:3cc057898bbfba8d32a3f35e2a5c4b9dc51f3a656763474bcd074d07ee231b55",
+      "record_sha256": "671a1025971916f0a4a795512ac26fcda4efd197a6c4227238201538e9e957ae",
+      "adapter_sha256": "3cc057898bbfba8d32a3f35e2a5c4b9dc51f3a656763474bcd074d07ee231b55",
+      "source_run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+      "artifact_id": 17354494261,
+      "zip_sha256": "288a89bf24a6be19025dfb5a8e2f994c8cc0c70573a751a2dee668272f86e880",
+      "original_zip_challenge_path": "coefficient/project/Challenge.lean",
+      "original_zip_dependency_report_path": "coefficient/proof-axioms.txt",
+      "local_claim_proposal": "In the pinned 47-term AlphaTensor scheme over F₂, the coefficient of A[0,3] B[3,0] in C[1,2] is zero.",
+      "original_lean_axioms_report": [
+        "'Exp020.coefficient_A03_B30_C12' does not depend on any axioms"
+      ],
+      "scope_exclusion": "The declaration itself proves literal parity, not the extraction of these coefficients from external data.",
+      "remaining_obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "canonical_promotion_authorized": false
+    },
+    {
+      "candidate_claim_id": "claim-exp020-d-packed-f2",
+      "theorem": "Exp020.packed_tensor",
+      "proposed_exact_scope": "The XOR of the 47 explicit natural-number products in the archived declaration equals its exact specified 4096-bit tensor word, using bit index 256*a+16*b+c.",
+      "recorded_status": "ACCEPTED",
+      "review_disposition": "pending_human_or_external_independent_scoped_claim_review",
+      "statement_sha256": "abcde5436dc2cc2dd3295bc28d1240b2d436216e1c00ec181cd82cb0d1fcee8f",
+      "solution_sha256": "91350a427f3ab8b8ad0be9fa4d1df5e30cf0f449eed1ceb11ed65e38af0ab1bf",
+      "configuration_sha256": "1cbac21038d2b4c701b23d1808cea97f849b1e28415d59de049c9ef29ea28fcb",
+      "record_id": "cvr:lean:9e0398098aedd523ae38084ca0dd3bca04962f66e0a499d3d23d353d8d0c5e5f",
+      "record_sha256": "72420cf39e8cb71f4de69564b3d4b9fd9d29322c5d4c6a7f381057bc56eb5bbf",
+      "adapter_sha256": "9e0398098aedd523ae38084ca0dd3bca04962f66e0a499d3d23d353d8d0c5e5f",
+      "source_run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+      "artifact_id": 17354494261,
+      "zip_sha256": "288a89bf24a6be19025dfb5a8e2f994c8cc0c70573a751a2dee668272f86e880",
+      "original_zip_challenge_path": "packed/project/Challenge.lean",
+      "original_zip_dependency_report_path": "packed/proof-axioms.txt",
+      "local_claim_proposal": "The XOR of 47 products of the specified packed AlphaTensor factors equals the 4096-bit matrix multiplication tensor over F₂.",
+      "original_lean_axioms_report": [
+        "'Nat.xor' depends on axioms: [propext, Classical.choice]",
+        "'Exp020.packed_tensor' depends on axioms: [propext, Classical.choice]"
+      ],
+      "scope_exclusion": "The theorem is a packed integer equality. Tensor-index interpretation and carry-free factor expansion are separate mathematical checks, not Lean source-data lineage.",
+      "remaining_obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "canonical_promotion_authorized": false
+    },
+    {
+      "candidate_claim_id": "claim-exp020-e-basis-f2",
+      "theorem": "Exp020.basis_products",
+      "proposed_exact_scope": "For all 256 enumerated row-major pairs (a,b) in 0..15, the archived 47 fixed 16-bit mask triples produce the same output as the stated matrix-unit rule, storing C[i,j] at bit 4*j+i.",
+      "recorded_status": "ACCEPTED",
+      "review_disposition": "pending_human_or_external_independent_scoped_claim_review",
+      "statement_sha256": "0716d137c2eb706d9053d49ebbd45b2dd47fc3b40d7060e26ef2519dcaa8921b",
+      "solution_sha256": "0716d137c2eb706d9053d49ebbd45b2dd47fc3b40d7060e26ef2519dcaa8921b",
+      "configuration_sha256": "31a440711233f2c0283aacc770a50a9532c403f4df23434c0032913311b92e6c",
+      "record_id": "cvr:lean:61e43607457cd2eaca9d0620fa1b74db747b0837b006e94dc2dbb4c3b5ce380a",
+      "record_sha256": "3d517fde100dc47491872c606dbcb41932092cc6b12a0ef0653f333ca4a11237",
+      "adapter_sha256": "61e43607457cd2eaca9d0620fa1b74db747b0837b006e94dc2dbb4c3b5ce380a",
+      "source_run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50606046735",
+      "artifact_id": 17357912049,
+      "zip_sha256": "6988e71aa725d6b5d04b17aa1b958cf1755427eb168554b1da9f1aa86080f8c0",
+      "original_zip_challenge_path": "basis/project/Challenge.lean",
+      "original_zip_dependency_report_path": "basis/proof-axioms.txt",
+      "local_claim_proposal": "The 47 fixed triples of 16-bit masks give the same output as the 4×4 matrix basis rule on all 256 input pairs, with C[i,j] stored at bit 4*j+i.",
+      "original_lean_axioms_report": [
+        "'Nat.xor' depends on axioms: [propext, Classical.choice]",
+        "'Exp020.basis_products' depends on axioms: [propext, Classical.choice]"
+      ],
+      "scope_exclusion": "This theorem is a finite tuple equality, not a proof of arbitrary input matrices or of minimal rank.",
+      "remaining_obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "canonical_promotion_authorized": false
+    },
+    {
+      "candidate_claim_id": "claim-exp020-f-bilinear-f2",
+      "theorem": "Exp020F.all_products",
+      "proposed_exact_scope": "For any two finite lists of Fin 16 indices, with parity addition and repetitions allowed, the stated fixed 47 mask triples give the XOR sum of the declared pairwise matrix-unit products in catalog W order.",
+      "recorded_status": "ACCEPTED",
+      "review_disposition": "pending_human_or_external_independent_scoped_claim_review",
+      "statement_sha256": "55f10b6c39f544fc68d4d9ed5b4649cc18f3985fa13d0f30452b0aeac8ff5941",
+      "solution_sha256": "55f10b6c39f544fc68d4d9ed5b4649cc18f3985fa13d0f30452b0aeac8ff5941",
+      "configuration_sha256": "9b78651c1d86526634a0df033a93e71f851fb7fc400a023de05fd34892531e3b",
+      "record_id": "cvr:lean:17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+      "record_sha256": "eb62bb50695ed0451c714d08f23df5c0924e5417876abb7aa4458b91ec01929e",
+      "adapter_sha256": "17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+      "source_run": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50685170744",
+      "artifact_id": 17390275870,
+      "zip_sha256": "7612e3ed7ab45df3343ba1548be782dd9124340f2894e47759dfb2770c1f4305",
+      "original_zip_challenge_path": "bilinear/project/Challenge.lean",
+      "original_zip_dependency_report_path": "bilinear/proof-axioms.txt",
+      "local_claim_proposal": "For arbitrary lists of matrix units over F₂ the fixed 47 mask triples give the XOR sum of all pairwise basis products in catalog W order.",
+      "original_lean_axioms_report": [
+        "'Nat.xor' depends on axioms: [propext, Classical.choice]",
+        "'Nat.xor_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Nat.xor_comm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Nat.xor_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Exp020F.scheme' depends on axioms: [propext, Classical.choice]",
+        "'Exp020F.addLeft' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Exp020F.addRight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Exp020F.extendPairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Exp020F.all_products' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "scope_exclusion": "The theorem quantifies over the declared list encoding; it does not prove extraction from the original published files, algorithmic novelty, efficiency, or rank optimality.",
+      "remaining_obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "canonical_promotion_authorized": false
+    }
+  ],
+  "control_disposition": "REJECTED alternate theorem remains negative-control-only, not a contradiction of the original claim",
+  "canonical_registry_modified": false,
+  "canonical_promotion_authorized": false,
+  "proofs_executed": false,
+  "scientific_truth_established": false,
+  "limitations": [
+    "No external original factor dataset was read or verified by this declaration-only check.",
+    "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+    "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+    "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+    "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+  ]
+}
