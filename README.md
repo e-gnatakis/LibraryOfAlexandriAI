@@ -42,6 +42,18 @@ python scripts/search_registry.py --related claim-alphaevolve-4x4-48
 python scripts/search_registry.py --impact artifact-exp019-baseline --json
 ```
 
+### Inspect experimental evidence
+
+The read-only evidence inspector brings the two EXP-019 comparisons, four scoped EXP-020 candidates and their deliberate negative control into one searchable view. It checks the source bytes it displays, retains exact verdicts and proof scopes, and lists missing review obligations. No experimental record is promoted.
+
+```bash
+python scripts/inspect_evidence.py --claim exp019-correlations
+python scripts/inspect_evidence.py --claim alphatensor-4x4-f2-rank47 --experiment EXP-020
+python scripts/inspect_evidence.py --status REJECTED --json
+```
+
+The broad AlphaTensor claim acts only as a topic-navigation shortcut, not a binding for the candidate CVRs. JSON output contains exact source/report digests, local paths and recorded graph relations where available. Inspection does not execute Lean, rerun AXIOM, retrieve original ZIPs, or adjudicate scientific truth; use the experiment-specific workflows below for replay and review.
+
 ### Validate the evidence catalogue
 
 Validate the registry and audit the archived EXP-020 records in a Python virtual environment (recommended). Use the activation command for your shell:
