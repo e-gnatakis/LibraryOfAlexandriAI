@@ -283,3 +283,26 @@ expected-key manifest, bind its byte digest to the specific CVR, pin the input
 artifacts and independently replay under the declared comparison policy. That
 is a prospective interface requirement, not an integration with an unmerged
 AXIOM command or a part of this EXP-020-only implementation.
+
+### Scoped claim candidate review
+
+The [decision ledger](review/scoped-claim-review.json) records an independent
+declaration-content audit of the four positive archived CVRs. Direct parsing
+of the original Lean declarations confirmed all 47 ordered triples across D/E/F
+after accounting for the output transpose, all 47 C coefficient triples,
+the 4096-bit packed word, and 256 basis pairs. The 69 deterministic F list
+comparisons are sampled diagnostics, **not an independent proof of the
+universally quantified statement**. The four precisely scoped proposals remain
+pending independent human/external review; no canonical changes are authorized.
+
+To independently regenerate and check the ledger, with the three original ZIPs
+named by run ID as in the [origin review](../../docs/verification/EXP020_ORIGIN_REVIEW_2026-12-25.md):
+
+```sh
+python scripts/review_exp020_scoped_claims.py --origin-zip-dir /path/to/original-zips --check
+```
+
+The original ZIPs are not duplicated in the repository. Their full pinned
+hashes, exact declaration/report digests, theorem names, recorded proof
+dependencies and remaining review obligations are referenced by the ledger.
+This check does not execute Lean or access the original external factor data.
