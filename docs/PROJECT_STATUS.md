@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 29 |
 | Evidence records with pinpoint locators | 15 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 257 |
+| Python test methods defined in source | 259 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
