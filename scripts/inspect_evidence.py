@@ -4,10 +4,12 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
+import os
+import stat
 from pathlib import Path
 import sys
 
-from search_registry import load_registries, related_records, searchable_text
+from search_registry import related_records, searchable_text
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = 'experiments/exp019-replay/bound-key-handoff.json'
@@ -19,6 +21,7 @@ MANIFESTS = {'50598855042': '0cc638bc64a23686d44248cfcf4dcf86a7b958666194905d7e9
              '50606046735': '553ed4638135653843a5296f7ddd395bbdd8820c87d38a2c3d6c6e214a0191a0',
              '50685170744': '42d659946611c6282f19262ab99daf7576731b11089366dfb3b21a1aeeb8ea61'}
 BROAD = 'claim-alphatensor-4x4-f2-rank47'
+MAX_FILE_BYTES = 16 * 1024 * 1024
 
 
 def require(condition, message):
@@ -38,12 +41,45 @@ def read_json(raw):
     return value
 
 
-def checked(root, path, digest):
+def read_local(root, path):
+    """Reject non-regular input and read at most MAX_FILE_BYTES from one descriptor."""
     rel = Path(path)
-    require(not rel.is_absolute() and '..' not in rel.parts, 'unsafe evidence path')
+    require(rel.parts and not rel.is_absolute() and '..' not in rel.parts, 'unsafe evidence path')
+    root = root.resolve()
     file = root / rel
     require(file.resolve() == file.absolute(), f'symlinked evidence: {path}')
-    raw = file.read_bytes()
+    initial = file.lstat()
+    require(stat.S_ISREG(initial.st_mode), f'not a regular evidence file: {path}')
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_NOFOLLOW', 0)
+    if os.open in os.supports_dir_fd and hasattr(os, 'O_NOFOLLOW') and hasattr(os, 'O_DIRECTORY'):
+        # POSIX: walk from the trusted root by descriptor, refusing a symlink
+        # at every hop. O_NONBLOCK prevents a swapped FIFO from hanging open.
+        dirflags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        parent = os.open(root, dirflags)
+        try:
+            for part in rel.parts[:-1]:
+                child = os.open(part, dirflags, dir_fd=parent)
+                os.close(parent)
+                parent = child
+            fd = os.open(rel.parts[-1], flags, dir_fd=parent)
+        finally:
+            os.close(parent)
+    else:
+        # Platforms without descriptor-relative open: require the resolved path
+        # and initial regular-file identity to match the opened descriptor.
+        fd = os.open(file, flags)
+    with os.fdopen(fd, 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        require(stat.S_ISREG(opened.st_mode), f'not a regular evidence file: {path}')
+        require((initial.st_dev, initial.st_ino) == (opened.st_dev, opened.st_ino), f'evidence file changed during open: {path}')
+        require(opened.st_size <= MAX_FILE_BYTES, f'evidence file exceeds size limit: {path}')
+        raw = stream.read(MAX_FILE_BYTES + 1)
+        require(len(raw) <= MAX_FILE_BYTES, f'evidence file exceeds size limit: {path}')
+        return raw
+
+
+def checked(root, path, digest):
+    raw = read_local(root, path)
     require(sha256(raw).hexdigest() == digest, f'evidence pin mismatch: {path}')
     return raw
 
@@ -55,8 +91,9 @@ def inspect(root=ROOT):
     for path, digest in handoff['source_file_sha256'].items():
         checked(root, path, digest)
     archive = read_json(checked(root, ARCHIVE, handoff['source_file_sha256'][ARCHIVE]))
-    regs = load_registries(root / 'registry')
-    canonical = read_json((root / 'registry/verification-records.json').read_bytes())['verification_records']
+    regs = {name: read_json(read_local(root, f'registry/{name}.json'))[name]
+            for name in ('repositories', 'entities', 'relations', 'discoveries')}
+    canonical = read_json(read_local(root, 'registry/verification-records.json'))['verification_records']
     canonical_ids = {row['record_id'] for row in canonical}
     rows = []
     for mode, comparison in handoff['comparisons'].items():
