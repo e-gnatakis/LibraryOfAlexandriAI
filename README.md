@@ -1,10 +1,123 @@
 # Library of AlexandriAI
 
-![Library of AlexandriAI — Knowledge without borders](assets/brand/library-banner.svg)
+![Library of AlexandriAI — open scientific knowledge infrastructure](assets/brand/library-banner.svg)
 
-[Status & progress](docs/PROJECT_STATUS.md) · [Open-source adoption review](docs/reports/2026-12-19-open-source-adoption-review.md) · [Project-state sync](docs/reports/2026-12-18-project-state-sync.md) · [Research Explorer](web/README.md) · [How to inspect a claim](#inspect-a-claim-locally) · [Methodology](docs/METHODOLOGY.md) · [Evidence model](docs/EVIDENCE_LOCATORS.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+**Follow a scientific claim back to its evidence.**
 
-[GW150914 output replay and discrepancies](experiments/exp019-replay/README.md) · [EXP-020 proof checks and archived evidence](experiments/exp020-lean/README.md)
+Finding a paper is easy. Finding out what it actually establishes, which data and code support it, what has been reproduced, and where the evidence stops is much harder. Those answers are scattered across publications, repositories and experimental archives.
+
+Library of AlexandriAI brings these pieces together in an evidence-first knowledge graph for researchers, students and AI agents. It records exact claims, their sources, the relationships between them, and the limitations of each check. The goal is to make scientific knowledge easier to inspect, challenge and reproduce across disciplines — not to rank papers or certify truth.
+
+[Quickstart](#quickstart) · [Knowledge model](#knowledge-model) · [Evidence & research](#evidence--research) · [Project status](docs/PROJECT_STATUS.md) · [Contributing](CONTRIBUTING.md)
+
+## What you can do
+
+- **Explore** claims, papers, datasets, repositories and artifacts in one local interface.
+- **Trace** a claim through explicitly sourced, directed relationships; inspect the evidence and its limits at each step.
+- **Reproduce** particular computational checks using pinned artifacts and documented scripts.
+- **Build on the records** with machine-readable JSON, stable identifiers and documented validation rules.
+
+A missing edge means the Library has not recorded a connection, not that science has ruled one out. Publication, formal proof, independent review, reproducibility and artifact availability are different dimensions of evidence, never one "verified" badge.
+
+## Quickstart
+
+Clone the repository with Git; use Python 3.11+ for the commands below.
+
+```bash
+git clone https://github.com/e-gnatakis/LibraryOfAlexandriAI.git
+cd LibraryOfAlexandriAI
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [Research Explorer](http://127.0.0.1:8000/web/) or the [Knowledge Graph](http://127.0.0.1:8000/web/graph.html). Both are local, read-only views of the registries. No database, package installation, API key or external JavaScript is needed. Stop the server with Ctrl+C. See [browser documentation](web/README.md).
+
+### Inspect a claim locally
+
+From the repository root, search and inspect records with the standard-library CLI:
+
+```bash
+python scripts/search_registry.py "AlphaEvolve"
+python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
+python scripts/search_registry.py --related claim-alphaevolve-4x4-48
+python scripts/search_registry.py --impact artifact-exp019-baseline --json
+```
+
+### Validate the evidence catalogue
+
+Validate the registry and audit the archived EXP-020 records in a Python virtual environment (recommended). Use the activation command for your shell:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # macOS / Linux
+# On Windows PowerShell, use .venv\Scripts\Activate.ps1 instead.
+python -m pip install -r requirements-ci.txt
+python scripts/validate_registry.py
+python scripts/audit_exp020_archive.py --review-preflight
+```
+
+The archive audit checks local pinned manifests, rebuilt inputs and archived verdicts; it does not rerun Lean or change the canonical registry. See the [experiment-specific review and reproduction instructions](experiments/exp020-lean/README.md) for original ZIP checks and scoped-candidate replay.
+
+## Knowledge model
+
+```text
+versioned JSON registries
+        │
+        ├── documented claims, repositories, entities and sourced relations
+        ├── schemas + cross-record validation
+        └── evidence locators + experimental verification archives
+                    │
+             CLI / Explorer / Knowledge Graph
+```
+
+For example, the registry records that the AlphaEvolve manuscript `paper-alphaevolve-2025` **reports** `claim-alphaevolve-4x4-48`. The relation cites the [primary manuscript](https://arxiv.org/abs/2506.13131). A report is not a reproduction or endorsement.
+
+| Machine-readable entry point | Purpose |
+|---|---|
+| [`registry/discoveries.json`](registry/discoveries.json) | Precise claims, evidence and limitations |
+| [`registry/entities.json`](registry/entities.json) | Typed entities and stable IDs |
+| [`registry/relations.json`](registry/relations.json) | Directed, sourced relations with basis and notes |
+| [`registry/repositories.json`](registry/repositories.json) | Research software catalogue and scoped license information |
+| [`registry/schema.json`](registry/schema.json) · [schema guide](registry/schema.md) | Data contracts |
+| [`registry/verification-records.json`](registry/verification-records.json) · [CVR schema](registry/verification-record.schema.json) · [Lean bindings](registry/lean-bindings.json) | Canonical verification records and supported binding infrastructure |
+| [Evidence locators](docs/EVIDENCE_LOCATORS.md) · [Verification model](docs/verification/AXIOM_VERIFICATION_RECORDS.md) | Traceability, pinpoint selectors and verification boundaries |
+
+Agents should use these versioned records and explicit IDs, preserve provenance and uncertainty, and treat candidate records separately from canonical verification. There is no hosted search service or public API yet.
+
+## Evidence & research
+
+Current documented inventory (25 December 2026): **38 repository records · 61 typed entities · 29 sourced relations · 5 scientific claim records · 0 canonical verification records.** See the [generated status dashboard](docs/PROJECT_STATUS.md) and [roadmap](docs/ROADMAP.md) for the latest counts and completion criteria.
+
+| Research milestone | What the evidence supports — and where it stops |
+|---|---|
+| [EXP-019: GW150914 output replay](experiments/exp019-replay/README.md) | All 18,400 recorded Q-map digests agree; 24,890 of 27,600 binary64 correlation values differ, while 100 primary exceedance flags agree. Bound-key replay preserves both exact-comparison outcomes. The numerical cause and external review remain open; this is not event-detection significance. |
+| [EXP-020: AlphaTensor formal checks](experiments/exp020-lean/README.md) | Five archived verification records: four recorded acceptances and one deliberately rejected control. [Origin review](docs/verification/EXP020_ORIGIN_REVIEW_2026-12-25.md) corroborated three historical original ZIPs, 39 preserved members and recorded verdicts. The [four scoped claim candidates](experiments/exp020-lean/review/scoped-claim-review.json) await independent human/external review, distinct canonical claim identities and binding approval. Sampled finite diagnostics are not universal proof; the theorem does not establish global rank optimality. |
+| [AXIOM interoperability](docs/verification/AXIOM_EXACT_SYNTHETIC_REPLAY_2026-12-25.md) | An independently replayed synthetic fixture reproduced a rejected exact comparison; canonical intake remains fail-closed for unreviewed methods. This test is not a scientific claim. |
+
+**Working today:** local Explorer, graph and CLI; registry/schema checks; pinned experiment archives and scoped review tools. **Still pending:** canonical admission of any experimental CVR, scientific scope review, unresolved numerical causes, full accessibility review, and project-wide licensing. Tests and archived comparator verdicts are not independent scientific ratification.
+
+The scope is interdisciplinary: mathematics and logic; physics and astronomy; chemistry and materials; life sciences; earth and climate science; AI for science. We welcome replications, negative results, corrections and disputes as well as positive findings.
+
+<details>
+<summary>Explore additional documented scientific cases</summary>
+
+| Case | What the Library can currently support |
+|---|---|
+| [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md) | The authors report 48 multiplications for complex 4×4 matrices. The notebook has not been rerun here. |
+| [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md) | Primary and independent assessments concern CASP14. The Library has not reproduced the benchmark. |
+| [AlphaTensor](docs/case-studies/alphatensor-4x4-f2-matrix-multiplication.md) | Two Python checks and a Java verifier agree on the supplied 47-term factorization over F₂. [EXP-020](experiments/exp020-lean/README.md) covers one coefficient, a packed identity and [all 256 basis pairs](experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean). [The bilinear proof](experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) extends the equality to arbitrary sums of matrix units. [EXP-020-G](experiments/exp020-lean/source/README.md) reconstructed the Lean input from the original DeepMind data. Optimality remains open. |
+| [Reported lower bound of 39](docs/case-studies/binary-matrix-multiplication-lower-bound-39.md) | [Run 49495663689](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689) reproduced the authors’ pinned Python and C++ computations. An independent proof remains outside that scope. |
+| [Local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) | [EXP-002](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) replayed one certificate. The depth-18 result across all five schemes remains an author claim here. |
+| [GW150914](docs/case-studies/gw150914-open-strain-timing.md) | Nine cross-correlation configurations gave a +7.324 ms lag on pinned H1/L1 excerpts. The continuous-wave hardware injection in L1 has an unquantified contribution. This is a timing study only. |
+
+### EXP-017 GW150914 holdout study
+
+[EXP-017](docs/experiments/EXP-017-gw150914-independent-o1-holdout.md) completed a preselected ten-record O1 H1/L1 source holdout. Across 1,248 eligible paired controls, none reached the frozen EXP-016 primary 20–300 Hz zero-lag event-reference benchmark (0.8607); the maximum control was 0.8038. This is a descriptive source-record holdout within O1, not a fully blind discovery or calibrated significance test. See the [full results and limitations](docs/experiments/EXP-017-results-2026-12-16.md).
+
+### EXP-018 O1 calibration — completed
+
+The full numerical workflow completed successfully in [run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848). Across 100 frozen O1 H1/L1 source-record pairs, all 9,200 paired controls and 18,400 finite detector Q maps were processed; all 200 source files passed SHA-256 checks. **Zero of 100 record-level maxima** in the fixed 20–300 Hz band reached the event-reference benchmark 0.8607. For the defined finite frame of 746 metadata-qualified records, the exact equal-tail 95% hypergeometric interval is 0–25 records (0–3.351%); the one-sided exact 95% upper bound is 2.681%. This is a finite-frame prevalence calibration, not a p-value, false-alarm rate, or detection significance. See the [EXP-018 results](docs/experiments/EXP-018-results-2026-12-16.md), [protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md), and [outcome-blind preflight run #49791093128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49791093128).
+
+</details>
 
 <details>
 <summary>Earlier reviews and gravitational-wave experiments</summary>
@@ -36,149 +149,13 @@
 
 </details>
 
-## Project progress
+## Develop and contribute
 
-See the [live project status dashboard](docs/PROJECT_STATUS.md) for phase-by-phase progress bars, current inventory, active work, and completion criteria. Progress is reported per phase rather than as a misleading single overall percentage. The latest [external review response](docs/reports/2026-12-17-external-review-follow-up.md) maps each criticism to implemented changes and remaining verification gates.
+- [Contributing](CONTRIBUTING.md), [methodology](docs/METHODOLOGY.md) and [product specification](docs/MVP.md)
+- [Research tools adoption review](docs/reports/2026-12-19-open-source-adoption-review.md), [project-state sync](docs/reports/2026-12-18-project-state-sync.md) and [external review response](docs/reports/2026-12-17-external-review-follow-up.md)
+- [Exact-arithmetic F₂ verifier](docs/verification/EXACT_TENSOR_VERIFIER.md) and [verification/reproduction documentation](docs/verification/)
 
-## Mission
-
-Library of AlexandriAI is an open, interdisciplinary index and knowledge graph for scientific research. It connects precise scientific claims to papers, repositories, datasets, code, experiments, formal proofs, independent reviews, replications, corrections, and disputes.
-
-The aim is not to become the largest link collection. It is to make the provenance and evidential status of scientific knowledge inspectable, and to help researchers discover useful cross-disciplinary connections without mistaking similarity or an AI-generated suggestion for a scientific result.
-
-## Scope
-
-<table>
-<tr>
-<td align="center"><img src="assets/categories/mathematics.svg" width="112" alt="Geometric construction representing mathematics and logic"><br><strong>Mathematics &amp; Logic</strong></td>
-<td align="center"><img src="assets/categories/physics.svg" width="112" alt="Orbital paths representing physics and astronomy"><br><strong>Physics &amp; Astronomy</strong></td>
-<td align="center"><img src="assets/categories/life-sciences.svg" width="112" alt="Double helix representing life sciences"><br><strong>Life Sciences</strong></td>
-</tr>
-<tr>
-<td align="center"><img src="assets/categories/chemistry.svg" width="112" alt="Molecular lattice representing chemistry and materials"><br><strong>Chemistry &amp; Materials</strong></td>
-<td align="center"><img src="assets/categories/earth.svg" width="112" alt="Globe representing earth and climate science"><br><strong>Earth &amp; Climate</strong></td>
-<td align="center"><img src="assets/categories/ai-science.svg" width="112" alt="Connected nodes representing AI for science"><br><strong>AI for Science</strong></td>
-</tr>
-</table>
-
-- Mathematics, logic, and formal methods
-- Physics, astronomy, and quantum science
-- Chemistry, biology, medicine, and materials science
-- Earth, climate, and environmental sciences
-- AI for Science and computational discovery
-- Scientific software, datasets, benchmarks, simulators, and laboratory infrastructure
-- Replications, negative results, corrections, reviews, and disputes
-
-## Evidence before endorsement
-
-The Library does not certify truth and is not a popularity ranking. It distinguishes:
-- what an author or team claims;
-- what a publication actually states;
-- which artifacts are available;
-- what has been formally checked, and under which assumptions;
-- what has been independently reviewed or reproduced;
-- what remains disputed, unknown, or untested.
-
-Peer review, formal verification, empirical replication, and artifact availability are different evidence dimensions. None should be collapsed into a single "verified" badge.
-
-## Explore the knowledge graph
-
-Open the [local Knowledge Graph](web/graph.html) to navigate typed research entities and explicitly sourced relationships. The explorer supports text/type filtering, directed relationship labels, one-hop neighbourhood focus, and inspection of relation bases, notes, source links, and record status. Its evidence-path finder discovers shortest recorded directed paths between entities and exposes the provenance of every step; it never invents missing edges. It is a read-only view over the checked-in JSON registries and does not certify scientific claims. See [web/README.md](web/README.md) for local run instructions.
-
-## Knowledge model
-
-- `registry/repositories.json` — catalogue of research repositories and tools.
-- `registry/discoveries.json` — precise scientific claims and their evidence.
-- `registry/entities.json` — typed records for papers, claims, repositories, artifacts, and other entities.
-- `registry/relations.json` — sourced relationships between entities.
-- `registry/schema.json` — machine-readable JSON Schema.
-- `docs/case-studies/` — deeper evidence-led examinations of selected claims.
-- `docs/verification/` — reproducible verification tools, test boundaries, and artifact provenance.
-
-The registries are deliberately plain JSON so they can be inspected, versioned, reused, and processed without a database or paid service.
-
-## Free-first operation
-
-The core project requires no investment:
-- GitHub stores the source records and their complete version history.
-- Public scholarly sources and official project repositories are preferred.
-- Registry validation uses a pinned, open-source JSON Schema validator plus explicit Python semantic checks.
-- Local analysis can use free and open-source tools such as DuckDB, NetworkX, and Lean when justified.
-
-No paid API, hosted database, cloud subscription, or commercial AI provider is required to use or maintain the core catalogue. Optional integrations must never become dependencies. Never commit API keys, credentials, private data, or restricted research material.
-
-## Initial contents and limitations
-
-The [generated project inventory](docs/PROJECT_STATUS.md) counts catalogue entries, typed entities and sourced relationships. Candidate resources await review. License status is recorded separately and must be checked at the correct scope. Some datasets or model artifacts may have separate access terms from the code repository.
-
-| Case | What the Library can currently support |
-|---|---|
-| [AlphaEvolve](docs/case-studies/alphaevolve-4x4-complex-matrix-multiplication.md) | The authors report 48 multiplications for complex 4×4 matrices. The notebook has not been rerun here. |
-| [AlphaFold 2](docs/case-studies/alphafold2-casp14-structure-prediction.md) | Primary and independent assessments concern CASP14. The Library has not reproduced the benchmark. |
-| [AlphaTensor](docs/case-studies/alphatensor-4x4-f2-matrix-multiplication.md) | Two Python checks and a Java verifier agree on the supplied 47-term factorization over F₂. [EXP-020](experiments/exp020-lean/README.md) covers one coefficient, a packed identity and [all 256 basis pairs](experiments/exp020-lean/evidence/50606046735/basis/project/Challenge.lean). [The bilinear proof](experiments/exp020-lean/evidence/50685170744/bilinear/project/Challenge.lean) extends the equality to arbitrary sums of matrix units. [EXP-020-G](experiments/exp020-lean/source/README.md) reconstructed the Lean input from the original DeepMind data. Optimality remains open. |
-| [Reported lower bound of 39](docs/case-studies/binary-matrix-multiplication-lower-bound-39.md) | [Run 49495663689](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49495663689) reproduced the authors’ pinned Python and C++ computations. An independent proof remains outside that scope. |
-| [Local optimality](docs/case-studies/alphatensor-rank47-local-optimality.md) | [EXP-002](docs/experiments/EXP-002-alphatensor-local-optimality-certificate.md) replayed one certificate. The depth-18 result across all five schemes remains an author claim here. |
-| [GW150914](docs/case-studies/gw150914-open-strain-timing.md) | Nine cross-correlation configurations gave a +7.324 ms lag on pinned H1/L1 excerpts. The continuous-wave hardware injection in L1 has an unquantified contribution. This is a timing study only. |
-
-## Current GW150914 holdout study
-
-[EXP-017](docs/experiments/EXP-017-gw150914-independent-o1-holdout.md) completed a preselected ten-record O1 H1/L1 source holdout. Across 1,248 eligible paired controls, none reached the frozen EXP-016 primary 20–300 Hz zero-lag event-reference benchmark (0.8607); the maximum control was 0.8038. This is a descriptive source-record holdout within O1, not a fully blind discovery or calibrated significance test. See the [full results and limitations](docs/experiments/EXP-017-results-2026-12-16.md).
-
-## EXP-018 O1 calibration — completed
-
-The full numerical workflow completed successfully in [run #49794487848](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49794487848). Across 100 frozen O1 H1/L1 source-record pairs, all 9,200 paired controls and 18,400 finite detector Q maps were processed; all 200 source files passed SHA-256 checks. **Zero of 100 record-level maxima** in the fixed 20–300 Hz band reached the event-reference benchmark 0.8607. For the defined finite frame of 746 metadata-qualified records, the exact equal-tail 95% hypergeometric interval is 0–25 records (0–3.351%); the one-sided exact 95% upper bound is 2.681%. This is a finite-frame prevalence calibration, not a p-value, false-alarm rate, or detection significance. See the [EXP-018 results](docs/experiments/EXP-018-results-2026-12-16.md), [protocol](docs/experiments/EXP-018-gw150914-record-level-o1-calibration.md), and [outcome-blind preflight run #49791093128](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49791093128).
-
-## Inspect a claim locally
-
-A minimal read-only command-line workflow is available with Python's standard library. From the repository root, search for a topic, inspect a complete claim record, or traverse its sourced relations:
-
-```bash
-python scripts/search_registry.py "AlphaEvolve"
-python scripts/search_registry.py 2506.13131 --type paper
-python scripts/search_registry.py "protein structure" --json
-python scripts/search_registry.py --related claim-alphaevolve-4x4-48
-python scripts/search_registry.py --impact artifact-exp019-baseline
-python scripts/search_registry.py --show alphafold2-casp14-structure-accuracy
-```
-
-The search command reports which fields matched; record inspection exposes the claim, evidence, status, and limitations; relation traversal shows only explicitly sourced links. To validate the complete local registry and its cross-record invariants, run `python scripts/validate_registry.py`. The [Research Explorer](web/README.md) provides a lightweight browser interface, and the [exact-arithmetic F₂ verifier](docs/verification/EXACT_TENSOR_VERIFIER.md) demonstrates a deeper computational check. These tools read versioned files directly and require no paid service. This remains an early local prototype, not a hosted search service or public API.
-
-To audit the five archived EXP-020 verification records against their pinned
-local manifests, regenerated inputs and reviewed experiment bindings:
-
-```bash
-python scripts/audit_exp020_archive.py
-```
-
-The JSON report checks four recorded acceptances and the intentionally rejected
-negative control. It does not rerun Lean, retrieve the original CI artifacts,
-establish scientific truth or change the canonical verification registry.
-See the [EXP-020 archive audit](experiments/exp020-lean/README.md#offline-archive-audit).
-
-Prepare the review docket, then independently reconstruct it for comparison:
-
-```bash
-python scripts/audit_exp020_archive.py --review-bundle > exp020-review-bundle.json
-python scripts/audit_exp020_archive.py --check-review-bundle exp020-review-bundle.json
-```
-
-This supplies four records for independent review and preserves the rejected
-control separately. The explicit review gates must not be interpreted as
-satisfied, and no canonical promotion is authorized.
-
-The review preflight also identifies missing canonical claim references and
-Lean bindings. Supply the original run ZIPs, where available, to independently
-check their bytes and the complete preserved subset:
-
-```bash
-python scripts/audit_exp020_archive.py --review-preflight
-python scripts/audit_exp020_archive.py --review-preflight --origin-zip-dir /path/to/original-zips
-```
-
-See the [25 December origin review](docs/verification/EXP020_ORIGIN_REVIEW_2026-12-25.md)
-for the three historical run and artifact identities, actual checks and open gates.
-
-
+The core runs locally using free tools, without a paid AI provider or hosted database. Keep credentials, private data and restricted research material out of the repository. Optional integrations must not become core dependencies.
 
 ## Principles
 
