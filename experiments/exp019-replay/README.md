@@ -74,3 +74,27 @@ check and producer-revision-field check.
 These are two preserved-output comparisons, not new independent raw-strain
 or Q-map reconstruction. The original arrays are absent; no numerical cause
 or physical conclusion is inferred and no canonical promotion is authorized.
+
+## Link a local AXIOM replay to the Library evidence view
+
+After producing the bound-key replay directory above with AXIOM `27ed47d…`,
+use a separate clean checkout of merged AXIOM `ea9a58cff56d5130671f39d5b104ec7cc1a06cb8`
+for the local router. With the Library CI dependencies installed, from Library root:
+
+```sh
+python scripts/check_exp019_router.py \
+  --axiom-source /path/to/clean/AXIOM-ea9a58c \
+  --replay-dir /path/to/previous/bound-key-replay-output
+```
+
+This read-only link executes the actual `axiom-check replay-exact` method and
+`inspect_evidence.py` for both comparisons. It checks all four projected inputs
+against the pinned handoff, the raw report against its independent historical
+digest, and the router's closed envelope schema and all six input digests.
+It checks claim ID, comparator status, counters, expected-key digest and sourced
+Library graph relations. The observed historical CVR bytes may match exactly;
+if you regenerated the replay, fresh timestamps change its CVR digest, and the
+link explicitly records that distinction. No raw archives are duplicated by this
+command. No claim is promoted or proven: the `CONSISTENT` router status reports
+replay consistency, including an underlying `REJECTED` comparison. The report
+is not an authentication signature or a substitute for scientific review.
