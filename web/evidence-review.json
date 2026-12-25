@@ -1,0 +1,454 @@
+{
+  "canonical_promotion_authorized": false,
+  "canonical_verification_records": 0,
+  "format": "LIBRARY-EVIDENCE-REVIEW/0.1",
+  "records": [
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp019-correlations",
+      "claim_relation": "recorded comparison target; not canonical CVR",
+      "counts": {
+        "expected": 27600,
+        "matched": 2710,
+        "mismatched": 24890
+      },
+      "digest_note": "Recorded bound-key replay report digest; its observed CVR bytes are not bundled in the Library.",
+      "experiment": "EXP-019",
+      "graph_links": [
+        {
+          "object": "artifact-exp019-baseline",
+          "predicate": "depends_on",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+          ],
+          "subject": "claim-exp019-correlations"
+        },
+        {
+          "object": "artifact-exp019-independent",
+          "predicate": "depends_on",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+          ],
+          "subject": "claim-exp019-correlations"
+        },
+        {
+          "object": "claim-exp019-correlations",
+          "predicate": "contradicts",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json"
+          ],
+          "subject": "artifact-exp019-replay"
+        }
+      ],
+      "id": "claim-exp019-correlations",
+      "limitations": [
+        "Only preserved correlation scalar values and recorded Q-map SHA-256 digests are compared, not absent map arrays.",
+        "Original ZIPs are not supplied here; preserved result JSON bytes are checked against historical member pins.",
+        "The prior report bytes are independently pinned to the Library source revision; the new CVRs bind projected files and expected-key manifests.",
+        "No re-extraction of source strain, no numerical-cause inference, no statistical or physical conclusion, no independent scientific review."
+      ],
+      "obligations": [
+        "Independent scientific and numerical review remains outstanding.",
+        "Reviewed exact statement/design/report binding and separate canonical admission decision required."
+      ],
+      "record_id": "cvr:exact:1629a6b24a30d9ec39729059b452cf88c39d222b3bd160c50e0f2fe717ab7e63",
+      "recorded_status": "REJECTED",
+      "report_sha256": "94c6d571871f123b5b10046db7d76ef0db23ce26278e7f24de1e7013b03c68a2",
+      "review_status": "experimental_comparison_pending_review",
+      "scope": "Exact binary64 equality of 27,600 recorded zero-lag correlations",
+      "sources": [
+        {
+          "href": "../experiments/exp019-replay/bound-key-handoff.json",
+          "label": "Handoff"
+        },
+        {
+          "href": "../experiments/exp019-replay/audit.json",
+          "label": "Historical report"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+          "label": "Baseline run"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+          "label": "Independent run"
+        }
+      ],
+      "theorem": null,
+      "title": "O1 calibration · Scalar equality test failed",
+      "topic_navigation_id": null
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp019-qmaps",
+      "claim_relation": "recorded comparison target; not canonical CVR",
+      "counts": {
+        "expected": 18400,
+        "matched": 18400,
+        "mismatched": 0
+      },
+      "digest_note": "Recorded bound-key replay report digest; its observed CVR bytes are not bundled in the Library.",
+      "experiment": "EXP-019",
+      "graph_links": [
+        {
+          "object": "artifact-exp019-baseline",
+          "predicate": "depends_on",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+          ],
+          "subject": "claim-exp019-qmaps"
+        },
+        {
+          "object": "artifact-exp019-independent",
+          "predicate": "depends_on",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"
+          ],
+          "subject": "claim-exp019-qmaps"
+        },
+        {
+          "object": "claim-exp019-qmaps",
+          "predicate": "supports",
+          "sources": [
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json",
+            "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json"
+          ],
+          "subject": "artifact-exp019-replay"
+        }
+      ],
+      "id": "claim-exp019-qmaps",
+      "limitations": [
+        "Only preserved correlation scalar values and recorded Q-map SHA-256 digests are compared, not absent map arrays.",
+        "Original ZIPs are not supplied here; preserved result JSON bytes are checked against historical member pins.",
+        "The prior report bytes are independently pinned to the Library source revision; the new CVRs bind projected files and expected-key manifests.",
+        "No re-extraction of source strain, no numerical-cause inference, no statistical or physical conclusion, no independent scientific review."
+      ],
+      "obligations": [
+        "Independent scientific and numerical review remains outstanding.",
+        "Reviewed exact statement/design/report binding and separate canonical admission decision required."
+      ],
+      "record_id": "cvr:exact:9cf59e17d525751d05adc3cba678ae620dfc8a35ea79712a5e9718471e2ef3bc",
+      "recorded_status": "ACCEPTED",
+      "report_sha256": "313bab34bd4d871231a2c6454fe957990b17487063d419f3de57d745ea996185",
+      "review_status": "experimental_comparison_pending_review",
+      "scope": "Equality of 18,400 recorded detector Q-map digest strings",
+      "sources": [
+        {
+          "href": "../experiments/exp019-replay/bound-key-handoff.json",
+          "label": "Handoff"
+        },
+        {
+          "href": "../experiments/exp019-replay/audit.json",
+          "label": "Historical report"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/49936416732",
+          "label": "Baseline run"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469",
+          "label": "Independent run"
+        }
+      ],
+      "theorem": null,
+      "title": "O1 calibration · Q-map digest agreement",
+      "topic_navigation_id": null
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp020-c-a03-b30-c12",
+      "claim_relation": "proposed distinct claim, not admitted",
+      "counts": null,
+      "digest_note": "Digest of the archived Lean comparator report (adapter.json); original ZIP is not bundled.",
+      "experiment": "EXP-020",
+      "graph_links": [],
+      "id": "claim-exp020-c-a03-b30-c12",
+      "limitations": [
+        "The declaration itself proves literal parity, not the extraction of these coefficients from external data.",
+        "No external original factor dataset was read or verified by this declaration-only check.",
+        "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+        "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+        "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+        "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+      ],
+      "obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "record_id": "cvr:lean:3cc057898bbfba8d32a3f35e2a5c4b9dc51f3a656763474bcd074d07ee231b55",
+      "recorded_status": "ACCEPTED",
+      "report_sha256": "3cc057898bbfba8d32a3f35e2a5c4b9dc51f3a656763474bcd074d07ee231b55",
+      "review_status": "pending_human_or_external_independent_scoped_claim_review",
+      "scope": "For the exact 47 literal binary triples in the archived declaration, their product sum is congruent to zero modulo two. In the archived mask encoding these are the positions A[0,3], B[3,0], and C[1,2].",
+      "sources": [
+        {
+          "href": "../experiments/exp020-lean/review/scoped-claim-review.json",
+          "label": "Ledger"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/manifest.json",
+          "label": "Manifest"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/coefficient/record.json",
+          "label": "record.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/coefficient/adapter.json",
+          "label": "adapter.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/coefficient/proof-axioms.txt",
+          "label": "proof-axioms.txt"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+          "label": "Original workflow run"
+        }
+      ],
+      "theorem": "Exp020.coefficient_A03_B30_C12",
+      "title": "In the pinned 47-term AlphaTensor scheme over F₂, the coefficient of A[0,3] B[3,0] in C[1,2] is zero.",
+      "topic_navigation_id": "claim-alphatensor-4x4-f2-rank47"
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp020-d-packed-f2",
+      "claim_relation": "proposed distinct claim, not admitted",
+      "counts": null,
+      "digest_note": "Digest of the archived Lean comparator report (adapter.json); original ZIP is not bundled.",
+      "experiment": "EXP-020",
+      "graph_links": [],
+      "id": "claim-exp020-d-packed-f2",
+      "limitations": [
+        "The theorem is a packed integer equality. Tensor-index interpretation and carry-free factor expansion are separate mathematical checks, not Lean source-data lineage.",
+        "No external original factor dataset was read or verified by this declaration-only check.",
+        "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+        "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+        "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+        "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+      ],
+      "obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "record_id": "cvr:lean:9e0398098aedd523ae38084ca0dd3bca04962f66e0a499d3d23d353d8d0c5e5f",
+      "recorded_status": "ACCEPTED",
+      "report_sha256": "9e0398098aedd523ae38084ca0dd3bca04962f66e0a499d3d23d353d8d0c5e5f",
+      "review_status": "pending_human_or_external_independent_scoped_claim_review",
+      "scope": "The XOR of the 47 explicit natural-number products in the archived declaration equals its exact specified 4096-bit tensor word, using bit index 256*a+16*b+c.",
+      "sources": [
+        {
+          "href": "../experiments/exp020-lean/review/scoped-claim-review.json",
+          "label": "Ledger"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/manifest.json",
+          "label": "Manifest"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/packed/record.json",
+          "label": "record.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/packed/adapter.json",
+          "label": "adapter.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/packed/proof-axioms.txt",
+          "label": "proof-axioms.txt"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+          "label": "Original workflow run"
+        }
+      ],
+      "theorem": "Exp020.packed_tensor",
+      "title": "The XOR of 47 products of the specified packed AlphaTensor factors equals the 4096-bit matrix multiplication tensor over F₂.",
+      "topic_navigation_id": "claim-alphatensor-4x4-f2-rank47"
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp020-e-basis-f2",
+      "claim_relation": "proposed distinct claim, not admitted",
+      "counts": null,
+      "digest_note": "Digest of the archived Lean comparator report (adapter.json); original ZIP is not bundled.",
+      "experiment": "EXP-020",
+      "graph_links": [],
+      "id": "claim-exp020-e-basis-f2",
+      "limitations": [
+        "This theorem is a finite tuple equality, not a proof of arbitrary input matrices or of minimal rank.",
+        "No external original factor dataset was read or verified by this declaration-only check.",
+        "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+        "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+        "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+        "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+      ],
+      "obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "record_id": "cvr:lean:61e43607457cd2eaca9d0620fa1b74db747b0837b006e94dc2dbb4c3b5ce380a",
+      "recorded_status": "ACCEPTED",
+      "report_sha256": "61e43607457cd2eaca9d0620fa1b74db747b0837b006e94dc2dbb4c3b5ce380a",
+      "review_status": "pending_human_or_external_independent_scoped_claim_review",
+      "scope": "For all 256 enumerated row-major pairs (a,b) in 0..15, the archived 47 fixed 16-bit mask triples produce the same output as the stated matrix-unit rule, storing C[i,j] at bit 4*j+i.",
+      "sources": [
+        {
+          "href": "../experiments/exp020-lean/review/scoped-claim-review.json",
+          "label": "Ledger"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50606046735/manifest.json",
+          "label": "Manifest"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50606046735/basis/record.json",
+          "label": "record.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50606046735/basis/adapter.json",
+          "label": "adapter.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50606046735/basis/proof-axioms.txt",
+          "label": "proof-axioms.txt"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50606046735",
+          "label": "Original workflow run"
+        }
+      ],
+      "theorem": "Exp020.basis_products",
+      "title": "The 47 fixed triples of 16-bit masks give the same output as the 4×4 matrix basis rule on all 256 input pairs, with C[i,j] stored at bit 4*j+i.",
+      "topic_navigation_id": "claim-alphatensor-4x4-f2-rank47"
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": "claim-exp020-f-bilinear-f2",
+      "claim_relation": "proposed distinct claim, not admitted",
+      "counts": null,
+      "digest_note": "Digest of the archived Lean comparator report (adapter.json); original ZIP is not bundled.",
+      "experiment": "EXP-020",
+      "graph_links": [],
+      "id": "claim-exp020-f-bilinear-f2",
+      "limitations": [
+        "The theorem quantifies over the declared list encoding; it does not prove extraction from the original published files, algorithmic novelty, efficiency, or rank optimality.",
+        "No external original factor dataset was read or verified by this declaration-only check.",
+        "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+        "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+        "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+        "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+      ],
+      "obligations": [
+        "Independent external/human review of the proposed scientific wording and exact statement-to-claim scope.",
+        "Create a distinct canonical claim/discovery identity under the project's schema; do not relabel to the broad rank-47 claim.",
+        "Explicitly review and approve canonical statement and comparator configuration binding; separately retain provenance and raw artifacts.",
+        "Approve a separate canonical admission decision under the reviewed Lean intake policy; no automatic status change."
+      ],
+      "record_id": "cvr:lean:17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+      "recorded_status": "ACCEPTED",
+      "report_sha256": "17d7e4690eae5238d82486e80ba8f3d9f3511d1c19d09b4f42c26a7567be0b83",
+      "review_status": "pending_human_or_external_independent_scoped_claim_review",
+      "scope": "For any two finite lists of Fin 16 indices, with parity addition and repetitions allowed, the stated fixed 47 mask triples give the XOR sum of the declared pairwise matrix-unit products in catalog W order.",
+      "sources": [
+        {
+          "href": "../experiments/exp020-lean/review/scoped-claim-review.json",
+          "label": "Ledger"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50685170744/manifest.json",
+          "label": "Manifest"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50685170744/bilinear/record.json",
+          "label": "record.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50685170744/bilinear/adapter.json",
+          "label": "adapter.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50685170744/bilinear/proof-axioms.txt",
+          "label": "proof-axioms.txt"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50685170744",
+          "label": "Original workflow run"
+        }
+      ],
+      "theorem": "Exp020F.all_products",
+      "title": "For arbitrary lists of matrix units over F₂ the fixed 47 mask triples give the XOR sum of all pairwise basis products in catalog W order.",
+      "topic_navigation_id": "claim-alphatensor-4x4-f2-rank47"
+    },
+    {
+      "canonical_promotion_authorized": false,
+      "claim_id": null,
+      "claim_relation": "deliberately modified control, not contradictory evidence against original",
+      "counts": null,
+      "digest_note": "Digest of the archived Lean comparator report (adapter.json); original ZIP is not bundled.",
+      "experiment": "EXP-020",
+      "graph_links": [],
+      "id": "exp020-negative-control",
+      "limitations": [
+        "No external original factor dataset was read or verified by this declaration-only check.",
+        "The four archived Lean declarations encode related arithmetic, not four independent scientific discoveries.",
+        "The recorded historical kernel judgments are corroborated evidence, not proof replay during this review.",
+        "No proof of global rank optimality, underlying data provenance, novelty or runtime performance.",
+        "The F sample controls are not substitutes for the archived universally quantified Lean proof or independent external claim adjudication."
+      ],
+      "obligations": [
+        "Exclude from positive candidate admission."
+      ],
+      "record_id": "cvr:lean:4d8f4dfca1064f901608dec9a12456cb7b985afd3b13f5b368d625a7fc8e212c",
+      "recorded_status": "REJECTED",
+      "report_sha256": "4d8f4dfca1064f901608dec9a12456cb7b985afd3b13f5b368d625a7fc8e212c",
+      "review_status": "negative_control_only",
+      "scope": "REJECTED alternate theorem remains negative-control-only, not a contradiction of the original claim",
+      "sources": [
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/manifest.json",
+          "label": "Manifest"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/control/record.json",
+          "label": "record.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/control/adapter.json",
+          "label": "adapter.json"
+        },
+        {
+          "href": "../experiments/exp020-lean/evidence/50598855042/control/proof-axioms.txt",
+          "label": "proof-axioms.txt"
+        },
+        {
+          "href": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50598855042",
+          "label": "Original workflow run"
+        }
+      ],
+      "theorem": null,
+      "title": "Intentional negative control (altered theorem)",
+      "topic_navigation_id": "claim-alphatensor-4x4-f2-rank47"
+    }
+  ],
+  "scope": "Pinned experimental evidence inspection, not proof replay or adjudication",
+  "source_pins": {
+    "experiments/exp019-replay/bound-key-handoff.json": "fb746af710494beecc8504c5020b032d11c30bb83ed63d0b67e7639f1f2d6640",
+    "experiments/exp020-lean/review/scoped-claim-review.json": "61a9bafb9abae014b9435b76acb532c64aabadf9de513983521e5c9b146901dd"
+  }
+}

@@ -29,7 +29,7 @@ cd LibraryOfAlexandriAI
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [Research Explorer](http://127.0.0.1:8000/web/) or the [Knowledge Graph](http://127.0.0.1:8000/web/graph.html). Both are local, read-only views of the registries. No database, package installation, API key or external JavaScript is needed. Stop the server with Ctrl+C. See [browser documentation](web/README.md).
+Open [Research Explorer](http://127.0.0.1:8000/web/), the [Knowledge Graph](http://127.0.0.1:8000/web/graph.html), or [Evidence Review](http://127.0.0.1:8000/web/evidence-review.html). These local, read-only views display the registries and derived experimental evidence. No database, package installation, API key or external JavaScript is needed. Stop the server with Ctrl+C. See [browser documentation](web/README.md).
 
 ### Inspect a claim locally
 
