@@ -54,6 +54,18 @@
     }
     detail.append(scope);
     const review = section('What remains to be reviewed'); review.append(list(row.obligations)); detail.append(review);
+    if (row.review_packet) {
+      const packet = section('Prepare a scoped review');
+      packet.append(el('p', 'Download the exact pinned review packet. Edit only the decision section, then validate offline with the Library CLI. A submitted decision is unsigned and does not authenticate a reviewer or authorize canonical promotion.'));
+      const download = el('button', 'Download pending review packet (JSON)', 'review-download'); download.type = 'button';
+      download.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(row.review_packet, null, 2) + '\n'], {type: 'application/json'});
+        const href = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = href; a.download = row.id + '-review-packet.json'; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+      });
+      packet.append(download); detail.append(packet);
+    }
     const points = section('Evidence limits'); points.append(list(row.limitations)); detail.append(points);
     const sources = section('Sources and exact artifact identity');
     const links = el('ul', undefined, 'review-source-list'); for (const source of row.sources) { const li = el('li'); li.append(link(source.label, source.href)); links.append(li); } sources.append(links);
