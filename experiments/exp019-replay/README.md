@@ -35,3 +35,42 @@ The second job saved its output before failing the historical exact comparison. 
 The [audit](audit.json) holds two experimental Common Verification Records, their deterministic reports and the detailed comparison. Each key combines a window ID with a detector or band. Digests become 32 bytes. Correlations use big-endian IEEE 754 binary64, including the sign of zero. The design, source digests, counts, identities and endpoint checks must pass before projection. AXIOM compares the keyed outputs, with no automatic scientific verdict.
 
 The archive binds the exact producer revision and local comparison code. A replay verifies both records before excluding fresh timestamps and derived run IDs from the comparison. Preserve the original and use `--save NEW.json` for a new run. Check out the historical revision to reproduce an earlier implementation.
+
+## Bound-key replay using merged AXIOM
+
+A second local replay adds an independently derived key manifest to each
+comparison, using the frozen 100-record selection lock, the analyzed generator's
+literal 92-control design and window-ID convention, and the two detector or
+three band labels. It reuses the existing XZ inputs and exact-byte projection;
+the [handoff index](bound-key-handoff.json) pins source files, generated
+projections and both deterministic report digests from the earlier audit.
+No duplicate numerical archives are required.
+
+From this Library root with the documented CI Python dependencies and a clean
+local AXIOM checkout at merge commit
+`27ed47d1c1fd9e761eb13450ca117a4c4200961d`:
+
+```sh
+python scripts/replay_exp019_bound_keys.py \
+  --axiom-source /path/to/clean/AXIOM \
+  --output-dir /path/to/new/output-outside-both-repositories
+```
+
+The wrapper validates the pinned AXIOM commit and tree, regenerates the
+manifest directly from the frozen design (not the result rows), matches both
+input keysets, and executes AXIOM's `run` and `recheck` CLI through a
+separate output directory. Both comparisons must also match the previously
+pinned deterministic report. It produces new timestamped experimental CVRs
+and their raw reports; fresh record IDs/digests are expected to differ from
+the observed run recorded in the handoff index, while report and keyset
+digests remain stable.
+
+Observed result: all 18,400 **recorded digest strings** match; 2,710 of
+27,600 **decoded binary64 scalar values** match and 24,890 differ, with the
+same first differing key and max absolute discrepancy as the archived audit.
+Both offline rechecks report consistency, expected-keyset check, report-pin
+check and producer-revision-field check.
+
+These are two preserved-output comparisons, not new independent raw-strain
+or Q-map reconstruction. The original arrays are absent; no numerical cause
+or physical conclusion is inferred and no canonical promotion is authorized.

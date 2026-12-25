@@ -3,9 +3,11 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import replay_exp019 as replay
+import replay_exp019_bound_keys as bound
 import search_registry
 import validate_registry
 
@@ -72,6 +74,26 @@ class ReplayTests(unittest.TestCase):
     def test_wrong_archive_rejected_before_unpack(self):
         with self.assertRaisesRegex(ValueError, "unexpected archive"):
             replay.read_source(replay.ARCHIVE, replay.INPUTS[0])
+
+
+    def test_bound_key_handoff_matches_independent_projection_pins(self):
+        index = json.loads(bound.INDEX.read_bytes(), object_pairs_hook=replay.unique)
+        artifacts = bound.prepare(index)
+        self.assertEqual(len(artifacts), 8)
+        self.assertEqual({name: replay.digest(data) for name, data in artifacts.items()},
+                         index["projected_artifact_sha256"])
+        for mode, count in (("qmaps", 18400), ("correlations", 27600)):
+            manifest = artifacts[f"{mode}/expected-keys.json"]
+            self.assertEqual(len(json.loads(manifest)["keys"]), count)
+            self.assertEqual(replay.digest(manifest), index["comparisons"][mode]["expected_keys_sha256"])
+
+    def test_bound_key_design_cannot_be_substituted(self):
+        index = json.loads(bound.INDEX.read_bytes(), object_pairs_hook=replay.unique)
+        lock, starts, windows = bound.frozen_windows()
+        windows[-1] = "exp018-substituted-control"
+        with patch.object(bound, "frozen_windows", return_value=(lock, starts, windows)):
+            with self.assertRaisesRegex(ValueError, "independently frozen sample"):
+                bound.prepare(index)
 
 
 class ImpactTests(unittest.TestCase):

@@ -1,0 +1,106 @@
+{
+  "canonical_promotion_authorized": false,
+  "comparisons": {
+    "correlations": {
+      "bands": {
+        "178-180Hz": {
+          "matched": 853,
+          "mismatched": 8347
+        },
+        "20-300Hz": {
+          "matched": 902,
+          "mismatched": 8298
+        },
+        "54-55Hz": {
+          "matched": 955,
+          "mismatched": 8245
+        }
+      },
+      "expected": 27600,
+      "expected_keys_sha256": "c4d8caf8ebe5ec0fbed9ec95a0b51d27773b4466e2a414e25b41a4a2854db8bd",
+      "first_difference": "exp018-1126080512-001/178-180Hz",
+      "first_difference_values": [
+        0.05012398374022666,
+        0.05012398374022671
+      ],
+      "historic_deterministic_report_matches": true,
+      "matched": 2710,
+      "maximum_absolute_difference": 1.4432899320127035e-15,
+      "mismatched": 24890,
+      "observed_record_id": "cvr:exact:1629a6b24a30d9ec39729059b452cf88c39d222b3bd160c50e0f2fe717ab7e63",
+      "observed_record_sha256": "39db5de33d608a9c6938c611134a1f16eedfd854761029436bc105fee07a352b",
+      "offline_replay_consistent": true,
+      "report_sha256": "94c6d571871f123b5b10046db7d76ef0db23ce26278e7f24de1e7013b03c68a2",
+      "status": "REJECTED"
+    },
+    "qmaps": {
+      "expected": 18400,
+      "expected_keys_sha256": "a79f6d930268663deb6f58504a231180268ce41327221b32b1290f488ae7039a",
+      "first_difference": null,
+      "historic_deterministic_report_matches": true,
+      "matched": 18400,
+      "mismatched": 0,
+      "observed_record_id": "cvr:exact:9cf59e17d525751d05adc3cba678ae620dfc8a35ea79712a5e9718471e2ef3bc",
+      "observed_record_sha256": "a0d19848c453b6eef513c0b34918c33b82ff96ace32ee2febf8924c4c2f1f52b",
+      "offline_replay_consistent": true,
+      "report_sha256": "313bab34bd4d871231a2c6454fe957990b17487063d419f3de57d745ea996185",
+      "status": "ACCEPTED"
+    }
+  },
+  "format": "EXP019-AXIOM-BOUND-KEY-HANDOFF/0.1",
+  "limitations": [
+    "Only preserved correlation scalar values and recorded Q-map SHA-256 digests are compared, not absent map arrays.",
+    "Original ZIPs are not supplied here; preserved result JSON bytes are checked against historical member pins.",
+    "The prior report bytes are independently pinned to the Library source revision; the new CVRs bind projected files and expected-key manifests.",
+    "No re-extraction of source strain, no numerical-cause inference, no statistical or physical conclusion, no independent scientific review."
+  ],
+  "observed_replay_handoff_manifest_sha256": "5bb41a6fec33668f4ad1fad53a51fe725bf03a92aa1308529d3271314c27ec6c",
+  "producer": {
+    "commit": "27ed47d1c1fd9e761eb13450ca117a4c4200961d",
+    "repository": "https://github.com/e-gnatakis/AXIOM",
+    "tree": "79daf3d4a55ad6a759dd82d9b24806d441ad1203"
+  },
+  "producer_authenticated": false,
+  "projected_artifact_sha256": {
+    "correlations/candidate.json": "73260acba4fd350c9f2c15b70f386e67737025fcbf4e18ba51c7e5d29d582a76",
+    "correlations/expected-keys.json": "c4d8caf8ebe5ec0fbed9ec95a0b51d27773b4466e2a414e25b41a4a2854db8bd",
+    "correlations/reference.json": "85c43fe9ea513d37da82ea9f8bbdf846bab27804d77911d25638f4344b8fc99d",
+    "correlations/statement.txt": "dcf7254a5daf34fb602b10616e8b6305158eadf3cee92de119dc58cf04a49c07",
+    "qmaps/candidate.json": "b5b062ce5f080ebbaa6755898feaf6cffec9549d2d54a22897c91b94101f6a84",
+    "qmaps/expected-keys.json": "a79f6d930268663deb6f58504a231180268ce41327221b32b1290f488ae7039a",
+    "qmaps/reference.json": "b5b062ce5f080ebbaa6755898feaf6cffec9549d2d54a22897c91b94101f6a84",
+    "qmaps/statement.txt": "97db43c3a2c61336fdce1a4a26bd459120ddd8fbca419baa3051bf1e44247dee"
+  },
+  "projection_design": {
+    "controls_per_record": 92,
+    "frozen_records": 100,
+    "keyset_source": "pinned selection lock + statically parsed frozen generator constants/ordinal formula, independent of result values",
+    "primary_endpoint_maximum_summary_equal": false,
+    "primary_record_exceedance_flags_matched": 100,
+    "recorded_source_digest_pairs_matched": 200,
+    "window_identities_matched": 9200
+  },
+  "proofs_executed": false,
+  "qmap_arrays_available": false,
+  "raw_strain_rerun": false,
+  "source": {
+    "baseline_artifact": "17067707828",
+    "baseline_original_result_sha256": "7cf6f76a1ccb30286cfd3b68b837ee36ebae9593f0a33d71dcc49ca5134ac5c7",
+    "baseline_run": "49936416732",
+    "independent_artifact": "17145327088",
+    "independent_original_result_sha256": "1f69f2b218c4e326e229124d7ef10fe7cd9e65c2643b78288d391fdedd2f2d7e",
+    "independent_run": "50106118469",
+    "library_repository": "https://github.com/e-gnatakis/LibraryOfAlexandriAI",
+    "library_source_commit": "eb8bb0bb413ee746e9512189bcdc93695352b665"
+  },
+  "source_file_sha256": {
+    "data/exp018/selection-manifest-lock.json": "a57292228f168cb7c71de39dc272425c89c43550415f912ca7db27076859f7b1",
+    "experiments/exp019-replay/audit.json": "2db150a238cd564cc03550c53c3882c70868f010b0dd9a2f8f249367364e76e2",
+    "experiments/exp019-replay/baseline.json.xz": "fa96505478ef6b193031c4fada1c9fe949c187b0c9c615b78fd83ba8aa14204c",
+    "experiments/exp019-replay/independent.json.xz": "4a0ac0819a640d8bef7cfbcb2edd69d8e708f020ce43c1f3577005129a31b012",
+    "scripts/analyze_gw150914_exp018_calibration.py": "0fac9d6094610a9d1655352e60aeb9cdd276cf9e9d09bc957a5ab37233a34652",
+    "scripts/compare_exp019_results.py": "d9ca8d98f7a05cb48f81fd13cbb6923d889db6878c337b1bf953537f3d1a0ddb",
+    "scripts/replay_exp019.py": "38718942142246bb9cfb0c4c9593515454e366bca95dee47cb77ca2ac9c39d77"
+  },
+  "truth_established": false
+}
