@@ -15,7 +15,7 @@ async function check(browser, width) {
   assert.equal(await page.locator('#canonical-count').innerText(), '0');
   assert.equal(await page.locator('#staged-count').innerText(), '7');
   assert.equal(await page.getByText('Not authorized for canonical promotion.', {exact: true}).count(), 1);
-  const select = page.getByLabel('Recorded verdict'); await select.selectOption('REJECTED');
+  const select = page.getByRole('combobox', {name: 'Recorded verdict', exact: true}); await select.selectOption('REJECTED');
   assert.equal(await rows.count(), 2);
   const search = page.getByRole('searchbox'); await search.fill('50106118469');
   assert.equal(await rows.count(), 1);
@@ -28,7 +28,7 @@ async function check(browser, width) {
   assert.equal(await page.getByRole('link', {name: 'Independent run'}).getAttribute('href'), 'https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/50106118469');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   await page.getByRole('button', {name: 'Clear'}).click();
-  await page.getByLabel('Experiment').selectOption('EXP-020');
+  await page.getByRole('combobox', {name: 'Experiment', exact: true}).selectOption('EXP-020');
   assert.equal(await rows.count(), 5);
   await select.selectOption('ACCEPTED'); assert.equal(await rows.count(), 4);
   await search.fill('Exp020F.all_products'); assert.equal(await rows.count(), 1);
@@ -38,7 +38,7 @@ async function check(browser, width) {
   assert.equal(await page.getByText('Theorem: Exp020F.all_products', {exact: true}).count(), 1);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   await page.getByRole('button', {name: 'Clear'}).click();
-  await select.selectOption('REJECTED'); await page.getByLabel('Experiment').selectOption('EXP-020');
+  await select.selectOption('REJECTED'); await page.getByRole('combobox', {name: 'Experiment', exact: true}).selectOption('EXP-020');
   assert.equal(await rows.count(), 1);
   assert.equal(await page.locator('#review-detail').getByText(/Negative control only/).count(), 1);
   await search.fill('no-such-source'); assert.equal(await rows.count(), 0);
