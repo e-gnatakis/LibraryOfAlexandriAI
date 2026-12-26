@@ -1,0 +1,52 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.1",
+  "identity": "arxiv:2607.00815",
+  "declared_doi": "10.48550/arXiv.2607.00815",
+  "doi_relation": "arXiv-issued DOI via DataCite for the record; not a separate proof or publication equivalence inference",
+  "authors": ["Stefan Szeider"],
+  "versions": [
+    {
+      "identity": "arxiv:2607.00815v1",
+      "title": "LRAT-Catcher: Importing SAT Solver Certificates into Lean4 by Reflection",
+      "submitted_utc": "2026-07-01T11:41:01Z",
+      "url": "https://arxiv.org/abs/2607.00815v1",
+      "abstract_reported_ramsey_value": "R(4,4)=18"
+    },
+    {
+      "identity": "arxiv:2607.00815v2",
+      "title": "Streaming LRAT Certificates into Lean Theorems",
+      "submitted_utc": "2026-09-07T06:27:52Z",
+      "url": "https://arxiv.org/abs/2607.00815v2",
+      "abstract_reported_ramsey_value": null
+    }
+  ],
+  "publication_kind": "preprint",
+  "latest_observed_version": "arxiv:2607.00815v2",
+  "article_license": "arXiv non-exclusive distribution (arXiv only)",
+  "article_license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "upstream_software": {
+    "repository": "https://github.com/leansolving/lrat-catcher",
+    "commit": "6b1b7ded2d3c36a3f04a07611fb59752097e384e",
+    "commit_date": "2026-12-20",
+    "readme_blob_sha1": "43e146609f6cc03d0ada3c42ed3627e6a654574c",
+    "license": "MIT",
+    "license_blob_sha1": "8c2badb8172c1f74f102bdb18a0b3974f23adf5d",
+    "license_url": "https://github.com/leansolving/lrat-catcher/blob/6b1b7ded2d3c36a3f04a07611fb59752097e384e/LICENSE",
+    "note": "The December commit is not established as the exact July or September paper release; its license is distinct from the manuscript's."
+  },
+  "status": "DISCOVERED",
+  "discovery_method": "manual-primary-source-metadata-inspection",
+  "observed_utc_date": "2026-12-26",
+  "priority_rationale": "Contemporary research on verified certificate import and the relation between solver outputs and mathematical theorems; a small independent lower-bound witness is suitable for bounded checking without upstream execution.",
+  "related_claim_candidate_id": "ramsey-four-four-paley17-lower-bound",
+  "citation_count": null,
+  "peer_review_status": null,
+  "retraction_status": null,
+  "api_observation": false,
+  "source_authenticated": false,
+  "full_text_retrieved": false,
+  "upstream_code_executed": false,
+  "scientific_review_performed": false,
+  "canonical_promotion_authorized": false,
+  "registry_mutated": false
+}
