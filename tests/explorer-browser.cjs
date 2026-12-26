@@ -59,6 +59,30 @@ async function check(browser, width) {
         await page.screenshot({path:process.env.SCREENSHOT_DIR+"/noaa-"+width+".png"});
       }
     }
+    if (d.id === "palmer-penguin-sample-body-mass") {
+      const auxiliary=page.getByRole("heading",{name:"Auxiliary evidence · archived rational checks"});
+      await auxiliary.waitFor();
+      assert.equal(await page.getByText("0 canonical verification records for this claim",{exact:true}).count(),1);
+      assert.equal(await page.getByText("49250/73 g",{exact:true}).count(),1);
+      assert.equal(await page.getByText("7000/17 g",{exact:true}).count(),1);
+      assert.equal(await page.getByText("2848425/3538 g",{exact:true}).count(),1);
+      assert.equal(await page.getByText("ACCEPTED",{exact:true}).count(),3);
+      assert.equal(await page.getByText("REJECTED",{exact:true}).count(),1);
+      assert.equal(await page.getByText("Synthetic Gentoo off-by-1/3538 g control",{exact:true}).count(),1);
+      assert.equal(await page.getByRole("link",{name:"Archive manifest"}).getAttribute("href"),
+        "../experiments/rational-palmer/archive/manifest.json");
+      assert.equal(await page.getByRole("link",{name:"Raw sample CSV"}).getAttribute("href"),
+        "../data/palmer-penguins/penguins_raw.csv");
+      await page.getByRole("button",{name:/Open claim/}).click();
+      assert.equal(await page.locator(".detail-id").innerText(),claim.id);
+      assert.equal(await page.evaluate(()=>document.activeElement.id),"detail-content");
+      assert.equal(await page.getByText("Synthetic Gentoo off-by-1/3538 g control",{exact:true}).count(),1);
+      await page.getByRole("button",{name:/Open discovery/}).click();
+      if (process.env.SCREENSHOT_DIR) {
+        await auxiliary.scrollIntoViewIfNeeded();
+        await page.screenshot({path:process.env.SCREENSHOT_DIR+"/palmer-"+width+".png"});
+      }
+    }
     const count = await page.locator(".relation-item").count();
     counts.push(count);
     assert.equal(
@@ -130,6 +154,13 @@ async function check(browser, width) {
     assert.equal(await forged.getByText("1 canonical verification records for this claim",{exact:true}).count(),0);
     assert.equal(await forged.getByText("Synthetic off-by-one control",{exact:true}).count(),1);
     await forged.close();
+    const altered=await browser.newPage({viewport:{width:390,height:860}});
+    await altered.route("**/web/palmer-auxiliary-review.json",route=>route.fulfill({contentType:"application/json",body:"{}"}));
+    await altered.goto("http://127.0.0.1:8039/web/?record=palmer-penguin-sample-body-mass");
+    await altered.getByText("Palmer auxiliary evidence snapshot unavailable; no result inferred.",{exact:true}).waitFor();
+    assert.equal(await altered.locator(".aux-case").count(),0);
+    assert.equal(await altered.getByText("0 canonical verification records for this claim",{exact:true}).count(),1);
+    await altered.close();
   } finally {
     await browser.close();
   }

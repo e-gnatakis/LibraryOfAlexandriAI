@@ -6,6 +6,7 @@ const FILES = {
 };
 const CANONICAL_EMPTY_SHA256 = "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a";
 const AUXILIARY_SHA256 = "d644578b79afa823ce1ef5810250029a6daa2dc46a4a492ffedb520e162cbcb5";
+const PALMER_AUXILIARY_SHA256 = "4a2fc7c210b0a6d878de516b8adddb891323ba01e87990c8c22d85fbf1555870";
 const state = {
   repositories: [],
   entities: [],
@@ -14,6 +15,7 @@ const state = {
   verification_records: [],
   canonicalAvailable: false,
   auxiliary: null,
+  palmerAuxiliary: null,
   records: [],
   selectedId: null,
   query: "",
@@ -432,7 +434,43 @@ function fixedLocalLink(path, label) {
   return '<a href="' + esc(path) + '">' + esc(label) + '</a>';
 }
 
+function palmerAuxiliaryHtml(discoveryId) {
+  const d=state.palmerAuxiliary;
+  if (!d || d.discovery_id!==discoveryId)
+    return section("Auxiliary arithmetic evidence","<p>Palmer auxiliary evidence snapshot unavailable; no result inferred.</p>");
+  const data='<p>'+esc(d.citation)+' · '+link("https://doi.org/10.1371/journal.pone.0090081",d.doi)+
+    ' · author-distributed CC0 raw field observations, pinned package revision <code>'+esc(d.source_commit)+'</code>.</p>'+
+    '<p>'+esc(d.complete_rows)+'/'+esc(d.source_rows)+' complete observations; '+esc(d.excluded_rows)+' excluded for missing sex or mass.</p>'+
+    '<p>'+fixedLocalLink("../data/palmer-penguins/penguins_raw.csv","Raw sample CSV")+' · SHA-256 <code>'+esc(d.source_sha256)+'</code></p>'+
+    '<p>'+fixedLocalLink("../data/palmer-penguins/README.md","Source attribution and calculation method")+'</p>';
+  const arithmetic='<p>Complete-case male minus female mean mass, calculated from integer sums and group sizes.</p>'+
+    d.species.map(g=>'<div class="aux-case"><h4>'+esc(g.species)+'</h4><p>Male: '+esc(g.male.sum_g)+' g / '+esc(g.male.n)+
+      ' observations; female: '+esc(g.female.sum_g)+' g / '+esc(g.female.n)+' observations.</p><p><strong>'+
+      esc(g.male_minus_female_mean_g)+' g</strong> · '+esc(g.excluded_rows)+' excluded.</p></div>').join("")+
+    '<p>'+fixedLocalLink("../data/palmer-penguins/result.json","Calculation JSON")+' · SHA-256 <code>'+esc(d.result_sha256)+'</code></p>';
+  const labels={"adelie-accepted":"Adelie arithmetic check","chinstrap-accepted":"Chinstrap arithmetic check",
+    "gentoo-accepted":"Gentoo arithmetic check","gentoo-synthetic-negative":"Synthetic Gentoo off-by-1/3538 g control"};
+  const cases=d.cases.map(c=>{
+    const negative=c.case==="gentoo-synthetic-negative", witness=c.counterexample;
+    return '<div class="aux-case"><h4>'+esc(labels[c.case])+'</h4><p><strong>'+esc(c.status)+'</strong> · '+
+      esc(c.counts.satisfying)+'/'+esc(c.counts.applicable)+' applicable assignments satisfied.</p>'+
+      (negative?'<p>Deliberately false equality; not negative evidence against the observed sample contrast.</p>':'<p>Finite singleton arithmetic assertion, not a population test.</p>')+
+      (witness?'<p>Counterexample: calculated difference '+esc(witness.conclusion_lhs.num)+'/'+esc(witness.conclusion_lhs.den)+' g.</p>':'')+
+      '<p><code>'+esc(c.record_id)+'</code></p><p>'+
+      fixedLocalLink("../experiments/rational-palmer/archive/"+c.case+"/record.json","Portable CVR")+' · '+
+      fixedLocalLink("../experiments/rational-palmer/archive/"+c.case+"/report.json","Recorded report")+'</p></div>';
+  }).join("");
+  return section("Published Palmer sample data",data)+section("Library-derived sample arithmetic",arithmetic)+
+    section("Auxiliary evidence · archived rational checks",
+      '<p>Noncanonical evidence for observed sample mean arithmetic only. Not a population or causal conclusion, independent field replication, or scientific proof. This display does not rerun AXIOM.</p>'+
+      cases+'<p>'+fixedLocalLink("../experiments/rational-palmer/archive/manifest.json","Archive manifest")+
+      ' · SHA-256 <code>'+esc(d.descriptor.manifest_sha256)+'</code></p><p>'+
+      fixedLocalLink("../experiments/rational-palmer/replay.json","Archived replay")+' · '+
+      fixedLocalLink("../experiments/rational-palmer/README.md","Independent replay instructions")+'</p>');
+}
+
 function auxiliaryHtml(discoveryId) {
+  if (discoveryId === "palmer-penguin-sample-body-mass") return palmerAuxiliaryHtml(discoveryId);
   if (discoveryId !== "noaa-marine-co2-decade-contrast") return "";
   const d=state.auxiliary;
   if (!d || d.discovery_id!==discoveryId)
@@ -614,6 +652,10 @@ async function load() {
         if (!res.ok || !globalThis.crypto?.subtle) throw new Error("Auxiliary snapshot unavailable");
         state.auxiliary=await checkedJsonSnapshot(await res.arrayBuffer(),AUXILIARY_SHA256);
       }).catch(()=>{state.auxiliary=null;}),
+      fetch("./palmer-auxiliary-review.json").then(async res=>{
+        if (!res.ok || !globalThis.crypto?.subtle) throw new Error("Palmer auxiliary snapshot unavailable");
+        state.palmerAuxiliary=await checkedJsonSnapshot(await res.arrayBuffer(),PALMER_AUXILIARY_SHA256);
+      }).catch(()=>{state.palmerAuxiliary=null;}),
     ]);
     state.records = makeRecords();
     const requested = new URLSearchParams(location.search).get("record");
