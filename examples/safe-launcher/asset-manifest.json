@@ -561,8 +561,8 @@
     {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/app.js",
-      "sha256": "0dc0f6a11abe92c58a4fed742d424f993588be4d0710e019ac738062d05554d5",
-      "size_bytes": 27317
+      "sha256": "ec441c5fc805a4e33298a8d4d18ae8ce969e2b66d9f553379da40215e7705b5b",
+      "size_bytes": 27940
     },
     {
       "content_type": "application/json; charset=utf-8",
@@ -645,8 +645,8 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/index.html",
-      "sha256": "97ef4cdf755662e3a273ca7d0ce4c6b04dab86b6dbac3b11e24b180a34caf813",
-      "size_bytes": 4474
+      "sha256": "fe8491859c0c1a2342f0814a81e83577f00030021d67ea1934920888ddf2876f",
+      "size_bytes": 4733
     },
     {
       "content_type": "application/json; charset=utf-8",
@@ -699,8 +699,8 @@
     {
       "content_type": "text/css; charset=utf-8",
       "path": "web/styles.css",
-      "sha256": "a14d7fc6db3ad8f1d71376f030e1754c20c748637e78a6973eb271e21b1fd204",
-      "size_bytes": 10158
+      "sha256": "3c8208df01a965110ce729a2e909ee5708035609a6067eef61c4f3ec2e0a0e86",
+      "size_bytes": 11322
     },
     {
       "content_type": "application/json; charset=utf-8",

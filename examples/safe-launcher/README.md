@@ -12,6 +12,10 @@ with original SHA-256 `13c0df7b32b9ac87baecd68582a3f698e2ba461781293ca6c1e7b7072
 Independent inspection identified six omitted domain SVGs. They were
 explicitly added with exact pins; the corrected manifest SHA-256 is
 `1796eb67c0ccdd587187764d5be1d774b10c01c325ff06c103c41a58574d422d`.
+The subsequent search-explainability update changes only the exact
+`web/app.js`, `web/index.html`, and `web/styles.css` asset byte pins;
+current manifest SHA-256
+`4426810ee58a0edb5405f09dcf351a282545300e5712b9f35ca1404d44d53dca`.
 All declared HTML stylesheet/script/image dependencies are now audited,
 and browser CI requires six actual loaded gallery images.
 

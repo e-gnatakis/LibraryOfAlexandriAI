@@ -1,0 +1,87 @@
+{
+  "scope": "Preimplementation actual browser matching score/order; independent recursion over literal source fields to calculate matching paths.",
+  "cases": [
+    {
+      "query": "2506.13131",
+      "rows": [
+        {
+          "id": "claim-alphaevolve-4x4-48",
+          "score": 60,
+          "matched_fields": [
+            "canonical_url"
+          ]
+        },
+        {
+          "id": "paper-alphaevolve-2025",
+          "score": 60,
+          "matched_fields": [
+            "canonical_url",
+            "external_ids.arxiv"
+          ]
+        },
+        {
+          "id": "alphaevolve-4x4-complex-matmul-48",
+          "score": 20,
+          "matched_fields": [
+            "evidence.url"
+          ]
+        },
+        {
+          "id": "alphaevolve",
+          "score": 20,
+          "matched_fields": [
+            "source_urls"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "A 48-multiplication algorithm",
+      "rows": [
+        {
+          "id": "alphaevolve-4x4-complex-matmul-48",
+          "score": 70,
+          "matched_fields": [
+            "evidence.supports",
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "repo-alphageometry",
+      "rows": [
+        {
+          "id": "alphageometry",
+          "score": 100,
+          "matched_fields": [
+            "entity.id"
+          ]
+        },
+        {
+          "id": "alphageometry2",
+          "score": 20,
+          "matched_fields": [
+            "entity.id"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "https://doi.org/10.1371/journal.pone.0090081",
+      "rows": [
+        {
+          "id": "palmer-penguin-sample-body-mass",
+          "score": 20,
+          "matched_fields": [
+            "evidence.url"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "____no_such_record____",
+      "rows": []
+    }
+  ]
+}

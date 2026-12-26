@@ -111,7 +111,9 @@ uses real registry content rather than only synthetic fixtures.
   search, record inspection and graph traversal.
 - Static [Research Explorer](../web/index.html), [Knowledge Graph](../web/graph.html),
   [Source Impact](../examples/source-impact/README.md), and
-  [claim comparison](../examples/claim-comparison/README.md). Responsive
+  [claim comparison](../examples/claim-comparison/README.md). The browser search now shows the literal matching field paths
+  without changing existing rankings; the [search explainability checks](../examples/search-explainability/README.md)
+  cover selected text contrast and keyboard/mobile labels. Responsive
   keyboard/width browser tests are part of CI, not a complete screen
   reader or accessibility conformance audit.
 - Local read-only versioned [claim evidence export](CLAIM_EVIDENCE_EXPORT.md),
