@@ -71,3 +71,12 @@ jobs:
           persist-credentials: false
       - name: Replay Palmer-derived rational CVRs and negative controls
         run: python examples/integrated_demo/test_rational_palmer_transfer.py --axiom-source _axiom_rational_review
+      - name: Checkout pinned AXIOM mixed workflow receipt backend
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 25867260c04a4632bc97e950b706eb8e90d5b848
+          path: _axiom_workflow_review
+          persist-credentials: false
+      - name: Replay complete and deliberately blocked mixed workflow receipts
+        run: python examples/integrated_demo/test_mixed_workflow_receipt.py --axiom-source _axiom_workflow_review
