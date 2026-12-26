@@ -1,0 +1,78 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "stefan-boltzmann-codata2022-prefix-01",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Conditional Stefan–Boltzmann exact displayed prefix (CODATA 2022)",
+  "claim": "Given the stated formula sigma=2*pi^5*k^4/(15*h^3*c^2), exact SI h, k, c and the explicitly stated analytic premises, 5670374419/10^17 < sigma < 5670374420/10^17 W m^-2 K^-4. This verifies a displayed decimal prefix, not a rounded decimal.",
+  "scope": "Conditional result on one fixed source mapping: exact alternating arctan sums at 1/5 (12 terms plus next) and 1/239 (4 terms plus next), independently reviewed Machin identity branch conditions and positive monotonicity. Exact bounded pi interval and existing degree-five polynomial checker certify strict margins. Deliberate adjacent interval 5670374420/10^17 < sigma < 5670374421/10^17 rejected using the proven upper bound throughout tight pi enclosure. Same positive prefix with only 3 < pi < 4 remains inconclusive, though both native universal coarse assertions are rejected.",
+  "claim_origin": "local_descriptive_calculation",
+  "limitations": [
+    "No derivation or empirical verification of blackbody physical law, no whole CODATA article verification, no general source-to-formula or transcendental theorem native proof.",
+    "Source PDF text and official HTML inspected; raw source binaries not retrieved or retained, source binary digests null. Metadata-sidecar and report SHA establish recorded artifact identity only; no source or producer authentication.",
+    "Preserve physical conditional statuses separate from native universal outcomes; coarse native rejections are not physical refutations at actual pi.",
+    "No raw paper, external data, full table, upstream implementation or third-party source text redistributed. Rights remain scoped; no additional license grant.",
+    "Candidate only; no scientific truth claim, external scientific peer review or canonical admission."
+  ],
+  "provenance": "Team pre-computation case and series term counts frozen before numeric run. Actual AXIOM #92 merged aa6dd5fa90c30fc007edadfdd718fcf741e561ec records deterministic metadata/analytic arithmetic, five native polynomial cases and repinned tamper refusals, three separate conditional physical statuses. Generic intake itself never computes this case.",
+  "evidence": [
+    {
+      "id": "ev-stefan-codata2022",
+      "type": "primary_manuscript",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=44",
+      "supports": "Official report formula and published exact decimal prefix; reported formula is assumed, not independently derived.",
+      "locator": "Table XXXII, printed page 033105-44, Stefan–Boltzmann constant row; extracted official PDF text inspected, no retained raw binary hash.",
+      "artifact_sha256": null,
+      "license_declared": "All rights reserved (source statement; not reuse clearance)",
+      "license_source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1"
+    },
+    {
+      "id": "ev-stefan-cgpm2018",
+      "type": "other",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1",
+      "supports": "Exact SI defining constants c, h and k used in conditional calculation.",
+      "locator": "CGPM 26 Resolution 1 (2018), DOI 10.59161/CGPM2018RES1E; effective 2019-05-20, exact numbers and units.",
+      "artifact_sha256": null,
+      "license_declared": null,
+      "license_source_url": null
+    },
+    {
+      "id": "ev-stefan-dlmf",
+      "type": "other",
+      "url": "https://dlmf.nist.gov/4.24",
+      "supports": "Named analytic premises: alternating arctan power series and addition formula.",
+      "locator": "DLMF version 1.2.9 released 2026-12-15, equations 4.24.E3 and 4.24.E15; actual official web text inspected.",
+      "artifact_sha256": null,
+      "license_declared": null,
+      "license_source_url": null
+    },
+    {
+      "id": "ev-stefan-axiom-source-mapping",
+      "type": "research_artifact",
+      "url": "https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/source-metadata.json",
+      "supports": "Review-bound factual source metadata, constants, formula, analytic premises and frozen strict intervals; this digest identifies the metadata file, not any source binary.",
+      "locator": "Metadata-only sidecar; actual PDF binary SHA unavailable and other source raw bytes not archived.",
+      "artifact_sha256": "e60de5e06435c58a71d1081cb77985754eeac908caf47b6722b5f0db1bfd2ee0",
+      "license_declared": null,
+      "license_source_url": null
+    },
+    {
+      "id": "ev-stefan-axiom-report",
+      "type": "research_artifact",
+      "url": "https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/report.json",
+      "supports": "Five native universal polynomial checks and independent certificate validations; separate physical conditional prefix ACCEPTED, adjacent interval REJECTED via tight upper bound, coarse premise INCONCLUSIVE. Coarse native universal REJECTED is not a refutation at actual pi.",
+      "locator": "Exact 5575-byte AXIOM merged report; arithmetic, native assertion/certificate/producer/verification digests and physical mapping decisions; no native verification of formula or transcendental premises.",
+      "artifact_sha256": "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd",
+      "license_declared": null,
+      "license_source_url": null
+    }
+  ],
+  "evidence_ids": [
+    "ev-stefan-codata2022",
+    "ev-stefan-cgpm2018",
+    "ev-stefan-dlmf",
+    "ev-stefan-axiom-source-mapping",
+    "ev-stefan-axiom-report"
+  ],
+  "proposed_difference_ppm": null
+}

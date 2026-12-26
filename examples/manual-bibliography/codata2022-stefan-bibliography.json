@@ -1,0 +1,35 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "doi:10.1063/5.0279860",
+  "title": "CODATA recommended values of the fundamental physical constants: 2022",
+  "authors": [
+    "Peter J. Mohr",
+    "David B. Newell",
+    "Barry N. Taylor",
+    "Eite Tiesinga"
+  ],
+  "kind": "journal-article",
+  "date_events": [
+    {
+      "event": "original_issue",
+      "value": "2025"
+    },
+    {
+      "event": "published_online",
+      "value": "2025-09-16"
+    }
+  ],
+  "declared_doi": "10.1063/5.0279860",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "official-institutional-metadata",
+    "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1",
+    "observed_utc": "2026-12-26T12:20:29Z",
+    "locator": "NIST-hosted article, first printed page 033105-1: title, authors, journal 54, 033105 (2025), DOI, online date and stated rights."
+  },
+  "rights": {
+    "declaration": "All rights reserved (source statement; not reuse clearance)",
+    "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1"
+  },
+  "priority_reason": "This 2022 CODATA adjustment report supplies the formula and displayed Stefan–Boltzmann constant prefix in Table XXXII, rather than evidence for a new determination of the physical law. Separate scoped candidate."
+}
