@@ -711,14 +711,32 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/index.html",
-      "sha256": "34cd4b5e45daaa28b06a749ed6e8e477c628fafaf3efd83e4cae70ab26fff294",
-      "size_bytes": 5007
+      "sha256": "1d3fe2e5e6a5749dd2e410483fa431950d4517546a78935de628479fbf1d9cf4",
+      "size_bytes": 5089
     },
     {
       "content_type": "application/json; charset=utf-8",
       "path": "web/palmer-auxiliary-review.json",
       "sha256": "4a2fc7c210b0a6d878de516b8adddb891323ba01e87990c8c22d85fbf1555870",
       "size_bytes": 8102
+    },
+    {
+      "content_type": "text/html; charset=utf-8",
+      "path": "web/research-candidates.html",
+      "sha256": "38e5165b629c3a7bc20e8cd6c0d9309c060c4942b879f61397543997a86fe310",
+      "size_bytes": 2133
+    },
+    {
+      "content_type": "application/javascript; charset=utf-8",
+      "path": "web/research-candidates.js",
+      "sha256": "289b01dead40260fc5788fea8489261f6988f30d7fec6e87af35a65c93efac8a",
+      "size_bytes": 4917
+    },
+    {
+      "content_type": "application/json; charset=utf-8",
+      "path": "web/research-candidates.json",
+      "sha256": "0b2f4afd2118aeb33da730e2903f7b110c929221fa68032026f5f52876589b25",
+      "size_bytes": 40121
     },
     {
       "content_type": "application/json; charset=utf-8",

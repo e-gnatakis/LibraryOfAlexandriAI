@@ -147,3 +147,16 @@ CHROMIUM=/path/to/chromium node tests/source-bound-browser.cjs
 Actual CI browser checks navigation, 1280/390/320 px, keyboard focus,
 separate mapping/backend statuses and missing/tampered archive cases. This
 is not a full accessibility audit.
+
+### Manual research candidates (read-only)
+
+Open `/web/research-candidates.html` via the safe local Explorer. It uses
+the same full JSON output as the CLI:
+`python -B scripts/research_candidate_catalog.py | cmp - web/research-candidates.json`.
+The safe server checks the allowlist, actual CLI-equivalent snapshot and source
+pins before serving; the browser independently hashes the snapshot before
+rendering. Bibliographic discovery, generic candidate intake and archived
+scoped reports remain visibly separate; the view performs no scientific
+replay or canonical promotion. Source links require a user click; no external
+requests are made by the view itself. The raw notes and report source files
+are not added to the server's allowed paths.

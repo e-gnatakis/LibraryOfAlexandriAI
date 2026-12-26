@@ -55,3 +55,10 @@ The actual [v0.3 development global-runtime result](global-local-result-v03.json
 The Evidence Review accessibility/integrity correction changes three review assets and allows just one existing pinned NOEMA association README that had a broken local navigation link. The [v0.4 target](frozen-targets-v04.json) SHA-256 `aa214b5d4e1f48d4c93b63a2710acfe743551d4ed85aebfea096b84dcb5f3291` requires 132 allowed assets and manifest SHA-256 `bc5b560e9e43fd8f19e835c6a9aacbe5c45891dd8b665290090316afe1bab003`; all other expected outputs remain unchanged. Current format is `LIBRARY-LOCAL-ACCEPTANCE/0.4`. Historical v0.1–0.3 targets/results remain intact, with the old v0.3 manifest retained as `examples/safe-launcher/asset-manifest-v03-historical.json`. To replay v0.3 use exact adopted #97. Browser checks remain separate.
 
 The actual [v0.4 development global-runtime result](global-local-result-v04.json) SHA-256 `68762dd75b63af68e9dee4e511bacb28d37e76d65729cf5d7970fa1a41108149` records 10 executed PASS checks and six explicit NOT_RUNs. Local Chrome remains unavailable, so the exact candidate's new browser controls and source link navigation must execute in CI independently.
+
+The v0.5 target adds the research candidate catalog snapshot to the local
+journey, requiring exact equality of live loopback HTTP bytes and CLI output.
+The prior v0.4 target and archived result are unchanged. The actual local
+acceptance v0.5 run passed all eleven checks, including 135 allowlisted assets,
+no canonical mutation, and the new catalog export. No browser execution is
+claimed by the acceptance command.

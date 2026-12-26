@@ -17,8 +17,8 @@ class SafeExplorerTest(unittest.TestCase):
         try:
             c.request(method,path,headers=headers or {});r=c.getresponse();return r.status,r.read(),r.headers
         finally:c.close()
-    def test_all_132_actual_asset_bytes_and_query_parity(self):
-        rows=f.preflight();self.assertEqual(len(rows),132)
+    def test_all_135_actual_asset_bytes_and_query_parity(self):
+        rows=f.preflight();self.assertEqual(len(rows),135)
         def run(port):
             for path,row in rows.items():
                 status,raw,headers=self.get(port,"/"+path)
@@ -68,11 +68,22 @@ class SafeExplorerTest(unittest.TestCase):
             shutil.copyfile(ROOT/f.MANIFEST_PATH,d/f.MANIFEST_PATH)
             for path in f.manifest():
                 dest=d/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,dest)
+            for path in ("examples/manual-bibliography", "examples/manual-paper-candidates"):
+                shutil.copytree(ROOT/path,d/path)
+            shutil.copyfile(ROOT/"examples/research-candidate-catalog.json",d/"examples/research-candidate-catalog.json")
             (d/"web/private-untracked.json").write_text("PRIVATE")
             with patch.object(f,"ROOT",d):
                 def run(port):
                     self.assertEqual(self.get(port,"/web/private-untracked.json")[0],404)
                     self.assertEqual(self.get(port,"/examples/codata-metrology/candidate-queue.json")[0],404)
+                    self.assertEqual(self.get(port,"/examples/manual-bibliography/count-catcher-v1.json")[0],404)
+                    self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
+                    note=d/"examples/manual-bibliography/count-catcher-v1.json";raw=note.read_bytes();note.write_bytes(raw+b" ")
+                    self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
+                    note.write_bytes(raw)
+                    snap=d/"web/research-candidates.json";raw=snap.read_bytes();snap.write_bytes(raw+b" ")
+                    self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
+                    snap.write_bytes(raw)
                     candidate=d/"web/candidate-overlay.json";original=candidate.read_bytes();candidate.write_bytes(original+b"tamper")
                     self.assertEqual(self.get(port,"/web/candidate-overlay.json")[0],503)
                     candidate.unlink();self.assertEqual(self.get(port,"/web/candidate-overlay.json")[0],503)

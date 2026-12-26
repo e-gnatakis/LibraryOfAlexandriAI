@@ -4,14 +4,17 @@ import argparse,re,sys
 from urllib.parse import parse_qsl
 from inspect_evidence import ROOT,checked,read_json,require
 import local_query_api as api
-MANIFEST="bc5b560e9e43fd8f19e835c6a9aacbe5c45891dd8b665290090316afe1bab003"
+import research_candidate_catalog as catalog
+from candidate_intake import encode
+from jsonschema import ValidationError
+MANIFEST="6f46eb4aee141f9f095b1b1bca3935ade4a8d3fc88cc08c306429fa15b71a991"
 MANIFEST_PATH="examples/safe-launcher/asset-manifest.json"
 MIME={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json; charset=utf-8",".csv":"text/csv; charset=utf-8",".md":"text/plain; charset=utf-8",".txt":"text/plain; charset=utf-8"}
 CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 QUERY_KEYS={"web/index.html":{"record"},"web/graph.html":{"entity"},"web/evidence-review.html":{"claim"},"web/source-impact.html":{"kind","value"},"web/claim-comparison.html":{"claim"},"web/workflows.html":{"variant"},"web/source-bound.html":{"variant"}}
 def manifest():
     doc=read_json(checked(ROOT,MANIFEST_PATH,MANIFEST))
-    require(doc["format"]=="LIBRARY-SAFE-EXPLORER-ASSETS/0.1" and len(doc["files"])==132,"unexpected allowlist manifest")
+    require(doc["format"]=="LIBRARY-SAFE-EXPLORER-ASSETS/0.1" and len(doc["files"])==135,"unexpected allowlist manifest")
     rows={}
     from pathlib import PurePosixPath
     for row in doc["files"]:
@@ -24,6 +27,8 @@ def manifest():
 def asset_bytes(path,rows):
     row=rows[path];raw=checked(ROOT,path,row["sha256"])
     require(len(raw)==row["size_bytes"],"reviewed asset size differs")
+    if path=="web/research-candidates.json":
+        require(raw==encode(catalog.catalog(root=ROOT)),"research candidate snapshot is stale")
     return raw,row["content_type"]
 def preflight():
     rows=manifest()
@@ -58,7 +63,7 @@ class ExplorerHandler(api.Handler):
             self.send_header("Content-Security-Policy",CSP);self.send_header("Referrer-Policy","no-referrer")
             self.end_headers();self.wfile.write(raw)
         except api.QueryError as e:self.reply(e.status,{"error":e.reason})
-        except (ValueError,OSError,KeyError,TypeError):self.reply(503,{"error":"reviewed_asset_unavailable"})
+        except (ValueError,OSError,KeyError,TypeError,ValidationError):self.reply(503,{"error":"reviewed_asset_unavailable"})
 def server(port):
     require(type(port) is int and 0<=port<=65535,"invalid port")
     rows=preflight();httpd=api.Server(("127.0.0.1",port),ExplorerHandler);httpd.reviewed_assets=rows
@@ -72,6 +77,6 @@ def main():
             print("Local Explorer: http://127.0.0.1:"+str(httpd.server_address[1])+"/web/",flush=True)
             print("Local query API at same port under /query/v0.1/; no repo root exposure.",flush=True)
             httpd.serve_forever()
-    except (OSError,ValueError,TypeError,KeyError) as exc:parser.exit(2,"Safe Explorer rejected: "+str(exc)+"\n")
+    except (OSError,ValueError,TypeError,KeyError,ValidationError) as exc:parser.exit(2,"Safe Explorer rejected: "+str(exc)+"\n")
     except KeyboardInterrupt:return
 if __name__=="__main__":main()
