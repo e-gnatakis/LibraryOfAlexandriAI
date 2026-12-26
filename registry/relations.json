@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-26",
   "relations": [
     {
       "id": "rel-alphaevolve-paper-reports-claim",
@@ -334,6 +334,43 @@
       ],
       "basis": "exact_keyed_output_comparison",
       "notes": "24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved."
+    },
+    {
+      "id": "rel-noaa-snapshot-contains-dataset",
+      "subject": "artifact-noaa-global-co2-pinned",
+      "predicate": "contains",
+      "object": "dataset-noaa-global-co2",
+      "source_urls": [
+        "https://erddap.gml.noaa.gov/erddap/files/greenhouse_gases_co2_trends_annual_mean_global/co2_annmean_gl.csv",
+        "https://erddap.gml.noaa.gov/erddap/files/greenhouse_gases_co2_trends_monthly_global/co2_mm_gl.csv",
+        "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_annual_mean_global/index.html"
+      ],
+      "basis": "pinned_official_source_files",
+      "notes": "Pinned source CSVs are a versioned subset of the NOAA dataset."
+    },
+    {
+      "id": "rel-noaa-claim-depends-on-inputs",
+      "subject": "claim-noaa-marine-co2-decade-contrast",
+      "predicate": "depends_on",
+      "object": "artifact-noaa-global-co2-pinned",
+      "source_urls": [
+        "https://erddap.gml.noaa.gov/erddap/files/greenhouse_gases_co2_trends_annual_mean_global/co2_annmean_gl.csv",
+        "https://erddap.gml.noaa.gov/erddap/files/greenhouse_gases_co2_trends_monthly_global/co2_mm_gl.csv"
+      ],
+      "basis": "calculation_input",
+      "notes": "Contrast uses 20 annual values; monthly check uses 240 values."
+    },
+    {
+      "id": "rel-noaa-report-supports-claim",
+      "subject": "artifact-noaa-global-co2-report",
+      "predicate": "supports",
+      "object": "claim-noaa-marine-co2-decade-contrast",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/noaa-co2/result.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/noaa-co2/README.md"
+      ],
+      "basis": "exact_descriptive_arithmetic",
+      "notes": "Supports only the specified arithmetic result, not causal interpretation."
     }
   ]
 }

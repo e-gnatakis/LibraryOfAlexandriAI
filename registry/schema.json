@@ -393,7 +393,8 @@
                 "reported",
                 "reported_in_peer_reviewed_paper",
                 "comparison_target",
-                "reported_in_preprint"
+                "reported_in_preprint",
+                "library_derived"
               ]
             },
             "formal_verification": {

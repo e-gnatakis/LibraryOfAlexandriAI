@@ -146,11 +146,11 @@ artifacts; it is not an untrusted-code or concurrent-filesystem sandbox.
 The fixed NOEMA source is loaded from its verified bytes rather than a
 local cached bytecode file; received messages are inert.
 
-## Current-version registry metadata handoff
+## Pinned registry metadata handoff (16a06c3 snapshot)
 
-A separate small example exercises the current merged saved-envelope method,
+A separate small example exercises the pinned saved-envelope method,
 without depending on historical EXP-019 CVRs. It uses public Library metadata
-at `16a06c384ba00ed540a53e887404e52b17d42f11`: the independent discovery ID
+at `16a06c384ba00ed540a53e887404e52b17d42f11`, preserved byte-for-byte in [frozen-registry](frozen-registry/). Later changes to the live registry do not silently rebaseline this historical result. The independent discovery ID
 list defines the expected keys and value `1`; the typed claim entities define
 actual counts of matching `discovery_id` links. Unknown or non-claim references
 fail closed. This is a **metadata consistency check, not a scientific claim**.

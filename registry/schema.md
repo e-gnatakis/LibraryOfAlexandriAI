@@ -60,6 +60,10 @@ This is a breaking change from 2.0. Consumers should read the named fields under
 
 Repository graph nodes mirror the catalogue's canonical URL, status, research areas, license status and last check date. Graph traversal uses the entity ID. A discovery resolves through the explicit claim foreign key.
 
+## Library-derived calculations
+
+Use `assessment.author_claim = library_derived` for explicitly scoped Library arithmetic or analysis of published data, not an attributed author claim. Preserve source evidence and limitations. A local calculation is not independent raw-data reproduction or canonical admission.
+
 ## Comparison targets and dependencies
 
 The discovery collection can also express a testable equality with

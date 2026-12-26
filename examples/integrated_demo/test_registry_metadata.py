@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from registry_metadata import AXIOM_COMMIT, CLAIM, ROOT, SOURCE_PINS, run, project, checked, read_json, canonical
+from registry_metadata import AXIOM_COMMIT, CLAIM, ROOT, SOURCE_PINS, run, project, source_bytes, read_json, canonical
 
 
 def main():
@@ -34,8 +34,8 @@ def main():
         assert bad.returncode==2 and not bad.stdout and b'differs from independently recomputed result' in bad.stderr, bad.stderr
         print('PASS actual current handoff + tampered saved envelope rejected')
         # Synthetic removal from the independently pinned public metadata only.
-        discoveries=read_json(checked(ROOT,'registry/discoveries.json',SOURCE_PINS['registry/discoveries.json']))['discoveries']
-        entities=read_json(checked(ROOT,'registry/entities.json',SOURCE_PINS['registry/entities.json']))['entities']
+        discoveries=read_json(source_bytes('registry/discoveries.json',SOURCE_PINS['registry/discoveries.json']))['discoveries']
+        entities=read_json(source_bytes('registry/entities.json',SOURCE_PINS['registry/entities.json']))['entities']
         removed=next(e for e in entities if 'discovery_id' in e)
         artifacts, expected=project(discoveries,[e for e in entities if e is not removed])
         negative=Path(work)/'missing-link';negative.mkdir()

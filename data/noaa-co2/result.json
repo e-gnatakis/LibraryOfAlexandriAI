@@ -1,0 +1,154 @@
+{
+  "annual": {
+    "difference_ppm": "53.878",
+    "means_ppm": [
+      "345.161",
+      "399.039"
+    ],
+    "years_per_decade": 10
+  },
+  "causal_inference": false,
+  "format": "LIBRARY-NOAA-CO2-DECADE-CONTRAST/0.1",
+  "monthly": {
+    "annual_comparisons": [
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/240",
+        "equal_weight_monthly_mean_ppm_fraction": "406697/1200",
+        "published_annual_ppm": "338.91",
+        "year": 1980
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "40813/120",
+        "published_annual_ppm": "340.11",
+        "year": 1981
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-7/1200",
+        "equal_weight_monthly_mean_ppm_fraction": "409027/1200",
+        "published_annual_ppm": "340.85",
+        "year": 1982
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "0",
+        "equal_weight_monthly_mean_ppm_fraction": "34253/100",
+        "published_annual_ppm": "342.53",
+        "year": 1983
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/300",
+        "equal_weight_monthly_mean_ppm_fraction": "51611/150",
+        "published_annual_ppm": "344.07",
+        "year": 1984
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/400",
+        "equal_weight_monthly_mean_ppm_fraction": "27643/80",
+        "published_annual_ppm": "345.54",
+        "year": 1985
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "208181/600",
+        "published_annual_ppm": "346.97",
+        "year": 1986
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "209207/600",
+        "published_annual_ppm": "348.68",
+        "year": 1987
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "42139/120",
+        "published_annual_ppm": "351.16",
+        "year": 1988
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/400",
+        "equal_weight_monthly_mean_ppm_fraction": "28223/80",
+        "published_annual_ppm": "352.79",
+        "year": 1989
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/200",
+        "equal_weight_monthly_mean_ppm_fraction": "77751/200",
+        "published_annual_ppm": "388.75",
+        "year": 2010
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "234373/600",
+        "published_annual_ppm": "390.62",
+        "year": 2011
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/1200",
+        "equal_weight_monthly_mean_ppm_fraction": "471179/1200",
+        "published_annual_ppm": "392.65",
+        "year": 2012
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/240",
+        "equal_weight_monthly_mean_ppm_fraction": "18979/48",
+        "published_annual_ppm": "395.4",
+        "year": 2013
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/200",
+        "equal_weight_monthly_mean_ppm_fraction": "79469/200",
+        "published_annual_ppm": "397.34",
+        "year": 2014
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/1200",
+        "equal_weight_monthly_mean_ppm_fraction": "479579/1200",
+        "published_annual_ppm": "399.65",
+        "year": 2015
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/240",
+        "equal_weight_monthly_mean_ppm_fraction": "483679/1200",
+        "published_annual_ppm": "403.07",
+        "year": 2016
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "1/240",
+        "equal_weight_monthly_mean_ppm_fraction": "486259/1200",
+        "published_annual_ppm": "405.22",
+        "year": 2017
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "-1/600",
+        "equal_weight_monthly_mean_ppm_fraction": "244567/600",
+        "published_annual_ppm": "407.61",
+        "year": 2018
+      },
+      {
+        "annual_minus_monthly_ppm_fraction": "0",
+        "equal_weight_monthly_mean_ppm_fraction": "10252/25",
+        "published_annual_ppm": "410.08",
+        "year": 2019
+      }
+    ],
+    "difference_ppm": "53.87775",
+    "maximum_annual_disagreement_ppm_fraction": "7/1200",
+    "means_ppm_fraction": [
+      "2070967/6000",
+      "4788467/12000"
+    ],
+    "months_per_decade": 120
+  },
+  "periods": [
+    "1980-1989",
+    "2010-2019"
+  ],
+  "raw_measurement_replication": false,
+  "source_file_creation_date": "2026-12-16",
+  "source_license": "CC0-1.0",
+  "source_sha256": {
+    "co2_annmean_gl.csv": "7b40c6d4f208baa44259e6baafaaa3f878c6e51db3dd77b08055379f35ad0d7c",
+    "co2_mm_gl.csv": "d6621deed45dd49827e479b3b243ec7f13fb3f8ae2caec8d428a65cb5fdf150b"
+  }
+}

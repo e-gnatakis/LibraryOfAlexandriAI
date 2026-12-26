@@ -102,3 +102,16 @@ source-revision identifiers for remote primary artifacts, a stable public
 version policy and schema migration, broader experimental replay coverage,
 screen-reader review and independent scientific review. These are separate
 from the local export and remain open.
+
+
+## Path toward a stable public read-only API
+
+Before hosting, freeze this version's JSON Schema and define compatibility
+tests against versioned golden dossiers (including candidate, comparison
+target, Library-derived and topic-only evidence cases). Generate an immutable
+static index of claim IDs, dossier paths and file digests from a single
+reviewed Git revision, retaining prior index versions. A read-only local
+HTTP smoke test should validate media types, unknown IDs, content hashes and
+no mutation endpoints. Only after these gates should a public static export
+be deployed. The version policy, durable hosting and source authenticity
+remain independent of scientific authority or review.
