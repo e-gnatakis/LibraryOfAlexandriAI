@@ -158,6 +158,8 @@ The [Palmer Penguins observed flipper-length sample means](examples/palmer-flipp
 
 The [NIST/CODATA 2022 rounding consistency candidate](examples/codata-metrology/README.md) independently compares exact conservative rounding bounds for three published numeric values. The reported mass-ratio interval overlaps the quotient interval, while a deliberately shifted control is disjoint. Stated measurement uncertainties and correlation are separate, and the candidate remains unreviewed without canonical registration.
 
+The [separate AXIOM displayed-rounding association](experiments/codata-rounding-axiom/README.md) independently rechecks the exact published overlap and two deliberately shifted disjoint control claims, using the same normalized source rows, without rechecking the full table or changing candidate review status.
+
 ### Prepare a scientific candidate for review
 
 The [local contribution intake](examples/candidate-intake/README.md) creates digest-bound unreviewed queues outside the repository. It independently recomputes the pinned NOAA monthly aggregation while keeping it distinct from the annual claim; generic sources remain unreviewed with explicit missing-data and license obligations. No automatic registration or canonical admission.

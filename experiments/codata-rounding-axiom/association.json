@@ -1,0 +1,119 @@
+{
+  "actual_axiom_replay_performed_by_export": false,
+  "axiom_commit": "c2360a9c933535a3c745eeb24c9c12854be10e26",
+  "axiom_tree": "3a6d2521301a485d9591842fb99b710b3c6344b4",
+  "candidate_id": "codata2022-proton-electron-ratio-rounding-consistency",
+  "candidate_intake_calculation": "NOT_PERFORMED",
+  "candidate_open_obligations": [
+    "Independent scientific/source scope review required.",
+    "Verify citation, artifact provenance and exact source locator.",
+    "Review source-declared license and actual reuse rights; no license assigned by intake.",
+    "Assess duplicate/related scientific claims manually; no inferred relationship.",
+    "Missing license_declared for ev-codata2022-displayed-masses-ratio."
+  ],
+  "candidate_review_status": "UNREVIEWED",
+  "canonical_promotion_authorized": false,
+  "canonical_records": 0,
+  "covariance_used": false,
+  "declared_raw_table_sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+  "format": "LIBRARY-CODATA-AXIOM-ROUNDING-ASSOCIATION/0.1",
+  "frozen_manifest_sha256": "e026d74b5ab0ed4ecba840d5009522cb1d154ca1d24764120f3b648d2862f861",
+  "library_result_sha256": "20c6d27b1492a29ecb4944c04d0a733d192851b85548e597094874421ccfdfd8",
+  "library_source_commit": "aea4f42156083ac2be3b6f5edc5c075e5ac7ff56",
+  "limitations": [
+    "Exact three retained factual numeric rows, not full official table rechecked or source authentication; NIST/CODATA credit.",
+    "Closed display rounding intervals only; stated standard uncertainty is separate and correlated CODATA adjustment is not evaluated.",
+    "Synthetic shifted ratio controls are not publisher values, not measurements, not scientific invalidation of CODATA."
+  ],
+  "measurement_replication": false,
+  "measurement_uncertainty_propagated": false,
+  "normalized_source_sha256": "8bb36d6700acd5150bd36750b10b2a6a698b8e2af27993c5fb57471fabeeca1a",
+  "raw_table_available_or_rechecked": false,
+  "rows": [
+    {
+      "actual_relation": "OVERLAP",
+      "claim_id": "published-overlap",
+      "claim_path": "experiments/codata-rounding-axiom/published-overlap-claim.json",
+      "claim_sha256": "12ac7467274509b659fc1af8e8f9430debabd82d93c74eb0aa49e5ec21dd7710",
+      "claim_status": "ACCEPTED",
+      "declared_ratio_display": "1836.152673426",
+      "expected_relation": "OVERLAP",
+      "independent_rounding_oracle": {
+        "central_ratio": "167262192595000/91093837139",
+        "disjoint_gap": null,
+        "overlap_witness": "3672305346851/2000000000",
+        "quotient_interval": [
+          "334524385189000/182187674279",
+          "111508128397000/60729224759"
+        ],
+        "relation": "OVERLAP",
+        "reported_interval": [
+          "3672305346851/2000000000",
+          "3672305346853/2000000000"
+        ],
+        "status": "ACCEPTED"
+      },
+      "mode": "PUBLISHED_DISPLAY",
+      "report_path": "experiments/codata-rounding-axiom/published-overlap-report.json",
+      "report_sha256": "2f709c697e840bf34ffd91bf4a2df92afe6711a43e7e34b373bfe7ea88523e91",
+      "synthetic_control": false
+    },
+    {
+      "actual_relation": "DISJOINT",
+      "claim_id": "synthetic-false-overlap",
+      "claim_path": "experiments/codata-rounding-axiom/synthetic-false-overlap-claim.json",
+      "claim_sha256": "12fe402b634615562b21754e15eb1164578a3feffa6f4562fe68036cd9a9b9e0",
+      "claim_status": "REJECTED",
+      "declared_ratio_display": "1836.152674426",
+      "expected_relation": "OVERLAP",
+      "independent_rounding_oracle": {
+        "central_ratio": "167262192595000/91093837139",
+        "disjoint_gap": "120050281401909/121458449518000000000",
+        "overlap_witness": null,
+        "quotient_interval": [
+          "334524385189000/182187674279",
+          "111508128397000/60729224759"
+        ],
+        "relation": "DISJOINT",
+        "reported_interval": [
+          "3672305348851/2000000000",
+          "3672305348853/2000000000"
+        ],
+        "status": "REJECTED"
+      },
+      "mode": "SYNTHETIC_RATIO_CONTROL",
+      "report_path": "experiments/codata-rounding-axiom/synthetic-false-overlap-report.json",
+      "report_sha256": "dbebfd10024a0e298c4d2be2c04db13751a83920cba0e10b78ef2f56ced85c92",
+      "synthetic_control": true
+    },
+    {
+      "actual_relation": "DISJOINT",
+      "claim_id": "synthetic-disjoint",
+      "claim_path": "experiments/codata-rounding-axiom/synthetic-disjoint-claim.json",
+      "claim_sha256": "389676f9cc60204da6134b4d2c616448aa69a078fdada90bb53022e24e4196d3",
+      "claim_status": "ACCEPTED",
+      "declared_ratio_display": "1836.152674426",
+      "expected_relation": "DISJOINT",
+      "independent_rounding_oracle": {
+        "central_ratio": "167262192595000/91093837139",
+        "disjoint_gap": "120050281401909/121458449518000000000",
+        "overlap_witness": null,
+        "quotient_interval": [
+          "334524385189000/182187674279",
+          "111508128397000/60729224759"
+        ],
+        "relation": "DISJOINT",
+        "reported_interval": [
+          "3672305348851/2000000000",
+          "3672305348853/2000000000"
+        ],
+        "status": "ACCEPTED"
+      },
+      "mode": "SYNTHETIC_RATIO_CONTROL",
+      "report_path": "experiments/codata-rounding-axiom/synthetic-disjoint-report.json",
+      "report_sha256": "33fd25af68ae59f77265336d748cb0cef1ba862b2aa1372607c9a6468356b1e8",
+      "synthetic_control": true
+    }
+  ],
+  "scientific_truth_established": false
+}
