@@ -127,6 +127,38 @@ all source and result pins and distinct origin provenance, with no graph
 inference or canonical promotion. These are exact scoped arithmetic checks,
 not a protocol superiority claim.
 
+### Replay a three-project example
+
+Use the Library and its pinned NOEMA and AXIOM backends to see the distinction
+between communicating a report and independently checking its evidence. From
+an authorized Library checkout, with the Quickstart dependencies installed
+and Git access to both backend repositories, run these POSIX shell commands.
+For the exact reviewed Library snapshot, start from a clean checkout of
+`93b362ab99b4d2619794ce8ecc06543c3e244a55`; the source clones below
+are in a fresh temporary directory, outside the Library:
+
+```sh
+backend_dir=$(mktemp -d)
+git clone --no-checkout https://github.com/e-gnatakis/Noema.git "$backend_dir/noema"
+git -C "$backend_dir/noema" checkout --detach 413270487310634c2c24d9b63a0551e69674e589
+git clone --no-checkout https://github.com/e-gnatakis/AXIOM.git "$backend_dir/axiom"
+git -C "$backend_dir/axiom" checkout --detach fcf13f69b413bb4c86bcdd75d8444732afc055a0
+python -B scripts/noema_cnf_association.py verify \
+  --noema-source "$backend_dir/noema" --axiom-source "$backend_dir/axiom"
+```
+
+The verifier requires exact, clean backend checkouts and executes both the
+native NOEMA decoder and its bound JSON counterpart. AXIOM independently
+replays three propositional examples: `ACCEPTED` (proof), `REJECTED`
+(refutation) and `INCONCLUSIVE` (the submitted proof fails). Five designed
+negative controls are refused. The communication reports match, but this
+does not establish general language superiority, scientific truth, source
+identity or canonical admission. See the [exact replay and evidence pins](experiments/noema-cnf-bridge/README.md).
+
+To inspect the archived association without rerunning the backends, launch
+the [safe local Explorer](examples/safe-launcher/README.md) using the
+Quickstart and open [Cross-project Verification](http://127.0.0.1:8767/web/cross-project-evidence.html).
+
 ### Inspect an established formal algebra identity
 
 The [Sophie Germain identity demonstration](experiments/formal-sophie-germain/README.md)
@@ -171,6 +203,19 @@ The [local review-decision history](examples/candidate-review/README.md) binds d
 The [owner-local paper inbox 0.1](examples/paper-inbox/README.md) keeps bibliographic discovery separate from scientific claim intake and verification. It provides bounded public metadata adapters, exact source/version/DOI observations, distinct citation and access declarations, and explicit open obligations. The first direct API pilot encountered unavailable network access; the corrected profile has passed offline fixture tests, not live ingestion. No canonical records or existing graph data change.
 
 The [generic manual bibliography 0.2](examples/manual-bibliography/README.md) separately supports bounded official-web metadata observations, exact DOI/version identities and date-event conflicts when direct provider access is unavailable. It never fabricates API observations or promotes scientific claims; provider holds remain unchanged.
+
+Explore the [manual research candidate catalog](web/README.md#manual-research-candidates-read-only)
+or open [Research Candidates](http://127.0.0.1:8767/web/research-candidates.html)
+while the safe local Explorer is running. It separates bibliographic
+identities, scoped claims and recorded replay reports, retaining provenance
+and explicit review limits. Agents can inspect the same pinned snapshot:
+
+```sh
+python -B scripts/research_candidate_catalog.py
+```
+
+Inspection is read-only: it does not fetch papers, execute backends or admit
+canonical scientific claims.
 
 The [Count-catcher regression candidate](examples/manual-bibliography/count-catcher-nohint-candidate.md) links the existing versioned preprint note to one exact independently replayed author-repository CNF fixture, with no CPOG/Lean or whole-paper verification claim.
 
