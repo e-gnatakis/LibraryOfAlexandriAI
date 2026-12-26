@@ -1,0 +1,246 @@
+{
+  "actual_backend_recheck_performed": true,
+  "actual_backend_recheck_performed_by_export": false,
+  "actual_invalid_controls_rejected": [
+    "repinned wrong covariance sign",
+    "repinned forged constant coefficient",
+    "repinned false adjacent witness"
+  ],
+  "actual_rechecks": [
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-positive-sign",
+      "report_sha256": "700a1f295828a5cfe06d913d882acde7f93467efc7aefaf947341a0a09cda1d7",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-negative-sign",
+      "report_sha256": "181a546e4dd8bc7077d4cbd06aca4dd32456d965f074183d08e8130e396e486a",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-square-three-quarters",
+      "report_sha256": "de54a4d85f32dfa2e9ca0083f2ba86330f1d9b2442a102ee10d2f8fda241996b",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-normal-lower",
+      "report_sha256": "839e4a7923b17b658c5d1acacb5b31a9a9781725e180860e2e309f6aff33ca3b",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-normal-upper",
+      "report_sha256": "5eaf9ea5f4c5c419aa05c8c2519e6d71773ea5d1ad37ac252600c9bb197ff5d0",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_native_recheck_matches_archived": true,
+      "id": "pearson-adjacent-higher-false-lower",
+      "report_sha256": "960212c1dc5627ceeae2d12abb5cb011a4904af6f52a4c2f592c2d6f6977b324",
+      "status": "REJECTED"
+    }
+  ],
+  "axiom_commit": "f1cb8f3c49a111b9a2a037c9af8c3fca1598ef1e",
+  "axiom_tree": "8ba1f0172859798c406b09c84466816c429af873",
+  "canonical_promotion_authorized": false,
+  "format": "LIBRARY-PEARSON-NORMAL-AXIOM-ASSOCIATION/0.1",
+  "frozen_mapping_sha256": "3ddda5e98db7d66ad650e32555374c64139e7d1a77bc205a247d7876cfcb362f",
+  "general_rounding_verification_established": false,
+  "historical_numerical_cause_established": false,
+  "historical_raw_trace_reexecution_performed": false,
+  "library_source_commit": "610fca6f372bbb870e689fe2779559d18dd6a9d4",
+  "limitations": [
+    "Normal selected exponent -1 only; both margins strict, so no tie resolution needed in these selected cases.",
+    "Two observed synthetic contract outputs, one deliberately false adjacent control. No raw O1 arrays, historical cause, complete rounding algorithm verification, source authentication or canonical/scientific authority."
+  ],
+  "native_cases": [
+    {
+      "assertion": "pearson-positive-sign-assertion.json",
+      "assertion_sha256": "67f2cbd492e5df1dd2bad037161b9c10388fcec2ab515ec2a5d5d3ad029becfa",
+      "id": "pearson-positive-sign",
+      "method": "finite-rational",
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "report": "pearson-positive-sign-report.json",
+      "report_sha256": "700a1f295828a5cfe06d913d882acde7f93467efc7aefaf947341a0a09cda1d7",
+      "status": "ACCEPTED"
+    },
+    {
+      "assertion": "pearson-negative-sign-assertion.json",
+      "assertion_sha256": "95f361989e9964970ba67653e2227719b0dbff241659d1ee16e8ee587e589743",
+      "id": "pearson-negative-sign",
+      "method": "finite-rational",
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "report": "pearson-negative-sign-report.json",
+      "report_sha256": "181a546e4dd8bc7077d4cbd06aca4dd32456d965f074183d08e8130e396e486a",
+      "status": "ACCEPTED"
+    },
+    {
+      "assertion": "pearson-square-three-quarters-assertion.json",
+      "assertion_sha256": "bd97941a11a6c0fa5b55b688a21f159390309765f8699a6ee73855078647dd21",
+      "id": "pearson-square-three-quarters",
+      "method": "finite-rational",
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "report": "pearson-square-three-quarters-report.json",
+      "report_sha256": "de54a4d85f32dfa2e9ca0083f2ba86330f1d9b2442a102ee10d2f8fda241996b",
+      "status": "ACCEPTED"
+    },
+    {
+      "assertion": "pearson-normal-lower-assertion.json",
+      "assertion_sha256": "c806a37907685dffee7f56fa95fe48d9359f0d036a5e526b3de26e394c14eebf",
+      "certificate": "pearson-normal-lower-certificate.json",
+      "certificate_sha256": "dd3fcc10c60864e9a1faba4a83a36c5447b8700e3cbf0abc556dfc3a89549c66",
+      "exact_integer_margin_minus_one": 59404585790058262,
+      "id": "pearson-normal-lower",
+      "method": "constant-polynomial-interval-nonnegativity",
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "report": "pearson-normal-lower-report.json",
+      "report_sha256": "839e4a7923b17b658c5d1acacb5b31a9a9781725e180860e2e309f6aff33ca3b",
+      "status": "ACCEPTED",
+      "witness": null
+    },
+    {
+      "assertion": "pearson-normal-upper-assertion.json",
+      "assertion_sha256": "287619cc3692fe9989f48dc716c3c059645813262c2636235a6511a0d8251a7c",
+      "certificate": "pearson-normal-upper-certificate.json",
+      "certificate_sha256": "cd0cf83a67716138114e2046f9c4081843b1dacbe4535b6bb5b9d574fa1fb6ed",
+      "exact_integer_margin_minus_one": 2999121182373432,
+      "id": "pearson-normal-upper",
+      "method": "constant-polynomial-interval-nonnegativity",
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "report": "pearson-normal-upper-report.json",
+      "report_sha256": "5eaf9ea5f4c5c419aa05c8c2519e6d71773ea5d1ad37ac252600c9bb197ff5d0",
+      "status": "ACCEPTED",
+      "witness": null
+    },
+    {
+      "assertion": "pearson-adjacent-higher-false-lower-assertion.json",
+      "assertion_sha256": "99feed43e3de97c6d3dd9893711365c32a6ba0ac9c5c251c5ab9514b20274e38",
+      "certificate": "pearson-adjacent-higher-false-lower-certificate.json",
+      "certificate_sha256": "6505e30d362f938a912a88a78edf4567ce7f92e5783327e043e21641e5f5f184",
+      "exact_integer_margin_minus_one": -2999121182373434,
+      "id": "pearson-adjacent-higher-false-lower",
+      "method": "constant-polynomial-interval-nonnegativity",
+      "origin": "SYNTHETIC_FALSE_ADJACENT_CONTROL",
+      "report": "pearson-adjacent-higher-false-lower-report.json",
+      "report_sha256": "960212c1dc5627ceeae2d12abb5cb011a4904af6f52a4c2f592c2d6f6977b324",
+      "status": "REJECTED",
+      "witness": {
+        "assignment": {
+          "t": {
+            "den": 1,
+            "num": 0
+          }
+        },
+        "value": {
+          "den": 1,
+          "num": -2999121182373434
+        }
+      }
+    }
+  ],
+  "native_manifest_sha256": "26ee7aebb41f63b490784eec73a3b663a5b7b01401f936ae942613736e05f7ab",
+  "scientific_truth_established": false,
+  "source_actual_result": {
+    "path": "experiments/exp019-pearson-contract/result.json",
+    "sha256": "18da0e2108130fa453b2ecbd98ce7d30f762cffcba5fd44ce0b860581acd018c"
+  },
+  "source_authenticated": false,
+  "source_cases": [
+    {
+      "covariance_numerator": 3,
+      "exact_input_x_bits": [
+        "3ff0000000000000",
+        "4000000000000000",
+        "4008000000000000"
+      ],
+      "exact_input_y_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4000000000000000"
+      ],
+      "exact_r_squared": "3/4",
+      "id": "irrational-root",
+      "midpoint_margins": {
+        "exponent_unbiased": -1,
+        "midpoint_denominator": 18014398509481984,
+        "midpoint_lower_numerator": 15600926743107923,
+        "midpoint_upper_numerator": 15600926743107925,
+        "scaled_square_numerator": 243388915243820045087367015432192,
+        "significand": 7800463371553962,
+        "strict_lower_margin": 59404585790058263,
+        "strict_upper_margin": 2999121182373433
+      },
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "selected_bits": "3febb67ae8584caa",
+      "variance_x_numerator": 6,
+      "variance_y_numerator": 2
+    },
+    {
+      "covariance_numerator": -3,
+      "exact_input_x_bits": [
+        "3ff0000000000000",
+        "4000000000000000",
+        "4008000000000000"
+      ],
+      "exact_input_y_bits": [
+        "bff0000000000000",
+        "bff0000000000000",
+        "c000000000000000"
+      ],
+      "exact_r_squared": "3/4",
+      "id": "irrational-negative",
+      "midpoint_margins": {
+        "exponent_unbiased": -1,
+        "midpoint_denominator": 18014398509481984,
+        "midpoint_lower_numerator": 15600926743107923,
+        "midpoint_upper_numerator": 15600926743107925,
+        "scaled_square_numerator": 243388915243820045087367015432192,
+        "significand": 7800463371553962,
+        "strict_lower_margin": 59404585790058263,
+        "strict_upper_margin": 2999121182373433
+      },
+      "origin": "OBSERVED_SYNTHETIC_CONTRACT_RESULT",
+      "selected_bits": "bfebb67ae8584caa",
+      "variance_x_numerator": 6,
+      "variance_y_numerator": 2
+    },
+    {
+      "based_on": "irrational-root",
+      "covariance_numerator": 3,
+      "exact_input_x_bits": [
+        "3ff0000000000000",
+        "4000000000000000",
+        "4008000000000000"
+      ],
+      "exact_input_y_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4000000000000000"
+      ],
+      "exact_r_squared": "3/4",
+      "id": "adjacent-higher-control",
+      "midpoint_margins": {
+        "exponent_unbiased": -1,
+        "midpoint_denominator": 18014398509481984,
+        "midpoint_lower_numerator": 15600926743107925,
+        "midpoint_upper_numerator": 15600926743107927,
+        "scaled_square_numerator": 243388915243820045087367015432192,
+        "significand": 7800463371553963,
+        "strict_lower_margin": -2999121182373433,
+        "strict_upper_margin": 65402828154805137
+      },
+      "origin": "SYNTHETIC_FALSE_ADJACENT_CONTROL",
+      "selected_bits": "3febb67ae8584cab",
+      "variance_x_numerator": 6,
+      "variance_y_numerator": 2
+    }
+  ],
+  "source_frozen_cases": {
+    "path": "experiments/exp019-pearson-contract/frozen-cases.json",
+    "sha256": "840fffbef10f02a60a661eacdf92609c6f0dbbc4a95bb64b236ce44e77ff4697"
+  }
+}

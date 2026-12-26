@@ -247,3 +247,12 @@ jobs:
           persist-credentials: false
       - name: Recheck six flipper means and contrasts and deliberate false control
         run: python -B scripts/palmer_flipper_axiom.py verify --axiom-source _axiom_palmer_flipper_review | cmp - experiments/palmer-flipper-axiom/actual-recheck.json
+      - name: Checkout pinned AXIOM existing normal Pearson native evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: f1cb8f3c49a111b9a2a037c9af8c3fca1598ef1e
+          path: _axiom_pearson_normal_review
+          persist-credentials: false
+      - name: Recheck exact normal Pearson signed cases and adjacent false control
+        run: python -B scripts/pearson_normal_axiom.py verify --axiom-source _axiom_pearson_normal_review | cmp - experiments/exp019-pearson-axiom/actual-recheck.json

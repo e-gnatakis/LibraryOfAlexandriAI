@@ -44,3 +44,7 @@ The previous fsum source and follow-up archive report are independently pinned a
 ## What remains open
 
 The retained [historical EXP-019 replay](../exp019-replay/README.md) contains recorded scalar values and map digests, **not the original arrays or band traces**. This implementation cannot adjudicate the exact historical CPU/BLAS discrepancy or reproduce those input traces. It is not wired into the old physical statistic. The separate Q-map/trace extraction/identity and whole-pipeline contract would require pinned actual raw or band-trace arrays and a predeclared comparison/reproduction plan. External scientific review and canonical admission remain open. No tolerances have been retroactively applied and no original result was replaced.
+
+## Existing-profile formal evidence for two normal cases
+
+The [normal Pearson AXIOM association](../exp019-pearson-axiom/README.md) independently decodes the two observed signed normal synthetic results, checks the exact squared correlation and strict midpoint inequalities via existing native finite-rational/interval proofs, and explicitly refutes one deliberately wrong adjacent bit. This is separate selected-case evidence only, not a proof of the complete rounding kernel or historical EXP019 cause.
