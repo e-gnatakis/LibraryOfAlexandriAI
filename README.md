@@ -119,6 +119,15 @@ all source and result pins and distinct origin provenance, with no graph
 inference or canonical promotion. These are exact scoped arithmetic checks,
 not a protocol superiority claim.
 
+### Inspect an established formal algebra identity
+
+The [Sophie Germain identity demonstration](experiments/formal-sophie-germain/README.md)
+shows exact symbolic polynomial coefficient equality and an independently
+verified certificate, a deliberate false coefficient control with an
+exact witness, and a known-true identity that exceeds the checker limit
+and produces no certificate. This is separate elementary algebra evidence,
+not a new scientific discovery or canonical verification.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with

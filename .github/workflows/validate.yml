@@ -111,3 +111,12 @@ jobs:
           persist-credentials: false
       - name: Actual NOEMA decode and AXIOM literal reported quantity replay
         run: python examples/integrated_demo/test_noema_quantity_association_replay.py --noema-source _noema_quantity_review --axiom-source _axiom_noema_quantity_review
+      - name: Checkout pinned AXIOM formal certificate verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 63375f704a2fd1aada98b216b22aa1dcd1fd1494
+          path: _axiom_formal_review
+          persist-credentials: false
+      - name: Replay classical formal identity and independent certificate negative controls
+        run: python examples/integrated_demo/test_formal_sophie_germain_replay.py --axiom-source _axiom_formal_review

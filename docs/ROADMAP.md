@@ -80,6 +80,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Make both reviewed workflow variants accessible through a [separate static archive API](WORKFLOW_ARCHIVE_API.md) and [browser archive view](../web/workflows.html), with exact byte checks and explicit no execution/canonical authority.
 - [x] Preserve and actually replay a separate [source-bound workflow](../experiments/source-bound-workflow/README.md) with all six typed mappings validated even where the backend is NOT_RUN, unchanged original workflow report pins and separate archive-only browser view.
 - [x] Preserve and actually verify two [literal NOEMA reported quantity associations](../experiments/noema-quantity-bridge/README.md) through exact AXIOM adapter/source mapping, distinct authored provenance and no new canonical/graph authority.
+- [x] Preserve an [established formal algebra identity demonstration](../experiments/formal-sophie-germain/README.md) with actual independent polynomial certificate verification, negative witness and explicit resource nonproof; separate from scientific/canonical registry.
 - [x] Add an opt-in v0.2 auxiliary evidence profile and pin-verifying local client for the exact archived NOAA finite transfer; retain v0.1 and deny canonical promotion.
 - [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
 - [ ] Support independent contributors and research groups.
