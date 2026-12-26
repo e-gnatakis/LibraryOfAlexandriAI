@@ -200,3 +200,12 @@ jobs:
           persist-credentials: false
       - name: Recheck portable actual bivariate CVRs and coordinated repinned negatives
         run: python examples/integrated_demo/test_formal_box_cvr_replay.py --axiom-source _axiom_box_cvr_review
+      - name: Checkout pinned AXIOM standalone decisive affine bundle verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 74bee4ef592f15a0f480b071bbdd8b8ba3519d34
+          path: _axiom_affine_bundle_review
+          persist-credentials: false
+      - name: Recheck actual four source-bound affine bundles and negative controls
+        run: python -B scripts/formal_affine_bundle.py verify --axiom-source _axiom_affine_bundle_review | cmp - experiments/formal-affine-bundle/actual-recheck.json

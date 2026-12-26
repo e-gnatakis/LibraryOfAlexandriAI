@@ -7,7 +7,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 
 ## Local acceptance and remaining gates — 26 December 2026
 
-The latest previously merged browser checkpoint ([#90](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/90), commit `e4835c46e9d65a87d83de67baed30a7463fa0c5d`, [CI 51903396147](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/51903396147)) independently checked actual Chrome at desktop/mobile widths. A separate [integrated local acceptance journey](../examples/local-acceptance/README.md) records actual safe HTTP, agent/CLI, private candidate and source-reproduction checks, their exact output, and explicit gates not performed. The observed global-runtime report passed those bounded checks; a fresh requirements-only environment was installed separately, but its acceptance invocation was not executed in the development environment because the permission review timed out. The new CI gate runs the journey in the fresh Explorer virtual environment and retains its exact result. Do not equate any of these with hosted public authentication, independent scientific review, full accessibility, legal/reuse clearance, or completion of all registry/source coverage.
+The latest previously merged browser checkpoint ([#90](https://github.com/e-gnatakis/LibraryOfAlexandriAI/pull/90), commit `e4835c46e9d65a87d83de67baed30a7463fa0c5d`, [CI 51903396147](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/51903396147)) independently checked actual Chrome at desktop/mobile widths. A separate [integrated local acceptance journey](../examples/local-acceptance/README.md) records actual safe HTTP, agent/CLI, private candidate and source-reproduction checks, their exact output, and explicit gates not performed. The observed global-runtime report passed those bounded checks; a fresh requirements-only environment was installed separately, but its acceptance invocation was not executed in the development environment because the permission review timed out. The separate exact [#91 CI 51904477516](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/51904477516) subsequently passed the fresh Explorer virtual-environment journey and actual Chrome, with independently retrieved [artifact 17894898729](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/51904477516/artifacts/17894898729) recording nine executed PASS capabilities, six explicit not-run gates and exact non-environment parity with the global report. The original locally blocked invocation remains NOT_RUN. Do not equate any of these with hosted public authentication, independent scientific review, full accessibility, legal/reuse clearance, or completion of all registry/source coverage.
 
 Candidate arithmetic and evidence dossiers are deliberately separate from the canonical registry. The inventory below therefore counts the seven discovery records and two comparison targets, not the new locally calculated CODATA, Palmer flipper and USGS submissions. None have been promoted.
 
@@ -41,7 +41,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 35 |
 | Evidence records with pinpoint locators | 18 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 451 |
+| Python test methods defined in source | 453 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 

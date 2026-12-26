@@ -52,8 +52,8 @@ def private_journey(root,expected,port):
     d=read_json(run('owner_candidate_discovery.py','--root',root,'--candidate','candidate.json','--queue','queue/queue.json','--queue-sha256',qpin,'--declaration',first.name,'--declaration',second.name,'--history','history2/history.json','--history-sha256',hpin,'--query','missing provenance declaration','--json'))
     require(len(d['rows'])==1,'private owner query count differs');r=d['rows'][0]
     require(r['candidate']['id']==c['id'] and r['matched_fields']==['obligations[4]'] and r['review_status']==expected['private_expected_review'] and r['calculation']['state']==expected['private_expected_intake'] and len(r['obligations'])==expected['private_open_obligations'],'owner candidate lookup differs')
-    require([x['declaration']['disposition'] for x in r['history']]==expected['private_expected_dispositions'] and all(x['declaration']['declaration_kind']=='synthetic_test' and not x['scientific_review_performed'] and not x['canonical_promotion_authorized'] for x in r['history']),'synthetic history differs')
-    require(not d['canonical_promotion_authorized'] and not d['scientific_review_performed'],'unexpected private authority')
+    require([x['declaration']['disposition'] for x in r['history']]==expected['private_expected_dispositions'] and all(x['declaration']['declaration_kind']=='synthetic_test' and x['reviewer_authenticated'] is False and not x['scientific_review_performed'] and not x['canonical_promotion_authorized'] for x in r['history']),'synthetic history differs')
+    require(not d['canonical_promotion_authorized'] and not d['scientific_review_performed'] and d['reviewer_authenticated'] is False,'unexpected private authority')
     # The same live safe server must NOT expose the temporary private queue or history.
     forbidden=['/'+str(queue).lstrip('/'),'/'+str(h2/'history.json').lstrip('/'),'/web/candidate.json','/queue/queue.json','/history2/history.json','/.git/config']
     denied=[get(port,path)[0] for path in forbidden];require(all(x==expected['forbidden_http_status'] for x in denied),'private or forbidden path exposed')

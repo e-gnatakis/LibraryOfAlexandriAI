@@ -181,6 +181,8 @@ The [bivariate product-square demonstration](experiments/formal-box-cover/README
 The [separate independent box certificates](experiments/formal-box-cover-certificates/README.md) now verify the exact original 11-leaf proof and rational refutation through a distinct integer method; the unresolved case has no certificate. No portable CVR or canonical admission is claimed.
 The [portable bivariate CVR transfer](experiments/formal-box-cover-cvr/README.md) independently rechecks both original proof/refutation records with exact unchanged certificate and report bytes. The unresolved case has no CVR; canonical admission remains denied.
 
+The [source-bound affine-family association](experiments/formal-affine-bundle/README.md) independently rechecks four exact AXIOM bundles, separating a false literal UNIQUE claim from a complete two-parameter solution family, a distinct valid alternate basis for the separate CONSISTENT claim, and a verified inconsistency dual. No general solver or canonical claim.
+
 
 
 ### Machine-consumable local API
