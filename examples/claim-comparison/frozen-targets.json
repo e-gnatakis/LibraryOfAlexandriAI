@@ -1,0 +1,55 @@
+{
+  "scope": "Hand-selected expected exact registered comparisons, not judgments of scientific compatibility.",
+  "archive_pins": {
+    "web/evidence-review.json": "713b0cc588b8d52406a6d16009ef782ae9b27307c93a3e4cfab80c6bb5e3fd05",
+    "web/auxiliary-review.json": "d644578b79afa823ce1ef5810250029a6daa2dc46a4a492ffedb520e162cbcb5",
+    "web/palmer-auxiliary-review.json": "4a2fc7c210b0a6d878de516b8adddb891323ba01e87990c8c22d85fbf1555870"
+  },
+  "cases": [
+    {
+      "select": ["alphaevolve-4x4-complex-matmul-48","claim-alphatensor-4x4-f2-rank47"],
+      "claim_ids": ["claim-alphaevolve-4x4-48","claim-alphatensor-4x4-f2-rank47"],
+      "formal": ["not_assessed","scoped_library_check"],
+      "reproduction": ["not_performed","factorization_identity"],
+      "staged_exact_statuses": [[],[]],
+      "staged_topic_statuses": [[],["ACCEPTED","ACCEPTED","ACCEPTED","ACCEPTED","REJECTED"]],
+      "auxiliary_statuses": [[],[]],
+      "pairs": [{"shared_urls":[],"forward":[],"reverse":[]}]
+    },
+    {
+      "select": ["claim-exp019-qmaps","claim-exp019-correlations"],
+      "claim_ids": ["claim-exp019-qmaps","claim-exp019-correlations"],
+      "formal": ["not_applicable","not_applicable"],
+      "reproduction": ["preserved_output_comparison","preserved_output_comparison"],
+      "staged_exact_statuses": [["ACCEPTED"],["REJECTED"]],
+      "staged_topic_statuses": [[],[]],
+      "auxiliary_statuses": [[],[]],
+      "pairs": [{"shared_urls":["https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/a4f45189e4e83bce89d43bb7f1920c41980826d6/data/exp019-independent/full-sample-comparison.json","https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/eb8bb0bb413ee746e9512189bcdc93695352b665/experiments/exp019-replay/audit.json"],"forward":[],"reverse":[]}]
+    },
+    {
+      "select": ["claim-alphatensor-f2-rank-lower-bound-39","claim-alphatensor-4x4-f2-rank47","claim-alphatensor-rank47-local-optimality-depth18"],
+      "claim_ids": ["claim-alphatensor-f2-rank-lower-bound-39","claim-alphatensor-4x4-f2-rank47","claim-alphatensor-rank47-local-optimality-depth18"],
+      "formal": ["not_claimed","scoped_library_check","author_reported"],
+      "reproduction": ["author_checks","factorization_identity","single_certificate"],
+      "staged_exact_statuses": [[],[],[]],
+      "staged_topic_statuses": [[],["ACCEPTED","ACCEPTED","ACCEPTED","ACCEPTED","REJECTED"],[]],
+      "auxiliary_statuses": [[],[],[]],
+      "pairs": [
+        {"shared_urls":[],"forward":[["rel-lower-bound-constrains-alphatensor-upper-bound"]],"reverse":[]},
+        {"shared_urls":[],"forward":[],"reverse":[]},
+        {"shared_urls":[],"forward":[],"reverse":[["rel-local-optimality-constrains-rank46-search"]]}
+      ]
+    },
+    {
+      "select": ["claim-noaa-marine-co2-decade-contrast","claim-palmer-penguin-sample-body-mass"],
+      "claim_ids": ["claim-noaa-marine-co2-decade-contrast","claim-palmer-penguin-sample-body-mass"],
+      "formal": ["not_applicable","not_applicable"],
+      "reproduction": ["not_performed","not_performed"],
+      "staged_exact_statuses": [[],[]],
+      "staged_topic_statuses": [[],[]],
+      "auxiliary_statuses": [["ACCEPTED","REJECTED"],["ACCEPTED","ACCEPTED","ACCEPTED","REJECTED"]],
+      "pairs": [{"shared_urls":[],"forward":[],"reverse":[]}]
+    }
+  ],
+  "unknown_or_duplicate": [["claim-unknown","claim-exp019-correlations"],["claim-exp019-qmaps","exp019-qmaps"],["claim-exp019-qmaps"],["claim-exp019-qmaps","claim-exp019-correlations","claim-noaa-marine-co2-decade-contrast","claim-palmer-penguin-sample-body-mass"]]
+}

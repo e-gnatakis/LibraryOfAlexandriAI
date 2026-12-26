@@ -49,6 +49,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Build lightweight local graph exploration using free tools ([local Knowledge Graph explorer](../web/graph.html)); nodes and edges are read directly from the canonical JSON registries.
 - [x] Add shortest directed evidence-path discovery between registered entities, exposing the basis, notes, and source URLs for every traversed relation; never infer missing edges.
 - [x] Add [bounded directed multi-path and predicate-filtered CLI queries](GRAPH_QUERY.md) with exact source digests, optional trusted pin checks, provenance and explicit truncation/no-path semantics.
+- [x] Add [source-centric discovery](../examples/source-impact/README.md) with exact source/evidence lookup and retained original edge direction.
+- [x] Add [exact claim comparison workspace](../examples/claim-comparison/README.md) with separate scopes, archive evidence roles, original directed paths and no scientific comparability judgment.
 - [ ] Track provenance and source versions.
 
 ## Phase 5 — Reproducibility and analysis

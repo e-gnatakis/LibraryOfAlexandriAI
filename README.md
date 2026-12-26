@@ -132,6 +132,8 @@ not a new scientific discovery or canonical verification. The separate [portable
 
 The [source-impact explorer](examples/source-impact/README.md) starts from an exact artifact, source URL, evidence ID or claim, with bounded context traversal and original directed relationships. The EXP-019 source supports one exact comparison but contradicts a different scalar target; the interface exposes scopes and evidence without inferring new facts. Python CLI and browser JSON results agree on the reviewed snapshot.
 
+The [claim comparison workspace](examples/claim-comparison/README.md) displays two or three exact claim scopes, assessment dimensions, distinct exact versus topic-only archived evidence, and recorded directed paths. Shared URLs do not imply comparable scientific claims. See the [local acceptance crosswalk and remaining product gates](docs/MVP.md#current-implementation-status-and-acceptance-crosswalk).
+
 ### Demonstrate exact proof over a whole interval
 
 The [shifted-square interval demonstration](experiments/formal-interval-cover/README.md)

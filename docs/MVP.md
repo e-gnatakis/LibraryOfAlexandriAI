@@ -82,6 +82,62 @@ A v0.1 implementation is acceptable when:
 4. Add a lightweight static or local browser interface only after the command-line workflow is reliable.
 5. Publish a read-only API/export only when the data contract and usage patterns are stable.
 
-## Current implementation status
+## Current implementation status and acceptance crosswalk
 
-This document specifies the intended product boundary. The repository currently contains versioned JSON registries, case studies, a JSON Schema, a standard-library validator, a local command-line search and record-inspection tool, sourced relation traversal, and an early static browser explorer. GitHub Actions checks registry validity, the Python search tests, and browser JavaScript syntax. A hosted search service, visual graph explorer, public API, and automated external-source discovery are not yet implemented.
+The **local read-only discovery workflow** described above is implemented.
+It is not a hosted research service, independently validated universal
+knowledge base, or completed scientific verification project. The
+registry currently contains 38 repository records, 69 entities, 35
+sourced relations and nine candidate claim/comparison records; canonical
+verification records are zero, which is not a scientific failure verdict.
+
+The following executable checks support the local v0.1 acceptance
+requirements. The [actual current-registry acceptance test](../tests/test_mvp_acceptance.py)
+uses real registry content rather than only synthetic fixtures.
+
+| v0.1 requirement | Current evidence |
+| --- | --- |
+| AlphaEvolve title and arXiv ID lookup | Actual real-record search in `test_mvp_acceptance.py`; title/identifier CLI tests in `test_search_registry.py`. |
+| AlphaFold primary vs independent assessment | Real distinct IDs, types, sources and CASP14 scope in `test_mvp_acceptance.py`. Identified assessment is not Library replication. |
+| Claim scope and limitations | Actual claim dossiers, all-record coverage in `test_claim_evidence_export.py`, keyboard and narrow-screen Explorer in `explorer-browser.cjs`. |
+| Relationship source, basis and reachable endpoint | Actual source-impact and directed graph tests in `test_source_impact.py`, `test_graph_query.py`; existing graph and source-impact browser navigation tests. |
+| Unknown/unassessed vs negative | Actual archived EXP-019 statuses versus unassessed AlphaEvolve in `test_mvp_acceptance.py`; exact-target vs topic-only evidence comparison in `test_claim_comparison.py`. |
+| Invalid JSON, duplicate IDs and dangling endpoint rejection | `test_mvp_acceptance.py`, `test_registry_schema.py`, `test_registry_invariants.py`, and exact duplicate detection. |
+| Local search/inspection without paid APIs or keys | Existing local CLI and static Explorer, actual local HTTP claim export/consumer tests; source-impact and claim comparison read only pinned local bytes. |
+
+### Implemented local capabilities
+
+- Versioned JSON registry contracts, schema and validation, exact
+  search, record inspection and graph traversal.
+- Static [Research Explorer](../web/index.html), [Knowledge Graph](../web/graph.html),
+  [Source Impact](../examples/source-impact/README.md), and
+  [claim comparison](../examples/claim-comparison/README.md). Responsive
+  keyboard/width browser tests are part of CI, not a complete screen
+  reader or accessibility conformance audit.
+- Local read-only versioned [claim evidence export](CLAIM_EVIDENCE_EXPORT.md),
+  v0.1–0.3 static claim API and pin-verifying clients, and
+  [workflow archive API](WORKFLOW_ARCHIVE_API.md), with actual local HTTP
+  tests. These are **not publicly hosted endpoints**.
+- Exact scoped noncanonical scientific arithmetic, formal examples,
+  reproduction artifacts, portable evidence and actual replay tools.
+  Archived summary views do not execute or approve underlying claims.
+
+### Outstanding before a broader public research infrastructure
+
+- Versioning and migration policy for public data/graph contracts,
+  hosted read-only API hardening and deployment (no public hosted
+  deployment claimed), broader source discovery and contributor review.
+- Complete repository-source and license component audits, remaining
+  third-party dataset/file rights, and the Library's own license and
+  contribution reuse policy. Presence of a public source is not
+  redistribution permission.
+- Expand source coverage and immutable pinpoint evidence across scientific
+  domains; reviewed/adopted claim admission is separate from candidate
+  discovery; independent scientific review and replication remain open
+  where recorded. No production scientific truth claims.
+- Full accessibility and screen-reader testing, deployment operations,
+  and sustained independent user/researcher feedback.
+
+These are product milestones, not a completion percentage or a
+substitute for independent review. The free-first local workflow remains
+usable independently of any hosted service.

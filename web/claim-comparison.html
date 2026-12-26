@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare claim evidence — Library of AlexandriAI</title><link rel="stylesheet" href="./graph.css"><link rel="stylesheet" href="./source-impact.css"><link rel="stylesheet" href="./claim-comparison.css">
+<script src="./source-impact-query.js" defer></script><script src="./claim-comparison-query.js" defer></script><script src="./claim-comparison.js" defer></script></head>
+<body><header class="top"><a href="./index.html">← Research Explorer</a><strong>Library of AlexandriAI</strong><a href="./source-impact.html">Source Impact ↗</a><a href="./graph.html">Knowledge Graph ↗</a></header>
+<main><section class="intro"><p class="eyebrow">CLAIM COMPARISON · REVIEWED SNAPSHOT v0.1</p><h1>Compare the evidence, not the headlines.</h1>
+<p>Inspect two or three exact claims side by side. Different scopes or methods do not become equivalent merely because they share a source or a graph path.</p></section>
+<p id="compare-load" role="status">Checking exact registry and archive summary bytes…</p><p id="compare-error" role="alert" hidden></p>
+<section id="compare-content" hidden>
+<div class="impact-panel"><h2>Select claims</h2><p class="muted">Presets illustrate distinct scopes. They don't assign a common score or scientific judgment.</p>
+<div class="impact-examples"><button type="button" data-preset="matrix">Complex vs F₂ matrix claims</button><button type="button" data-preset="exp019">EXP-019 comparison targets</button><button type="button" data-preset="rank">Lower, upper and local rank bounds</button><button type="button" data-preset="science">NOAA and Palmer arithmetic</button></div>
+<form id="compare-form"><label for="claim-one">Claim one</label><select id="claim-one" required></select><label for="claim-two">Claim two</label><select id="claim-two" required></select><label for="claim-three">Claim three (optional)</label><select id="claim-three"></select>
+<label for="compare-hops">Max directed path hops per pair</label><select id="compare-hops"><option>1</option><option>2</option><option selected>3</option><option>4</option></select><button type="submit">Compare exact claims</button></form></div>
+<section class="impact-panel" id="compare-result" tabindex="-1" aria-live="polite"></section></section></main></body></html>
