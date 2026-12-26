@@ -94,4 +94,4 @@ jobs:
           path: _axiom_source_workflow_review
           persist-credentials: false
       - name: Replay complete and blocked actual source-bound workflows
-        run: python examples/integrated_demo/test_source_bound_workflow.py --axiom-source _axiom_source_workflow_review
+        run: python examples/integrated_demo/test_source_bound_workflow_replay.py --axiom-source _axiom_source_workflow_review

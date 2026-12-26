@@ -95,7 +95,7 @@ Regression commands:
 
 ```sh
 python tests/test_source_bound_workflow.py
-python examples/integrated_demo/test_source_bound_workflow.py --axiom-source /tmp/axiom-source-workflow
+python examples/integrated_demo/test_source_bound_workflow_replay.py --axiom-source /tmp/axiom-source-workflow
 ```
 
 The first covers exact archived body and source bindings, repinned false
