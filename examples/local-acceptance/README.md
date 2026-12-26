@@ -1,0 +1,39 @@
+# Integrated local acceptance journey
+
+This is one real bounded local user/agent journey, not a percentage of scientific or commercial completion. It checks the fixed trusted local source profiles and runs actual commands/sockets in one invocation.
+
+From the trusted matching checkout:
+
+```sh
+python -m venv .venv
+# Activate the virtual environment before installing:
+python -m pip install -r requirements-ci.txt
+python -B scripts/local_acceptance.py
+```
+
+The test creates a temporary private **synthetic** candidate fixture outside the checkout, starts a loopback-only server, then runs the existing intake, review and owner discovery commands. It cleans up the temporary directory and shuts down the server. It never uses a network source other than its own loopback server, never alters registry/graph bytes and never admits a canonical record. Existing pinned source reports and research packets are regenerated, not treated as new scientific evidence.
+
+## Actual acceptance evidence and crosswalk
+
+The exact [frozen targets](frozen-targets.json) SHA-256 `079300be6510f7f9e34a3e162673164a23fc142196a8779f80f0ef9f1900fa8e` predate implementation. The actual [development global-runtime result](global-local-result.json) SHA-256 `c9c8defa6c7d2b84f97968c6c0a5fdef4e1255031998857b5c4d3cbd34b56b10` was produced on Python 3.12.16 with jsonschema 4.26.0. All nine bounded capabilities in that actual run passed:
+
+| Local capability | Executed evidence |
+|---|---|
+| Safe human Explorer delivery | Actual GET and exact SHA-256 parity over all 128 explicitly allowlisted assets; loopback bind |
+| Agent claim/graph/impact/compare/license | Five live HTTP, independent client and CLI byte-equivalent queries against prior fixed pins |
+| Historical candidate discovery and scoped evidence | Both exact browser JSON exports regenerated and fetched over HTTP, preserving original bytes |
+| Private local contribution workflow | Actual submit → synthetic changes-requested decision → append synthetic deferred decision → owner search; nine open obligations, no canonical authority, six private/forbidden routes denied (404) |
+| Portable local research evidence | Two exact archived NOAA and Palmer packet exports/receipts, actual descriptive local replay, 13 and 18 artifact bodies; no AXIOM replay in these packet checks |
+| New empirical evidence and source history | Six scoped report bytes regenerated: CODATA rounding, Palmer flipper lengths, USGS reported depths, and actual recorded no drift plus two synthetic controls |
+| Registry and graph integrity | Exact registry JSON-file digests before/after, zero canonical records |
+
+The actual independent fresh environment setup separately created a Python 3.12.16 virtual environment and installed the requirement jsonschema 4.26.0, with observed dependencies attrs 26.1.0, jsonschema-specifications 2025.9.1, referencing 0.37.0, rpds-py 2026.12.2, typing-extensions 4.16.0. **The acceptance invocation in that development virtual environment was NOT_RUN**: automatic permission review timed out twice before execution. The successful global-runtime report is not represented as a cold-venv run. The new CI gate executes the exact journey inside the fresh Explorer virtual environment and retains the machine-readable output as a build artifact; the other real Chrome tests still run. Require actual successful exact CI and independent audit before claiming this cold-readiness gate passed. No source download or actual scientific review is performed by this command.
+
+## What this does not establish
+
+- Actual browser interaction is separate real Chrome CI, not this HTTP journey. The prior [#90 exact CI](https://github.com/e-gnatakis/LibraryOfAlexandriAI/actions/runs/51903396147) ran desktop/mobile navigation; full accessibility and assistive-technology review remain open.
+- No live source refetch, full official CODATA table recheck or independent scientific source authentication here. Source versions and limits remain explicit. Only the existing local pinned source cases are replayed.
+- AXIOM or Lean backend reexecution is handled by separate actual workflows, not the packet archive checks. Independent scientific review and canonical binding remain unresolved.
+- No public deployment, hosted auth, production security assessment, real reviewer trust/authentication, full data/third-party rights, or project license/contribution reuse decision. No graph-wide claim/locator coverage or catalog completeness claim.
+
+Every item is scoped. The machine report separates executed `PASS` checks from named `not_run` gates; there is no aggregate completion number.
