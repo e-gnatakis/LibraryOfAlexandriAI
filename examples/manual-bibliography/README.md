@@ -61,3 +61,29 @@ ATG is a separate generic candidate with two primary manuscript source links and
 The N0 comparison is a separate generic candidate, not a proof of RH/GRH or the complete ATG framework. Its exact source-grounded finite claims and native matrix-rank-only report are distinct from the read-only catalog. No confirmed DOI or exact arXiv identity is recorded, no source text copied, and no new canonical record or licensing grant made.
 
 The N0 distortion comparison is a distinct follow-up, not a revision of the prior exact-planar impossibility. Its error measure is absolute additive squared-distance error; the attained minimum lies strictly above 1/6 and at most 791/2500 by a non-optimality-certified witness. The earlier N0 report is linked as predecessor evidence and not duplicated as a new archived report. Native signed rank/minor checks do not verify the entire analytic argument. No confirmed DOI or arXiv identity, canonical admission or licensing grant is added.
+
+### Resolve exact archived-report references
+
+Use the separate read-only CLI with an **exact** public catalog candidate ID:
+
+```sh
+python -B scripts/candidate_report_references.py alpoge-n0-planar-distortion-01
+python -B scripts/candidate_report_references.py alpoge-n0-planar-obstruction-01
+```
+
+The first resolves a declared predecessor report reference to the other
+candidate's existing archived report. The second returns the same reference
+in its incoming list. Both candidate artifact hashes, evidence IDs, recorded
+scopes and review/calculation statuses remain separate. The entire catalog is
+validated using its existing pin and archived artifact checks before resolving.
+
+A cross-candidate match requires equality of both the non-null recorded
+SHA-256 and exact source URL. Same-candidate archives are excluded.
+`EXACT_REFERENCE_MATCH` means exactly one match,
+`AMBIGUOUS_REFERENCE_MATCH` retains all matches without choosing one,
+`NO_CROSS_CANDIDATE_MATCH` means none in this catalog, and `NO_DIGEST`
+means no hash was declared. Unknown IDs and invalid catalog pins exit 2.
+Missing matches do not establish absence of evidence elsewhere. No raw report
+is returned; no report is replayed, source identity authenticated, scientific
+dependency or truth inferred, or canonical record admitted. Existing catalog
+CLI output, browser snapshot, safe paths and graph registries are unchanged.
