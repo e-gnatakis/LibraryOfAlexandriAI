@@ -141,6 +141,8 @@ The [portable interval CVR transfer](experiments/formal-interval-cover-cvr/READM
 
 The [bivariate product-square demonstration](experiments/formal-box-cover/README.md) extends the exact cover to a closed rational rectangle, checking all 11 certified tensor leaves, a false rational witness and a bounded unresolved case against a frozen direct endpoint oracle. No portable certificate is claimed.
 The [separate independent box certificates](experiments/formal-box-cover-certificates/README.md) now verify the exact original 11-leaf proof and rational refutation through a distinct integer method; the unresolved case has no certificate. No portable CVR or canonical admission is claimed.
+The [portable bivariate CVR transfer](experiments/formal-box-cover-cvr/README.md) independently rechecks both original proof/refutation records with exact unchanged certificate and report bytes. The unresolved case has no CVR; canonical admission remains denied.
+
 
 
 ### Machine-consumable local API

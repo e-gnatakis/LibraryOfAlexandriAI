@@ -172,3 +172,12 @@ jobs:
           persist-credentials: false
       - name: Replay independent bivariate certificates and repinned negatives
         run: python examples/integrated_demo/test_formal_box_certificates_replay.py --axiom-source _axiom_box_certificate_review
+      - name: Checkout pinned AXIOM portable bivariate CVR verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 7b3d9dcdbccfd78732ff55f01a7a2122a0eec242
+          path: _axiom_box_cvr_review
+          persist-credentials: false
+      - name: Recheck portable actual bivariate CVRs and coordinated repinned negatives
+        run: python examples/integrated_demo/test_formal_box_cvr_replay.py --axiom-source _axiom_box_cvr_review
