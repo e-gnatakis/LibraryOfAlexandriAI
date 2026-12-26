@@ -82,6 +82,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Preserve and actually verify two [literal NOEMA reported quantity associations](../experiments/noema-quantity-bridge/README.md) through exact AXIOM adapter/source mapping, distinct authored provenance and no new canonical/graph authority.
 - [x] Preserve an [established formal algebra identity demonstration](../experiments/formal-sophie-germain/README.md) with actual independent polynomial certificate verification, negative witness and explicit resource nonproof; separate from scientific/canonical registry.
 - [x] Export and independently recheck its two [portable formal CVRs](../experiments/formal-sophie-germain-cvr/README.md) under AXIOM common schema, with exact original certificate/report bytes, explicit canonical denial and no resource-nonproof CVR.
+- [x] Add an [established formal whole-interval inequality demonstration](../experiments/formal-interval-cover/README.md) with exact independent Bernstein-cover certificate, rational negative witness and known-true depth-limit nonproof; separate noncanonical formal evidence.
 - [x] Add an opt-in v0.2 auxiliary evidence profile and pin-verifying local client for the exact archived NOAA finite transfer; retain v0.1 and deny canonical promotion.
 - [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
 - [ ] Support independent contributors and research groups.
