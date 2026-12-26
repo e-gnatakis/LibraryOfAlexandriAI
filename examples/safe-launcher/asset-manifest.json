@@ -729,14 +729,14 @@
     {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/research-candidates.js",
-      "sha256": "4a519dc4048b52a47e592235750fe69ff9a8f52c6e2bbc740ab252c13329d396",
-      "size_bytes": 4917
+      "sha256": "eae9dd3969aead4de0a7cfb3a76a6cbf532b6377349979701a52520d494c2d63",
+      "size_bytes": 5101
     },
     {
       "content_type": "application/json; charset=utf-8",
       "path": "web/research-candidates.json",
-      "sha256": "190bca8fef330fa2b8d6456bf6ff9008d3dc8c15fa8ea898d122aacdada9abad",
-      "size_bytes": 50140
+      "sha256": "b26a39b398617c826aa59a790c34c67c03afd938cf69e2e2269b223c576be242",
+      "size_bytes": 57649
     },
     {
       "content_type": "application/json; charset=utf-8",

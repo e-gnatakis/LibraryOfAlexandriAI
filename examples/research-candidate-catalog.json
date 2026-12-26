@@ -123,6 +123,19 @@
           "sha256": "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd"
         }
       ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/atg-unit-distance-bridge-claim.json",
+        "sha256": "8447acd1a298dec66815d722cd9bf94ee8a0df032aeea80fc6418ce436a6538d"
+      },
+      "context": [],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/atg-unit-distance-bridge-report.json",
+          "sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26"
+        }
+      ]
     }
   ],
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG-MANIFEST/0.1"

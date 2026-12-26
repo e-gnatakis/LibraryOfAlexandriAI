@@ -1,5 +1,5 @@
 "use strict";
-const PIN = "190bca8fef330fa2b8d6456bf6ff9008d3dc8c15fa8ea898d122aacdada9abad";
+const PIN = "b26a39b398617c826aa59a790c34c67c03afd938cf69e2e2269b223c576be242";
 const $ = id => document.getElementById(id);
 let snapshot = null;
 const el = (tag, text, parent) => {
@@ -48,12 +48,14 @@ function claim(row) {
   const c = row.candidate, box = section($("claims"), c.title, row.review_status + " · Calculation: " + row.calculation_status);
   el("p", c.id, box); el("p", c.claim, box); el("p", "Scope: " + c.scope, box);
   el("h4", "Bibliographic context (navigation only)", box);
+  if (!row.bibliographic_context.length) el("p", "No confirmed exact bibliographic identity recorded.", box);
   for (const l of row.bibliographic_context) el("p", l.identity + " — " + l.scope, box);
   el("h4", "Archived reports (not replayed by view)", box);
   for (const r of row.reports) {
     el("p", r.status + ": " + r.recorded_scope, box);
     el("code", r.sha256, box); source(box, r.source_url, r.evidence_id);
   }
+  if (c.provenance) el("p", "Recorded provenance: " + c.provenance, box);
   el("h4", "Recorded limitations", box);
   const ul = el("ul", null, box);
   for (const lim of c.limitations) el("li", lim, ul);

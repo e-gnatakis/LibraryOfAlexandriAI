@@ -77,13 +77,17 @@ class SafeExplorerTest(unittest.TestCase):
                     self.assertEqual(self.get(port,"/web/private-untracked.json")[0],404)
                     self.assertEqual(self.get(port,"/examples/codata-metrology/candidate-queue.json")[0],404)
                     self.assertEqual(self.get(port,"/examples/manual-bibliography/count-catcher-v1.json")[0],404)
-                    for name in ("codata2022-stefan-bibliography.json", "stefan-boltzmann-prefix-claim.json", "stefan-boltzmann-prefix-report.json", "stefan-boltzmann-prefix-source-metadata.json"):
+                    for name in ("codata2022-stefan-bibliography.json", "stefan-boltzmann-prefix-claim.json", "stefan-boltzmann-prefix-report.json", "stefan-boltzmann-prefix-source-metadata.json", "atg-unit-distance-bridge-claim.json", "atg-unit-distance-bridge-report.json", "atg-unit-distance-bridge-source-metadata.json", "atg-unit-distance-bridge-candidate.md"):
                         self.assertEqual(self.get(port,"/examples/manual-bibliography/"+name)[0],404)
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
                     note=d/"examples/manual-bibliography/count-catcher-v1.json";raw=note.read_bytes();note.write_bytes(raw+b" ")
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
                     note.write_bytes(raw)
                     report=d/"examples/manual-bibliography/stefan-boltzmann-prefix-report.json";raw=report.read_bytes();report.write_bytes(raw+b" ")
+                    self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
+                    report.write_bytes(raw)
+                    self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
+                    report=d/"examples/manual-bibliography/atg-unit-distance-bridge-report.json";raw=report.read_bytes();report.write_bytes(raw+b" ")
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
                     report.write_bytes(raw)
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)

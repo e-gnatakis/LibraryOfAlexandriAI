@@ -16,8 +16,8 @@ import research_candidate_catalog as catalog
 class ResearchCandidateCatalogTests(unittest.TestCase):
     def test_real_archives_and_distinct_statuses(self):
         view = catalog.catalog()
-        self.assertEqual(view["coverage"], {"bibliographic_identities": 6, "claim_candidates": 5})
-        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 7)
+        self.assertEqual(view["coverage"], {"bibliographic_identities": 6, "claim_candidates": 6})
+        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 8)
         for paper in view["bibliography"]:
             self.assertEqual(paper["status"], "DISCOVERED")
             self.assertIsNone(paper["claim_status"])
@@ -46,6 +46,21 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
         self.assertEqual([c["candidate"]["id"] for c in stefan["claims"]], ["stefan-boltzmann-codata2022-prefix-01"])
         self.assertEqual(stefan["claims"][0]["reports"][0]["sha256"], "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd")
         self.assertIn("coarse premise INCONCLUSIVE", stefan["claims"][0]["reports"][0]["recorded_scope"])
+        atg = catalog.catalog(query="atg-unit-distance-bridge-01")
+        self.assertEqual(atg["bibliography"], [])
+        self.assertEqual([c["candidate"]["id"] for c in atg["claims"]], ["atg-unit-distance-bridge-01"])
+        row = atg["claims"][0]
+        self.assertEqual(row["bibliographic_context"], [])
+        self.assertEqual((row["review_status"], row["calculation_status"]), ("UNREVIEWED", "NOT_PERFORMED"))
+        self.assertEqual(row["reports"][0]["sha256"], "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26")
+        self.assertIs(row["reports"][0]["replayed_by_view"], False)
+        for text in ("Native residual identity ACCEPTED", "finite 36-pair graph", "[1/2,5] INCONCLUSIVE"):
+            self.assertIn(text, row["reports"][0]["recorded_scope"])
+        for text in ("non-native arithmetic", "not counterexamples under r^2=2"):
+            self.assertIn(text, row["candidate"]["scope"])
+        primary = [e for e in row["candidate"]["evidence"] if e["type"]=="primary_manuscript"]
+        self.assertEqual([e["id"] for e in primary], ["ev-atg-dec11-manuscript", "ev-atg-unit-distance-manuscript"])
+        self.assertTrue(all(e["artifact_sha256"] is None and e["license_declared"] is None for e in primary))
         self.assertEqual(catalog.catalog(query="absent-unique-token")["claims"], [])
         longley = next(p for p in catalog.catalog()["bibliography"] if p["identity"].startswith("doi:10.1080"))
         self.assertEqual(longley["observations"][0]["observed_utc_date"], "2026-12-26")
@@ -58,11 +73,13 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
             shutil.copytree(ROOT / "examples/manual-paper-candidates", root / "examples/manual-paper-candidates")
             manifest = root / catalog.MANIFEST
             shutil.copyfile(ROOT / catalog.MANIFEST, manifest)
-            target = root / "examples/manual-bibliography/count-catcher-nohint-report.json"
-            target.write_bytes(target.read_bytes() + b" ")
-            with self.assertRaisesRegex(ValueError, "pin mismatch"):
-                catalog.catalog(root)
-            shutil.copyfile(ROOT / target.relative_to(root), target)
+            for name in ("count-catcher-nohint-report.json", "atg-unit-distance-bridge-report.json"):
+                with self.subTest(name=name):
+                    target = root / "examples/manual-bibliography" / name
+                    target.write_bytes(target.read_bytes() + b" ")
+                    with self.assertRaisesRegex(ValueError, "pin mismatch"):
+                        catalog.catalog(root)
+                    shutil.copyfile(ROOT / target.relative_to(root), target)
             data = json.loads(manifest.read_bytes())
             for path in ("examples/manual-bibliography/../count-catcher-v1.json", "registry/entities.json"):
                 with self.subTest(path=path):
