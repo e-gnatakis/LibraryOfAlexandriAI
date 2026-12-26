@@ -11,6 +11,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add a standard-library registry validator and pull-request workflow.
 - [ ] Audit every repository record against its canonical source; prioritize unknown and mixed license records.
 - [x] Pin upstream evidence for each catalogued license component in the initial 38 repositories.
+- [x] Build a [component-level license inventory](../examples/license-inventory/README.md) for all 59 recorded declarations and independently recheck eight prioritized raw source files; uninspected and unresolved terms explicit, no reuse approval.
 - [ ] Resolve remaining third-party, dataset and file-specific terms before adopting individual resources.
 - [ ] Select and publish the Library's own license and contribution reuse policy.
 - [ ] Add source snapshots or immutable commit/release references where useful.
