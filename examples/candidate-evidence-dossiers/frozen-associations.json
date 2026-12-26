@@ -1,0 +1,104 @@
+{
+  "base_commit": "525630ea89829dfe452e98f0360287905c36c926",
+  "profiles": [
+    {
+      "candidate_claim": "The conservative rounding interval for the proton-electron quotient of the displayed 2022 CODATA kilogram masses overlaps the rounding interval of the displayed dimensionless proton-electron mass ratio.",
+      "candidate_id": "codata2022-proton-electron-ratio-rounding-consistency",
+      "candidate_scope": "Exactly three published numeric rows in the NIST 2022 CODATA ASCII table at the pinned source bytes; half a last printed unit per value, closed rational intervals, no measurement uncertainty propagation.",
+      "candidate_sha256": "4f9dc7a2d9fe064dc898671990d4442a209ff37451929c9ea299418247200980",
+      "evidence_id": "ev-codata2022-displayed-masses-ratio",
+      "expected_outcome": {
+        "central_ratio": "167262192595000/91093837139",
+        "negative_control": "DISJOINT",
+        "rounding_consistency": "OVERLAP"
+      },
+      "intake_state": "NOT_PERFORMED",
+      "method_scope": "exact displayed-value rational rounding interval overlap",
+      "open_obligations": 5,
+      "profile": "codata-metrology",
+      "queue_sha256": "df86dd2f88659e7ec077e5f0bc789aa9cd350e9ac6f248a5a197c65d51b0c896",
+      "report_format": "LIBRARY-CODATA-ROUNDING-CONSISTENCY/0.1",
+      "report_sha256": "20c6d27b1492a29ecb4944c04d0a733d192851b85548e597094874421ccfdfd8",
+      "review_status": "UNREVIEWED",
+      "source_locator": "Lines 107, 280, 288; quantity, value, uncertainty and unit columns.",
+      "source_sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+      "source_url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+    },
+    {
+      "candidate_claim": "Among pinned recorded nonmissing flipper-length observations, the exact sample mean is 28683/151 mm for Adelie, 3329/17 mm for Chinstrap and 26714/123 mm for Gentoo.",
+      "candidate_id": "palmer-penguins-flipper-length-observed-species-means",
+      "candidate_scope": "Exactly the author-distributed raw field observation CSV, 344 rows; include all 342 with positive integer Flipper Length (mm), exclude two literal NA flipper lengths only; no exclusion based on sex or other measurements. Unadjusted sample means by recorded species, not population estimates.",
+      "candidate_sha256": "1d47de47e9036d5f6d8de3685021f231a194968ad579c68b70664c5bb99483f8",
+      "evidence_id": "ev-palmer-flipper-sample-raw-csv",
+      "expected_outcome": {
+        "contrast_mm": [
+          "15068/2567",
+          "505805/18573",
+          "44671/2091"
+        ],
+        "included_rows": 342,
+        "missing_flipper_rows": 2,
+        "source_rows": 344,
+        "species_means_mm": [
+          "28683/151",
+          "3329/17",
+          "26714/123"
+        ]
+      },
+      "intake_state": "NOT_PERFORMED",
+      "method_scope": "observed integer-millimetre sample means and pairwise exact rational contrasts",
+      "open_obligations": 4,
+      "profile": "palmer-flipper",
+      "queue_sha256": "0d386d59242dec866a7bfea94c99218145b706a2344e4cd6686322b177d13c79",
+      "report_format": "LIBRARY-PALMER-PENGUINS-FLIPPER-SAMPLE/0.1",
+      "report_sha256": "1be17f8307e75dcdc31b737c250d0a7bc0ebd0264c9e6ba4f978af5bda87629e",
+      "review_status": "UNREVIEWED",
+      "source_locator": "All 344 original data rows; Flipper Length (mm), Species and sample identity columns; literal NA excluded only in flipper-length column.",
+      "source_sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+      "source_url": "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv"
+    },
+    {
+      "candidate_claim": "In the exact US-contributor ComCat CSV for reviewed earthquake events with reported magnitude at least 6 in 2024 Q1, the 23 mww records have a reported-depth median of 31 km and range 9.471 to 621.081 km; the one mb record has reported depth 10 km.",
+      "candidate_id": "usgs-comcat-2024-q1-us-reviewed-depth-summary",
+      "candidate_scope": "Fixed returned CSV, 24 distinct IDs, 2024-01-01T00:00:00Z to 2024-03-31T23:59:59.999Z inclusive, contributor=us, all net/locationSource/magSource us, earthquake, reviewed and preferred mag >=6. All 24 reported depths present; keep mww and mb separate. No catalog completeness or magnitude conversion.",
+      "candidate_sha256": "065a16ff239a8931d9b5cf893e40ad6a351485a393fd02c1059613e9be5fae63",
+      "evidence_id": "ev-usgs-comcat-2024-q1-us-depth-csv",
+      "expected_outcome": {
+        "actual_repeat": "SAME_BYTES",
+        "event_rows": 24,
+        "strata": [
+          {
+            "event_rows": 1,
+            "mag_type": "mb",
+            "median_km": "10"
+          },
+          {
+            "event_rows": 23,
+            "mag_type": "mww",
+            "median_km": "31"
+          }
+        ],
+        "synthetic_controls": [
+          "REORDERED_IDENTICAL_ROWS",
+          "RECORDS_CHANGED"
+        ]
+      },
+      "intake_state": "NOT_PERFORMED",
+      "method_scope": "reported catalog depths by exact magnitude type, no pooling",
+      "open_obligations": 5,
+      "profile": "usgs-comcat-q1",
+      "queue_sha256": "c9fbdfe4ce8a9cb33b47883f77020a735bf4412d54c51297a28a092d9081ee79",
+      "report_format": "LIBRARY-USGS-COMCAT-DEPTH-SNAPSHOT/0.1",
+      "report_sha256": "aa0d794501d292fdc4976ec5615f43bf197ff6c0b9faed163c910665845172ac",
+      "review_status": "UNREVIEWED",
+      "source_locator": "All 24 returned data lines 2–25; depth, magType, mag, time, id, type, status, net, locationSource and magSource columns.",
+      "source_sha256": "de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e",
+      "source_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01T00:00:00Z&endtime=2024-03-31T23:59:59.999Z&minmagnitude=6&eventtype=earthquake&reviewstatus=reviewed&contributor=us&orderby=time-asc"
+    }
+  ],
+  "usgs_history_pins": {
+    "actual-repeat": "58e4370029f42cad438d6b12814ec5332b9d8a9de3c9858e8fed292f38073d49",
+    "synthetic-drift": "eb50db3689cf0830b6218ba280b642728ff5416033624dd7f7c2529ae037bc63",
+    "synthetic-reordered": "fd9ba73b3a3547caa223f8d3169b20ac50e23f3162a82e8b64832452a32901c0"
+  }
+}
