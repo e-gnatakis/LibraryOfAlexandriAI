@@ -15,9 +15,9 @@ Open http://127.0.0.1:8767/web/. The launcher serves only exact allowlisted asse
 ## Interfaces
 
 - **Research Explorer** — search and inspect claims, papers, repositories, artifacts, evidence, limitations, and record metadata.
-- **Knowledge Graph** — open http://127.0.0.1:8767/web/graph.html to explore registered entities and sourced relationships. Filter by text or entity type, select nodes to focus their one-hop neighbourhood, inspect directed predicate labels, source URLs and relation bases, navigate to connected entities, and discover shortest recorded directed evidence paths between any two entities.
+- **Knowledge Graph** — open http://127.0.0.1:8767/web/graph.html to explore registered entities and sourced relationships. Filter by text or entity type; use the labelled **Matching graph entity** picker and **Open selected entity** if a dense diagram is hard to navigate. Select nodes to focus their one-hop neighbourhood, inspect directed predicate labels, source URLs and relation bases, navigate to connected entities, and discover shortest recorded directed evidence paths between any two entities.
 
-- **Evidence Review** — open http://localhost:8000/web/evidence-review.html to search experimental records by claim, source or theorem and filter by recorded verdict. Inspect exact scope, hashes, review obligations and limitations; the canonical count is separate. The static view is derived from the pinned inspector with `python scripts/sync_evidence_review.py` (use `--check` to verify freshness). Pending EXP020 candidates offer a downloadable unsigned review decision template; see the [offline scope validation instructions](../experiments/exp020-lean/README.md#offline-scoped-reviewer-decision-packet). It performs no browser proof/replay or scientific approval.
+- **Evidence Review** — open http://127.0.0.1:8767/web/evidence-review.html to search experimental records by claim, source or theorem and filter by recorded verdict. Inspect exact scope, hashes, review obligations and limitations; the canonical count is separate. The static view is derived from the pinned inspector with `python scripts/sync_evidence_review.py` (use `--check` to verify freshness). Pending EXP020 candidates offer a downloadable unsigned review decision template; see the [offline scope validation instructions](../experiments/exp020-lean/README.md#offline-scoped-reviewer-decision-packet). It performs no browser proof/replay or scientific approval.
 
 ## Current capabilities
 
@@ -39,7 +39,7 @@ Each repository occupies one row. Both stable IDs resolve to that row. Discovery
 
 Run `node --test tests/*.test.cjs` from the repository root. The optional browser test needs Playwright Core and a Chrome or Chromium executable. Serve the root with `python3 -B scripts/safe_explorer.py --port 8039` and run `CHROMIUM=/path/to/chrome node tests/explorer-browser.cjs` in a second terminal. The test visits only the local server.
 
-With the same local server, run `CHROMIUM=/path/to/chrome node tests/evidence-review-browser.cjs` for desktop/mobile Evidence Review navigation.
+With the same local server, run `CHROMIUM=/path/to/chrome node tests/evidence-review-browser.cjs` for desktop/mobile Evidence Review navigation. For the graph, run `CHROMIUM=/path/to/chrome node tests/graph-accessibility-browser.cjs` for explicit skip/picker/diagram/relationship/path focus, contrast and reflow at 1280, 640, 390 and 320 CSS px. The 640px viewport is a reflow proxy for 1280px at 200% zoom, not an actual browser zoom or complete screen-reader audit.
 
 ## NOAA evidence and provenance in the Explorer
 

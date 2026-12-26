@@ -1,0 +1,185 @@
+{
+  "canonical_promotion_authorized": false,
+  "checks": [
+    {
+      "browser_execution_performed": false,
+      "capability": "safe_loopback_explorer_assets",
+      "checked_http_assets": 131,
+      "manifest_sha256": "85992f13fbaddbb451f7e1fdb16ad46fb8c2a6431da7381b95d93f612bc29517",
+      "status": "PASS"
+    },
+    {
+      "capability": "agent_query_http_cli_parity",
+      "queries": [
+        {
+          "name": "claim",
+          "sha256": "92d2a68decf948e086d5a00fb1d9c43aaf8e9e6a65a4f65ae39c4cb4c63264c0"
+        },
+        {
+          "name": "graph",
+          "sha256": "521f87c4d7b38c039a4c5e7c9d2b5ee06aebfa0d1a80c5fe41e4db43410ae7d0"
+        },
+        {
+          "name": "impact",
+          "sha256": "6895633ef90d66c895934d8303c16427267e67a76dab9e0f3c0c1e5433f5e3de"
+        },
+        {
+          "name": "comparison",
+          "sha256": "87c72be4043b603823de670cad52669a153673940df6c77ff522abad2392f4a9"
+        },
+        {
+          "name": "license",
+          "sha256": "b35458f7c6646fab32c7a219d3b47380a75612dfb2ff9318be692a5252e34e42"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "bytes": 22514,
+      "canonical_promotion_authorized": false,
+      "capability": "candidate_overlay_export",
+      "sha256": "976441c72adb517b15aef3af177bcff6a44dadc9f81ac9f844f162437f7fb314",
+      "status": "PASS"
+    },
+    {
+      "bytes": 36755,
+      "canonical_promotion_authorized": false,
+      "capability": "scoped_candidate_evidence_export",
+      "sha256": "910e8a8d96cd6340d0c255dafe3d1c74963b161d8a9b75a9dfca86075702423c",
+      "status": "PASS"
+    },
+    {
+      "backend_execution_performed": false,
+      "bytes": 22373,
+      "canonical_promotion_authorized": false,
+      "capability": "cross_project_evidence_export",
+      "sha256": "f41fd736ac8f4ad397173bd3928f3085fb2e43fbca9a55cbc36bcc24b400ff1c",
+      "status": "PASS"
+    },
+    {
+      "actual_reviewer_authenticated": false,
+      "candidate_id": "local-acceptance-penguin-culmen-proposal",
+      "canonical_promotion_authorized": false,
+      "capability": "private_candidate_submit_review_append_discover",
+      "denied_status": 404,
+      "history_sha256": "03ed4058509c9b79915775209dee6213879968bd5918b8b3a3a0444f0c2814ed",
+      "intake_state": "NOT_PERFORMED",
+      "matched_fields": [
+        "obligations[4]"
+      ],
+      "open_obligations": 9,
+      "private_paths_denied": 6,
+      "queue_sha256": "3e88302b92c56147444ab8cf2ff7fa64134b611549376f1c301840af373a151a",
+      "review_status": "UNREVIEWED",
+      "status": "PASS",
+      "synthetic_dispositions": [
+        "CHANGES_REQUESTED",
+        "DEFERRED"
+      ]
+    },
+    {
+      "axiom_replay_performed": false,
+      "capability": "research_packet_local_reconstruction",
+      "checked_artifacts": 13,
+      "claim_id": "claim-noaa-marine-co2-decade-contrast",
+      "sha256": "fd8198abd5eae1aba2f824f146602b156eacf566c990c838fb7aafb29230e2a6",
+      "status": "PASS"
+    },
+    {
+      "axiom_replay_performed": false,
+      "capability": "research_packet_local_reconstruction",
+      "checked_artifacts": 18,
+      "claim_id": "claim-palmer-penguin-sample-body-mass",
+      "sha256": "3c69208b6bccae510ce8b732b79f50104259196b9c156a8156db28b5455dfeaa",
+      "status": "PASS"
+    },
+    {
+      "capability": "local_scoped_calculation_and_source_history_replay",
+      "fresh_external_source_retrieval_performed": false,
+      "reports": [
+        {
+          "artifact": "examples/codata-metrology/result.json",
+          "sha256": "20c6d27b1492a29ecb4944c04d0a733d192851b85548e597094874421ccfdfd8"
+        },
+        {
+          "artifact": "examples/palmer-flipper/result.json",
+          "sha256": "1be17f8307e75dcdc31b737c250d0a7bc0ebd0264c9e6ba4f978af5bda87629e"
+        },
+        {
+          "artifact": "examples/usgs-comcat-q1/result.json",
+          "sha256": "aa0d794501d292fdc4976ec5615f43bf197ff6c0b9faed163c910665845172ac"
+        },
+        {
+          "artifact": "examples/usgs-comcat-drift/actual-repeat-result.json",
+          "sha256": "58e4370029f42cad438d6b12814ec5332b9d8a9de3c9858e8fed292f38073d49"
+        },
+        {
+          "artifact": "examples/usgs-comcat-drift/synthetic-reordered-result.json",
+          "sha256": "fd9ba73b3a3547caa223f8d3169b20ac50e23f3162a82e8b64832452a32901c0"
+        },
+        {
+          "artifact": "examples/usgs-comcat-drift/synthetic-drift-result.json",
+          "sha256": "eb50db3689cf0830b6218ba280b642728ff5416033624dd7f7c2529ae037bc63"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "canonical_records": 0,
+      "capability": "registry_graph_canonical_unchanged",
+      "registry_file_sha256": {
+        "registry/candidate-intake.schema.json": "eefdc470e0e00d3a564dff96297c511e98dca89e55c9ef5e99aee45453574dd3",
+        "registry/discoveries.json": "8399191dc00a37973a6f5f3ee955a091ac87d72d3fbc9f1cd3a85279283fe8e6",
+        "registry/entities.json": "2c6ce7c3a54939608ab6e2cd5ba1192c042bf360c1fae336d894a504e7ee0f7c",
+        "registry/export-schemas-v02/dossier.schema.json": "86e2942bc169e89656ad71ebe9f27ba5607337b5b47588e98767e7e9da9311d4",
+        "registry/export-schemas-v02/index.schema.json": "f2dd954f75fe7b01d064a1531ba3e99396d41fc1b58198915514983d2be4e7e5",
+        "registry/export-schemas-v03/dossier.schema.json": "236548ec7f1a29d566ae15fbff99eeb1fae02bed263259b73bf90cafee6aae67",
+        "registry/export-schemas-v03/index.schema.json": "f7efd4ca7f03a437d45c525ff4a993257856c3afa87eef2a39428d6514e18e84",
+        "registry/export-schemas/dossier.schema.json": "674d1c0e0e7837693638a8e5ec990349e98a5cbc2506b3c3ff7ad807b6d97dc2",
+        "registry/export-schemas/index.schema.json": "b92639155b84d851217f36619994d4d168a65c5554992ecc26d28f58d89bd915",
+        "registry/lean-bindings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "registry/relations.json": "acbf0e2f1fc355f2552d31783c171bc1932ae147bfda6d058ceca9dde73464e1",
+        "registry/repositories.json": "a407a0d4c0dd60f47f81a1dfa2e081de2e9b482bd482d2b2fd53ef23a6f9a65b",
+        "registry/schema.json": "cc0d772b6def8d4df43af83e27ebd2ef76ebc5fa0b4fb3663457725d73ea49f2",
+        "registry/scoped-review-packet.schema.json": "a20d65de5db56ba7b08ba5a32c5f43c83b02f73c91c10c975874d64f96695863",
+        "registry/verification-record.schema.json": "2f85bb8e9fa5c19d5e32d321fdbfcf9490c0d943179a864d7da857a5d0dba705",
+        "registry/verification-records.json": "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
+      },
+      "status": "PASS"
+    }
+  ],
+  "environment": {
+    "jsonschema": "4.26.0",
+    "python": "3.12.16"
+  },
+  "format": "LIBRARY-LOCAL-ACCEPTANCE/0.3",
+  "frozen_targets_sha256": "09a5a87b4ae2fd62886d94b530db3c22b3a1db1cdf77dc0ad632a7306128c921",
+  "not_run": [
+    {
+      "capability": "actual_browser_chrome_navigation",
+      "reason": "Separate real Chrome CI suite; this local acceptance command does not execute a browser."
+    },
+    {
+      "capability": "fresh_external_source_retrieval_or_full_CODATA_raw_table_check",
+      "reason": "Pinned offline source/profile only."
+    },
+    {
+      "capability": "AXIOM_or_Lean_backend_reexecution",
+      "reason": "Separate dedicated CI workflows; packet checks here replay bounded local calculations only."
+    },
+    {
+      "capability": "independent_scientific_review_and_reviewer_authentication",
+      "reason": "External scientific/governance gate; synthetic fixture decisions are not real review."
+    },
+    {
+      "capability": "public_hosting_and_authentication",
+      "reason": "Local loopback profile, not public production."
+    },
+    {
+      "capability": "legal_reuse_project_license_and_full_accessibility",
+      "reason": "Separate unresolved rights, governance and accessibility review gates."
+    }
+  ],
+  "public_release_authorized": false,
+  "scientific_truth_established": false
+}

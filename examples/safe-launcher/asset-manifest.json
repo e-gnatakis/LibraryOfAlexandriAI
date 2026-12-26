@@ -687,20 +687,20 @@
     {
       "content_type": "text/css; charset=utf-8",
       "path": "web/graph.css",
-      "sha256": "8e249e4ceaca1d35c93b690f6a61e8d9b51ffaa818345dd46223a5f795a9ecaa",
-      "size_bytes": 5755
+      "sha256": "11ca0eb56ac933296723b146d2ec6869353ab28bec5010b533c7166570b97457",
+      "size_bytes": 7444
     },
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/graph.html",
-      "sha256": "3311cf64fed79f098afca2ed94426f15e3d20eefe2b8e147000710d8b175ac53",
-      "size_bytes": 3493
+      "sha256": "8488bbc2d185db8a34498b17dd1974324777cb05e9503ccc0c587b5a606363f3",
+      "size_bytes": 4338
     },
     {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/graph.js",
-      "sha256": "fd5653382c62f1723972ac1cfabb436b4ce30af3c1707e8bd52fe4887ae5ef41",
-      "size_bytes": 15949
+      "sha256": "ac760e4193580b31f637e3cbce8b97f68e906ee9195cc867331c7dfe6f700a4d",
+      "size_bytes": 17754
     },
     {
       "content_type": "text/html; charset=utf-8",

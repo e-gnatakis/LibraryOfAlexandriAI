@@ -106,6 +106,13 @@ function render() {
     ),
     pos = layout(nodes, edges),
     svg = $("#graph");
+  const picker = $("#entity-picker");
+  const previous = picker.value;
+  picker.replaceChildren(new Option("Choose an entity…", ""));
+  for (const n of [...nodes].sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id)))
+    picker.add(new Option(n.title+" · "+n.id,n.id));
+  picker.value = ids.has(state.selected) ? state.selected : ids.has(previous) ? previous : "";
+  $("#inspect-entity").disabled = !picker.value;
   const neighbors = new Set(),
     pathNodeIds = new Set(),
     pathRelationIds = new Set();
@@ -208,7 +215,7 @@ function render() {
   if (state.selected && ids.has(state.selected)) showDetails(state.selected);
   else if (!ids.has(state.selected)) {
     $("#details").innerHTML =
-      '<p class="muted">Select a node to inspect its evidence trail and connected records.</p>';
+      '<h2 id="inspector-heading" tabindex="-1">Selected graph entity</h2><p class="muted">Select a node to inspect its evidence trail and connected records.</p>';
     state.selected = null;
   }
 }
@@ -267,7 +274,7 @@ function showDetails(id) {
   $("#details").innerHTML =
     '<p class="eyebrow">' +
     esc(e.type || "entity") +
-    "</p><h2>" +
+    '</p><h2 id="inspector-heading" tabindex="-1">' +
     esc(e.title) +
     "</h2><code>" +
     esc(e.id) +
@@ -304,6 +311,7 @@ function showDetails(id) {
   impact.href="./source-impact.html?kind=entity&value="+encodeURIComponent(e.id);
   impact.textContent="Discover source impact";
   const paragraph=document.createElement("p");paragraph.append(impact);$("#details").append(paragraph);
+  const back=document.createElement("button");back.type="button";back.className="related";back.textContent="Back to matching entity picker";back.addEventListener("click",()=>$("#entity-picker").focus());$("#details").append(back);
 }
 function renderPathResult() {
   const panel = $("#path-result"),
@@ -312,16 +320,19 @@ function renderPathResult() {
     panel.hidden = true;
     panel.innerHTML = "";
     $("#clear-path").disabled = true;
+    $("#path-announcement").textContent="No path selected.";
     return;
   }
   panel.hidden = false;
   $("#clear-path").disabled = false;
   if (result.invalid) {
+    $("#path-announcement").textContent="Choose both a starting entity and a destination.";
     panel.innerHTML =
       '<p class="muted">Choose both a starting entity and a destination.</p>';
     return;
   }
   if (result.notFound) {
+    $("#path-announcement").textContent="No recorded directed path found.";
     const start = state.entities.find((e) => e.id === result.startId),
       end = state.entities.find((e) => e.id === result.endId);
     panel.innerHTML =
@@ -334,6 +345,7 @@ function renderPathResult() {
   }
   const nodes = result.nodes,
     relations = result.relations;
+  $("#path-announcement").textContent="Recorded directed path: "+relations.length+" sourced steps.";
   const route = nodes
     .map(
       (node, index) =>
@@ -436,7 +448,7 @@ async function load() {
     $("#error").hidden = false;
     $("#error").textContent =
       e.message +
-      " Run a local server from the repository root: python -m http.server 8000.";
+      " Run the pinned local Explorer from the repository root: python -B scripts/safe_explorer.py --port 8767, then open http://127.0.0.1:8767/web/.";
   }
 }
 $("#search").addEventListener("input", (e) => {
@@ -477,34 +489,39 @@ $("#clear-path").addEventListener("click", () => {
   state.selected = null;
   renderPathResult();
   render();
+  $("#find-path").focus();
 });
+// DOM re-render replaces the clicked control or SVG node. Open a visible
+// textual inspector heading explicitly, rather than letting focus fall to body.
+function openEntity(id) {
+  if (!state.entities.some(e=>e.id===id)) return;
+  if (!visible().some(e=>e.id===id)) {
+    // Following an explicit relationship or route may leave the current filter.
+    state.query="";state.type="all";$("#search").value="";$("#type-filter").value="all";
+  }
+  state.selected=id;
+  render();
+  $("#inspector-heading").focus();
+}
+$("#entity-picker").addEventListener("change",()=>{$("#inspect-entity").disabled=!$("#entity-picker").value;});
+$("#inspect-entity").addEventListener("click",()=>openEntity($("#entity-picker").value));
 $("#graph").addEventListener("click", (e) => {
   const g = e.target.closest("[data-node]");
-  if (g) {
-    state.selected = g.dataset.node;
-    render();
-  }
+  if (g) openEntity(g.dataset.node);
 });
 $("#graph").addEventListener("keydown", (e) => {
   const g = e.target.closest("[data-node]");
   if (g && (e.key === "Enter" || e.key === " ")) {
     e.preventDefault();
-    state.selected = g.dataset.node;
-    render();
+    openEntity(g.dataset.node);
   }
 });
 $("#details").addEventListener("click", (e) => {
   const b = e.target.closest("[data-node]");
-  if (b) {
-    state.selected = b.dataset.node;
-    render();
-  }
+  if (b) openEntity(b.dataset.node);
 });
 $("#path-result").addEventListener("click", (e) => {
   const b = e.target.closest("[data-node]");
-  if (b) {
-    state.selected = b.dataset.node;
-    render();
-  }
+  if (b) openEntity(b.dataset.node);
 });
 load();
