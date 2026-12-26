@@ -37,6 +37,7 @@ jobs:
       - name: Check Evidence Review snapshot and JavaScript
         run: |
           python scripts/sync_evidence_review.py --check
+          python scripts/sync_auxiliary_explorer.py --check
           node --check web/evidence-review.js
       - name: Check generated roadmap and inventory counts
         run: python scripts/sync_project_status.py --check

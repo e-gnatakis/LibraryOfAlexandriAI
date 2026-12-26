@@ -91,3 +91,27 @@ test("pinpoints display escaped text and distinguish missing evidence", () => {
     /href=/,
   );
 });
+
+test("NOAA auxiliary arithmetic panel distinguishes data, archived outcomes and canonical status", () => {
+  state.auxiliary = require("../web/auxiliary-review.json");
+  state.verification_records = [];
+  state.canonicalAvailable = true;
+  const d = state.discoveries.find(x => x.id === "noaa-marine-co2-decade-contrast");
+  const html = app.discoveryHtml(d);
+  assert.match(html, /Published NOAA data/);
+  assert.match(html, /53\.878 ppm/);
+  assert.match(html, /ACCEPTED.*1\/1 applicable/s);
+  assert.match(html, /REJECTED.*0\/1 applicable/s);
+  assert.match(html, /Synthetic off-by-one control/);
+  assert.match(html, /0 canonical verification records for this claim/);
+  assert.match(html, /does not rerun raw measurements or AXIOM/);
+  assert.match(html, /10\.15138\/9N0H-ZH07/);
+  assert.match(html, /53b0a543c56719575a3f7ee018e7a7c11e52181da1c20db69ec83d83efab2033/);
+  assert.match(app.entityHtml(state.entities.find(x=>x.id==="dataset-noaa-global-co2")), /CC0-1.0/);
+  assert.match(app.entityHtml(state.entities.find(x=>x.id==="artifact-noaa-global-co2-pinned")), /7b40c6d4/);
+  assert.doesNotMatch(app.discoveryHtml(state.discoveries[0]), /Synthetic off-by-one control/);
+  state.auxiliary=null;
+  state.canonicalAvailable=false;
+  assert.match(app.discoveryHtml(d), /Auxiliary evidence snapshot unavailable/);
+  assert.match(app.discoveryHtml(d), /Canonical registry unavailable/);
+});

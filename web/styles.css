@@ -33,3 +33,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .brand { width: 100%; }
   .result-meta { flex-wrap: wrap; }
 }
+
+/* Human-readable separation of source data and auxiliary checks. */
+.detail-pane .aux-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.aux-grid>div{background:var(--blue-soft);border:1px solid #dce5f0;padding:12px;border-radius:8px;min-width:0}
+.aux-grid span,.aux-grid strong{display:block;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+.aux-grid strong{margin-top:5px;font-size:18px;font-variant-numeric:tabular-nums}
+.aux-case{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:12px;margin:12px 0}
+.aux-case h4{font-size:14px;margin:0 0 7px;color:var(--ink)}
+.detail-pane .aux-case p{margin:5px 0;color:#37485e}
+.detail-pane .detail-section code{font-size:11px;overflow-wrap:anywhere}
+.detail-pane .detail-section p+p{margin-top:6px}
+@media(max-width:520px){.detail-pane .aux-grid{grid-template-columns:1fr}.aux-grid strong{font-size:17px}}
