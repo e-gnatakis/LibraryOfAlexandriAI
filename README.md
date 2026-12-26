@@ -126,7 +126,7 @@ shows exact symbolic polynomial coefficient equality and an independently
 verified certificate, a deliberate false coefficient control with an
 exact witness, and a known-true identity that exceeds the checker limit
 and produces no certificate. This is separate elementary algebra evidence,
-not a new scientific discovery or canonical verification.
+not a new scientific discovery or canonical verification. The separate [portable formal CVR transfer](experiments/formal-sophie-germain-cvr/README.md) preserves and rechecks the exact accepted identity and rejected altered coefficient records without admitting either to the canonical registry.
 
 ### Machine-consumable local API
 

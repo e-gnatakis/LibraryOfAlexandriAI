@@ -111,3 +111,11 @@ and rejection of an attempted resource-nonproof-as-certificate. The archive
 pin remains a separate byte-identity boundary even when another genuine
 certificate is possible. No scientific registry, graph edge, prior packet
 or API version is changed.
+
+## Separate portable formal records
+
+The [portable formal CVR transfer](../formal-sophie-germain-cvr/README.md)
+exports and independently rechecks the two accepted/rejected certificate
+cases using exact AXIOM #45. The resource nonproof is not exportable as a
+formal CVR. The original demonstration and certificates are unchanged.
+These records remain AXIOM-local and noncanonical.
