@@ -522,6 +522,7 @@ function discoveryHtml(r) {
         )
       : section("Claim", "<p>" + esc(r.claim) + "</p>")) +
     section("Scope", "<p>" + esc(r.scope || "Not recorded.") + "</p>") +
+    section("Claim comparison", '<p><a href="./claim-comparison.html?claim=' + encodeURIComponent(r.id) + '">Compare this claim with another ↗</a></p>') +
     canonicalHtml(r.id) +
     auxiliaryHtml(r.id) +
     (["noaa-marine-co2-decade-contrast","palmer-penguin-sample-body-mass"].includes(r.id)
