@@ -2,6 +2,7 @@ import csv,io,json,sys,tempfile,unittest,statistics,subprocess
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import analyze_usgs_comcat_q1 as usgs
@@ -44,6 +45,19 @@ class USGSDepthTest(unittest.TestCase):
         a=[list(r) for r in rows];a[2][3]='';r=usgs.summarize(usgs.parse(encoded(a)));self.assertIsNone(r['strata'][0]['depth_median_km']);self.assertEqual(r['strata'][0]['depth_missing'],1)
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'altered.csv';p.write_bytes(encoded(a));self.assertRaisesRegex(ValueError,'source bytes/header differ',usgs.calculate,p)
+    def test_repin_unchanged_statistics_cannot_override_frozen_provenance(self):
+        raw=(BASE/'source.csv').read_bytes();original=usgs.summarize(usgs.parse(raw))
+        for altered in (raw.replace(b'us6000m0xl', b'us6000m0xq', 1),raw.replace(b'2024 Noto Peninsula, Japan Earthquake',b'2024 Noto Peninsula, Japan EarthquakX',1)):
+            self.assertNotEqual(altered,raw);self.assertEqual(len(altered),len(raw))
+            self.assertEqual(usgs.summarize(usgs.parse(altered)),original)
+            with tempfile.TemporaryDirectory() as tmp:
+                p=Path(tmp)/'repinned.csv';p.write_bytes(altered)
+                with patch.object(usgs,'SOURCE',intake.digest(altered)),self.assertRaisesRegex(ValueError,'frozen provenance'):
+                    usgs.calculate(p)
+        with patch.object(usgs,'VERSION',intake.digest(b'2.9.1')),self.assertRaisesRegex(ValueError,'frozen provenance'):
+            usgs.calculate()
+        with patch.object(usgs,'QUERY',usgs.QUERY.replace('minmagnitude=6','minmagnitude=5')),self.assertRaisesRegex(ValueError,'frozen provenance'):
+            usgs.calculate()
     def test_owner_candidate_is_separate_and_historical_unchanged(self):
         candidate=(BASE/'candidate.json').read_bytes();queue=(BASE/'candidate-queue.json').read_bytes();out=(BASE/'owner-discovery.json').read_bytes()
         self.assertEqual(intake.digest(queue),QUEUE);self.assertEqual(intake.digest(out),DISCOVERY);self.assertEqual(queue,intake.encode(intake.queue([candidate])))

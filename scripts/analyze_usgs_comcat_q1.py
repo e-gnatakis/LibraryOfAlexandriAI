@@ -18,6 +18,8 @@ SOURCE='de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e'
 VERSION='6184643630b8a8075b0c62de6daf273239a389336ecdd5b7e41070668f0c81e0'
 FIELDS='time,latitude,longitude,depth,mag,magType,nst,gap,dmin,rms,net,id,updated,place,type,horizontalError,depthError,magError,magNst,status,locationSource,magSource'.split(',')
 START='2024-01-01T00:00:00Z';END='2024-03-31T23:59:59.999Z'
+QUERY='https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime='+START+'&endtime='+END+'&minmagnitude=6&eventtype=earthquake&reviewstatus=reviewed&contributor=us&orderby=time-asc'
+VERSION_URL='https://earthquake.usgs.gov/fdsnws/event/1/version'
 
 
 def time_value(text):
@@ -66,10 +68,12 @@ def summarize(rows):
 
 def calculate(source=None):
     frozen=read_json(checked(ROOT,BASE+'frozen-expectations.json',DESIGN))
+    require(frozen['source_sha256']==SOURCE and frozen['api_version_sha256']==VERSION, 'source/version pins disagree with frozen provenance')
+    require(frozen['source_url']==QUERY and frozen['api_version_url']==VERSION_URL and frozen['start_utc']==START and frozen['end_utc']==END and frozen['min_reported_magnitude']=='6' and frozen['source_contributor']=='us' and frozen['depth_unit']=='km', 'query or unit scope disagrees with frozen provenance')
     raw=checked(ROOT,BASE+'source.csv',SOURCE) if source is None else read_local(source.parent,source.name)
-    require(intake.digest(raw)==SOURCE and len(raw)==frozen['source_bytes'] and sha256(raw.splitlines(keepends=True)[0]).hexdigest()==frozen['header_sha256'],'source bytes/header differ')
+    require(intake.digest(raw)==SOURCE==frozen['source_sha256'] and len(raw)==frozen['source_bytes'] and sha256(raw.splitlines(keepends=True)[0]).hexdigest()==frozen['header_sha256'],'source bytes/header differ')
     version=checked(ROOT,BASE+'api-version.txt',VERSION)
-    require(version.decode()==frozen['api_version'],'API version bytes differ')
+    require(intake.digest(version)==VERSION==frozen['api_version_sha256'] and version.decode()==frozen['api_version'],'API version bytes differ')
     rows=parse(raw);actual=summarize(rows)
     require(all(actual[k]==frozen[k] for k in actual),'independent frozen source summary differs')
     return {'format':'LIBRARY-USGS-COMCAT-DEPTH-SNAPSHOT/0.1','source_sha256':SOURCE,'source_bytes':len(raw),'frozen_expectations_sha256':DESIGN,
