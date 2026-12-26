@@ -225,3 +225,12 @@ jobs:
           persist-credentials: false
       - name: Reproduce actual native and named CNF report projection with independent proof replay
         run: python -B scripts/noema_cnf_association.py verify --noema-source _noema_cnf_review --axiom-source _axiom_cnf_review | cmp - experiments/noema-cnf-bridge/actual-recheck.json
+      - name: Checkout pinned AXIOM displayed rounding quotient checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: c2360a9c933535a3c745eeb24c9c12854be10e26
+          path: _axiom_codata_rounding_review
+          persist-credentials: false
+      - name: Recheck CODATA displayed rounding overlap and disjoint controls
+        run: python -B scripts/codata_rounding_axiom.py verify --axiom-source _axiom_codata_rounding_review | cmp - experiments/codata-rounding-axiom/actual-recheck.json
