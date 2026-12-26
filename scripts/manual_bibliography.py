@@ -11,6 +11,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator, ValidationError
 from inspect_evidence import ROOT, checked, require, read_json, read_local
 import paper_inbox as p
@@ -66,9 +67,11 @@ def normalize(raw):
     source=note["source"]
     observed=p.utc(source["observed_utc"])
     url=https(source["url"])
-    if source["role"]=="preprint-metadata":
-        require(ident.startswith("arxiv:") and url=="https://arxiv.org/abs/"+ident[6:],
-                "arXiv metadata must bind the exact version URL")
+    host=urlsplit(url).hostname.rstrip(".").lower()
+    if source["role"]=="preprint-metadata" or host=="arxiv.org" or host.endswith(".arxiv.org"):
+        require(source["role"]=="preprint-metadata" and ident.startswith("arxiv:") and
+                url=="https://arxiv.org/abs/"+ident[6:],
+                "arXiv metadata must bind the exact version URL and role")
     require((note["kind"]=="preprint") or not ident.startswith("arxiv:"),
             "arXiv version metadata must retain preprint scope")
     events={}

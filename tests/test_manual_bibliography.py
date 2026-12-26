@@ -74,6 +74,10 @@ class ManualBibliographyTests(unittest.TestCase):
         changes=[
             lambda n:n.update(identity="arxiv:2610.36196"),
             lambda n:n["source"].update(url="https://arxiv.org/abs/2610.36196v2"),
+            lambda n:n["source"].update(role="publisher-metadata",url="https://arxiv.org/abs/2610.36196v2"),
+            lambda n:n["source"].update(role="publisher-metadata"),
+            lambda n:(n.update(identity="doi:10.48550/arxiv.2610.36196"),n["source"].update(role="publisher-metadata")),
+            lambda n:n["source"].update(role="publisher-metadata",url="https://www.arxiv.org/abs/2610.36196v2"),
             lambda n:n["source"].update(method="api"),
             lambda n:n["source"].update(observed_utc="2026-10-01T00:00:00Z"),
             lambda n:n["date_events"].append({"event":"version_submitted","value":"2026-10-26T19:34:36Z"}),
