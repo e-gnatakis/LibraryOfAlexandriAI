@@ -1,0 +1,15 @@
+{
+  "format":"LIBRARY-CANDIDATE/0.1",
+  "id":"palmer-penguins-flipper-length-observed-species-means",
+  "status":"candidate",
+  "profile":"generic",
+  "title":"Observed sample mean flipper lengths across Palmer penguin species",
+  "claim":"Among pinned recorded nonmissing flipper-length observations, the exact sample mean is 28683/151 mm for Adelie, 3329/17 mm for Chinstrap and 26714/123 mm for Gentoo.",
+  "scope":"Exactly the author-distributed raw field observation CSV, 344 rows; include all 342 with positive integer Flipper Length (mm), exclude two literal NA flipper lengths only; no exclusion based on sex or other measurements. Unadjusted sample means by recorded species, not population estimates.",
+  "claim_origin":"local_descriptive_calculation",
+  "limitations":["No causal or population inference, significance test, biological generalization or adjustment for sex, age, island, year or sampling design.","Not independent field measurement replication or reproduction of the original study's inferential methods.","The previous uncalculated flipper-length proposal and earlier sex-specific body-mass calculation are distinct historical scopes; neither is altered.","Source package declares CC0; no independent legal reuse approval, scientific review or canonical admission."],
+  "provenance":"Author-distributed palmerpenguins package version 0.1.1 at commit 8957207b78d6ccd1b4654a9dd9c9041b657478ab, original CSV and DESCRIPTION downloaded 26 December 2026 UTC for the existing Library body-mass example. Gorman, Williams and Fraser 2014 DOI 10.1371/journal.pone.0090081; exact EDI file correspondence not established.",
+  "evidence":[{"id":"ev-palmer-flipper-sample-raw-csv","type":"research_artifact","url":"https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv","supports":"Recorded Species, studyName, Sample Number, Individual ID and Flipper Length (mm) columns; Sex used only to count included missing-sex observations.","locator":"All 344 original data rows; Flipper Length (mm), Species and sample identity columns; literal NA excluded only in flipper-length column.","artifact_sha256":"144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd","license_declared":"CC0","license_source_url":"https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/DESCRIPTION"}],
+  "evidence_ids":["ev-palmer-flipper-sample-raw-csv"],
+  "proposed_difference_ppm":null
+}
