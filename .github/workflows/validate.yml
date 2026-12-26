@@ -129,3 +129,19 @@ jobs:
           persist-credentials: false
       - name: Recheck portable classical algebra CVRs and coordinated repinned negatives
         run: python examples/integrated_demo/test_formal_sophie_germain_cvr_replay.py --axiom-source _axiom_formal_cvr_review
+      - name: Checkout pinned AXIOM whole-interval producer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 5fe572c19b43e614fbcb058559d7f5d462ee5f62
+          path: _axiom_interval_review
+          persist-credentials: false
+      - name: Checkout pinned AXIOM independent interval certificate verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 292c5d5449aa3438758250264987e7bdb14107b8
+          path: _axiom_interval_certificate_review
+          persist-credentials: false
+      - name: Replay whole-interval sufficient proof and independent certificate negatives
+        run: python examples/integrated_demo/test_formal_interval_cover_replay.py --producer-source _axiom_interval_review --certificate-source _axiom_interval_certificate_review

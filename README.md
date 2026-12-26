@@ -128,6 +128,15 @@ exact witness, and a known-true identity that exceeds the checker limit
 and produces no certificate. This is separate elementary algebra evidence,
 not a new scientific discovery or canonical verification. The separate [portable formal CVR transfer](experiments/formal-sophie-germain-cvr/README.md) preserves and rechecks the exact accepted identity and rejected altered coefficient records without admitting either to the canonical registry.
 
+### Demonstrate exact proof over a whole interval
+
+The [shifted-square interval demonstration](experiments/formal-interval-cover/README.md)
+uses an exact gap-free Bernstein cover to prove nonnegativity on every
+point of [0,1], separate from a genuine negative witness and a known-true
+but depth-limited nonproof. Independently verified certificates establish
+only the submitted formal interval statement, not empirical or novel
+scientific results.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with
