@@ -61,7 +61,12 @@ Historical static clients remain unchanged.
 
 A single-process local server with bounded queue and five-second
 socket inactivity timeout, 4096-character request target, 16 parsed
-query fields, explicit per-query bounds and 2 MiB response cap.
+query fields, explicit per-query bounds and 2 MiB response cap. Before
+query dispatch, raw HTTP/1.1 request line and headers are validated for
+exact ASCII framing, an 8 KiB line limit, 16 KiB aggregate header limit
+and at most 32 header fields. Folded, malformed, control-character or
+whitespace-before-colon header lines fail closed instead of hiding
+subsequent Host, Origin or framing fields.
 HTTP/1.1 exact numeric loopback Host matching the actual port is
 required; foreign Origin, request bodies, transfer encoding, duplicate
 parameters except explicitly repeated selectors, and unknown routes

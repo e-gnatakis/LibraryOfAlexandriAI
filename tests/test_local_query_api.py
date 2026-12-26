@@ -40,6 +40,30 @@ class LiveAPI(unittest.TestCase):
         with socket.create_connection(("127.0.0.1",self.port),timeout=5) as s:
             s.sendall(f"GET /query/v0.1/capabilities HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\nHost: evil.example\r\nConnection: close\r\n\r\n".encode())
             self.assertIn(b"403",s.recv(1024).split(b"\r\n")[0])
+    def test_raw_malformed_headers_never_dispatch(self):
+        host=f"Host: 127.0.0.1:{self.port}\r\n".encode()
+        cases=[
+            b"invalid header\r\nOrigin: https://evil.example\r\n",
+            b"invalid header\r\nHost: evil.example\r\n",
+            b"invalid header\r\nContent-Length: 1\r\n",
+            b"Origin : https://evil.example\r\n",b"Transfer-Encoding : chunked\r\n",
+            b"X-Test: ok\r\n Origin: https://evil.example\r\n",
+            b"X-Test: hi\tthere\r\n",b"X-Test: hi\x00there\r\n",
+            b"X-Test: "+b"a"*8192+b"\r\n",
+            b"".join(b"X-Test: a\r\n" for _ in range(33)),
+            b"".join(b"X-Test: "+b"a"*6000+b"\r\n" for _ in range(3)),
+        ]
+        def raw(requestline,headers):
+            with socket.create_connection(("127.0.0.1",self.port),timeout=5) as conn:
+                conn.sendall(requestline+host+headers+b"\r\n")
+                return conn.recv(1024).split(b"\r\n")[0]
+        with patch.object(a,"dispatch",wraps=a.dispatch) as invoked:
+            for headers in cases:
+                self.assertRegex(raw(b"GET /query/v0.1/capabilities HTTP/1.1\r\n",headers),rb"HTTP/1.1 (400|431)")
+            for line in (b"GET  /query/v0.1/capabilities HTTP/1.1\r\n",b"GET /query/v0.1/capabilities  HTTP/1.1\r\n",b"GET /query/v0.1/capabilities HTTP/1.1\n"):
+                self.assertRegex(raw(line,b""),rb"HTTP/1.1 400")
+            invoked.assert_not_called()
+        self.assertEqual(self.request("/query/v0.1/capabilities")[0],200)
     def test_live_incomplete_request_socket_inactivity_timeout(self):
         with patch.object(a,"TIMEOUT",0.15):
             with socket.create_connection(("127.0.0.1",self.port),timeout=2) as conn:

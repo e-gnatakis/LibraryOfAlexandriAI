@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Loopback-only bounded read-only query HTTP service and local parity client."""
-import argparse,http.client,json,re,socket,sys
+import argparse,http.client,io,json,re,socket,sys
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from urllib.parse import parse_qsl
@@ -11,6 +11,9 @@ PREFIX="/query/v0.1/"
 MAX_TARGET=4096
 MAX_BODY=2*1024*1024
 TIMEOUT=5
+MAX_HEADER_LINE=8192
+MAX_HEADERS_BYTES=16384
+MAX_HEADERS=32
 EXTRA_PINS={"repositories.json":"a407a0d4c0dd60f47f81a1dfa2e081de2e9b482bd482d2b2fd53ef23a6f9a65b",
             "verification-record.schema.json":"2f85bb8e9fa5c19d5e32d321fdbfcf9490c0d943179a864d7da857a5d0dba705",
             "lean-bindings.json":"ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"}
@@ -75,6 +78,33 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version="HTTP/1.1"
     server_version="LibraryLocalQuery/0.1"
     sys_version=""
+    def parse_request(self):
+        # Validate raw header framing before the standard email-style parser can
+        # silently stop at a malformed line and hide later security headers.
+        self.requestline=self.raw_requestline.decode("ascii","replace").rstrip("\r\n")
+        self.request_version="HTTP/1.1";self.command=None
+        def reject(status,reason):
+            self.reply(status,{"error":reason});return False
+        if not re.fullmatch(rb"[A-Z]{1,16} [!-~]{1,4096} HTTP/1\.1\r\n",self.raw_requestline):
+            return reject(400,"invalid_raw_request_line")
+        raw_headers=[];size=0;count=0
+        while True:
+            line=self.rfile.readline(MAX_HEADER_LINE+1);size+=len(line)
+            if len(line)>MAX_HEADER_LINE or size>MAX_HEADERS_BYTES:return reject(431,"raw_header_limit")
+            if line==b"\r\n":
+                raw_headers.append(line);break
+            count+=1
+            if count>MAX_HEADERS:return reject(431,"raw_header_limit")
+            if not re.fullmatch(rb"[!#$%&'*+.^_`|~0-9A-Za-z-]+:[ -~]*\r\n",line):
+                return reject(400,"malformed_raw_header")
+            raw_headers.append(line)
+        original=self.rfile
+        try:
+            self.rfile=io.BytesIO(b"".join(raw_headers))
+            ok=super().parse_request()
+        finally:self.rfile=original
+        if ok and self.headers.defects:return reject(400,"malformed_parsed_header")
+        return ok
     def log_message(self,*args):pass
     def reply(self,status,doc=None,raw=None):
         self.close_connection=True
