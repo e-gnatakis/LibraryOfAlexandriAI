@@ -77,7 +77,7 @@ class SafeExplorerTest(unittest.TestCase):
                     self.assertEqual(self.get(port,"/web/private-untracked.json")[0],404)
                     self.assertEqual(self.get(port,"/examples/codata-metrology/candidate-queue.json")[0],404)
                     self.assertEqual(self.get(port,"/examples/manual-bibliography/count-catcher-v1.json")[0],404)
-                    for name in ("codata2022-stefan-bibliography.json", "stefan-boltzmann-prefix-claim.json", "stefan-boltzmann-prefix-report.json", "stefan-boltzmann-prefix-source-metadata.json", "atg-unit-distance-bridge-claim.json", "atg-unit-distance-bridge-report.json", "atg-unit-distance-bridge-source-metadata.json", "atg-unit-distance-bridge-candidate.md"):
+                    for name in ("codata2022-stefan-bibliography.json", "stefan-boltzmann-prefix-claim.json", "stefan-boltzmann-prefix-report.json", "stefan-boltzmann-prefix-source-metadata.json", "atg-unit-distance-bridge-claim.json", "atg-unit-distance-bridge-report.json", "atg-unit-distance-bridge-source-metadata.json", "atg-unit-distance-bridge-candidate.md", "alpoge-n0-planar-obstruction-claim.json", "alpoge-n0-planar-obstruction-report.json", "alpoge-n0-planar-obstruction-source-metadata.json", "alpoge-n0-planar-obstruction-candidate.md"):
                         self.assertEqual(self.get(port,"/examples/manual-bibliography/"+name)[0],404)
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
                     note=d/"examples/manual-bibliography/count-catcher-v1.json";raw=note.read_bytes();note.write_bytes(raw+b" ")
@@ -91,6 +91,11 @@ class SafeExplorerTest(unittest.TestCase):
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
                     report.write_bytes(raw)
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
+                    for name in ("alpoge-n0-planar-obstruction-report.json", "alpoge-n0-planar-obstruction-claim.json"):
+                        target=d/"examples/manual-bibliography"/name;raw=target.read_bytes();target.write_bytes(raw+b" ")
+                        self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
+                        target.write_bytes(raw)
+                        self.assertEqual(self.get(port,"/web/research-candidates.json")[0],200)
                     snap=d/"web/research-candidates.json";raw=snap.read_bytes();snap.write_bytes(raw+b" ")
                     self.assertEqual(self.get(port,"/web/research-candidates.json")[0],503)
                     snap.write_bytes(raw)

@@ -266,6 +266,95 @@
   "claims": [
     {
       "archive": {
+        "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-claim.json",
+        "sha256": "d43cf5c79beb2059782c4d7365b6d8a73b84b87c2dba871ea69da634fb366534"
+      },
+      "bibliographic_context": [],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "For the five points 0,e1,omega*e1,e2,omega*e2 in the illustrative N0 Hermitian lattice over Z[omega], omega=(1+sqrt(-23))/2, the doubled real anchored Gram matrix has exact rank 4 and determinant 529. No placement in R^2 preserves all ten pairwise distances. The lattice minimum squared norm is 3 with twelve shortest vectors; one per antipodal pair gives six distinct complex directions satisfying the frame identity 9I.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-alpoge-n0-rubinstein-outline",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Michael O. Rubinstein, outline v1.5.15 dated 11 December 2026; Appendix A.6 (A.27), lines 1639–1643,1672; Git blob c5640a3e204825afd013f87c9756063ccc0cbd35.",
+            "supports": "Source for the illustrative N0 Hermitian lattice and six-direction frame; not original formal proof or entire exposition.",
+            "type": "primary_manuscript",
+            "url": "https://github.com/mrubinst/alpoge-claude-rh-explained/blob/012038c8a91a873fe0e3b610a8113ab2eba1e9e6/rh-outline.tex"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-alpoge-n0-atg-planar-source",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "OpenAI Dec 11 edition, Introduction, Copying an index in the plane, lines 125–193; Git blob 0a77d073455e0aad605714aed0fc009598b633a6.",
+            "supports": "The fixed Euclidean plane placement is a premise of the cited ATG site geometry; no extension or failure of ATG is claimed.",
+            "type": "primary_manuscript",
+            "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L125-L193"
+          },
+          {
+            "artifact_sha256": "d4eba295237093cb6f0906f641e81fa35f29082a9529d2b15be447c56743f34c",
+            "id": "ev-alpoge-n0-axiom-source-metadata",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact AXIOM merged #94 source metadata, 2721 bytes.",
+            "supports": "Exact source metadata and independently testable lattice / rank assertions; documents prior failed minimum-2 estimate.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/96af1ba9774158ae03ee2ee2cfad27008aa82675/research/atg-alpoge-n0-bridge/source-metadata.json"
+          },
+          {
+            "artifact_sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983",
+            "id": "ev-alpoge-n0-axiom-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact AXIOM merged #94 report, 6575 bytes; locally independently replayed without writes.",
+            "supports": "Native exact rational rank only: rank4 ACCEPTED, false rank2 REJECTED, rank2 restriction ACCEPTED, split rank4 ACCEPTED; separate lattice arithmetic, frame and geometric deduction.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/96af1ba9774158ae03ee2ee2cfad27008aa82675/research/atg-alpoge-n0-bridge/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-alpoge-n0-rubinstein-outline",
+          "ev-alpoge-n0-atg-planar-source",
+          "ev-alpoge-n0-axiom-source-metadata",
+          "ev-alpoge-n0-axiom-report"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "alpoge-n0-planar-obstruction-01",
+        "limitations": [
+          "This is not verification of the Alpöge RH/GRH proof, theta-lift argument, complete lattice classification, ATG theorem or physical theory; no mathematical novelty is asserted.",
+          "The native rank cases record ACCEPTED, REJECTED, ACCEPTED, ACCEPTED. Missing or corrupted evidence gives INCONCLUSIVE, not a refutation. Only matrix rank is natively verified.",
+          "The finite arithmetic and geometric implication are distinct from the native check. A projected or distance-changing model or a higher-dimensional extension is outside scope.",
+          "The two manuscripts are cited source context, not bibliography queue identities; no DOI/exact arXiv version or whole source binary SHA-256 is invented. Source authentication and fresh whole-source verification are not asserted.",
+          "No third-party source text, manuscript binary or upstream code is archived; no new license grant for these original candidate artifacts.",
+          "Generic candidate remains UNREVIEWED / NOT_PERFORMED; no canonical admission, scientific truth or external peer review."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Project-generated AXIOM #94 exact merge 96af1ba9774158ae03ee2ee2cfad27008aa82675, tree 5aa245a81c9af4dff225da8019183115b9a9bed0. Independent Library source-direct replay from a clean checkout of the exact merged tree verified all 117 native source Git blobs and reproduced the 6575-byte report. Generic intake never performs that replay.",
+        "scope": "One finite source-conditioned lattice model and exact isometric planar transfer only. Native AXIOM checks only rank of four exact rational matrices; the lattice minimum, shell, frame, and the rank bound for Euclidean planar placements are separate arithmetic and mathematical deductions. A rank-2 three-point restriction is compatible with the plane; a split rank-two Hermitian lattice also has real rank 4, so the obstruction is not specific to non-split lattices.",
+        "status": "candidate",
+        "title": "Finite obstruction to exact planar transfer of the illustrative N0 lattice"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-alpoge-n0-axiom-report",
+          "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-report.json",
+          "recorded_scope": "Native exact rational rank only: rank4 ACCEPTED, false rank2 REJECTED, rank2 restriction ACCEPTED, split rank4 ACCEPTED; separate lattice arithmetic, frame and geometric deduction.",
+          "replayed_by_view": false,
+          "sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/96af1ba9774158ae03ee2ee2cfad27008aa82675/research/atg-alpoge-n0-bridge/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
         "path": "examples/manual-bibliography/atg-unit-distance-bridge-claim.json",
         "sha256": "8447acd1a298dec66815d722cd9bf94ee8a0df032aeea80fc6418ce436a6538d"
       },
@@ -918,10 +1007,10 @@
   ],
   "coverage": {
     "bibliographic_identities": 6,
-    "claim_candidates": 6
+    "claim_candidates": 7
   },
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG/0.1",
-  "manifest_sha256": "ab7b205f03cd0a3450a9512e65407fc35707f5d21d88c82e5c7b1379910bbb55",
+  "manifest_sha256": "028790c8f7e43c71d820f9b16fa31e0bf1e2a89c7fdf00cb9574b3484623761a",
   "network_used": false,
   "query": "",
   "registry_mutated": false,

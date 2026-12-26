@@ -219,6 +219,8 @@ canonical scientific claims.
 
 The [ATG unit-distance candidate](examples/manual-bibliography/atg-unit-distance-bridge-candidate.md) is searchable with `python -B scripts/research_candidate_catalog.py --query atg-unit-distance-bridge-01`. It links primary manuscripts without inventing a DOI or arXiv identity. The archived actual source-direct replay and independent finite arithmetic are distinct from the read-only catalog presentation; no canonical admission.
 
+The [finite Alpöge N0 candidate](examples/manual-bibliography/alpoge-n0-planar-obstruction-candidate.md) is searchable with `python -B scripts/research_candidate_catalog.py --query alpoge-n0-planar-obstruction-01`. It preserves exact matrix-rank evidence and separate finite lattice arithmetic, not verification of the full RH/GRH proof or the ATG theorem. No canonical admission.
+
 The [Count-catcher regression candidate](examples/manual-bibliography/count-catcher-nohint-candidate.md) links the existing versioned preprint note to one exact independently replayed author-repository CNF fixture, with no CPOG/Lean or whole-paper verification claim.
 
 The [historical Michelson R-source candidate](examples/manual-bibliography/michelson-r-candidate.md) keeps Dorsey’s 1944 bibliographic reference separate from R’s Michelson 1882/Stigler lineage and links the exact scoped AXIOM aggregate replay. NIST raw source remains NOT_RUN; no lineage equivalence or scientific admission.
