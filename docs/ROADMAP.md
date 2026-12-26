@@ -87,7 +87,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Export and independently recheck its two [portable formal CVRs](../experiments/formal-sophie-germain-cvr/README.md) under AXIOM common schema, with exact original certificate/report bytes, explicit canonical denial and no resource-nonproof CVR.
 - [x] Add an [established formal whole-interval inequality demonstration](../experiments/formal-interval-cover/README.md) with exact independent Bernstein-cover certificate, rational negative witness and known-true depth-limit nonproof; separate noncanonical formal evidence.
 - [x] Add an opt-in v0.2 auxiliary evidence profile and pin-verifying local client for the exact archived NOAA finite transfer; retain v0.1 and deny canonical promotion.
-- [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
+- [x] Add [loopback-only read-only query HTTP API](../examples/local-query-api/README.md) with existing exact CLI function parity and actual local socket failure tests; no public hosting.
+- [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local HTTP and static exports are not hosted services.
 - [x] Add [local candidate intake and deterministic review queue](../examples/candidate-intake/README.md), with strict schema and scoped pinned arithmetic; no automatic registry admission.
 - [x] Add [digest-bound local reviewer decision history](../examples/candidate-review/README.md) with explicit dispositions and open obligations, no authenticated reviewer or canonical approval.
 - [ ] Support independent contributors and research groups, including independent human review and approved contribution policy.

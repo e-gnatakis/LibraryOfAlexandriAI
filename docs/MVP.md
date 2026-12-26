@@ -117,7 +117,7 @@ uses real registry content rather than only synthetic fixtures.
 - Local read-only versioned [claim evidence export](CLAIM_EVIDENCE_EXPORT.md),
   v0.1–0.3 static claim API and pin-verifying clients, and
   [workflow archive API](WORKFLOW_ARCHIVE_API.md), with actual local HTTP
-  tests. These are **not publicly hosted endpoints**.
+  tests. The [loopback query API](../examples/local-query-api/README.md) exposes the existing validated query functions dynamically with actual local HTTP parity and negative controls. These are **not publicly hosted endpoints**.
 - Exact scoped noncanonical scientific arithmetic, formal examples,
   reproduction artifacts, portable evidence and actual replay tools.
   Archived summary views do not execute or approve underlying claims.
