@@ -86,6 +86,10 @@ also retrieves the reviewed NOAA finite CVR archive separately from canonical re
 Its NOAA dossier check requires a matching trusted registry checkout: old
 v0.2 NOAA snapshots are intentionally rejected by a later registry checkout
 even with a valid historical index digest. See the [historical snapshot instructions](docs/CLAIM_EVIDENCE_EXPORT.md#historical-noaa-snapshots).
+The [v0.3 reviewed auxiliary catalog](docs/CLAIM_EVIDENCE_EXPORT.md#version-03-two-reviewed-auxiliary-profiles)
+adds Palmer exact rational evidence beside the original NOAA integer case,
+while preserving the unchanged v0.1 and v0.2 contracts. Both are explicitly
+noncanonical and accessible from the [local Explorer](web/README.md).
 No public service or mutation endpoint is enabled.
 
 ### Validate the evidence catalogue

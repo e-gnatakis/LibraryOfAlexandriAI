@@ -132,3 +132,25 @@ test("canonical explorer accepts only exact reviewed empty bytes, rejects repinn
   state.canonicalAvailable=false;
   state.verification_records=[];
 });
+
+test("Palmer auxiliary panel separates exact observed means, three checks, synthetic control and unavailable state", () => {
+  state.palmerAuxiliary=require("../web/palmer-auxiliary-review.json");
+  state.verification_records=[];state.canonicalAvailable=true;
+  const d=state.discoveries.find(x=>x.id==="palmer-penguin-sample-body-mass");
+  const html=app.discoveryHtml(d);
+  assert.match(html,/333\/344 complete observations; 11 excluded/);
+  assert.match(html,/49250\/73 g/);
+  assert.match(html,/7000\/17 g/);
+  assert.match(html,/2848425\/3538 g/);
+  assert.equal((html.match(/<strong>ACCEPTED<\/strong>/g)||[]).length,3);
+  assert.equal((html.match(/<strong>REJECTED<\/strong>/g)||[]).length,1);
+  assert.match(html,/Synthetic Gentoo off-by-1\/3538 g control/);
+  assert.match(html,/0 canonical verification records for this claim/);
+  assert.match(html,/Not a population or causal conclusion/);
+  assert.match(html,/39068b7c1102c417e7974b079d4a0eea615d7ed3b923f53cdb9e447ff4fb2f9e/);
+  assert.doesNotMatch(app.discoveryHtml(state.discoveries[0]),/Synthetic Gentoo/);
+  state.palmerAuxiliary=null;
+  assert.match(app.discoveryHtml(d),/Palmer auxiliary evidence snapshot unavailable/);
+  assert.doesNotMatch(app.discoveryHtml(d),/Synthetic Gentoo/);
+  state.canonicalAvailable=false;
+});

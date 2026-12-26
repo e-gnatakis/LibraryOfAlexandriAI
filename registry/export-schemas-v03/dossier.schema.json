@@ -1,0 +1,833 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Library static dossier v0.3",
+  "type": "object",
+  "required": [
+    "format",
+    "claim_entity",
+    "discovery",
+    "direct_relations",
+    "connected_entities",
+    "registry_sources",
+    "experimental_source_files",
+    "canonical_records_for_claim",
+    "canonical_records_in_registry",
+    "staged_evidence",
+    "preserved_replay",
+    "canonical_promotion_authorized",
+    "limitations",
+    "auxiliary_evidence"
+  ],
+  "properties": {
+    "format": {
+      "const": "LIBRARY-CLAIM-EVIDENCE/0.3"
+    },
+    "claim_entity": {
+      "$ref": "#/$defs/entity"
+    },
+    "discovery": {
+      "$ref": "#/$defs/discovery"
+    },
+    "direct_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "connected_entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "registry_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "schema_version",
+          "last_updated"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "schema_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_updated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "experimental_source_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "canonical_records_for_claim": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "canonical_records_in_registry": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "staged_evidence": {
+      "type": "object",
+      "required": [
+        "exact_target",
+        "topic_only"
+      ],
+      "properties": {
+        "exact_target": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "topic_only": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "preserved_replay": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "canonical_promotion_authorized": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "auxiliary_evidence": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "profile",
+              "claim_id",
+              "relation",
+              "manifest_sha256",
+              "source_sha256",
+              "producer_commit",
+              "outcomes",
+              "files",
+              "raw_measurement_replication",
+              "canonical_promotion_authorized",
+              "replay_performed_by_api"
+            ],
+            "properties": {
+              "type": {
+                "const": "axiom_portable_finite_cvr_transfer"
+              },
+              "profile": {
+                "const": "LIBRARY-NOAA-FINITE-AUXILIARY/0.1"
+              },
+              "claim_id": {
+                "const": "claim-noaa-marine-co2-decade-contrast"
+              },
+              "relation": {
+                "const": "derived_arithmetic_only"
+              },
+              "manifest_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "producer_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "claim_id",
+                    "status",
+                    "synthetic_negative"
+                  ],
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "ACCEPTED",
+                        "REJECTED"
+                      ]
+                    },
+                    "synthetic_negative": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256",
+                    "size_bytes"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^auxiliary/noaa-finite/(manifest\\.json|replay\\.json|(?:accepted|negative)-assertion\\.json|(?:accepted|negative)/(?:record|report)\\.json)$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "size_bytes": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 8,
+                "maxItems": 8
+              },
+              "raw_measurement_replication": {
+                "const": false
+              },
+              "canonical_promotion_authorized": {
+                "const": false
+              },
+              "replay_performed_by_api": {
+                "const": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "profile",
+              "claim_id",
+              "relation",
+              "manifest_sha256",
+              "source_sha256",
+              "producer_commit",
+              "outcomes",
+              "files",
+              "raw_measurement_replication",
+              "canonical_promotion_authorized",
+              "replay_performed_by_api"
+            ],
+            "properties": {
+              "type": {
+                "const": "axiom_portable_rational_cvr_transfer"
+              },
+              "profile": {
+                "const": "LIBRARY-PALMER-RATIONAL-AUXILIARY/0.1"
+              },
+              "claim_id": {
+                "const": "claim-palmer-penguin-sample-body-mass"
+              },
+              "relation": {
+                "const": "derived_arithmetic_only"
+              },
+              "manifest_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "source_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "producer_commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "claim_id",
+                    "status",
+                    "synthetic_negative"
+                  ],
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "ACCEPTED",
+                        "REJECTED"
+                      ]
+                    },
+                    "synthetic_negative": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256",
+                    "size_bytes"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^auxiliary/palmer-rational/(manifest\\.json|replay\\.json|(?:adelie-accepted|chinstrap-accepted|gentoo-accepted|gentoo-synthetic-negative)-assertion\\.json|(?:adelie-accepted|chinstrap-accepted|gentoo-accepted|gentoo-synthetic-negative)/(?:record|report)\\.json)$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "size_bytes": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 14,
+                "maxItems": 14
+              },
+              "raw_measurement_replication": {
+                "const": false
+              },
+              "canonical_promotion_authorized": {
+                "const": false
+              },
+              "replay_performed_by_api": {
+                "const": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "maxItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "enum": [
+            "repository",
+            "paper",
+            "claim",
+            "artifact",
+            "dataset",
+            "experiment",
+            "review",
+            "person",
+            "organization"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_ids": {
+          "type": "object",
+          "description": "Typed external identifiers for the same scholarly or research entity. Values are identifiers, not display URLs.",
+          "properties": {
+            "doi": {
+              "type": "string",
+              "pattern": "^10\\.\\d{4,9}/\\S+$"
+            },
+            "arxiv": {
+              "type": "string",
+              "pattern": "^\\d{4}\\.\\d{4,5}(v\\d+)?$"
+            },
+            "orcid": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[0-9X]$"
+            },
+            "ror": {
+              "type": "string",
+              "pattern": "^0[0-9a-hj-km-np-tv-z]{6}[0-9]{2}$"
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "discovery_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "discovery": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "claim",
+        "scope",
+        "areas",
+        "publication_status",
+        "record_status",
+        "evidence",
+        "assessment",
+        "limitations",
+        "status_history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "first_public_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "publication_status": {
+          "enum": [
+            "unknown",
+            "preprint",
+            "peer_reviewed",
+            "corrected",
+            "retracted",
+            "withdrawn"
+          ]
+        },
+        "record_status": {
+          "enum": [
+            "candidate",
+            "under_review",
+            "reviewed",
+            "disputed",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        },
+        "assessment": {
+          "type": "object",
+          "required": [
+            "author_claim",
+            "formal_verification",
+            "independent_reproduction",
+            "reproduction_evidence_ids",
+            "formal_evidence_ids",
+            "details"
+          ],
+          "properties": {
+            "author_claim": {
+              "enum": [
+                "reported",
+                "reported_in_peer_reviewed_paper",
+                "comparison_target",
+                "reported_in_preprint",
+                "library_derived"
+              ]
+            },
+            "formal_verification": {
+              "enum": [
+                "not_assessed",
+                "not_applicable",
+                "not_claimed",
+                "scoped_library_check",
+                "author_reported"
+              ]
+            },
+            "independent_reproduction": {
+              "enum": [
+                "not_performed",
+                "factorization_identity",
+                "author_checks",
+                "preserved_output_comparison",
+                "single_certificate"
+              ]
+            },
+            "reproduction_evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "formal_evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "details": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "record_status",
+              "note"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "record_status": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "url",
+        "supports"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/selector"
+        },
+        "archive_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "additionalProperties": false
+    },
+    "selector": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "TextQuoteSelector",
+            "TextPositionSelector",
+            "FragmentSelector",
+            "XPathSelector"
+          ]
+        },
+        "exact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "TextQuoteSelector"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "exact"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "TextPositionSelector"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "start",
+              "end"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "FragmentSelector"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "XPathSelector"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "predicate",
+        "object",
+        "source_urls",
+        "basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "predicate": {
+          "type": "string",
+          "enum": [
+            "reports",
+            "accompanies",
+            "provides_verification_material_for",
+            "supported_by",
+            "builds_on",
+            "implements",
+            "independently_assesses",
+            "documents_scheme_for",
+            "proves_lower_bound_for",
+            "constrains_lower_side_of_interval_for",
+            "proves_local_optimality_for",
+            "constrains_search_near",
+            "accompanied_by",
+            "contains",
+            "depends_on",
+            "supports",
+            "contradicts"
+          ]
+        },
+        "object": {
+          "type": "string"
+        },
+        "source_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

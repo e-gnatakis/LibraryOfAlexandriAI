@@ -78,3 +78,20 @@ invalid auxiliary snapshot / unavailable canonical registry. It checks
 viewport overflow; screenshots can be saved by setting `SCREENSHOT_DIR` to an
 existing local directory. These automated checks are not a complete screen
 reader audit.
+
+## Palmer observed sample arithmetic and auxiliary rational records
+
+Open `/web/index.html?record=palmer-penguin-sample-body-mass`. The discovery
+and linked claim entity distinguish author-distributed CC0 raw field
+observations (333 complete of 344), exact group counts/sums and mean
+contrasts, and three archived ACCEPTED arithmetic checks plus one
+deliberately false Gentoo REJECTED control. The control is not evidence
+against the actual sample contrast. Canonical verification remains a separate
+count. The archived replay is linked rather than executed by the browser.
+
+The independently pinned Palmer view fails unavailable if its bytes are
+changed or missing, without affecting the NOAA snapshot. Run
+`python scripts/sync_palmer_explorer.py --check` and the browser command above.
+The browser regression checks both claim and discovery navigation, exact
+rational values, source and manifest links, keyboard focus, 1280/390/320 px
+overflow and an altered snapshot. This is not a full accessibility audit.
