@@ -72,6 +72,19 @@ rejected scalar equality test. No claim is promoted or authenticated by an
 export; the verification result means the dossier matches the trusted local
 snapshot.
 
+### Follow evidence through the knowledge graph
+
+The [bounded directed path query](docs/GRAPH_QUERY.md) traces actual recorded
+edges between exact entity IDs, with optional predicate filters, original
+source URLs, basis and notes for every hop. It returns human-readable
+trails or machine-readable JSON, with explicit snapshot hashes and
+truncation/no-path distinctions. It never asserts an inferred relationship.
+
+```sh
+python scripts/query_graph.py artifact-palmer-penguins-report dataset-palmer-penguins-raw \
+  --predicate supports --predicate depends_on --predicate contains
+```
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with

@@ -95,3 +95,7 @@ changed or missing, without affecting the NOAA snapshot. Run
 The browser regression checks both claim and discovery navigation, exact
 rational values, source and manifest links, keyboard focus, 1280/390/320 px
 overflow and an altered snapshot. This is not a full accessibility audit.
+
+For machine-readable bounded paths, alternative paths and explicit
+predicate filters, use the separate [directed path query CLI](../docs/GRAPH_QUERY.md).
+It does not change the existing browser shortest-path behavior.

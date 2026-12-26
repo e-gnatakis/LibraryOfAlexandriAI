@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from inspect_evidence import ROOT, read_local, read_json, require
 from validate_registry import RELATION_TYPE_PAIRS, schema_errors
+from jsonschema.exceptions import SchemaError
 
 SOURCES=("schema.json","entities.json","relations.json")
 MAX_HOPS=6
@@ -134,7 +135,7 @@ def main():
         result=query(ROOT/"registry",args.start,args.end,args.predicate,args.max_hops,args.max_paths,args.max_expansions,expected)
         if args.json:print(json.dumps(result,ensure_ascii=False,sort_keys=True,allow_nan=False,indent=2))
         else:text(result)
-    except (OSError,ValueError,TypeError,KeyError) as exc:
+    except (OSError,ValueError,TypeError,KeyError,SchemaError) as exc:
         parser.exit(2,f"Graph query rejected: {exc}\n")
 
 
