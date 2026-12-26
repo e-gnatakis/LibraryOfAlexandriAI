@@ -1,0 +1,204 @@
+{
+  "artifacts": {
+    "alternate-bundle.json": {
+      "axiom_path": "examples/affine-bundle/alternate-valid-basis.json",
+      "sha256": "5c131a652792cb3b1ac60359b3bdb54e1928e3b6964171eadd7dca45762548d7"
+    },
+    "alternate-verification.json": {
+      "axiom_path": "examples/affine-bundle/alternate-valid-basis-verification.json",
+      "sha256": "41240bc5bf7a3a61f4ce28f8ea3beac44a432abc7f42819c4c04f5a9a485a645"
+    },
+    "consistent-bundle.json": {
+      "axiom_path": "examples/affine-synthesis/nullity-two-report.json",
+      "sha256": "8c619e4e89a0f029ef44bf34cdd350591b13b49b8a9cdf4d8d10f4b78d05d12c"
+    },
+    "consistent-source.json": {
+      "axiom_path": "examples/affine-synthesis/nullity-two.json",
+      "sha256": "99e82abaa5bf4e7e41665796022a31f0207bcb4ef376fad89910cf1366e1b362"
+    },
+    "consistent-verification.json": {
+      "axiom_path": "examples/affine-bundle/nullity-two-verification.json",
+      "sha256": "7b03fe05cddf78e20d5684d6191bab1b19f388c174ef0e19b6804c4535c4fe28"
+    },
+    "dual-bundle.json": {
+      "axiom_path": "examples/affine-synthesis/dual-inconsistent-report.json",
+      "sha256": "f734c8b599cd545e19392106165f7a1a53f747d30fa9fe83e495426738b24d39"
+    },
+    "dual-source.json": {
+      "axiom_path": "examples/linear-system/dual-inconsistent.json",
+      "sha256": "8595b9c67969eb24aebeffb28d3efd48aeaaab5e6c01c680540a30ceb660469f"
+    },
+    "dual-verification.json": {
+      "axiom_path": "examples/affine-bundle/dual-inconsistent-verification.json",
+      "sha256": "202337af8fd47b5b21d29a7d1d8c2b7ac6f36aeef55b453000ad29ab06e6db74"
+    },
+    "unique-bundle.json": {
+      "axiom_path": "examples/affine-synthesis/nullity-two-refutes-unique-report.json",
+      "sha256": "9aec9bec551a1d42ab1cfc342d28b6ba38d082f452c6663635e1faa706a1b485"
+    },
+    "unique-source.json": {
+      "axiom_path": "examples/affine-synthesis/nullity-two-refutes-unique.json",
+      "sha256": "721cfe46bb0b2b3a33c9bc8f54bbcbba3e6e6ab44736a5055eb2ee8d60e85a13"
+    },
+    "unique-verification.json": {
+      "axiom_path": "examples/affine-bundle/nullity-two-refutes-unique-verification.json",
+      "sha256": "300599cb2b70d510a62348f53e604dcd49e973fc79a0a1f2558990a15869cfd5"
+    },
+    "unrelated-matrix-control.json": {
+      "axiom_path": "examples/affine-bundle/equivalent-but-unrelated-matrix.json",
+      "sha256": "50c16d3e07ed398e32025940d5b1e0bb2a2458b810748fb388f895a3b955880f"
+    },
+    "wrong-claim-control.json": {
+      "axiom_path": "examples/affine-bundle/unrelated-source-claim-proof.json",
+      "sha256": "3d4d2c38db370425732bdf67c36c76197801d2e05c1357baeca6d2233f1b7815"
+    }
+  },
+  "axiom_commit": "74bee4ef592f15a0f480b071bbdd8b8ba3519d34",
+  "axiom_tree": "e7cfd130a239ba1206e67d232cbd82a5284b0ad3",
+  "base_commit": "6e93b0f1e75d1d4f8ea549d603543d6be44a7b92",
+  "cases": [
+    {
+      "basis": [
+        [
+          "-1/2",
+          "-1"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "bundle": "unique-bundle.json",
+      "case": "unique",
+      "family_status": "BASIS_VERIFIED",
+      "nullity": 2,
+      "particular": [
+        "2",
+        "2",
+        "0",
+        "0"
+      ],
+      "rank": 2,
+      "source": "unique-source.json",
+      "source_claim": "UNIQUE",
+      "source_status": "REJECTED",
+      "verification": "unique-verification.json"
+    },
+    {
+      "basis": [
+        [
+          "-1/2",
+          "-1"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "bundle": "consistent-bundle.json",
+      "case": "consistent",
+      "family_status": "BASIS_VERIFIED",
+      "nullity": 2,
+      "particular": [
+        "2",
+        "2",
+        "0",
+        "0"
+      ],
+      "rank": 2,
+      "source": "consistent-source.json",
+      "source_claim": "CONSISTENT",
+      "source_status": "ACCEPTED",
+      "verification": "consistent-verification.json"
+    },
+    {
+      "basis": [
+        [
+          "-3/2",
+          "0"
+        ],
+        [
+          "0",
+          "-3/2"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "bundle": "alternate-bundle.json",
+      "case": "alternate",
+      "family_status": "BASIS_VERIFIED",
+      "nullity": 2,
+      "particular": [
+        "3/2",
+        "3/2",
+        "1",
+        "0"
+      ],
+      "rank": 2,
+      "source": "consistent-source.json",
+      "source_claim": "CONSISTENT",
+      "source_status": "ACCEPTED",
+      "verification": "alternate-verification.json"
+    },
+    {
+      "bundle": "dual-bundle.json",
+      "case": "dual",
+      "dual": [
+        "-1/2",
+        "1",
+        "0"
+      ],
+      "family_status": "INCONSISTENT_VERIFIED",
+      "source": "dual-source.json",
+      "source_claim": "INCONSISTENT",
+      "source_status": "ACCEPTED",
+      "verification": "dual-verification.json",
+      "yb": "1"
+    }
+  ],
+  "independent_oracle": "A rank2 because third row equals first+second and leading 2x2 determinant 2. Nullity 4\u22122=2; x0=(2,2,0,0) and N columns (-1/2,-1/2,1,0),(-1,1/2,0,1). Alternate x0=x0+N1, alternate N columns N1+N2 and 2N1\u2212N2; 2x2 transform determinant -3. Dual y=(-1/2,1,0) annihilates A and y^T b=1. Original CONSISTENT and false UNIQUE have same A,b but different literal original claim and digest.",
+  "negative_controls": [
+    {
+      "bundle": "unrelated-matrix-control.json",
+      "source": "consistent-source.json"
+    },
+    {
+      "bundle": "wrong-claim-control.json",
+      "source": "consistent-source.json"
+    },
+    {
+      "bundle": "alternate-bundle.json",
+      "source": "unique-source.json"
+    }
+  ],
+  "schemas": {
+    "affine-solution-basis-0.1.schema.json": "5147555c78ab7b14f206afe064b36e117ce48eb51ef3eb27c1e0b65d4d2090f9",
+    "affine-solution-basis-evidence-0.1.schema.json": "a331f8e713c061bc8be4e5ee974c4060557afc4940658bc024333852d8f08dae",
+    "linear-system-0.1.schema.json": "3eb8cf51045e31a80f4185990076ffeca7d5bf2462ad8f968b5e77be5f87b54d",
+    "linear-system-evidence-0.1.schema.json": "34b04e525d1ac2808fb899ddc855e65c8d5a3b61c44034610e4ad7f60fa0e7f6",
+    "matrix-rank-0.1.schema.json": "0bf32813fa82374ac7287b86586f44a2e911f01bb4f1b566bf54162d46f21088",
+    "matrix-rank-evidence-0.1.schema.json": "e28cbd4dd75b70a7fc5a03b49e0ab39a12310784f899469b24a8d7fce9f168f3"
+  }
+}
