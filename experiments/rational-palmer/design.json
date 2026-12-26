@@ -1,0 +1,307 @@
+{
+  "canonical_promotion_authorized": false,
+  "cases": [
+    {
+      "actual_difference_g": {
+        "den": 73,
+        "num": 49250
+      },
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "palmer-adelie-accepted",
+        "conclusion": {
+          "op": "eq",
+          "rhs": {
+            "den": 73,
+            "num": 49250
+          },
+          "terms": {
+            "female_sum": {
+              "den": 73,
+              "num": -1
+            },
+            "male_sum": {
+              "den": 73,
+              "num": 1
+            }
+          }
+        },
+        "format": "AXIOM-FINITE-RATIONAL-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": {
+              "den": 1,
+              "num": 295175
+            },
+            "min": {
+              "den": 1,
+              "num": 295175
+            },
+            "name": "male_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          },
+          {
+            "max": {
+              "den": 1,
+              "num": 245925
+            },
+            "min": {
+              "den": 1,
+              "num": 245925
+            },
+            "name": "female_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          }
+        ]
+      },
+      "assertion_sha256": "9f66de6c963857114f90ba2aca170b1c932a4d7918a383cee7e4bafb73798f5b",
+      "case": "adelie-accepted",
+      "expected_status": "ACCEPTED",
+      "synthetic_negative": false
+    },
+    {
+      "actual_difference_g": {
+        "den": 17,
+        "num": 7000
+      },
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "palmer-chinstrap-accepted",
+        "conclusion": {
+          "op": "eq",
+          "rhs": {
+            "den": 17,
+            "num": 7000
+          },
+          "terms": {
+            "female_sum": {
+              "den": 34,
+              "num": -1
+            },
+            "male_sum": {
+              "den": 34,
+              "num": 1
+            }
+          }
+        },
+        "format": "AXIOM-FINITE-RATIONAL-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": {
+              "den": 1,
+              "num": 133925
+            },
+            "min": {
+              "den": 1,
+              "num": 133925
+            },
+            "name": "male_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          },
+          {
+            "max": {
+              "den": 1,
+              "num": 119925
+            },
+            "min": {
+              "den": 1,
+              "num": 119925
+            },
+            "name": "female_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          }
+        ]
+      },
+      "assertion_sha256": "e5b51545525b4b5aa1c1015ee4e3c46110c0a78e8f42124a10af373beb37e140",
+      "case": "chinstrap-accepted",
+      "expected_status": "ACCEPTED",
+      "synthetic_negative": false
+    },
+    {
+      "actual_difference_g": {
+        "den": 3538,
+        "num": 2848425
+      },
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "palmer-gentoo-accepted",
+        "conclusion": {
+          "op": "eq",
+          "rhs": {
+            "den": 3538,
+            "num": 2848425
+          },
+          "terms": {
+            "female_sum": {
+              "den": 58,
+              "num": -1
+            },
+            "male_sum": {
+              "den": 61,
+              "num": 1
+            }
+          }
+        },
+        "format": "AXIOM-FINITE-RATIONAL-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": {
+              "den": 1,
+              "num": 334575
+            },
+            "min": {
+              "den": 1,
+              "num": 334575
+            },
+            "name": "male_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          },
+          {
+            "max": {
+              "den": 1,
+              "num": 271425
+            },
+            "min": {
+              "den": 1,
+              "num": 271425
+            },
+            "name": "female_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          }
+        ]
+      },
+      "assertion_sha256": "24e3ac0b83a9082480492c071b1c374f8cfd3f9d8a7fae0954cbd7d1e7d930fb",
+      "case": "gentoo-accepted",
+      "expected_status": "ACCEPTED",
+      "synthetic_negative": false
+    },
+    {
+      "actual_difference_g": {
+        "den": 3538,
+        "num": 2848425
+      },
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "palmer-gentoo-synthetic-negative",
+        "conclusion": {
+          "op": "eq",
+          "rhs": {
+            "den": 1769,
+            "num": 1424213
+          },
+          "terms": {
+            "female_sum": {
+              "den": 58,
+              "num": -1
+            },
+            "male_sum": {
+              "den": 61,
+              "num": 1
+            }
+          }
+        },
+        "format": "AXIOM-FINITE-RATIONAL-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": {
+              "den": 1,
+              "num": 334575
+            },
+            "min": {
+              "den": 1,
+              "num": 334575
+            },
+            "name": "male_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          },
+          {
+            "max": {
+              "den": 1,
+              "num": 271425
+            },
+            "min": {
+              "den": 1,
+              "num": 271425
+            },
+            "name": "female_sum",
+            "step": {
+              "den": 1,
+              "num": 1
+            }
+          }
+        ]
+      },
+      "assertion_sha256": "a74cdac19ad8dc7373c13f7adacdfc40308c211228c3d9bb6318460d78a5cee0",
+      "case": "gentoo-synthetic-negative",
+      "expected_status": "REJECTED",
+      "synthetic_negative": true
+    }
+  ],
+  "causal_inference": false,
+  "claim_relation": "AXIOM-local exact arithmetic on observed complete-case sums and counts only",
+  "complete_rows": 333,
+  "excluded_rows": 11,
+  "format": "LIBRARY-PALMER-RATIONAL-DESIGN/0.1",
+  "mass_unit": "g",
+  "population_inference": false,
+  "raw_measurement_replication": false,
+  "sample_groups": [
+    {
+      "difference_g": {
+        "den": 73,
+        "num": 49250
+      },
+      "female_n": 73,
+      "female_sum_g": 245925,
+      "male_n": 73,
+      "male_sum_g": 295175,
+      "species": "Adelie Penguin (Pygoscelis adeliae)"
+    },
+    {
+      "difference_g": {
+        "den": 17,
+        "num": 7000
+      },
+      "female_n": 34,
+      "female_sum_g": 119925,
+      "male_n": 34,
+      "male_sum_g": 133925,
+      "species": "Chinstrap penguin (Pygoscelis antarctica)"
+    },
+    {
+      "difference_g": {
+        "den": 3538,
+        "num": 2848425
+      },
+      "female_n": 58,
+      "female_sum_g": 271425,
+      "male_n": 61,
+      "male_sum_g": 334575,
+      "species": "Gentoo penguin (Pygoscelis papua)"
+    }
+  ],
+  "source_path": "data/palmer-penguins/penguins_raw.csv",
+  "source_rows": 344,
+  "source_sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd"
+}

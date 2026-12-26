@@ -77,3 +77,11 @@ Duplicate identity, malformed selected values and modified source bytes
 are rejected. An NA test verifies exclusion without imputation. This result
 remains a Library-derived candidate; no canonical verification record or
 independent scientific review is created.
+
+## Separate arithmetic replay
+
+[The AXIOM rational transfer](../../experiments/rational-palmer/README.md)
+re-derives the complete-case group counts and integer sums from the pinned
+raw CSV, then checks the exact mean contrasts using finite rational CVRs.
+These are noncanonical arithmetic checks, not independent field replication
+or evidence of a population-level difference.

@@ -61,3 +61,12 @@ jobs:
           persist-credentials: false
       - name: Replay NOAA-derived finite evidence with actual AXIOM and negative controls
         run: python examples/integrated_demo/test_finite_noaa_transfer.py --axiom-source _axiom_finite_review
+      - name: Checkout pinned AXIOM rational CVR producer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 3c27b6540ccd9dc2669369e99b1dd53ff4d78f56
+          path: _axiom_rational_review
+          persist-credentials: false
+      - name: Replay Palmer-derived rational CVRs and negative controls
+        run: python examples/integrated_demo/test_rational_palmer_transfer.py --axiom-source _axiom_rational_review
