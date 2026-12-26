@@ -1,0 +1,15 @@
+{
+  "format":"LIBRARY-CANDIDATE/0.1",
+  "id":"codata2022-proton-electron-ratio-rounding-consistency",
+  "status":"candidate",
+  "profile":"generic",
+  "title":"CODATA 2022 published mass ratio rounding consistency",
+  "claim":"The conservative rounding interval for the proton-electron quotient of the displayed 2022 CODATA kilogram masses overlaps the rounding interval of the displayed dimensionless proton-electron mass ratio.",
+  "scope":"Exactly three published numeric rows in the NIST 2022 CODATA ASCII table at the pinned source bytes; half a last printed unit per value, closed rational intervals, no measurement uncertainty propagation.",
+  "claim_origin":"local_descriptive_calculation",
+  "limitations":["This is numerical consistency of rounded displayed values, not independent particle mass measurement.","CODATA values are from a correlated adjustment; reported standard uncertainties are separate and have not been independently propagated.","No new scientific discovery, legal reuse approval, or canonical verification."],
+  "provenance":"NIST CODATA 2022 adjustment; official ASCII table retrieved 2026-12-26. Full source bytes are not bundled. Data.gov SRD 121 catalog links NIST terms and contains older resource labels; the actual retrieved header identifies 2022.",
+  "evidence":[{"id":"ev-codata2022-displayed-masses-ratio","type":"official_dataset","url":"https://physics.nist.gov/cuu/Constants/Table/allascii.txt","supports":"Published electron and proton masses in kg, dimensionless mass ratio, and separate stated standard uncertainties.","locator":"Lines 107, 280, 288; quantity, value, uncertainty and unit columns.","artifact_sha256":"77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67","license_declared":null,"license_source_url":"https://www.nist.gov/open/license"}],
+  "evidence_ids":["ev-codata2022-displayed-masses-ratio"],
+  "proposed_difference_ppm":null
+}

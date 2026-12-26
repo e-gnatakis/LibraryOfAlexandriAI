@@ -1,0 +1,66 @@
+{
+  "canonical_promotion_authorized": false,
+  "format": "LIBRARY-CANDIDATE-QUEUE/0.1",
+  "network_used": false,
+  "registry_mutated": false,
+  "registry_source_sha256": {
+    "discoveries.json": "8399191dc00a37973a6f5f3ee955a091ac87d72d3fbc9f1cd3a85279283fe8e6",
+    "entities.json": "2c6ce7c3a54939608ab6e2cd5ba1192c042bf360c1fae336d894a504e7ee0f7c",
+    "relations.json": "acbf0e2f1fc355f2552d31783c171bc1932ae147bfda6d058ceca9dde73464e1",
+    "schema.json": "cc0d772b6def8d4df43af83e27ebd2ef76ebc5fa0b4fb3663457725d73ea49f2",
+    "verification-records.json": "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
+  },
+  "rows": [
+    {
+      "calculation": {
+        "state": "NOT_PERFORMED"
+      },
+      "candidate": {
+        "claim": "The conservative rounding interval for the proton-electron quotient of the displayed 2022 CODATA kilogram masses overlaps the rounding interval of the displayed dimensionless proton-electron mass ratio.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+            "id": "ev-codata2022-displayed-masses-ratio",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Lines 107, 280, 288; quantity, value, uncertainty and unit columns.",
+            "supports": "Published electron and proton masses in kg, dimensionless mass ratio, and separate stated standard uncertainties.",
+            "type": "official_dataset",
+            "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+          }
+        ],
+        "evidence_ids": [
+          "ev-codata2022-displayed-masses-ratio"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "codata2022-proton-electron-ratio-rounding-consistency",
+        "limitations": [
+          "This is numerical consistency of rounded displayed values, not independent particle mass measurement.",
+          "CODATA values are from a correlated adjustment; reported standard uncertainties are separate and have not been independently propagated.",
+          "No new scientific discovery, legal reuse approval, or canonical verification."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "NIST CODATA 2022 adjustment; official ASCII table retrieved 2026-12-26. Full source bytes are not bundled. Data.gov SRD 121 catalog links NIST terms and contains older resource labels; the actual retrieved header identifies 2022.",
+        "scope": "Exactly three published numeric rows in the NIST 2022 CODATA ASCII table at the pinned source bytes; half a last printed unit per value, closed rational intervals, no measurement uncertainty propagation.",
+        "status": "candidate",
+        "title": "CODATA 2022 published mass ratio rounding consistency"
+      },
+      "canonical_promotion_authorized": false,
+      "input_sha256": "4f9dc7a2d9fe064dc898671990d4442a209ff37451929c9ea299418247200980",
+      "license_independently_verified": false,
+      "obligations": [
+        "Independent scientific/source scope review required.",
+        "Verify citation, artifact provenance and exact source locator.",
+        "Review source-declared license and actual reuse rights; no license assigned by intake.",
+        "Assess duplicate/related scientific claims manually; no inferred relationship.",
+        "Missing license_declared for ev-codata2022-displayed-masses-ratio."
+      ],
+      "review_status": "UNREVIEWED",
+      "source_authenticated": false
+    }
+  ],
+  "schema_sha256": "eefdc470e0e00d3a564dff96297c511e98dca89e55c9ef5e99aee45453574dd3",
+  "scientific_truth_established": false
+}
