@@ -258,3 +258,14 @@ jobs:
           persist-credentials: false
       - name: Recheck exact normal Pearson signed cases and adjacent false control
         run: python -B scripts/pearson_normal_axiom.py verify --axiom-source _axiom_pearson_normal_review | cmp - experiments/exp019-pearson-axiom/actual-recheck.json
+      - name: Checkout pinned AXIOM formal receipt 0.2 backend
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: fe466f2fcfc254cbe952bc64b8ab13d1afc35679
+          path: _axiom_formal_receipt_review
+          persist-credentials: false
+      - name: Recompute formal receipt 0.2 complete and blocked handoffs
+        env:
+          LIBRARY_FORMAL_RECEIPT_AXIOM: _axiom_formal_receipt_review
+        run: python -B -m unittest discover -s tests -p test_formal_receipt_consumer.py -v
