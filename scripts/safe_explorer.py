@@ -4,7 +4,7 @@ import argparse,re,sys
 from urllib.parse import parse_qsl
 from inspect_evidence import ROOT,checked,read_json,require
 import local_query_api as api
-MANIFEST="1796eb67c0ccdd587187764d5be1d774b10c01c325ff06c103c41a58574d422d"
+MANIFEST="4426810ee58a0edb5405f09dcf351a282545300e5712b9f35ca1404d44d53dca"
 MANIFEST_PATH="examples/safe-launcher/asset-manifest.json"
 MIME={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json; charset=utf-8",".csv":"text/csv; charset=utf-8",".md":"text/plain; charset=utf-8",".txt":"text/plain; charset=utf-8"}
 CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"

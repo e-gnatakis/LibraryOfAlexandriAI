@@ -32,6 +32,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Stabilize the registry contract and search fields.
 - [x] Enforce the machine-readable JSON Schema in CI; extend cross-collection ID/URL validation.
 - [x] Add end-to-end Explorer tests for evidence navigation, keyboard selection, focus and narrow screens.
+- [x] Show literal search matched-field reasons and improve targeted keyboard/mobile labels and measured text contrast ([search explainability](../examples/search-explainability/README.md)); full accessibility review remains open.
 - [x] Add source provenance and a hash-checked scoped auxiliary evidence panel to the claim/discovery Explorer, distinguishing published data, derived arithmetic, archived controls and canonical count.
 - [ ] Review screen-reader behaviour and complete an accessibility audit.
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.

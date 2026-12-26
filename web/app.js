@@ -101,10 +101,11 @@ function findRecord(id) {
 
 function match(item, q) {
   q = q.trim().toLowerCase();
-  if (!q) return 1;
+  if (!q) return {score:1,matched_fields:[]};
   const fields = collect(item.record);
   if (item.type === "repository") collect(item.node, "entity", fields);
-  if (!fields.some((f) => f.value.toLowerCase().includes(q))) return 0;
+  const matched_fields=[...new Set(fields.filter(f=>f.value.toLowerCase().includes(q)).map(f=>f.path))].sort();
+  if (!matched_fields.length) return {score:0,matched_fields};
   const id = item.id.toLowerCase(),
     title = item.title.toLowerCase(),
     url = String(item.record.canonical_url || "").toLowerCase();
@@ -113,11 +114,11 @@ function match(item, q) {
     q === url ||
     (item.type === "repository" && q === item.node?.id.toLowerCase())
   )
-    return 100;
-  if (q === title) return 90;
-  if (title.includes(q)) return 70;
-  if (id.includes(q) || url.includes(q)) return 60;
-  return 20;
+    return {score:100,matched_fields};
+  if (q === title) return {score:90,matched_fields};
+  if (title.includes(q)) return {score:70,matched_fields};
+  if (id.includes(q) || url.includes(q)) return {score:60,matched_fields};
+  return {score:20,matched_fields};
 }
 
 function summary(item) {
@@ -135,7 +136,7 @@ function summary(item) {
 function matchingRows() {
   return state.records
     .filter((x) => state.filter === "all" || x.type === state.filter)
-    .map((item) => ({ item, score: match(item, state.query) }))
+    .map((item) => ({ item, ...match(item, state.query) }))
     .filter((x) => x.score)
     .sort(
       (a, b) =>
@@ -153,7 +154,7 @@ function renderResults() {
   $("#results-list").innerHTML = rows.length
     ? rows
         .map(
-          ({ item }) =>
+          ({ item, matched_fields }) =>
             '<button class="result-item" type="button" data-record-id="' +
             esc(item.id) +
             '" aria-pressed="' +
@@ -169,6 +170,10 @@ function renderResults() {
             "</strong>" +
             (summary(item)
               ? '<span class="result-summary">' + esc(summary(item)) + "</span>"
+              : "") +
+            (matched_fields.length
+              ? '<span class="result-match"><span class="match-label">Matched fields: </span>' +
+                matched_fields.map(p=>'<code>'+esc(p)+'</code>').join(', ')+'</span>'
               : "") +
             "</button>",
         )
@@ -668,7 +673,7 @@ async function load() {
     $("#load-error").hidden = false;
     $("#load-error").textContent =
       e.message +
-      " Start a local server from the repository root with: python -m http.server 8000";
+      " Start the safe local Explorer from the repository root with: python -B scripts/safe_explorer.py --port 8767";
     $("#results-list").innerHTML = "";
     $("#result-count").textContent = "Registry unavailable";
   }
@@ -684,6 +689,7 @@ function refreshResults() {
 }
 
 function start() {
+  $(".skip-link").addEventListener("click", e=>{e.preventDefault();$("#search-input").focus();});
   $("#search-input").addEventListener("input", (e) => {
     state.query = e.target.value;
     refreshResults();
