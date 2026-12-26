@@ -156,6 +156,8 @@ The [USGS ComCat historical depth snapshot](examples/usgs-comcat-q1/README.md) r
 
 The [Palmer Penguins observed flipper-length sample means](examples/palmer-flipper/README.md) use the previously pinned author-distributed source to compute exact sample means and pairwise contrasts from 342 of 344 observations, with two missing values explicitly named. A new unreviewed candidate is discoverable via the owner-local CLI; the older uncalculated proposal and body-mass evidence are unchanged. No population or causal conclusion.
 
+The [separate AXIOM flipper-specific mapping](experiments/palmer-flipper-axiom/README.md) independently maps the same raw observations to six exact mean/contrast assertions and a deliberately false shifted contrast, distinct from body-mass-by-sex and without altering candidate review status.
+
 The [NIST/CODATA 2022 rounding consistency candidate](examples/codata-metrology/README.md) independently compares exact conservative rounding bounds for three published numeric values. The reported mass-ratio interval overlaps the quotient interval, while a deliberately shifted control is disjoint. Stated measurement uncertainties and correlation are separate, and the candidate remains unreviewed without canonical registration.
 
 The [separate AXIOM displayed-rounding association](experiments/codata-rounding-axiom/README.md) independently rechecks the exact published overlap and two deliberately shifted disjoint control claims, using the same normalized source rows, without rechecking the full table or changing candidate review status.

@@ -234,3 +234,12 @@ jobs:
           persist-credentials: false
       - name: Recheck CODATA displayed rounding overlap and disjoint controls
         run: python -B scripts/codata_rounding_axiom.py verify --axiom-source _axiom_codata_rounding_review | cmp - experiments/codata-rounding-axiom/actual-recheck.json
+      - name: Checkout pinned AXIOM flipper-specific source mapping and rational checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 84558e13e955c5fe3a8736502d36ba76563db21d
+          path: _axiom_palmer_flipper_review
+          persist-credentials: false
+      - name: Recheck six flipper means and contrasts and deliberate false control
+        run: python -B scripts/palmer_flipper_axiom.py verify --axiom-source _axiom_palmer_flipper_review | cmp - experiments/palmer-flipper-axiom/actual-recheck.json
