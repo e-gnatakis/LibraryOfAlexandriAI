@@ -1,0 +1,143 @@
+"""Fetch the local/static claim API with an independently obtained trusted index pin."""
+import argparse
+from http.client import HTTPException
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit, urlunsplit
+from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
+
+from jsonschema import Draft202012Validator
+from inspect_evidence import ROOT, read_json, read_local, require
+
+MAX_INDEX = 2 * 1024 * 1024
+MAX_DOSSIER = 16 * 1024 * 1024
+HEX = re.compile(r"[0-9a-f]{64}")
+ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def base_url(url):
+    parsed = urlsplit(url)
+    require(parsed.hostname and parsed.username is None and parsed.password is None
+            and not parsed.query and not parsed.fragment, "invalid index URL credentials/query/fragment")
+    require(parsed.scheme == "https" or (parsed.scheme == "http" and parsed.hostname in ("127.0.0.1", "::1", "localhost")),
+            "HTTPS required except explicit loopback preview")
+    require(parsed.path.endswith("/v0.1/index.json")
+            and all(part not in (".", "..") for part in parsed.path.split("/"))
+            and "%" not in parsed.path and "\\" not in parsed.path,
+            "expected versioned index URL")
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path.removesuffix("index.json"), "", ""))
+
+
+def get(url, expected, limit, exact_size=None):
+    require(HEX.fullmatch(expected) is not None, "invalid SHA-256 pin")
+    require(exact_size is None or 0 <= exact_size <= limit, "declared body too large")
+    # Explicit caller-supplied endpoint, no redirects and no response-selected hosts.
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    request = Request(url, headers={"Accept": "application/json", "Accept-Encoding": "identity"})
+    with opener.open(request, timeout=10) as response:
+        require(response.status == 200 and response.geturl() == url,
+                "unexpected response status or URL")
+        require(response.headers.get_content_type() == "application/json", "expected JSON media type")
+        require(response.headers.get("Content-Encoding", "identity") == "identity", "encoded response unsupported")
+        length = response.headers.get("Content-Length")
+        if length is not None:
+            require(length.isdecimal() and int(length) <= limit, "invalid or oversized Content-Length")
+            if exact_size is not None:
+                require(int(length) == exact_size, "Content-Length differs from pin")
+        raw = response.read(limit + 1)
+    require(len(raw) <= limit and (exact_size is None or len(raw) == exact_size), "body size differs from pin")
+    require(digest(raw) == expected, "body SHA-256 differs from pin")
+    return raw
+
+
+def schema_files():
+    return {name: read_local(ROOT, "registry/export-schemas/" + name)
+            for name in ("index.schema.json", "dossier.schema.json")}
+
+
+def validate(raw, schema):
+    value = read_json(raw)
+    validator = Draft202012Validator(read_json(schema))
+    errors = list(validator.iter_errors(value))
+    require(not errors, "schema validation failed")
+    return value
+
+
+def fetch(url, index_sha, claim=None):
+    base = base_url(url)
+    schemas = schema_files()
+    raw = get(url, index_sha, MAX_INDEX)
+    index = validate(raw, schemas["index.schema.json"])
+    # The current Library has no admitted canonical CVRs. This consumer
+    # deliberately rejects future nonempty canonical snapshots until their
+    # binding, identities and complete CVR schema have a reviewed contract.
+    require(index["canonical_records_in_registry"] == 0,
+            "nonzero canonical verification registry is unsupported by this consumer")
+    schema_rows = index["schema_files"]
+    require(len(schema_rows) == len(schemas) and {row["path"] for row in schema_rows} == set(schemas),
+            "unexpected schema set")
+    require(all(row["sha256"] == digest(schemas[row["path"]])
+                and row["size_bytes"] == len(schemas[row["path"]]) for row in schema_rows),
+            "index schema pins differ from trusted consumer schemas")
+    rows = index["claims"]
+    ids = {row["claim_id"] for row in rows}
+    discoveries = {row["discovery_id"] for row in rows}
+    require(rows and len(ids) == len(discoveries) == len(rows), "duplicate or empty claim IDs")
+    for row in rows:
+        require(ID.fullmatch(row["claim_id"]) is not None
+                and row["path"] == f"claims/{row['claim_id']}.json"
+                and 0 < row["size_bytes"] <= MAX_DOSSIER,
+                "invalid pinned claim path or size")
+    if claim is None:
+        return raw
+    require(claim in ids, "unknown exact claim ID")
+    row = next(item for item in rows if item["claim_id"] == claim)
+    raw = get(base + row["path"], row["sha256"], MAX_DOSSIER, row["size_bytes"])
+    dossier = validate(raw, schemas["dossier.schema.json"])
+    require(dossier["claim_entity"]["type"] == "claim"
+            and dossier["claim_entity"]["id"] == claim
+            and dossier["discovery"]["id"] == row["discovery_id"]
+            and dossier["claim_entity"]["discovery_id"] == row["discovery_id"]
+            and dossier["claim_entity"]["title"] == row["title"]
+            and dossier["registry_sources"] == index["registry_sources"]
+            and dossier["canonical_records_in_registry"] == index["canonical_records_in_registry"]
+            and dossier["preserved_replay"] is None,
+            "dossier identity, snapshot or replay mode differs from index")
+    require(dossier["canonical_records_for_claim"] == [],
+            "canonical records are unsupported in the zero-record registry")
+    for item in dossier["staged_evidence"]["exact_target"]:
+        require(item.get("claim_id") == claim and item.get("canonical_promotion_authorized") is False,
+                "unexpected exact experimental binding")
+    for item in dossier["staged_evidence"]["topic_only"]:
+        require(item.get("topic_navigation_id") == claim and item.get("claim_id") != claim
+                and item.get("canonical_promotion_authorized") is False,
+                "unexpected topic-only binding")
+    return raw
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("index_url")
+    parser.add_argument("--index-sha256", required=True, help="independently trusted raw index SHA-256")
+    parser.add_argument("--claim", help="exact stable claim entity ID (omit for index)")
+    args = parser.parse_args()
+    try:
+        raw = fetch(args.index_url, args.index_sha256, args.claim)
+        sys.stdout.buffer.write(raw)
+    except (ValueError, KeyError, TypeError, OSError, HTTPException) as exc:
+        parser.exit(2, f"Claim fetch rejected: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
