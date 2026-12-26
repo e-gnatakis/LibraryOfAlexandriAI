@@ -39,6 +39,8 @@ jobs:
           python scripts/sync_evidence_review.py --check
           python scripts/sync_auxiliary_explorer.py --check
           python scripts/sync_palmer_explorer.py --check
+          python scripts/sync_workflow_explorer.py --check
+          node --check web/workflows.js
           node --check web/evidence-review.js
       - name: Check generated roadmap and inventory counts
         run: python scripts/sync_project_status.py --check
@@ -53,6 +55,7 @@ jobs:
           curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8039/web/ >/dev/null
           node tests/explorer-browser.cjs
           node tests/evidence-review-browser.cjs
+          node tests/workflows-browser.cjs
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

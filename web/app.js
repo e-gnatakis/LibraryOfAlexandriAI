@@ -524,6 +524,8 @@ function discoveryHtml(r) {
     section("Scope", "<p>" + esc(r.scope || "Not recorded.") + "</p>") +
     canonicalHtml(r.id) +
     auxiliaryHtml(r.id) +
+    (["noaa-marine-co2-decade-contrast","palmer-penguin-sample-body-mass"].includes(r.id)
+      ? section("Archived workflow context",'<p>Separate archived numerical checks and routing controls; no new scientific dependency.</p><p><a href="./workflows.html">Inspect mixed workflow archive</a></p>') : "") +
     section("Research areas", list(r.areas)) +
     section("Evidence", evidenceHtml(r.evidence)) +
     section("Assessment dimensions", kv(assessment) + kv(details)) +

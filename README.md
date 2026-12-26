@@ -107,7 +107,7 @@ five-executed/one-NOT_RUN routing control. Discovery/export is archive transport
 verification actually reexecutes the fixed reviewed plan with the exact
 AXIOM backend. Expected synthetic rejections and a deliberately blocked
 step retain their distinct meanings. No scientific dependency or canonical
-verification is inferred between these datasets.
+verification is inferred between these datasets. Use the local [Workflow Archive](http://127.0.0.1:8000/web/workflows.html) from either source claim, or the [separate versioned archive API](docs/WORKFLOW_ARCHIVE_API.md) for machine-readable access. Neither display nor HTTP retrieval executes AXIOM.
 
 ### Machine-consumable local API
 
