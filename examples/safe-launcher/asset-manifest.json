@@ -571,6 +571,24 @@
       "size_bytes": 4239
     },
     {
+      "content_type": "text/html; charset=utf-8",
+      "path": "web/candidate-evidence-dossiers.html",
+      "sha256": "f9eea77d74cc327e4356ab99749a64c083b6cf53c71f526859b8bf4cdf46d375",
+      "size_bytes": 1541
+    },
+    {
+      "content_type": "application/javascript; charset=utf-8",
+      "path": "web/candidate-evidence-dossiers.js",
+      "sha256": "74e4fd9f83df61079b6331fba2700285176b16afb5764bbf3e6e9670e34e12f7",
+      "size_bytes": 7734
+    },
+    {
+      "content_type": "application/json; charset=utf-8",
+      "path": "web/candidate-evidence-dossiers.json",
+      "sha256": "910e8a8d96cd6340d0c255dafe3d1c74963b161d8a9b75a9dfca86075702423c",
+      "size_bytes": 36755
+    },
+    {
       "content_type": "text/css; charset=utf-8",
       "path": "web/candidate-overlay.css",
       "sha256": "9a15857ce1ba4423cb41079460c72b5048864ebaf91d36c524419151deedc6a7",
@@ -579,8 +597,8 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/candidate-overlay.html",
-      "sha256": "b4aede586c9c7badf1f0d3a0a7ca54865068394fe0b3de48002f206cf2c5054d",
-      "size_bytes": 1571
+      "sha256": "3b801997d54933ab52da2487f1449a585a662bf756ac4f2f6f6d23f47735395a",
+      "size_bytes": 1751
     },
     {
       "content_type": "application/javascript; charset=utf-8",
@@ -669,8 +687,8 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/index.html",
-      "sha256": "f96feb85be6f58de407bd957ce8263f6f8d30d5ef40d0f8e780554d6f8910bad",
-      "size_bytes": 4813
+      "sha256": "800dfac193e9767bbdce8051fc28edd59bc495a7fa77b156ca453bb0a1868459",
+      "size_bytes": 4915
     },
     {
       "content_type": "application/json; charset=utf-8",

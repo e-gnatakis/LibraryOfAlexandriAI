@@ -2,7 +2,7 @@
 
 One loopback-only process serves the human Explorer and the existing
 [dynamic read-only query API](../local-query-api/README.md). It serves
-**only** the exact 125 files explicitly listed in the
+**only** the exact 128 files explicitly listed in the
 [reviewed asset manifest](asset-manifest.json), approximately 1 MB:
 page scripts/styles/HTML, selected registry data, brand mark, and the
 specific archived evidence/data and documentation needed by the reviewed
@@ -15,7 +15,7 @@ explicitly added with exact pins; the corrected manifest SHA-256 is
 The subsequent search-explainability update changes only the exact
 `web/app.js`, `web/index.html`, and `web/styles.css` asset byte pins;
 current manifest SHA-256
-`a1c6d8a58012686a6760761d2a8ec7f66b77b76ae4147cce29b9af11229fe13b`.
+`88b1657a678069e2a5cd1792482cc6be64b52fedc968eced13dd33593b58c864`.
 All declared HTML stylesheet/script/image dependencies are now audited,
 and browser CI requires six actual loaded gallery images.
 

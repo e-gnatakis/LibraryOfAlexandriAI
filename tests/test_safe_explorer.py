@@ -17,8 +17,8 @@ class SafeExplorerTest(unittest.TestCase):
         try:
             c.request(method,path,headers=headers or {});r=c.getresponse();return r.status,r.read(),r.headers
         finally:c.close()
-    def test_all_125_actual_asset_bytes_and_query_parity(self):
-        rows=f.preflight();self.assertEqual(len(rows),125)
+    def test_all_128_actual_asset_bytes_and_query_parity(self):
+        rows=f.preflight();self.assertEqual(len(rows),128)
         def run(port):
             for path,row in rows.items():
                 status,raw,headers=self.get(port,"/"+path)
@@ -73,6 +73,9 @@ class SafeExplorerTest(unittest.TestCase):
                     candidate=d/"web/candidate-overlay.json";original=candidate.read_bytes();candidate.write_bytes(original+b"tamper")
                     self.assertEqual(self.get(port,"/web/candidate-overlay.json")[0],503)
                     candidate.unlink();self.assertEqual(self.get(port,"/web/candidate-overlay.json")[0],503)
+                    evidence=d/"web/candidate-evidence-dossiers.json";original=evidence.read_bytes();evidence.write_bytes(original+b"tamper")
+                    self.assertEqual(self.get(port,"/web/candidate-evidence-dossiers.json")[0],503)
+                    evidence.unlink();self.assertEqual(self.get(port,"/web/candidate-evidence-dossiers.json")[0],503)
                     p=d/"web/index.html";raw=p.read_bytes();p.write_bytes(raw+b"tamper")
                     status,body,_=self.get(port,"/web/index.html");self.assertEqual(status,503);self.assertNotIn(b"tamper",body)
                     p.unlink();p.symlink_to(ROOT/"web/index.html")
