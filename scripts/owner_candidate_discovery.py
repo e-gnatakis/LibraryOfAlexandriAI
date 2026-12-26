@@ -10,6 +10,32 @@ import candidate_review as review
 from candidate_overlay import search_fields
 
 
+MAX_JSON_DEPTH = 64
+
+
+def bound_json_depth(raw):
+    """Linear lexical nesting check before invoking recursive JSON/schema parsers."""
+    depth = 0
+    quoted = escaped = False
+    for byte in raw:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:  # backslash
+                escaped = True
+            elif byte == 34:  # quote
+                quoted = False
+        elif byte == 34:
+            quoted = True
+        elif byte in (91, 123):  # [ {
+            depth += 1
+            require(depth <= MAX_JSON_DEPTH, "local JSON nesting exceeds bound")
+        elif byte in (93, 125):  # ] }
+            depth -= 1
+            require(depth >= 0, "invalid JSON nesting")
+    require(depth == 0 and not quoted, "invalid JSON structure")
+
+
 def local(root, name, limit):
     require(isinstance(name, str) and 1 <= len(name) <= 256, "invalid local artifact name")
     part = PurePosixPath(name)
@@ -18,6 +44,7 @@ def local(root, name, limit):
             and part.suffix == '.json', "invalid local artifact name")
     raw = read_local(root, name)
     require(len(raw) <= limit, "local artifact exceeds size bound")
+    bound_json_depth(raw)
     return raw
 
 
@@ -102,8 +129,14 @@ def render(doc):
     return '\n'.join(lines) + '\n'
 
 
+class RedactedParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse normally echoes unknown argument values and malformed paths.
+        self.exit(2, 'Owner candidate discovery unavailable: invalid command arguments. Use --help.\n')
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = RedactedParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True, help='Caller-selected local input directory')
     parser.add_argument('--candidate', action='append', required=True, help='Relative candidate original JSON; repeat in original queue order')
     parser.add_argument('--queue', required=True, help='Relative queue JSON')
@@ -123,7 +156,7 @@ def main():
             sys.stdout.buffer.write(intake.encode(doc))
         else:
             print(render(doc), end='')
-    except (ValueError, KeyError, TypeError, OSError):
+    except (ValueError, KeyError, TypeError, OSError, RecursionError):
         # Never echo caller-local paths or malformed untrusted payloads in diagnostics.
         parser.exit(2, 'Owner candidate discovery unavailable: invalid local inputs, pins, scope or query.\n')
     except Exception as exc:

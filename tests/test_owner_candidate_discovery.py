@@ -55,4 +55,26 @@ class OwnerDiscoveryTest(unittest.TestCase):
             for field,value in [('id','ev-noaa-annual'),('id','local-scoped-arithmetic'),('id',gold['candidate_id']+'\n'),('title','\x1b[31mVERIFIED')]:
                 altered={**c,field:value};p=root/'altered.json';p.write_bytes(intake.encode(altered));fake=json.loads(queue.read_bytes());fake['rows'][0]['candidate']=altered;fake['rows'][0]['input_sha256']=intake.digest(p.read_bytes());fq=root/'altered-queue.json';fq.write_bytes(intake.encode(fake));check(['--root',root,'--candidate',p.name,'--queue',fq.name,'--queue-sha256',intake.digest(fq.read_bytes())])
             duplicate={**c,'id':'owner-demo-other','claim':'Distinct proposal.'};p=root/'duplicate-evidence.json';p.write_bytes(intake.encode(duplicate));check(cmd+['--candidate',p.name])
+    def test_bounded_deep_json_and_redacted_argument_diagnostics(self):
+        with tempfile.TemporaryDirectory(prefix='private-deep-json-') as tmp:
+            root=Path(tmp);gold,c,row,original,queue,pin,cmd=self.prepare(root)
+            hist,hpin,p1,p2=self.declarations(root,gold,row,original,queue,pin)
+            deep=root/'deep.json';deep.write_bytes(b'['*10000+b'0'+b']'*10000)
+            self.assertLess(len(deep.read_bytes()),65536)
+            digest=intake.digest(deep.read_bytes())
+            good_history=['--declaration',p1.name,'--declaration',p2.name,'--history','history2/history.json','--history-sha256',hpin]
+            for args in (
+                ['--root',root,'--candidate',deep.name,'--queue','queue/queue.json','--queue-sha256',pin],
+                cmd[:-3]+['--queue',deep.name,'--queue-sha256',digest],
+                cmd+['--declaration',deep.name,'--history','history2/history.json','--history-sha256',hpin],
+                cmd+['--declaration',p1.name,'--declaration',p2.name,'--history',deep.name,'--history-sha256',digest],
+                cmd+good_history+['--unknown',str(root/'private.json')],
+            ):
+                proc=self.run_cli('owner_candidate_discovery.py',*args,'--json')
+                self.assertEqual(proc.returncode,2,proc.stderr);self.assertFalse(proc.stdout)
+                self.assertNotIn(b'Traceback',proc.stderr);self.assertNotIn(tmp.encode(),proc.stderr)
+                self.assertNotIn(b'private.json',proc.stderr)
+            # Quoted and escaped brackets do not count as JSON structure.
+            owner.bound_json_depth(json.dumps({'text':'['*10000+'\\"'+']'*10000}).encode())
+            with self.assertRaises(ValueError):owner.bound_json_depth(b'['*65+b'0'+b']'*65)
 if __name__=='__main__':unittest.main()
