@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-26",
   "entities": [
     {
       "id": "repo-alphageometry",
@@ -834,6 +834,63 @@
       ],
       "discovery_id": "exp019-correlations",
       "description": "Comparison target. 24,890 of 27,600 correlations differed in binary64. The largest absolute difference was 1.4432899320127035e-15. All 100 primary exceedance flags agreed. The numerical cause remains unresolved."
+    },
+    {
+      "id": "claim-noaa-marine-co2-decade-contrast",
+      "type": "claim",
+      "title": "Published global marine-surface CO₂ decade mean increased by 53.878 ppm",
+      "areas": [
+        "earth_science",
+        "atmospheric_science",
+        "reproducibility"
+      ],
+      "discovery_id": "noaa-marine-co2-decade-contrast",
+      "description": "Two preselected decades, ten equally weighted published annual means each. Separate equal-weight monthly cross-check uses 120 months each and yields 53.87775 ppm, not exact equality."
+    },
+    {
+      "id": "dataset-noaa-global-co2",
+      "type": "dataset",
+      "title": "NOAA GML globally averaged marine-surface CO₂ means",
+      "canonical_url": "https://doi.org/10.15138/9N0H-ZH07",
+      "external_ids": {
+        "doi": "10.15138/9N0H-ZH07"
+      },
+      "areas": [
+        "earth_science",
+        "atmospheric_science",
+        "reproducibility"
+      ],
+      "license": "CC0-1.0",
+      "description": "Monthly and annual derived marine-boundary-layer global means; December 2026 version."
+    },
+    {
+      "id": "artifact-noaa-global-co2-pinned",
+      "type": "artifact",
+      "title": "Pinned NOAA annual and monthly source files",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/noaa-co2/README.md",
+      "areas": [
+        "earth_science",
+        "atmospheric_science",
+        "reproducibility"
+      ],
+      "description": "Original CC0 CSV bytes created 2026-12-16.",
+      "source_sha256": {
+        "co2_annmean_gl.csv": "7b40c6d4f208baa44259e6baafaaa3f878c6e51db3dd77b08055379f35ad0d7c",
+        "co2_mm_gl.csv": "d6621deed45dd49827e479b3b243ec7f13fb3f8ae2caec8d428a65cb5fdf150b"
+      }
+    },
+    {
+      "id": "artifact-noaa-global-co2-report",
+      "type": "artifact",
+      "title": "Exact NOAA decade contrast result",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/noaa-co2/result.json",
+      "areas": [
+        "earth_science",
+        "atmospheric_science",
+        "reproducibility"
+      ],
+      "sha256": "21092c7eb3e503aec589a4e7628ebc47b2995d2d2f247e51d751ecef86290faa",
+      "description": "Exact annual arithmetic and separate monthly cross-check; not causal attribution."
     }
   ]
 }

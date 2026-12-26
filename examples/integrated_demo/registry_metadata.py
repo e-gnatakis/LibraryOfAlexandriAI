@@ -28,6 +28,11 @@ CLAIM = 'library-registry-metadata-discovery-links-16a06c3'
 STATEMENT = b'For this pinned Library metadata snapshot, every discovery ID has exactly one typed claim entity with the same discovery_id, and no entity discovery_id falls outside the discovery list. This is metadata consistency only.'
 
 
+def source_bytes(path, pin):
+    """Read the exact immutable input, not a mutable live registry."""
+    return checked(ROOT, 'examples/integrated_demo/frozen-registry/' + Path(path).name, pin)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 
@@ -69,7 +74,7 @@ def run(axiom, noema, output):
         return subprocess.check_output(['git', '-C', str(axiom), *args], text=True, timeout=30).strip()
     require(git('rev-parse', 'HEAD') == AXIOM_COMMIT and git('rev-parse', 'HEAD^{tree}') == AXIOM_TREE and not git('status', '--porcelain'), 'expected clean pinned current AXIOM checkout')
     codec = load_codec(noema, commit=NOEMA_COMMIT, tree=NOEMA_TREE)
-    source = {p: read_json(checked(ROOT, p, h)) for p,h in SOURCE_PINS.items()}
+    source = {p: read_json(source_bytes(p, h)) for p,h in SOURCE_PINS.items()}
     entities = source['registry/entities.json']['entities']; discoveries = source['registry/discoveries.json']['discoveries']
     artifacts, expected = project(discoveries, entities)
     canonical_registry = source['registry/verification-records.json']; require(not canonical_registry['verification_records'], 'expected unchanged empty canonical snapshot')
@@ -94,7 +99,7 @@ def run(axiom, noema, output):
     for role, filename in {'reference':'reference.json','candidate':'candidate.json','statement':'statement.txt','expected_keys':'expected-keys.json','record':'replay/record.json','report':'replay/report.json'}.items():
         checked(output, filename, pins[role])
     for path, pin in SOURCE_PINS.items():
-        checked(ROOT, path, pin)
+        source_bytes(path, pin)
     envelope = read_json(replay); require(envelope['status'] == 'CONSISTENT' and envelope['result']['recorded_status'] == expected['status'] and envelope['result']['claim_id'] == CLAIM and envelope['result']['record_id'] == record['record_id'] and envelope['result']['expected_keys_sha256'] == pins['expected_keys'] and {x['role']:x['sha256'] for x in envelope['provenance']['inputs']} == pins, 'envelope identity mismatch')
     require(envelope['claim_outcome'] is None and all(envelope[k] is False for k in ('proofs_executed','truth_established','producer_authenticated','canonical_promotion_authorized')), 'unsafe authority')
     doc = {**canonical_registry, 'verification_records': [record]}

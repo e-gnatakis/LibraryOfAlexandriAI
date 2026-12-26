@@ -5,14 +5,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'examples/integrated_demo'))
-from registry_metadata import project, checked, read_json, SOURCE_PINS
+from registry_metadata import project, source_bytes, read_json, SOURCE_PINS
 
 
 class RegistryMetadataProjectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.discoveries = read_json(checked(ROOT, 'registry/discoveries.json', SOURCE_PINS['registry/discoveries.json']))['discoveries']
-        cls.entities = read_json(checked(ROOT, 'registry/entities.json', SOURCE_PINS['registry/entities.json']))['entities']
+        cls.discoveries = read_json(source_bytes('registry/discoveries.json', SOURCE_PINS['registry/discoveries.json']))['discoveries']
+        cls.entities = read_json(source_bytes('registry/entities.json', SOURCE_PINS['registry/entities.json']))['entities']
 
     def test_exact_pinned_public_metadata(self):
         artifacts, report = project(self.discoveries, self.entities)

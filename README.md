@@ -167,12 +167,13 @@ Agents should use these versioned records and explicit IDs, preserve provenance 
 
 ## Evidence & research
 
-Current documented inventory (25 December 2026): **38 repository records · 61 typed entities · 29 sourced relations · 5 scientific claim records · 0 canonical verification records.** See the [generated status dashboard](docs/PROJECT_STATUS.md) and [roadmap](docs/ROADMAP.md) for the latest counts and completion criteria.
+Current documented inventory (26 December 2026): **38 repository records · 65 typed entities · 32 sourced relations · 6 scientific claim records · 0 canonical verification records.** See the [generated status dashboard](docs/PROJECT_STATUS.md) and [roadmap](docs/ROADMAP.md) for the latest counts and completion criteria.
 
 | Research milestone | What the evidence supports — and where it stops |
 |---|---|
 | [EXP-019: GW150914 output replay](experiments/exp019-replay/README.md) | All 18,400 recorded Q-map digests agree; 24,890 of 27,600 binary64 correlation values differ, while 100 primary exceedance flags agree. Bound-key replay preserves both exact-comparison outcomes. The numerical cause and external review remain open; this is not event-detection significance. |
 | [EXP-020: AlphaTensor formal checks](experiments/exp020-lean/README.md) | Five archived verification records: four recorded acceptances and one deliberately rejected control. [Origin review](docs/verification/EXP020_ORIGIN_REVIEW_2026-12-25.md) corroborated three historical original ZIPs, 39 preserved members and recorded verdicts. The [four scoped claim candidates](experiments/exp020-lean/review/scoped-claim-review.json) await independent human/external review, distinct canonical claim identities and binding approval. Sampled finite diagnostics are not universal proof; the theorem does not establish global rank optimality. |
+| [NOAA global marine-surface CO₂ decade contrast](data/noaa-co2/README.md) | Exact arithmetic on pinned CC0 published means: 345.161 ppm (1980–1989) and 399.039 ppm (2010–2019), +53.878 ppm. Separate monthly check +53.87775 ppm; no raw measurement replication or causal attribution. |
 | [AXIOM interoperability](docs/verification/AXIOM_EXACT_SYNTHETIC_REPLAY_2026-12-25.md) | An independently replayed synthetic fixture reproduced a rejected exact comparison; canonical intake remains fail-closed for unreviewed methods. This test is not a scientific claim. |
 
 **Working today:** local Explorer, graph and CLI; registry/schema checks; pinned experiment archives and scoped review tools. **Still pending:** canonical admission of any experimental CVR, scientific scope review, unresolved numerical causes, full accessibility review, and project-wide licensing. Tests and archived comparator verdicts are not independent scientific ratification.
