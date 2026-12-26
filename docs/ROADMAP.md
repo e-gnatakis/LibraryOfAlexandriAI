@@ -87,7 +87,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add an [established formal whole-interval inequality demonstration](../experiments/formal-interval-cover/README.md) with exact independent Bernstein-cover certificate, rational negative witness and known-true depth-limit nonproof; separate noncanonical formal evidence.
 - [x] Add an opt-in v0.2 auxiliary evidence profile and pin-verifying local client for the exact archived NOAA finite transfer; retain v0.1 and deny canonical promotion.
 - [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
-- [ ] Support independent contributors and research groups.
+- [x] Add [local candidate intake and deterministic review queue](../examples/candidate-intake/README.md), with strict schema and scoped pinned arithmetic; no automatic registry admission.
+- [ ] Support independent contributors and research groups, including independent human review and approved contribution policy.
 - [ ] Add optional AI-assisted discovery and triage only with human-inspectable evidence trails.
 - [ ] Keep the core catalogue independent of paid providers and hosted services.
 

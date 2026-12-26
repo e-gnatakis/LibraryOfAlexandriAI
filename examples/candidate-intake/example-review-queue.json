@@ -1,0 +1,130 @@
+{
+  "canonical_promotion_authorized": false,
+  "format": "LIBRARY-CANDIDATE-QUEUE/0.1",
+  "network_used": false,
+  "registry_mutated": false,
+  "registry_source_sha256": {
+    "discoveries.json": "8399191dc00a37973a6f5f3ee955a091ac87d72d3fbc9f1cd3a85279283fe8e6",
+    "entities.json": "2c6ce7c3a54939608ab6e2cd5ba1192c042bf360c1fae336d894a504e7ee0f7c",
+    "relations.json": "acbf0e2f1fc355f2552d31783c171bc1932ae147bfda6d058ceca9dde73464e1",
+    "schema.json": "cc0d772b6def8d4df43af83e27ebd2ef76ebc5fa0b4fb3663457725d73ea49f2",
+    "verification-records.json": "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
+  },
+  "rows": [
+    {
+      "calculation": {
+        "actual_difference_ppm": "53.87775",
+        "counts": [
+          120,
+          120
+        ],
+        "existing_annual_difference_ppm": "53.878",
+        "proposed_difference_ppm": "53.87775",
+        "source_document_sha256": "364b77ed47aaee6bea0a4ca34889752c72e910fa8b1c512bc75da50b272bec6d",
+        "source_sha256": "d6621deed45dd49827e479b3b243ec7f13fb3f8ae2caec8d428a65cb5fdf150b",
+        "source_terms_note": "Existing pinned Library source documentation records CC0-1.0 and NOAA citation request. No fresh license/source review or endorsement performed.",
+        "state": "SCOPED_ARITHMETIC_MATCH",
+        "sums_centippm": [
+          4141934,
+          4788467
+        ]
+      },
+      "candidate": {
+        "claim": "The equal-weight arithmetic mean of published global marine-surface monthly CO₂ means in 2010–2019 exceeds that in 1980–1989 by the proposed difference in ppm.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "d6621deed45dd49827e479b3b243ec7f13fb3f8ae2caec8d428a65cb5fdf150b",
+            "id": "ev-noaa-monthly-candidate",
+            "license_declared": "CC0-1.0",
+            "license_source_url": "https://erddap.gml.noaa.gov/erddap/info/greenhouse_gases_co2_trends_monthly_global/index.html",
+            "locator": "year/month rows 1980–1989 and 2010–2019; average column",
+            "supports": "Published monthly global marine-surface dry-air CO₂ means, average column in ppm.",
+            "type": "official_dataset",
+            "url": "https://erddap.gml.noaa.gov/erddap/files/greenhouse_gases_co2_trends_monthly_global/co2_mm_gl.csv"
+          }
+        ],
+        "evidence_ids": [
+          "ev-noaa-monthly-candidate"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "noaa-marine-co2-monthly-decade-contrast",
+        "limitations": [
+          "No climate attribution, population or causal inference.",
+          "No independent analyst review; no raw measurement replication.",
+          "Monthly aggregation is distinct from the existing annual comparison."
+        ],
+        "profile": "noaa-monthly-decades",
+        "proposed_difference_ppm": "53.87775",
+        "provenance": "NOAA GML Lan, Tans and Thoning version 2026-12; source archive downloaded 2026-12-26; file creation 2026-12-16.",
+        "scope": "Exactly 120 published monthly means per decade from the pinned December 2026 NOAA GML CSV, equal month weights; not NOAA's annual aggregation or original measurement replication.",
+        "status": "candidate",
+        "title": "Equal-weight monthly global marine-surface CO₂ decade mean contrast"
+      },
+      "canonical_promotion_authorized": false,
+      "input_sha256": "4fb741b1f299fa0595b078c6cfb2d02a6d45a7d10dd266bd54bd2c581f390046",
+      "license_independently_verified": false,
+      "obligations": [
+        "Independent scientific/source scope review required.",
+        "Verify citation, artifact provenance and exact source locator.",
+        "Review source-declared license and actual reuse rights; no license assigned by intake.",
+        "Assess duplicate/related scientific claims manually; no inferred relationship."
+      ],
+      "review_status": "UNREVIEWED",
+      "source_authenticated": false
+    },
+    {
+      "calculation": {
+        "state": "NOT_PERFORMED"
+      },
+      "candidate": {
+        "claim": "A proposed descriptive comparison would evaluate recorded flipper lengths by species in the author-distributed Palmer Penguins data; no result asserted.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-proposed-flipper-source",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": null,
+            "supports": "Proposed data source to review before descriptive comparison.",
+            "type": "research_artifact",
+            "url": "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv"
+          }
+        ],
+        "evidence_ids": [
+          "ev-proposed-flipper-source"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "palmer-penguins-flipper-length-proposed-comparison",
+        "limitations": [
+          "No numerical result or population inference asserted."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": null,
+        "scope": "Recorded sample values only; comparative calculation and missingness analysis not yet performed.",
+        "status": "candidate",
+        "title": "Proposed comparison of recorded flipper lengths"
+      },
+      "canonical_promotion_authorized": false,
+      "input_sha256": "65219922da5a9cd9dca422007de492e9d6840ab3c793c2858c1563982936714e",
+      "license_independently_verified": false,
+      "obligations": [
+        "Independent scientific/source scope review required.",
+        "Verify citation, artifact provenance and exact source locator.",
+        "Review source-declared license and actual reuse rights; no license assigned by intake.",
+        "Assess duplicate/related scientific claims manually; no inferred relationship.",
+        "Missing provenance declaration.",
+        "Missing locator for ev-proposed-flipper-source.",
+        "Missing artifact_sha256 for ev-proposed-flipper-source.",
+        "Missing license_declared for ev-proposed-flipper-source.",
+        "Missing license_source_url for ev-proposed-flipper-source."
+      ],
+      "review_status": "UNREVIEWED",
+      "source_authenticated": false
+    }
+  ],
+  "schema_sha256": "eefdc470e0e00d3a564dff96297c511e98dca89e55c9ef5e99aee45453574dd3",
+  "scientific_truth_established": false
+}
