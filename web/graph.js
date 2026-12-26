@@ -300,6 +300,10 @@ function showDetails(id) {
     ? "Inspect evidence and limitations"
     : "Inspect catalogue record";
   $("#details").append(explorer);
+  const impact=document.createElement("a");
+  impact.href="./source-impact.html?kind=entity&value="+encodeURIComponent(e.id);
+  impact.textContent="Discover source impact";
+  const paragraph=document.createElement("p");paragraph.append(impact);$("#details").append(paragraph);
 }
 function renderPathResult() {
   const panel = $("#path-result"),

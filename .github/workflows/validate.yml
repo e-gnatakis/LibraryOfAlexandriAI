@@ -59,6 +59,7 @@ jobs:
           node tests/evidence-review-browser.cjs
           node tests/workflows-browser.cjs
           node tests/source-bound-browser.cjs
+          node tests/source-impact-browser.cjs
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

@@ -128,6 +128,10 @@ exact witness, and a known-true identity that exceeds the checker limit
 and produces no certificate. This is separate elementary algebra evidence,
 not a new scientific discovery or canonical verification. The separate [portable formal CVR transfer](experiments/formal-sophie-germain-cvr/README.md) preserves and rechecks the exact accepted identity and rejected altered coefficient records without admitting either to the canonical registry.
 
+### Discover which claims a source connects to
+
+The [source-impact explorer](examples/source-impact/README.md) starts from an exact artifact, source URL, evidence ID or claim, with bounded context traversal and original directed relationships. The EXP-019 source supports one exact comparison but contradicts a different scalar target; the interface exposes scopes and evidence without inferring new facts. Python CLI and browser JSON results agree on the reviewed snapshot.
+
 ### Demonstrate exact proof over a whole interval
 
 The [shifted-square interval demonstration](experiments/formal-interval-cover/README.md)
