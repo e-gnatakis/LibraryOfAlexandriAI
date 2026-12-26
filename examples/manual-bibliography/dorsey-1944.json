@@ -1,0 +1,28 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "doi:10.2307/1005532",
+  "title": "The Velocity of Light",
+  "authors": [
+    "N. Ernest Dorsey"
+  ],
+  "kind": "journal-article",
+  "date_events": [
+    {
+      "event": "original_issue",
+      "value": "1944"
+    }
+  ],
+  "declared_doi": "10.2307/1005532",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "publisher-metadata",
+    "url": "https://www.jstor.org/stable/i242032",
+    "observed_utc": "2026-12-26T09:38:56Z",
+    "locator": "Publisher-provided issue table of contents: Transactions of the American Philosophical Society volume 34, issue 1, October 1944; item 2, pp. 1–110, title/author/DOI."
+  },
+  "rights": {
+    "declaration": null,
+    "url": null
+  },
+  "priority_reason": "Historical reference identified in NIST Michelso dataset documentation (Dorsey 1944, Table 22); no inference of raw identity with the separately documented R morley data or whole-paper claim."
+}

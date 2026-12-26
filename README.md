@@ -172,6 +172,8 @@ The [owner-local paper inbox 0.1](examples/paper-inbox/README.md) keeps bibliogr
 
 The [generic manual bibliography 0.2](examples/manual-bibliography/README.md) separately supports bounded official-web metadata observations, exact DOI/version identities and date-event conflicts when direct provider access is unavailable. It never fabricates API observations or promotes scientific claims; provider holds remain unchanged.
 
+The [historical Michelson R-source candidate](examples/manual-bibliography/michelson-r-candidate.md) keeps Dorsey’s 1944 bibliographic reference separate from R’s Michelson 1882/Stigler lineage and links the exact scoped AXIOM aggregate replay. NIST raw source remains NOT_RUN; no lineage equivalence or scientific admission.
+
 The [manual Longley historical candidate](examples/manual-paper-candidates/README.md) links 1967 bibliographic metadata (separate 2012 online date), the scoped NIST benchmark claim, and the pinned actual standalone AXIOM repository replay. It is not a live API observation or a whole-paper verification; generic intake remains UNREVIEWED / NOT_PERFORMED.
 
 The [formal plan 0.7 / receipt 0.2 consumer](examples/formal-receipt-consumer/README.md) reuses the reviewed AXIOM backend across explicitly pinned artifacts, with actual Longley and blocked formal receipt replays. The older 0.6/0.1 consumer remains separate; no scientific or canonical admission is inferred.
