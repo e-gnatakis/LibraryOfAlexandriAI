@@ -160,3 +160,5 @@ scoped reports remain visibly separate; the view performs no scientific
 replay or canonical promotion. Source links require a user click; no external
 requests are made by the view itself. The raw notes and report source files
 are not added to the server's allowed paths.
+
+The current snapshot covers six bibliographic identities, five claim candidates and seven archived scoped reports. Search DOI 10.1063/5.0279860 for the conditional Stefan–Boltzmann case; raw report files are not served by the safe Explorer.

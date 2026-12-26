@@ -111,6 +111,63 @@
     },
     {
       "archive": {
+        "path": "examples/manual-bibliography/codata2022-stefan-bibliography.json",
+        "sha256": "3dee01c8796710cee4d11b5f5abc6d84a5b67d97cabb0e5d7c61c1ce874b0863"
+      },
+      "arxiv_base": null,
+      "calculation_status": "NOT_PERFORMED",
+      "citation_count": null,
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "identity": "doi:10.1063/5.0279860",
+      "observations": [
+        {
+          "authors": [
+            "Peter J. Mohr",
+            "David B. Newell",
+            "Barry N. Taylor",
+            "Eite Tiesinga"
+          ],
+          "date_events": [
+            {
+              "event": "original_issue",
+              "value": "2025"
+            },
+            {
+              "event": "published_online",
+              "value": "2025-09-16"
+            }
+          ],
+          "declared_doi": "10.1063/5.0279860",
+          "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+          "identity": "doi:10.1063/5.0279860",
+          "kind": "journal-article",
+          "priority_reason": "This 2022 CODATA adjustment report supplies the formula and displayed Stefan–Boltzmann constant prefix in Table XXXII, rather than evidence for a new determination of the physical law. Separate scoped candidate.",
+          "rights": {
+            "declaration": "All rights reserved (source statement; not reuse clearance)",
+            "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1"
+          },
+          "source": {
+            "locator": "NIST-hosted article, first printed page 033105-1: title, authors, journal 54, 033105 (2025), DOI, online date and stated rights.",
+            "method": "manual-official-web-metadata-inspection",
+            "observed_utc": "2026-12-26T12:20:29Z",
+            "role": "official-institutional-metadata",
+            "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1"
+          },
+          "title": "CODATA recommended values of the fundamental physical constants: 2022"
+        }
+      ],
+      "open_obligations": [
+        "independent source/rights verification",
+        "determine publication/review/retraction status",
+        "separately scope any scientific claim and its actual evidence"
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    },
+    {
+      "archive": {
         "path": "examples/manual-paper-candidates/longley-1967-bibliography.json",
         "sha256": "ed1ab1d41e5074b0fe35608d1b18a17685908bacab768a224576f19bd1bc2afb"
       },
@@ -664,14 +721,118 @@
         }
       ],
       "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-bibliography/stefan-boltzmann-prefix-claim.json",
+        "sha256": "5fb5054c09c0b2d1ce80881b7767444b11d5883428ed29febc138fe00f24d57f"
+      },
+      "bibliographic_context": [
+        {
+          "identity": "doi:10.1063/5.0279860",
+          "scope": "2022 CODATA report exact displayed prefix and stated formula; separate conditional calculation, not full article or physical law proof"
+        }
+      ],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "Given the stated formula sigma=2*pi^5*k^4/(15*h^3*c^2), exact SI h, k, c and the explicitly stated analytic premises, 5670374419/10^17 < sigma < 5670374420/10^17 W m^-2 K^-4. This verifies a displayed decimal prefix, not a rounded decimal.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-stefan-codata2022",
+            "license_declared": "All rights reserved (source statement; not reuse clearance)",
+            "license_source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=1",
+            "locator": "Table XXXII, printed page 033105-44, Stefan–Boltzmann constant row; extracted official PDF text inspected, no retained raw binary hash.",
+            "supports": "Official report formula and published exact decimal prefix; reported formula is assumed, not independently derived.",
+            "type": "primary_manuscript",
+            "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=44"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-stefan-cgpm2018",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "CGPM 26 Resolution 1 (2018), DOI 10.59161/CGPM2018RES1E; effective 2019-05-20, exact numbers and units.",
+            "supports": "Exact SI defining constants c, h and k used in conditional calculation.",
+            "type": "other",
+            "url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-1"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-stefan-dlmf",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "DLMF version 1.2.9 released 2026-12-15, equations 4.24.E3 and 4.24.E15; actual official web text inspected.",
+            "supports": "Named analytic premises: alternating arctan power series and addition formula.",
+            "type": "other",
+            "url": "https://dlmf.nist.gov/4.24"
+          },
+          {
+            "artifact_sha256": "e60de5e06435c58a71d1081cb77985754eeac908caf47b6722b5f0db1bfd2ee0",
+            "id": "ev-stefan-axiom-source-mapping",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Metadata-only sidecar; actual PDF binary SHA unavailable and other source raw bytes not archived.",
+            "supports": "Review-bound factual source metadata, constants, formula, analytic premises and frozen strict intervals; this digest identifies the metadata file, not any source binary.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/source-metadata.json"
+          },
+          {
+            "artifact_sha256": "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd",
+            "id": "ev-stefan-axiom-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact 5575-byte AXIOM merged report; arithmetic, native assertion/certificate/producer/verification digests and physical mapping decisions; no native verification of formula or transcendental premises.",
+            "supports": "Five native universal polynomial checks and independent certificate validations; separate physical conditional prefix ACCEPTED, adjacent interval REJECTED via tight upper bound, coarse premise INCONCLUSIVE. Coarse native universal REJECTED is not a refutation at actual pi.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-stefan-codata2022",
+          "ev-stefan-cgpm2018",
+          "ev-stefan-dlmf",
+          "ev-stefan-axiom-source-mapping",
+          "ev-stefan-axiom-report"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "stefan-boltzmann-codata2022-prefix-01",
+        "limitations": [
+          "No derivation or empirical verification of blackbody physical law, no whole CODATA article verification, no general source-to-formula or transcendental theorem native proof.",
+          "Source PDF text and official HTML inspected; raw source binaries not retrieved or retained, source binary digests null. Metadata-sidecar and report SHA establish recorded artifact identity only; no source or producer authentication.",
+          "Preserve physical conditional statuses separate from native universal outcomes; coarse native rejections are not physical refutations at actual pi.",
+          "No raw paper, external data, full table, upstream implementation or third-party source text redistributed. Rights remain scoped; no additional license grant.",
+          "Candidate only; no scientific truth claim, external scientific peer review or canonical admission."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Team pre-computation case and series term counts frozen before numeric run. Actual AXIOM #92 merged aa6dd5fa90c30fc007edadfdd718fcf741e561ec records deterministic metadata/analytic arithmetic, five native polynomial cases and repinned tamper refusals, three separate conditional physical statuses. Generic intake itself never computes this case.",
+        "scope": "Conditional result on one fixed source mapping: exact alternating arctan sums at 1/5 (12 terms plus next) and 1/239 (4 terms plus next), independently reviewed Machin identity branch conditions and positive monotonicity. Exact bounded pi interval and existing degree-five polynomial checker certify strict margins. Deliberate adjacent interval 5670374420/10^17 < sigma < 5670374421/10^17 rejected using the proven upper bound throughout tight pi enclosure. Same positive prefix with only 3 < pi < 4 remains inconclusive, though both native universal coarse assertions are rejected.",
+        "status": "candidate",
+        "title": "Conditional Stefan–Boltzmann exact displayed prefix (CODATA 2022)"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-stefan-axiom-report",
+          "path": "examples/manual-bibliography/stefan-boltzmann-prefix-report.json",
+          "recorded_scope": "Five native universal polynomial checks and independent certificate validations; separate physical conditional prefix ACCEPTED, adjacent interval REJECTED via tight upper bound, coarse premise INCONCLUSIVE. Coarse native universal REJECTED is not a refutation at actual pi.",
+          "replayed_by_view": false,
+          "sha256": "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
     }
   ],
   "coverage": {
-    "bibliographic_identities": 5,
-    "claim_candidates": 4
+    "bibliographic_identities": 6,
+    "claim_candidates": 5
   },
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG/0.1",
-  "manifest_sha256": "a510c75810fd5be6b2fbb3f3f65fec0ebb32eb91225df96b07d610e351461f1c",
+  "manifest_sha256": "7bb4f2384bff85d958b5c0078eb86807058afdd7b19a15589061be4c190a6cd0",
   "network_used": false,
   "query": "",
   "registry_mutated": false,

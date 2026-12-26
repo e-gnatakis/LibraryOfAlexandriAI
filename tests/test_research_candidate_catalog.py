@@ -16,8 +16,8 @@ import research_candidate_catalog as catalog
 class ResearchCandidateCatalogTests(unittest.TestCase):
     def test_real_archives_and_distinct_statuses(self):
         view = catalog.catalog()
-        self.assertEqual(view["coverage"], {"bibliographic_identities": 5, "claim_candidates": 4})
-        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 6)
+        self.assertEqual(view["coverage"], {"bibliographic_identities": 6, "claim_candidates": 5})
+        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 7)
         for paper in view["bibliography"]:
             self.assertEqual(paper["status"], "DISCOVERED")
             self.assertIsNone(paper["claim_status"])
@@ -41,6 +41,11 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
         ramsey = catalog.catalog(query="2607.00815v2")
         self.assertEqual([p["identity"] for p in ramsey["bibliography"]], ["arxiv:2607.00815v2"])
         self.assertIsNone(ramsey["bibliography"][0]["observations"][0]["abstract_reported_ramsey_value"])
+        stefan = catalog.catalog(query="10.1063/5.0279860")
+        self.assertEqual([p["identity"] for p in stefan["bibliography"]], ["doi:10.1063/5.0279860"])
+        self.assertEqual([c["candidate"]["id"] for c in stefan["claims"]], ["stefan-boltzmann-codata2022-prefix-01"])
+        self.assertEqual(stefan["claims"][0]["reports"][0]["sha256"], "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd")
+        self.assertIn("coarse premise INCONCLUSIVE", stefan["claims"][0]["reports"][0]["recorded_scope"])
         self.assertEqual(catalog.catalog(query="absent-unique-token")["claims"], [])
         longley = next(p for p in catalog.catalog()["bibliography"] if p["identity"].startswith("doi:10.1080"))
         self.assertEqual(longley["observations"][0]["observed_utc_date"], "2026-12-26")

@@ -12,7 +12,7 @@ from inspect_evidence import ROOT, checked, read_json, require
 import manual_bibliography as bibliography
 
 MANIFEST = "examples/research-candidate-catalog.json"
-PIN = "a510c75810fd5be6b2fbb3f3f65fec0ebb32eb91225df96b07d610e351461f1c"
+PIN = "7bb4f2384bff85d958b5c0078eb86807058afdd7b19a15589061be4c190a6cd0"
 
 
 def catalog(root=ROOT, query=""):

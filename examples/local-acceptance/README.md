@@ -62,3 +62,9 @@ The prior v0.4 target and archived result are unchanged. The actual local
 acceptance v0.5 run passed all eleven checks, including 135 allowlisted assets,
 no canonical mutation, and the new catalog export. No browser execution is
 claimed by the acceptance command.
+
+## Current v0.6 acceptance target
+
+The Stefan–Boltzmann catalog attachment expands the pinned candidate view to six bibliographic identities, five claims and seven archived scoped reports. The [v0.6 frozen target](frozen-targets-v06.json) SHA-256 `206b7eb29b09cb75a5545a7e6ecb5752540d15070502eaa21b9621f6ff8dfec6` retains 135 allowlisted assets; the manifest SHA-256 is `dd442a2f4cd7ab73eca2c6041baf28586335f7b8110926396742bd288d39d660`. Historical v0.5 target, report and manifest remain unchanged (manifest copied to `examples/safe-launcher/asset-manifest-v05-historical.json`).
+
+Actual global-runtime [v0.6 result](global-local-result-v06.json) SHA-256 `36a5818049ebdd25fffb30eace82c031e7984a6ad44fc6cf1407784b93b036c0` ran on Python 3.12.16 and jsonschema 4.26.0: 11 executed PASS checks, six explicitly NOT_RUN gates. Actual loopback catalog/CLI parity passed, with canonical count zero. Local browser test could not launch because the Chromium wrapper's binary was missing; actual browser acceptance remains a separate CI gate. No new backend replay, source authentication or scientific approval is implied.
