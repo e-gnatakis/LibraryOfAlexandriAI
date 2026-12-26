@@ -637,6 +637,24 @@
       "size_bytes": 9237
     },
     {
+      "content_type": "text/html; charset=utf-8",
+      "path": "web/cross-project-evidence.html",
+      "sha256": "a4de502ea93eb48b46fc93591d9cb56e2076d6c27706fb97b8d8d34dd4dbc1a1",
+      "size_bytes": 1701
+    },
+    {
+      "content_type": "application/javascript; charset=utf-8",
+      "path": "web/cross-project-evidence.js",
+      "sha256": "db6871d2847c2d64c8daf662b127dfe1cc2151c43722154058b869ba95920d52",
+      "size_bytes": 5408
+    },
+    {
+      "content_type": "application/json; charset=utf-8",
+      "path": "web/cross-project-evidence.json",
+      "sha256": "f41fd736ac8f4ad397173bd3928f3085fb2e43fbca9a55cbc36bcc24b400ff1c",
+      "size_bytes": 22373
+    },
+    {
       "content_type": "text/css; charset=utf-8",
       "path": "web/evidence-review.css",
       "sha256": "e64c7f58de776dbc4abca48176d8c0a25dd047310672c49e90119f1939578b74",
@@ -687,8 +705,8 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/index.html",
-      "sha256": "800dfac193e9767bbdce8051fc28edd59bc495a7fa77b156ca453bb0a1868459",
-      "size_bytes": 4915
+      "sha256": "34cd4b5e45daaa28b06a749ed6e8e477c628fafaf3efd83e4cae70ab26fff294",
+      "size_bytes": 5007
     },
     {
       "content_type": "application/json; charset=utf-8",

@@ -37,3 +37,9 @@ The actual independent fresh environment setup separately created a Python 3.12.
 - No public deployment, hosted auth, production security assessment, real reviewer trust/authentication, full data/third-party rights, or project license/contribution reuse decision. No graph-wide claim/locator coverage or catalog completeness claim.
 
 Every item is scoped. The machine report separates executed `PASS` checks from named `not_run` gates; there is no aggregate completion number.
+
+## Current v0.2 acceptance target
+
+The later cross-project evidence view adds three exact allowlisted assets and changes the Explorer index link. The original #91 v0.1 frozen target and archived result above remain unchanged, as do the prior candidate and claim exports. The current command uses the separate [v0.2 target](frozen-targets-v02.json) SHA-256 `ee9455ab41922076da3c9d698e133dd681ba2d152307d173feb4acc4b5489d9d`, requiring 131 exact allowed assets and an additional HTTP/CLI catalog parity check. It reports `LIBRARY-LOCAL-ACCEPTANCE/0.2`, not a replacement for the historical v0.1 acceptance artifact. The historical safe manifest is preserved under `examples/safe-launcher/asset-manifest-v01-historical.json`; to replay v0.1 use the exact adopted #91 checkout. Browser execution and fresh backend replay remain separately tested, not implied by the local acceptance command.
+
+The actual [v0.2 development global-runtime result](global-local-result-v02.json) SHA-256 `bec7d40f6f9f5798532c0ae58555ae5937e40997b59dabd059e2e8f760869131` records 10 executed PASS checks and six explicit NOT_RUNs. Fresh-vendor/backend and browser behavior remain independent of this local run; the exact candidate CI must execute its separate browser and backend steps.
