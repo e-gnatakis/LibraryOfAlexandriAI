@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source impact — Library of AlexandriAI</title><link rel="stylesheet" href="./graph.css"><link rel="stylesheet" href="./source-impact.css">
+<script src="./source-impact-query.js" defer></script><script src="./source-impact.js" defer></script></head>
+<body><header class="top"><a href="./graph.html">← Knowledge Graph</a><strong>Library of AlexandriAI</strong><a href="./index.html">Research Explorer ↗</a></header>
+<main><section class="intro"><p class="eyebrow">SOURCE IMPACT · REVIEWED SNAPSHOT v0.1</p><h1>What does this source connect to?</h1>
+<p>Find recorded claims and evidence from an exact source, artifact, or evidence ID. This is a map of recorded relationships, not a scientific verdict.</p></section>
+<p id="source-load" role="status">Checking exact registry bytes…</p><p id="source-error" role="alert" hidden></p>
+<section id="impact-content" hidden>
+<div class="impact-panel"><h2>Explore a source</h2>
+<p>Try a real example: one artifact supports one comparison target and contradicts another; they are different statements.</p>
+<div class="impact-examples"><button type="button" data-kind="entity" data-value="artifact-exp019-replay" data-hops="1">EXP-019 comparison artifact</button><button type="button" data-kind="entity" data-value="paper-wu-peng-binary-matmul-lower-bounds-2026" data-hops="2">AlphaTensor lower-bound paper</button><button type="button" data-kind="entity" data-value="dataset-palmer-penguins-raw" data-hops="2">Palmer raw dataset</button><button type="button" data-kind="evidence" data-value="ev-noaa-annual" data-hops="0">NOAA annual evidence</button></div>
+<form id="impact-form"><label for="impact-kind">Lookup type</label><select id="impact-kind"><option value="entity">Exact entity ID</option><option value="claim">Claim or discovery ID</option><option value="evidence">Exact evidence ID</option><option value="url">Exact recorded URL</option></select>
+<label for="impact-value">Exact lookup value</label><input id="impact-value" required maxlength="2048" list="impact-suggestions" value="artifact-exp019-replay"><datalist id="impact-suggestions"></datalist>
+<label for="impact-hops">Context depth (edges)</label><select id="impact-hops"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select>
+<button type="submit">Find recorded evidence</button></form>
+<p class="muted">Context may be explored in either direction, but displayed arrows retain their recorded subject → object meaning. Exact URL strings are not normalized. No source is fetched or scientific method executed.</p></div>
+<section class="impact-panel" id="impact-result" tabindex="-1" aria-live="polite"></section>
+</section></main></body></html>
