@@ -64,7 +64,9 @@ review status alone is not accepted. The fixed profile checks exact local
 registry bytes and source pins. Exact normalized claim-text duplicates and global candidate/evidence ID
 collisions with registered entities, discoveries, evidence or earlier
 queue entries are rejected. IDs must match their exact safe syntax in full,
-including no trailing newline. Candidate text is single-line: Unicode
+including no trailing newline. The literal `local-scoped-arithmetic` is
+reserved for the review workflow policy reference, never a candidate or
+evidence ID. Candidate text is single-line: Unicode
 control, formatting (including bidi), surrogate and line/paragraph
 separator characters are rejected before display. Submitted title and
 actual review status are displayed separately. Semantic duplicate assessment

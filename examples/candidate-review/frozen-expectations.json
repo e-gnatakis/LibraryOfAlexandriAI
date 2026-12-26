@@ -1,0 +1,31 @@
+{
+  "queue_sha256": "1e887ee8aa0107a92ed851ae76331cbec0c64914eb403c286560715cfe8bd72b",
+  "expectations": [
+    {
+      "candidate_id": "noaa-marine-co2-monthly-decade-contrast",
+      "disposition": "READY_FOR_INDEPENDENT_REVIEW",
+      "obligations_open": 4,
+      "calculation": "SCOPED_ARITHMETIC_MATCH"
+    },
+    {
+      "candidate_id": "palmer-penguins-flipper-length-proposed-comparison",
+      "disposition": "DEFERRED",
+      "obligations_open": 9,
+      "calculation": "NOT_PERFORMED"
+    }
+  ],
+  "negative_controls": [
+    "unknown reviewer disposition",
+    "wrong predecessor",
+    "cross queue",
+    "cross candidate input digest",
+    "unsupported evidence reference",
+    "missing obligation",
+    "fake closure field",
+    "unsafe control text",
+    "generic ready",
+    "arithmetic mismatch ready",
+    "history modified and repinned",
+    "overwrite"
+  ]
+}

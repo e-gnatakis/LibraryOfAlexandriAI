@@ -47,7 +47,8 @@ class IntakeTest(unittest.TestCase):
             return f.encode(d)
         # Existing registry evidence, claim/entity and cross-kind candidate/evidence IDs.
         for raw in (changed(evidence="ev-noaa-annual"),changed(id="ev-noaa-annual"),
-                    changed(evidence="claim-exp019-qmaps"),changed(id="new-candidate\n"),
+                    changed(evidence="claim-exp019-qmaps"),changed(id="local-scoped-arithmetic"),
+                    changed(evidence="local-scoped-arithmetic"),changed(id="new-candidate\n"),
                     changed(evidence="ev-new-candidate\n"),changed(id="ev-proposed-flipper-source")):
             with self.assertRaises((ValueError,ValidationError)):f.queue([raw])
         # Two submissions with distinct candidate IDs/claims cannot share evidence identifiers.
