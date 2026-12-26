@@ -1,0 +1,85 @@
+{
+  "format": "LIBRARY-REVIEW-DECLARATION/0.1",
+  "queue_sha256": "1e887ee8aa0107a92ed851ae76331cbec0c64914eb403c286560715cfe8bd72b",
+  "candidate_id": "palmer-penguins-flipper-length-proposed-comparison",
+  "candidate_input_sha256": "65219922da5a9cd9dca422007de492e9d6840ab3c793c2858c1563982936714e",
+  "previous_decision_sha256": null,
+  "reviewer_declared": "Synthetic test reviewer (not a real scientific review)",
+  "declaration_kind": "synthetic_test",
+  "disposition": "DEFERRED",
+  "reason": "Generic candidate has no calculation or source provenance review; defer.",
+  "obligations": [
+    {
+      "index": 0,
+      "text": "Independent scientific/source scope review required.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Verify citation, artifact provenance and exact source locator.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "Review source-declared license and actual reuse rights; no license assigned by intake.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "Assess duplicate/related scientific claims manually; no inferred relationship.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "Missing provenance declaration.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "Missing locator for ev-proposed-flipper-source.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Missing artifact_sha256 for ev-proposed-flipper-source.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 7,
+      "text": "Missing license_declared for ev-proposed-flipper-source.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    },
+    {
+      "index": 8,
+      "text": "Missing license_source_url for ev-proposed-flipper-source.",
+      "note": "Acknowledged, remains open.",
+      "references": [
+        "ev-proposed-flipper-source"
+      ]
+    }
+  ]
+}
