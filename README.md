@@ -137,6 +137,8 @@ but depth-limited nonproof. Independently verified certificates establish
 only the submitted formal interval statement, not empirical or novel
 scientific results.
 
+The [portable interval CVR transfer](experiments/formal-interval-cover-cvr/README.md) independently rechecks the complete cover and exact refutation, preserving the original evidence bytes. The known-true inconclusive case has no certificate or CVR.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with

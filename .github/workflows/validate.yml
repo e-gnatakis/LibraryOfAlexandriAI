@@ -145,3 +145,12 @@ jobs:
           persist-credentials: false
       - name: Replay whole-interval sufficient proof and independent certificate negatives
         run: python examples/integrated_demo/test_formal_interval_cover_replay.py --producer-source _axiom_interval_review --certificate-source _axiom_interval_certificate_review
+      - name: Checkout pinned AXIOM portable interval CVR verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: e62487d1131d8d57eb6f4782ed351dfe4033c22d
+          path: _axiom_interval_cvr_review
+          persist-credentials: false
+      - name: Recheck portable actual interval CVRs and coordinated repinned negatives
+        run: python examples/integrated_demo/test_formal_interval_cover_cvr_replay.py --axiom-source _axiom_interval_cvr_review
