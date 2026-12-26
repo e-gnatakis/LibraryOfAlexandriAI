@@ -77,7 +77,9 @@ snapshot.
 Generate the versioned static claim index, schemas and dossiers with
 `python scripts/build_claim_export.py /path/to/new/output`. See the
 [local API instructions](docs/CLAIM_EVIDENCE_EXPORT.md#versioned-static-read-only-api-local-preview)
-for serving the generated directory and verifying each response digest.
+for serving the generated directory and verifying each response digest. The
+[reference consumer](docs/CLAIM_EVIDENCE_EXPORT.md#consume-and-verify-an-exact-claim)
+fetches a claim with an independently supplied trusted index digest.
 No public service or mutation endpoint is enabled.
 
 ### Validate the evidence catalogue

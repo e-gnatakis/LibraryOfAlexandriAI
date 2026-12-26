@@ -71,6 +71,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 - [x] Add a local versioned claim-evidence export and trusted-checkout verification, including direct graph provenance and opt-in preserved EXP-019 comparison replay ([0.1 dossier format](CLAIM_EVIDENCE_EXPORT.md)).
 - [x] Generate a deterministic versioned local static index, JSON schemas and content-pinned claim dossiers; exercise them via actual HTTP GET and failure controls.
+- [x] Add an actual pin-verifying read-only client with locally trusted schema validation, explicit URL/path and response bounds, and real HTTP tampering/redirect/unknown-claim controls.
 - [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
 - [ ] Support independent contributors and research groups.
 - [ ] Add optional AI-assisted discovery and triage only with human-inspectable evidence trails.
