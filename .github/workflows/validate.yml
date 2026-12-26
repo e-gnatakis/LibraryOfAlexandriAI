@@ -163,3 +163,12 @@ jobs:
           persist-credentials: false
       - name: Replay exact bivariate box outcomes and repinned altered reports
         run: python examples/integrated_demo/test_formal_box_cover_replay.py --axiom-source _axiom_box_review
+      - name: Checkout pinned AXIOM independent bivariate certificate verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: f75fc2f1754dacf6502a4b3e24033d2991bdcf76
+          path: _axiom_box_certificate_review
+          persist-credentials: false
+      - name: Replay independent bivariate certificates and repinned negatives
+        run: python examples/integrated_demo/test_formal_box_certificates_replay.py --axiom-source _axiom_box_certificate_review
