@@ -1,0 +1,104 @@
+# Portable claim evidence dossier (0.1)
+
+A claim exported from the Library should travel with its actual context: what
+was claimed, which evidence supports it, which recorded graph edges touch it,
+and what has not been established. A recipient can read the resulting JSON
+without a running service. They can also compare it with a separately trusted
+Library checkout. There is no network request, registry mutation, identity
+claim, or canonical admission.
+
+## Example: a disagreement is useful evidence
+
+The EXP-019 scalar-correlation result is a good test of the boundary. The
+archived 27,600 binary64 comparisons contain 2,710 equal values and 24,890
+different values. A fresh comparison of those **preserved outputs** can recover
+the rejected verdict; it cannot tell us why the numerical difference arose.
+
+From the Library root, create a temporary folder outside Git:
+
+```sh
+dossier_dir=$(mktemp -d)
+python scripts/export_claim_evidence.py export exp019-correlations > "$dossier_dir/claim.json"
+python scripts/export_claim_evidence.py verify exp019-correlations "$dossier_dir/claim.json"
+```
+
+The ordinary export and verification use only Python's standard library.
+The separate replay option needs the existing validation dependencies
+(`python -m pip install -r requirements-ci.txt` in a virtual environment).
+To regenerate the frozen design keyset and compare the preserved values again:
+
+```sh
+python scripts/export_claim_evidence.py export exp019-correlations --replay-preserved > "$dossier_dir/replayed.json"
+python scripts/export_claim_evidence.py verify exp019-correlations "$dossier_dir/replayed.json" --replay-preserved
+```
+
+The `preserved_replay` object records the count and exact match/mismatch result
+from the actual pinned projected data, including each projected file digest.
+The expected result is 2,710 matched, 24,890 mismatched, `REJECTED`. For
+`exp019-qmaps` the expected result is 18,400 matched digest strings, zero
+mismatched, `ACCEPTED`. The two cases use the same frozen design. Neither reruns
+raw strain, exhibits the underlying Q-map arrays, explains numerical cause, nor
+establishes astrophysical significance. See [EXP-019](../experiments/exp019-replay/README.md)
+for those boundaries and full replay instructions.
+
+The [AlphaTensor F₂ rank-47 topic](../experiments/exp020-lean/README.md) is a
+different case:
+
+```sh
+python scripts/export_claim_evidence.py export alphatensor-4x4-f2-rank47 > "$dossier_dir/alphatensor.json"
+python scripts/export_claim_evidence.py verify alphatensor-4x4-f2-rank47 "$dossier_dir/alphatensor.json"
+```
+
+Here, four recorded scoped candidates and a deliberately rejected control are
+listed under **topic_only**, never as proofs or canonical verification of the
+broad scientific claim. The individual candidates need their own identities,
+review and admission. No local experiment artifact or remote ZIP is redistributed
+by this dossier; exact local hashes and source references are included instead.
+
+## Versioned format: LIBRARY-CLAIM-EVIDENCE/0.1
+
+| Field | Meaning |
+|---|---|
+| `format` | Exact format/version identifier. |
+| `claim_entity`, `discovery` | Complete recorded claim entity and claim/discovery record, including its evidence and limitations. |
+| `direct_relations`, `connected_entities` | The directly incident, explicitly registered edges and their other endpoints, ordered by ID. An absent edge is not a negative scientific fact. |
+| `registry_sources` | Path, raw SHA-256, registry schema version and last-updated date for each source collection; supporting schema/binding files have null version/date fields. Paths are relative to the Library root. |
+| `experimental_source_files` | SHA-256 and relative path of local evidence inputs selected by the existing pinned evidence inspector. A digest does not guarantee availability of remote originals. |
+| `canonical_records_for_claim` | Existing canonical CVRs whose explicit `library_entity` reference is the exact claim ID. No new CVR is admitted. |
+| `canonical_records_in_registry` | Count of all canonical CVRs in the source snapshot, not count of successful experimental checks. |
+| `staged_evidence.exact_target` | Experimental records referring to this exact target, still separate from canonical CVRs. |
+| `staged_evidence.topic_only` | Related experimental navigation; no exact-claim binding is inferred. |
+| `preserved_replay` | Null by default; only the two EXP-019 targets support opt-in fresh recomparison of preserved projected bytes. |
+| `canonical_promotion_authorized`, `limitations` | Explicit no-promotion boundary and limits. |
+
+An exact registered claim ID or its unique discovery ID selects the same
+snapshot. Unknown or experimental-only claim IDs are rejected. Export produces
+one JSON object on stdout, deterministically ordered, with no timestamps of
+execution. Verification accepts insignificant JSON whitespace and member order
+but rejects duplicate members, extra or missing fields, wrong claim IDs,
+changed verdicts, numeric changes, source drift, and mismatched replay mode.
+It returns `MATCHES_LOCAL_SNAPSHOT` only if regeneration from the local source
+produces the same canonical JSON value. An error exits nonzero and emits no
+success report. The expected claim ID and whether to recompute the preserved
+values must be supplied separately by the recipient.
+
+This is a local export contract, not a hosted API, archival signature or
+authentication mechanism. Verification requires a trusted, stable checkout;
+source SHA-256 proves byte identity relative to that checkout, not truth,
+scientific acceptance or a publisher identity. The export can be inspected
+without a checkout, but independent verification needs the referenced source
+version. To verify an older dossier, use the exact trusted Git revision from
+which it was made. Never use a bundle received from an unverified source to
+choose executable code, local paths or an admission policy.
+
+## Acceptance and subsequent work
+
+The bounded first version is useful when all seven registered discoveries or
+comparison targets can be exported, and a recipient can fail closed on an
+altered snapshot. Tests cover both recorded EXP-019 outcomes, actual pinned
+recomparison, AlphaTensor scope separation, unrelated claims, exact local
+provenance, invalid inputs and duplicate members. Future work: persistent
+source-revision identifiers for remote primary artifacts, a stable public
+version policy and schema migration, broader experimental replay coverage,
+screen-reader review and independent scientific review. These are separate
+from the local export and remain open.

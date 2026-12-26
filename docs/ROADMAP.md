@@ -69,7 +69,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 
 ## Phase 6 — Open research infrastructure
 
-- [ ] Publish a stable data format and read-only API/export.
+- [x] Add a local versioned claim-evidence export and trusted-checkout verification, including direct graph provenance and opt-in preserved EXP-019 comparison replay ([0.1 dossier format](CLAIM_EVIDENCE_EXPORT.md)).
+- [ ] Stabilize the public data format/version policy and publish a read-only API; local export 0.1 is not a hosted service.
 - [ ] Support independent contributors and research groups.
 - [ ] Add optional AI-assisted discovery and triage only with human-inspectable evidence trails.
 - [ ] Keep the core catalogue independent of paid providers and hosted services.
