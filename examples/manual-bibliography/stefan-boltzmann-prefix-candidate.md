@@ -35,3 +35,30 @@ python -B -m unittest discover -s tests -p test_stefan_boltzmann_manual_candidat
 For actual backend replay use the [reviewed AXIOM instructions](https://github.com/e-gnatakis/AXIOM/blob/aa6dd5fa90c30fc007edadfdd718fcf741e561ec/research/stefan-boltzmann-prefix/README.md) with the exact source checkpoint, metadata/report pins and authorized dependency environment.
 
 The manual bibliography is DISCOVERED with no calculated claim. Generic intake is UNREVIEWED / NOT_PERFORMED; the separate pinned archived report and independent actual replay are not a change to intake status. No canonical registry mutation, scientific truth, independent scientific peer review or broad verification of the full article is represented. New candidate files are outside the [limited license grant](../../LICENSE-SCOPE.md); no additional license grant is made.
+
+## Single-command joined replay and local presentation check
+
+From the Library checkout, with an authorized clean exact AXIOM #92 checkout
+(commit `aa6dd5fa90c30fc007edadfdd718fcf741e561ec`, tree
+`216367842b00250ecdb903f9518955be0d355f3a`) and existing jsonschema 4.26.0:
+
+```sh
+python -I -B scripts/stefan_replay.py --axiom-source /path/to/authorized/AXIOM
+```
+
+This explicit, read-only journey runs the pinned AXIOM source directly in an
+isolated interpreter, from a temporary directory outside both repositories.
+It checks module origins, exact replay/report/source pins, byte-identical actual
+stdout and refusal of a re-pinned altered source mapping. It runs the existing
+three independent Library semantic tests, checks the exact catalog and actual
+loopback snapshot, verifies four raw artifact routes are denied, and checks
+that the canonical registry and Git checkout remain unchanged. The command
+prints a PASS receipt only on complete success (exit 0); a missing, dirty or
+wrong checkout or unavailable prerequisites is BLOCKED (exit 3); an artifact,
+execution or presentation mismatch is FAILED (exit 2). Neither failure emits
+a success receipt. The command does not install dependencies, fetch external
+sources, execute a browser, authenticate source identity, or authorize scientific
+truth/canonical admission. It is not the previous installed-wheel replay or a
+fresh-install test. The separate historical v0.6 local acceptance report still
+correctly marks AXIOM backend reexecution NOT_RUN. These new paths do not expand
+the limited license grant.

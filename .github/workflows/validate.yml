@@ -270,3 +270,19 @@ jobs:
         env:
           LIBRARY_FORMAL_RECEIPT_AXIOM: _axiom_formal_receipt_review
         run: python -B -m unittest discover -s tests -p test_formal_receipt_consumer.py -v
+      - name: Checkout pinned AXIOM Stefan–Boltzmann prefix replay
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: aa6dd5fa90c30fc007edadfdd718fcf741e561ec
+          path: _axiom_stefan_review
+          persist-credentials: false
+      - name: Run joined Stefan–Boltzmann actual replay and pinned Explorer check
+        run: |
+          python -I -B scripts/stefan_replay.py --axiom-source _axiom_stefan_review
+          set +e
+          python -I -B scripts/stefan_replay.py --axiom-source _axiom_formal_receipt_review > "$RUNNER_TEMP/stefan-blocked.json"
+          status=$?
+          set -e
+          test "$status" -eq 3
+          test ! -s "$RUNNER_TEMP/stefan-blocked.json"
