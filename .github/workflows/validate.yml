@@ -44,6 +44,8 @@ jobs:
           node --check web/source-bound.js
           node --check web/workflows.js
           node --check web/evidence-review.js
+      - name: Reproduce bounded exact Pearson contract candidate
+        run: python -B scripts/audit_exp019_exact_pearson.py | cmp - experiments/exp019-pearson-contract/result.json
       - name: Check generated roadmap and inventory counts
         run: python scripts/sync_project_status.py --check
       - name: Exercise local keyboard and evidence navigation in Chrome

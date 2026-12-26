@@ -107,3 +107,7 @@ The subsequent historical result is byte-identical to the EXP-018 baseline;
 the two distinct historical fixed-order `math.fsum` sidecars also match in all
 27,600 recorded scalar values. This is not a new raw-strain run, a proven cause
 of the older difference, or canonical scientific verification.
+
+## Separate synthetic numerical-contract candidate
+
+The [experimental exact binary64 Pearson kernel](../exp019-pearson-contract/README.md) corrects observed finite-input failures of the old fsum diagnostic on explicitly synthetic extreme vectors. The old diagnostic and all archived outputs remain unchanged. The new bounded kernel computes exact represented-input correlation with independent exact rounding interval checks; it has not been applied to the historical O1 traces (not retained in these result archives) and establishes no historical cause or physical inference.
