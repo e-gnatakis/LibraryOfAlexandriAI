@@ -149,7 +149,7 @@ The [component license inventory](examples/license-inventory/README.md) exposes 
 
 ### Inspect published metrology consistency
 
-The [USGS ComCat historical depth snapshot](examples/usgs-comcat-q1/README.md) records 24 exact returned US-contributor catalog events and descriptive reported depth summaries by magnitude type, with original query/version/row pins and a separate unreviewed local candidate. It is not a completeness or seismic hazard assessment.
+The [USGS ComCat historical depth snapshot](examples/usgs-comcat-q1/README.md) records 24 exact returned US-contributor catalog events and descriptive reported depth summaries by magnitude type, with original query/version/row pins and a separate unreviewed local candidate. It is not a completeness or seismic hazard assessment. The [source snapshot comparison](examples/usgs-comcat-drift/README.md) recorded an actual identical repeat and enables local exact field/ID drift inspection without replacing historical evidence.
 
 The [Palmer Penguins observed flipper-length sample means](examples/palmer-flipper/README.md) use the previously pinned author-distributed source to compute exact sample means and pairwise contrasts from 342 of 344 observations, with two missing values explicitly named. A new unreviewed candidate is discoverable via the owner-local CLI; the older uncalculated proposal and body-mass evidence are unchanged. No population or causal conclusion.
 
