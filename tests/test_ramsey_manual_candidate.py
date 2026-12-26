@@ -1,6 +1,8 @@
 """Manual preprint metadata and generic scoped claim intake."""
 import copy
 import json
+from hashlib import sha256
+from itertools import combinations
 from pathlib import Path
 import sys
 import unittest
@@ -45,6 +47,7 @@ class RamseyManualCandidateTests(unittest.TestCase):
     def test_scoped_intake_and_version_binding(self):
         validate_scope(self.note,self.claim)
         doc=intake.queue([self.raw])
+        self.assertEqual(intake.encode(doc),(BASE/"ramsey-intake-result.json").read_bytes())
         self.assertEqual(doc["rows"][0]["review_status"],"UNREVIEWED")
         self.assertEqual(doc["rows"][0]["calculation"],{"state":"NOT_PERFORMED"})
         self.assertIs(doc["canonical_promotion_authorized"],False)
@@ -62,6 +65,49 @@ class RamseyManualCandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate_scope(self.note,claim)
         claim=copy.deepcopy(self.claim); claim["evidence"][0]["url"]=self.note["versions"][1]["url"]
         with self.assertRaises(ValueError): validate_scope(self.note,claim)
+
+
+    def test_exact_composite_report_binding_and_independent_census(self):
+        names=("ramsey-paley17-report.json","ramsey-native-normalized-positive.json","ramsey-native-normalized-negative.json")
+        pins=("3de8b5d8343fc7325b02b25be7d00ca252ea8015a7ede2c3e725ba8920c7c5fe",
+              "a6882d0ad95a2b4505715368c4c2c4060a7297df4ddfb51deb403e535754f4fc",
+              "e3a2b14ae92e16c6fbc58060dd9964895fa915ff128a154bb06134587c09f7a8")
+        paths=("research/paley17-replay/report.json",
+               "examples/paley17-normalized/paley17-normalized-red-additional-two-report.json",
+               "examples/paley17-normalized/paley17-flipped-normalized-false-unsat-report.json")
+        reports=[]
+        for i,(name,pin,path) in enumerate(zip(names,pins,paths,strict=True),start=3):
+            raw=(BASE/name).read_bytes()
+            self.assertEqual(sha256(raw).hexdigest(),pin)
+            self.assertEqual(self.claim["evidence"][i]["artifact_sha256"],pin)
+            self.assertEqual(self.claim["evidence"][i]["url"],
+                             "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/"+path)
+            reports.append(json.loads(raw))
+        standalone,positive,negative=reports
+        adjacency={x:{(x+y*y)%17 for y in range(1,17)} for x in range(17)}
+        for flip,observed in ((False,standalone["positive_coloring"]),(True,standalone["negative_control"])):
+            local={x:set(ys) for x,ys in adjacency.items()}
+            if flip:
+                local[2].add(9); local[9].add(2)
+            hist=[0]*7; red=[]; blue=[]
+            for vertices in combinations(range(17),4):
+                count=sum(len(local[x]&set(vertices)) for x in vertices)//2
+                hist[count]+=1
+                if count==6: red.append(list(vertices))
+                if count==0: blue.append(list(vertices))
+            self.assertEqual(sum(hist),2380)
+            self.assertEqual(hist,observed["histogram_by_red_edge_count_0_to_6"])
+            self.assertEqual(red,observed["red_K4s"])
+            self.assertEqual(blue,observed["blue_K4s"])
+        self.assertEqual(standalone["lower_bound"],18)
+        for key in ("upper_bound_established","full_ramsey_value_established","native_axiom_profile_executed","canonical_promotion_authorized","original_discovery_claimed"):
+            self.assertIs(standalone[key],False)
+        self.assertEqual((positive["status"],positive["source_clause_count"],positive["verified_proof"]["steps_checked"]),("ACCEPTED",6,5))
+        self.assertEqual((negative["status"],negative["source_clause_count"]),("REJECTED",5))
+        self.assertEqual(negative["satisfying_assignment"]["assignment"],{"v2":True,"v9":True,"v16":False})
+        for result in (positive,negative):
+            self.assertIs(result["canonical_promotion_authorized"],False)
+            self.assertIs(result["scientific_truth_established"],False)
 
 
 if __name__=="__main__": unittest.main()
