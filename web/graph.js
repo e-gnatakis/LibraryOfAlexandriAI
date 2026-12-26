@@ -106,12 +106,16 @@ function render() {
     ),
     pos = layout(nodes, edges),
     svg = $("#graph");
+  // Filtering can remove a selected entity. Normalize before deriving any
+  // picker, neighbours, node or edge markup, not after replacing the SVG.
+  const selectedWasHidden = state.selected !== null && !ids.has(state.selected);
+  if (selectedWasHidden) state.selected = null;
   const picker = $("#entity-picker");
   const previous = picker.value;
   picker.replaceChildren(new Option("Choose an entity…", ""));
   for (const n of [...nodes].sort((a,b)=>a.title.localeCompare(b.title)||a.id.localeCompare(b.id)))
     picker.add(new Option(n.title+" · "+n.id,n.id));
-  picker.value = ids.has(state.selected) ? state.selected : ids.has(previous) ? previous : "";
+  picker.value = ids.has(state.selected) ? state.selected : !selectedWasHidden && ids.has(previous) ? previous : "";
   $("#inspect-entity").disabled = !picker.value;
   const neighbors = new Set(),
     pathNodeIds = new Set(),
@@ -216,7 +220,6 @@ function render() {
   else if (!ids.has(state.selected)) {
     $("#details").innerHTML =
       '<h2 id="inspector-heading" tabindex="-1">Selected graph entity</h2><p class="muted">Select a node to inspect its evidence trail and connected records.</p>';
-    state.selected = null;
   }
 }
 function showDetails(id) {

@@ -15,7 +15,7 @@ import local_query_api as api
 import safe_explorer as safe
 
 FROZEN='examples/local-acceptance/frozen-targets-v03.json'
-PIN='09a5a87b4ae2fd62886d94b530db3c22b3a1db1cdf77dc0ad632a7306128c921'
+PIN='cfefc678c60032af4e8b2c2c85f4c6a9da4b1deff4311b32c4f5350965d048c1'
 
 
 def run(script,*args):

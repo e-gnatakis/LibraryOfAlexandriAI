@@ -5,7 +5,7 @@
       "browser_execution_performed": false,
       "capability": "safe_loopback_explorer_assets",
       "checked_http_assets": 131,
-      "manifest_sha256": "85992f13fbaddbb451f7e1fdb16ad46fb8c2a6431da7381b95d93f612bc29517",
+      "manifest_sha256": "272a0291141d1361a77ae91ae38f2978e61c4133213935a3bf2d729dc4765bc5",
       "status": "PASS"
     },
     {
@@ -153,7 +153,7 @@
     "python": "3.12.16"
   },
   "format": "LIBRARY-LOCAL-ACCEPTANCE/0.3",
-  "frozen_targets_sha256": "09a5a87b4ae2fd62886d94b530db3c22b3a1db1cdf77dc0ad632a7306128c921",
+  "frozen_targets_sha256": "cfefc678c60032af4e8b2c2c85f4c6a9da4b1deff4311b32c4f5350965d048c1",
   "not_run": [
     {
       "capability": "actual_browser_chrome_navigation",

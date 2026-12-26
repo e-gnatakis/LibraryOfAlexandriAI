@@ -699,8 +699,8 @@
     {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/graph.js",
-      "sha256": "ac760e4193580b31f637e3cbce8b97f68e906ee9195cc867331c7dfe6f700a4d",
-      "size_bytes": 17754
+      "sha256": "a5a3e8b52165923586c4347db7b7ecce5e5ccb8aeac0f1dd372c2255a54bbbf3",
+      "size_bytes": 18028
     },
     {
       "content_type": "text/html; charset=utf-8",
