@@ -149,6 +149,19 @@
           "sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983"
         }
       ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/alpoge-n0-planar-distortion-claim.json",
+        "sha256": "8fd5d38ed7894509909be9835173592917d5a802f040fa2c07167a7e5a0b43df"
+      },
+      "context": [],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/alpoge-n0-planar-distortion-report.json",
+          "sha256": "9d94ad8b0f6c46d97959337811ba546071ea25882bb07d33685a0f008184fc50"
+        }
+      ]
     }
   ],
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG-MANIFEST/0.1"

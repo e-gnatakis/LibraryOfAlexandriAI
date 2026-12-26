@@ -33,12 +33,13 @@ python scripts/research_candidate_catalog.py --query longley
 python scripts/research_candidate_catalog.py --query 10.1063/5.0279860
 python scripts/research_candidate_catalog.py --query atg-unit-distance-bridge-01
 python scripts/research_candidate_catalog.py --query alpoge-n0-planar-obstruction-01
+python scripts/research_candidate_catalog.py --query alpoge-n0-planar-distortion-01
 ```
 
 Search is case-insensitive substring matching on recorded fields, including
 explicit bibliographic context links; these are navigation annotations, not
 inferred scientific graph relations. The manifest is explicit, byte pinned
-and version controlled. It lists six bibliographic identities, seven claims and nine
+and version controlled. It lists six bibliographic identities, eight claims and ten
 archived reports; it is not a filesystem scan or a complete publication
 catalog. New entries require a reviewed manifest/pin change. Older v0.1
 notes retain their original date precision and the Ramsey versions remain
@@ -58,3 +59,5 @@ report. Stefan–Boltzmann is a conditional exact prefix check; its coarse physi
 ATG is a separate generic candidate with two primary manuscript source links and exact archived AXIOM metadata and report. No confirmed DOI or exact arXiv identity is recorded; no bibliographic identity is invented. Native residual checks, finite non-native arithmetic and coarse INCONCLUSIVE classification remain distinct.
 
 The N0 comparison is a separate generic candidate, not a proof of RH/GRH or the complete ATG framework. Its exact source-grounded finite claims and native matrix-rank-only report are distinct from the read-only catalog. No confirmed DOI or exact arXiv identity is recorded, no source text copied, and no new canonical record or licensing grant made.
+
+The N0 distortion comparison is a distinct follow-up, not a revision of the prior exact-planar impossibility. Its error measure is absolute additive squared-distance error; the attained minimum lies strictly above 1/6 and at most 791/2500 by a non-optimality-certified witness. The earlier N0 report is linked as predecessor evidence and not duplicated as a new archived report. Native signed rank/minor checks do not verify the entire analytic argument. No confirmed DOI or arXiv identity, canonical admission or licensing grant is added.
