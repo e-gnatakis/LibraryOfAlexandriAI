@@ -17,8 +17,8 @@ class SafeExplorerTest(unittest.TestCase):
         try:
             c.request(method,path,headers=headers or {});r=c.getresponse();return r.status,r.read(),r.headers
         finally:c.close()
-    def test_all_115_actual_asset_bytes_and_query_parity(self):
-        rows=f.preflight();self.assertEqual(len(rows),115)
+    def test_all_121_actual_asset_bytes_and_query_parity(self):
+        rows=f.preflight();self.assertEqual(len(rows),121)
         def run(port):
             for path,row in rows.items():
                 status,raw,headers=self.get(port,"/"+path)
@@ -28,6 +28,29 @@ class SafeExplorerTest(unittest.TestCase):
             cases=json.loads((ROOT/"examples/local-query-api/frozen-targets.json").read_bytes())["cases"]
             for c in cases:self.assertEqual(api.digest(api.verify_client(port,c["target"])),c["expected_body_sha256"])
         self.run_server(run)
+    def test_all_declared_html_css_dependencies_allowlisted(self):
+        from html.parser import HTMLParser
+        import posixpath,re
+        rows=f.manifest()
+        class Assets(HTMLParser):
+            def __init__(self):super().__init__();self.urls=[]
+            def handle_starttag(self,tag,attrs):
+                a=dict(attrs)
+                if tag in ("script","img") and a.get("src"):self.urls.append(a["src"])
+                elif tag=="link" and a.get("rel") in ("stylesheet","icon"):self.urls.append(a["href"])
+        checked=0
+        for path in rows:
+            if path.endswith(".html"):
+                parser=Assets();parser.feed((ROOT/path).read_text())
+                for url in parser.urls:
+                    resolved=posixpath.normpath(posixpath.join(posixpath.dirname(path),url))
+                    self.assertIn(resolved,rows,(path,url));checked+=1
+            if path.endswith(".css"):
+                for url in re.findall(r"url\(([^)]+)\)",(ROOT/path).read_text()):
+                    url=url.strip().strip("'\"")
+                    if not url.startswith("data:"):
+                        self.assertIn(posixpath.normpath(posixpath.join(posixpath.dirname(path),url)),rows,(path,url));checked+=1
+        self.assertGreaterEqual(checked,36)
     def test_no_root_git_untracked_or_arbitrary_paths(self):
         def run(port):
             for path in ("/","/.git/config","/scripts/safe_explorer.py","/README.md","/web/README.md","/registry/","/assets/","/web/../registry/entities.json","/web/%2e%2e/registry/entities.json","/web/index.html?file=.git/config","/web/index.html?record=one&record=two","/web/index.html?record=%ZZ"):

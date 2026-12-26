@@ -2,13 +2,18 @@
 
 One loopback-only process serves the human Explorer and the existing
 [dynamic read-only query API](../local-query-api/README.md). It serves
-**only** the exact 115 files explicitly listed in the
+**only** the exact 121 files explicitly listed in the
 [reviewed asset manifest](asset-manifest.json), approximately 1 MB:
 page scripts/styles/HTML, selected registry data, brand mark, and the
 specific archived evidence/data and documentation needed by the reviewed
 views. The manifest was frozen before implementation at
 [597171e](https://github.com/e-gnatakis/LibraryOfAlexandriAI/commit/597171e3c2ba84ff9513cd3df4fa477682f2b043)
-with SHA-256 `13c0df7b32b9ac87baecd68582a3f698e2ba461781293ca6c1e7b7072e083305`.
+with original SHA-256 `13c0df7b32b9ac87baecd68582a3f698e2ba461781293ca6c1e7b7072e083305`.
+Independent inspection identified six omitted domain SVGs. They were
+explicitly added with exact pins; the corrected manifest SHA-256 is
+`1796eb67c0ccdd587187764d5be1d774b10c01c325ff06c103c41a58574d422d`.
+All declared HTML stylesheet/script/image dependencies are now audited,
+and browser CI requires six actual loaded gallery images.
 
 ## Cold checkout
 
@@ -36,7 +41,7 @@ The dependency setup uses the existing pinned jsonschema requirement;
 transitive package versions are not a full cross-platform lock.
 Installation may need package access once; the local service itself
 uses only local reviewed sources. A fresh Python 3.12 isolated
-environment was actually created and installed, then all 115
+environment was actually created and installed, then all 121
 asset checks, five local query parity cases, six intake tests,
 three review tests and six HTTP tests executed. The existing actual
 formal box CVR replay also passed in that environment with the separately

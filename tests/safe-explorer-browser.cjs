@@ -6,6 +6,7 @@ const BASE="http://127.0.0.1:8039",root=path.resolve(__dirname,"..");
     page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>{if(!r.url().startsWith(BASE+"/"))external.push(r.url());});
     await page.goto(BASE+"/web/?record=exp019-correlations");
     await page.getByText("Equality test · REJECTED",{exact:true}).waitFor();
+    await page.waitForFunction(()=>[...document.querySelectorAll(".domain-grid img")].length===6&&[...document.querySelectorAll(".domain-grid img")].every(i=>i.complete&&i.naturalWidth>0));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     const result=await page.evaluate(async()=>{
       const r=await fetch("/query/v0.1/impact?kind=entity&value=artifact-exp019-replay");

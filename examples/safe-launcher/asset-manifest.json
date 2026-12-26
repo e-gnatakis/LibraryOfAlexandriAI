@@ -7,6 +7,42 @@
       "size_bytes": 481
     },
     {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/ai-science.svg",
+      "sha256": "f594aeda0db7e8428a6971f2b20b7f3c36a11994a80c525022f901a80986a692",
+      "size_bytes": 717
+    },
+    {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/chemistry.svg",
+      "sha256": "60f5520bf8976b958820384e07fb63f4fc12b66383f0e97bce3333e40df61233",
+      "size_bytes": 644
+    },
+    {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/earth.svg",
+      "sha256": "fe5048a1c125991229481a18de707ffdbd5490ba2566819056b1f292e19d248b",
+      "size_bytes": 608
+    },
+    {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/life-sciences.svg",
+      "sha256": "75b59106dc9d538fa2765a53127e344a9be48154a872c11b5c618732c78a54c4",
+      "size_bytes": 504
+    },
+    {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/mathematics.svg",
+      "sha256": "04fa02160bb49df981ae3f9e837428a38678507d77172ca9f3fc2b5492d54d60",
+      "size_bytes": 649
+    },
+    {
+      "content_type": "image/svg+xml",
+      "path": "assets/categories/physics.svg",
+      "sha256": "22897d51c0a1a07306c4acd9b2f9de4ed827453cf69dd1ed6696343f81efc734",
+      "size_bytes": 566
+    },
+    {
       "content_type": "text/plain; charset=utf-8",
       "path": "data/noaa-co2/README.md",
       "sha256": "364b77ed47aaee6bea0a4ca34889752c72e910fa8b1c512bc75da50b272bec6d",
