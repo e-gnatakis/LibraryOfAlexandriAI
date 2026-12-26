@@ -26,10 +26,15 @@ Clone the repository with Git; use Python 3.11+ for the commands below.
 ```bash
 git clone https://github.com/e-gnatakis/LibraryOfAlexandriAI.git
 cd LibraryOfAlexandriAI
-python -m http.server 8000 --bind 127.0.0.1
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-ci.txt
+python -B scripts/safe_explorer.py --check
+python -B scripts/safe_explorer.py --port 8767
 ```
 
-Open [Research Explorer](http://127.0.0.1:8000/web/), the [Knowledge Graph](http://127.0.0.1:8000/web/graph.html), or [Evidence Review](http://127.0.0.1:8000/web/evidence-review.html). These local, read-only views display the registries and derived experimental evidence. No database, package installation, API key or external JavaScript is needed. Stop the server with Ctrl+C. See [browser documentation](web/README.md).
+Open [Research Explorer](http://127.0.0.1:8767/web/), the [Knowledge Graph](http://127.0.0.1:8767/web/graph.html), or [Evidence Review](http://127.0.0.1:8767/web/evidence-review.html). These local, read-only views display the registries and reviewed evidence using a fixed byte-pinned asset allowlist. No database, API key or external JavaScript is needed. The existing jsonschema dependency must be installed for the launcher and query functions. Stop with Ctrl+C. See the [safe local launcher](examples/safe-launcher/README.md) and [browser documentation](web/README.md).
 
 ### Inspect a claim locally
 
@@ -107,7 +112,7 @@ five-executed/one-NOT_RUN routing control. Discovery/export is archive transport
 verification actually reexecutes the fixed reviewed plan with the exact
 AXIOM backend. Expected synthetic rejections and a deliberately blocked
 step retain their distinct meanings. No scientific dependency or canonical
-verification is inferred between these datasets. Use the local [Workflow Archive](http://127.0.0.1:8000/web/workflows.html) from either source claim, or the [separate versioned archive API](docs/WORKFLOW_ARCHIVE_API.md) for machine-readable access. Neither display nor HTTP retrieval executes AXIOM. The separate [source-bound workflow archive](experiments/source-bound-workflow/README.md) additionally checks all six typed source-to-assertion mappings, while preserving the deliberately unexecuted backend state.
+verification is inferred between these datasets. Use the local [Workflow Archive](http://127.0.0.1:8767/web/workflows.html) from either source claim, or the [separate versioned archive API](docs/WORKFLOW_ARCHIVE_API.md) for machine-readable access. Neither display nor HTTP retrieval executes AXIOM. The separate [source-bound workflow archive](experiments/source-bound-workflow/README.md) additionally checks all six typed source-to-assertion mappings, while preserving the deliberately unexecuted backend state.
 
 ### Trace a reported quantity across NOEMA and AXIOM
 

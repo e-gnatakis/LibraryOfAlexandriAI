@@ -1,0 +1,54 @@
+import http.client,json,sys,tempfile,shutil,threading,unittest
+from unittest.mock import patch
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import safe_explorer as f
+import local_query_api as api
+class SafeExplorerTest(unittest.TestCase):
+    def run_server(self,callback):
+        with f.server(0) as server:
+            self.assertEqual(server.server_address[0],"127.0.0.1")
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:callback(server.server_address[1])
+            finally:server.shutdown();thread.join(5)
+    def get(self,port,path,headers=None,method="GET"):
+        c=http.client.HTTPConnection("127.0.0.1",port,timeout=5)
+        try:
+            c.request(method,path,headers=headers or {});r=c.getresponse();return r.status,r.read(),r.headers
+        finally:c.close()
+    def test_all_115_actual_asset_bytes_and_query_parity(self):
+        rows=f.preflight();self.assertEqual(len(rows),115)
+        def run(port):
+            for path,row in rows.items():
+                status,raw,headers=self.get(port,"/"+path)
+                self.assertEqual(status,200,path);self.assertEqual(api.digest(raw),row["sha256"]);self.assertEqual(headers["Content-Type"],row["content_type"])
+            status,raw,headers=self.get(port,"/web/?record=exp019-correlations")
+            self.assertEqual(status,200);self.assertEqual(raw,(ROOT/"web/index.html").read_bytes());self.assertIn("frame-ancestors 'none'",headers["Content-Security-Policy"])
+            cases=json.loads((ROOT/"examples/local-query-api/frozen-targets.json").read_bytes())["cases"]
+            for c in cases:self.assertEqual(api.digest(api.verify_client(port,c["target"])),c["expected_body_sha256"])
+        self.run_server(run)
+    def test_no_root_git_untracked_or_arbitrary_paths(self):
+        def run(port):
+            for path in ("/","/.git/config","/scripts/safe_explorer.py","/README.md","/web/README.md","/registry/","/assets/","/web/../registry/entities.json","/web/%2e%2e/registry/entities.json","/web/index.html?file=.git/config","/web/index.html?record=one&record=two","/web/index.html?record=%ZZ"):
+                self.assertIn(self.get(port,path)[0],(400,404),path)
+            self.assertEqual(self.get(port,"/web/",{"Host":"evil.example"})[0],403)
+            self.assertEqual(self.get(port,"/web/",{"Origin":"https://evil.example"})[0],403)
+            self.assertEqual(self.get(port,"/web/",method="POST")[0],405)
+        self.run_server(run)
+    def test_untracked_and_changed_symlinked_assets_fail_on_actual_socket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp);(d/f.MANIFEST_PATH).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT/f.MANIFEST_PATH,d/f.MANIFEST_PATH)
+            for path in f.manifest():
+                dest=d/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,dest)
+            (d/"web/private-untracked.json").write_text("PRIVATE")
+            with patch.object(f,"ROOT",d):
+                def run(port):
+                    self.assertEqual(self.get(port,"/web/private-untracked.json")[0],404)
+                    p=d/"web/index.html";raw=p.read_bytes();p.write_bytes(raw+b"tamper")
+                    status,body,_=self.get(port,"/web/index.html");self.assertEqual(status,503);self.assertNotIn(b"tamper",body)
+                    p.unlink();p.symlink_to(ROOT/"web/index.html")
+                    self.assertEqual(self.get(port,"/web/index.html")[0],503)
+                self.run_server(run)
+if __name__=="__main__":unittest.main()

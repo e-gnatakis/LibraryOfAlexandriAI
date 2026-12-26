@@ -51,7 +51,12 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
           export CHROMIUM="$(command -v google-chrome)"
-          python -m http.server 8039 --bind 127.0.0.1 &
+          python -m venv "$RUNNER_TEMP/explorer-venv"
+          export PYTHON="$RUNNER_TEMP/explorer-venv/bin/python"
+          "$PYTHON" -m pip install --disable-pip-version-check -r requirements-ci.txt
+          "$PYTHON" -B scripts/safe_explorer.py --check
+          "$PYTHON" -B -m unittest discover -s tests -p test_safe_explorer.py -v
+          "$PYTHON" -B scripts/safe_explorer.py --port 8039 &
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8039/web/ >/dev/null
@@ -61,6 +66,7 @@ jobs:
           node tests/source-bound-browser.cjs
           node tests/source-impact-browser.cjs
           node tests/claim-comparison-browser.cjs
+          node tests/safe-explorer-browser.cjs
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
