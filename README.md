@@ -183,6 +183,8 @@ The [portable bivariate CVR transfer](experiments/formal-box-cover-cvr/README.md
 
 The [source-bound affine-family association](experiments/formal-affine-bundle/README.md) independently rechecks four exact AXIOM bundles, separating a false literal UNIQUE claim from a complete two-parameter solution family, a distinct valid alternate basis for the separate CONSISTENT claim, and a verified inconsistency dual. No general solver or canonical claim.
 
+The [typed NOEMA CNF report association](experiments/noema-cnf-bridge/README.md) preserves three actual public native and bound JSON report carriers, independently replays the original AXIOM CNF evidence (proof, refutation and nonproof), and retains the distinct declared communication/source metadata without authenticating it or promoting canonical claims.
+
 
 
 ### Machine-consumable local API
