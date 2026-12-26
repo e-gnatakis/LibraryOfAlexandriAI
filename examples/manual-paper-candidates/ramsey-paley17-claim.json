@@ -1,0 +1,24 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "ramsey-four-four-paley17-lower-bound",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Independent lower-bound witness for the two-color Ramsey number R(4,4)",
+  "claim": "In the complete undirected graph on vertices 0 through 16, color an unordered edge red exactly when the nonzero difference modulo 17 is a quadratic residue modulo 17, blue otherwise. Every four-vertex subset contains at least one red edge and at least one blue edge. Consequently R(4,4) is at least 18.",
+  "scope": "A finite lower-bound witness, derived independently from the stated Paley graph construction. There are exactly 2380 four-vertex subsets; the check must cover every subset, with an explicit monochromatic K4 negative control. The v1 preprint's abstract reports the full equality, which this witness alone cannot establish.",
+  "claim_origin": "other",
+  "limitations": [
+    "No upper-bound proof R(4,4) <= 18; no verification of the full equality, paper, reported performance, tool soundness or Lean/LRAT certificates.",
+    "No full manuscript, upstream code or source certificates copied or executed; the generic candidate intake performs no calculation.",
+    "The v1 abstract reports the full equality. The v2 abstract is separately observed and does not explicitly give that numerical statement.",
+    "No external scientific peer review, source authentication or canonical scientific admission."
+  ],
+  "provenance": "Manually inspected official arXiv v1 and v2 metadata on 2026-12-26 and the author's public MIT software repository at December commit 6b1b7ded2d3c36a3f04a07611fb59752097e384e; the exact paper release/source link is not authenticated. The finite witness construction is proposed independently.",
+  "evidence": [
+    {"id":"ev-ramsey-szeider-v1-metadata","type":"primary_manuscript","url":"https://arxiv.org/abs/2607.00815v1","supports":"The versioned abstract reports the known equality R(4,4)=18; it motivates but does not constitute the independent lower-bound witness.","locator":"v1 abstract, final sentence.","artifact_sha256":null,"license_declared":"arXiv non-exclusive distribution (arXiv only)","license_source_url":"https://arxiv.org/licenses/nonexclusive-distrib/1.0/"},
+    {"id":"ev-ramsey-szeider-v2-metadata","type":"primary_manuscript","url":"https://arxiv.org/abs/2607.00815v2","supports":"Later version with distinct title and date; abstract describes certificate streaming and case studies without explicitly restating the numerical equality.","locator":"v2 title, submission history and abstract.","artifact_sha256":null,"license_declared":"arXiv non-exclusive distribution (arXiv only)","license_source_url":"https://arxiv.org/licenses/nonexclusive-distrib/1.0/"},
+    {"id":"ev-ramsey-lrat-software","type":"research_artifact","url":"https://github.com/leansolving/lrat-catcher/blob/6b1b7ded2d3c36a3f04a07611fb59752097e384e/README.md","supports":"Current project documentation of certificate-import software, not a witness or evidence of execution.","locator":"README; Ramsey numbers example and license section.","artifact_sha256":null,"license_declared":"MIT","license_source_url":"https://github.com/leansolving/lrat-catcher/blob/6b1b7ded2d3c36a3f04a07611fb59752097e384e/LICENSE"}
+  ],
+  "evidence_ids": ["ev-ramsey-szeider-v1-metadata","ev-ramsey-szeider-v2-metadata","ev-ramsey-lrat-software"],
+  "proposed_difference_ppm": null
+}
