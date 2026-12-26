@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local candidate intake. Never fetch, execute, publish or mutate registry."""
-import argparse,csv,io,json,re,sys
+import argparse,csv,io,json,re,sys,unicodedata
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
@@ -16,13 +16,24 @@ def digest(b):return sha256(b).hexdigest()
 def load(path):
     raw=read_local(path.parent,path.name);require(len(raw)<=65536,"candidate exceeds 64 KiB")
     return raw
+def safe_text(value):
+    if isinstance(value,str):
+        require(not any(unicodedata.category(c) in ("Cc","Cf","Cs","Zl","Zp") for c in value),"unsafe control/format character in candidate text")
+    elif isinstance(value,list):
+        for v in value:safe_text(v)
+    elif isinstance(value,dict):
+        for v in value.values():safe_text(v)
 def validate(raw,existing):
     require(len(raw)<=65536,"candidate exceeds 64 KiB")
     d=read_json(raw);schema=read_json(checked(ROOT,"registry/candidate-intake.schema.json",SCHEMA))
     Draft202012Validator(schema).validate(d)
-    require(d["id"] not in existing["ids"] and d["claim"].strip().casefold() not in existing["claims"],"duplicate existing candidate/claim")
+    safe_text(d)
     ids=[e["id"] for e in d["evidence"]]
-    require(len(set(ids))==len(ids) and set(ids)==set(d["evidence_ids"]),"duplicate/dangling evidence ID")
+    require(all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",v) is not None for v in [d["id"],*ids,*d["evidence_ids"]]),"invalid exact identifier")
+    require(d["claim"].strip().casefold() not in existing["claims"],"duplicate existing candidate/claim")
+    all_ids=[d["id"],*ids]
+    require(len(set(all_ids))==len(all_ids) and not (set(all_ids)&existing["ids"]),"duplicate global candidate/evidence identifier")
+    require(set(ids)==set(d["evidence_ids"]),"duplicate/dangling evidence ID")
     for e in d["evidence"]:
         require(not any(c in e["url"] for c in "\r\n\t") and (e["license_source_url"] is None or not any(c in e["license_source_url"] for c in "\r\n\t")),"invalid source URL")
     require((d["profile"]=="noaa-monthly-decades")==(d["proposed_difference_ppm"] is not None),"numeric proposal only for fixed profile")
@@ -50,10 +61,10 @@ def arithmetic(d):
 def queue(raws):
     require(1<=len(raws)<=20,"one to twenty candidates required")
     data=source_impact.snapshot()
-    existing={"ids":{d["id"] for d in data["discoveries"]}|{e["id"] for e in data["entities"]},"claims":{d["claim"].strip().casefold() for d in data["discoveries"]}}
+    existing={"ids":{d["id"] for d in data["discoveries"]}|{e["id"] for e in data["entities"]}|{e["id"] for d in data["discoveries"] for e in d["evidence"]},"claims":{d["claim"].strip().casefold() for d in data["discoveries"]}}
     rows=[]
     for raw in raws:
-        d=validate(raw,existing);existing["ids"].add(d["id"]);existing["claims"].add(d["claim"].strip().casefold())
+        d=validate(raw,existing);existing["ids"].update([d["id"],*(e["id"] for e in d["evidence"])]);existing["claims"].add(d["claim"].strip().casefold())
         review=["Independent scientific/source scope review required.","Verify citation, artifact provenance and exact source locator.","Review source-declared license and actual reuse rights; no license assigned by intake.","Assess duplicate/related scientific claims manually; no inferred relationship."]
         if d["provenance"] is None:review.append("Missing provenance declaration.")
         for e in d["evidence"]:
@@ -86,7 +97,8 @@ def main():
         elif args.action=="review":
             print("Local review queue — no canonical admission")
             for row in doc["rows"]:
-                print(f'\n{row["candidate"]["title"]} [{row["candidate"]["id"]}] — {row["review_status"]}')
+                print(f'\nCandidate ID: {row["candidate"]["id"]} · Review status: {row["review_status"]}')
+                print("Submitted title:",row["candidate"]["title"])
                 print("Scope:",row["candidate"]["scope"]);print("Scoped calculation:",row["calculation"]["state"])
                 if "actual_difference_ppm" in row["calculation"]:print("Actual difference:",row["calculation"]["actual_difference_ppm"],"ppm")
                 for obligation in row["obligations"]:print(" -",obligation)

@@ -39,6 +39,32 @@ class IntakeTest(unittest.TestCase):
             d=json.loads(self.generic);change(d)
             with self.assertRaises((ValueError,ValidationError)):f.queue([f.encode(d)])
         with self.assertRaises(ValueError):f.queue([self.generic,self.generic])
+    def test_global_candidate_and_evidence_namespace_and_exact_ids(self):
+        def changed(id=None,evidence=None):
+            d=json.loads(self.generic)
+            if id is not None:d["id"]=id
+            if evidence is not None:d["evidence"][0]["id"]=evidence;d["evidence_ids"]=[evidence]
+            return f.encode(d)
+        # Existing registry evidence, claim/entity and cross-kind candidate/evidence IDs.
+        for raw in (changed(evidence="ev-noaa-annual"),changed(id="ev-noaa-annual"),
+                    changed(evidence="claim-exp019-qmaps"),changed(id="new-candidate\n"),
+                    changed(evidence="ev-new-candidate\n"),changed(id="ev-proposed-flipper-source")):
+            with self.assertRaises((ValueError,ValidationError)):f.queue([raw])
+        # Two submissions with distinct candidate IDs/claims cannot share evidence identifiers.
+        for id,evidence in (("second-candidate","ev-proposed-flipper-source"),
+                            ("ev-proposed-flipper-source","ev-second-candidate"),
+                            ("second-candidate","palmer-penguins-flipper-length-proposed-comparison")):
+            d=json.loads(changed(id,evidence));d["claim"]="A distinct proposed candidate statement."
+            with self.assertRaisesRegex(ValueError,"duplicate global"):f.queue([self.generic,f.encode(d)])
+    def test_control_and_bidi_spoof_in_review_text_rejected(self):
+        for field,text in (("title","Spoof\x1b[31mVERIFIED"),("scope","Scope\nReview status: VERIFIED"),
+                           ("title","Title\tVERIFIED"),("title","Title\u0085VERIFIED"),
+                           ("scope","Scope\u202eDEIFIREV"),("scope","Scope\u2028VERIFIED")):
+            d=json.loads(self.generic);d[field]=text
+            with self.assertRaises((ValueError,ValidationError)):f.queue([f.encode(d)])
+        r=subprocess.run([sys.executable,"-B",str(ROOT/"scripts/candidate_intake.py"),"review",str(ROOT/f.BASE/"noaa-monthly.json")],capture_output=True,check=True,text=True)
+        self.assertIn("Review status: UNREVIEWED",r.stdout)
+        self.assertIn("Submitted title: Equal-weight monthly",r.stdout)
     def test_actual_submit_verify_and_repinned_tamper(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/"queue";script=ROOT/"scripts/candidate_intake.py"

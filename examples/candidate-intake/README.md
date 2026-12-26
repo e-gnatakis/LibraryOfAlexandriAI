@@ -61,8 +61,13 @@ python scripts/candidate_intake.py verify examples/candidate-intake/noaa-monthly
 
 This independently recomputes the whole queue, so repinning an altered
 review status alone is not accepted. The fixed profile checks exact local
-registry bytes and source pins. Exact normalized claim-text duplicates
-and ID duplicates are rejected, but semantic duplicate assessment
+registry bytes and source pins. Exact normalized claim-text duplicates and global candidate/evidence ID
+collisions with registered entities, discoveries, evidence or earlier
+queue entries are rejected. IDs must match their exact safe syntax in full,
+including no trailing newline. Candidate text is single-line: Unicode
+control, formatting (including bidi), surrogate and line/paragraph
+separator characters are rejected before display. Submitted title and
+actual review status are displayed separately. Semantic duplicate assessment
 requires human review. Reviewers must check scope, source, citation,
 license/access rights, reproducibility, and related claims separately;
 no automatic admission, publication, canonical record or scientific
