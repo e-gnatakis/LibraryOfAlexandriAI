@@ -24,6 +24,11 @@ async function check(browser,width){
     return {scrollWidth:document.documentElement.scrollWidth,offending};
   });
   assert.equal(dimensions.scrollWidth,width,JSON.stringify(dimensions.offending));
+  const readme=page.getByRole("link",{name:/NOEMA reported quantity associations/});
+  const [response]=await Promise.all([page.waitForNavigation(),readme.click()]);
+  assert.equal(response.status(),200);assert.equal(response.url(),BASE+"/experiments/noema-quantity-bridge/README.md");
+  assert.equal(require("node:crypto").createHash("sha256").update(await response.body()).digest("hex"),"b03ad43d0321a52305f9fd12df80a50000e44d9b0e411c8776d7e5f0cc0694b0");
+  assert.match(await page.locator("body").innerText(),/not zero uncertainty/);
   assert.deepEqual(errors,[]);
   console.log("PASS source-bound mapped-vs-executed distinction, focus and no overflow",width);
   await page.close();
