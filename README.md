@@ -157,7 +157,7 @@ The [local contribution intake](examples/candidate-intake/README.md) creates dig
 
 The [local review-decision history](examples/candidate-review/README.md) binds declared, unauthenticated reviewer dispositions to exact candidate and queue digests, with append-only predecessor checks and open obligations. The examples are synthetic; no actual approval or canonical admission is claimed.
 
-The [local candidate discovery overlay](examples/candidate-overlay/README.md) lists and searches the three existing NOAA, Palmer and CODATA submissions, with exact matched fields, declared source information, open obligations, synthetic history and separate scoped arithmetic. All remain unreviewed; the scientific graph and canonical APIs are unchanged. Run `python -B scripts/candidate_overlay.py` for human-readable output or add `--json` for agents.
+The [local candidate discovery overlay](examples/candidate-overlay/README.md) lists and searches the three existing NOAA, Palmer and CODATA submissions, with exact matched fields, declared source information, open obligations, synthetic history and separate scoped arithmetic. All remain unreviewed; the scientific graph and canonical APIs are unchanged. Run `python -B scripts/candidate_overlay.py` for human-readable output or add `--json` for agents. The same exact pinned export is discoverable in the local Explorer via **Candidate Discovery**, with open obligations, recorded source links and original JSON download.
 
 ### Demonstrate exact proof over a whole interval
 

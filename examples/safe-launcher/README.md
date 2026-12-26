@@ -2,7 +2,7 @@
 
 One loopback-only process serves the human Explorer and the existing
 [dynamic read-only query API](../local-query-api/README.md). It serves
-**only** the exact 121 files explicitly listed in the
+**only** the exact 125 files explicitly listed in the
 [reviewed asset manifest](asset-manifest.json), approximately 1 MB:
 page scripts/styles/HTML, selected registry data, brand mark, and the
 specific archived evidence/data and documentation needed by the reviewed
@@ -15,7 +15,7 @@ explicitly added with exact pins; the corrected manifest SHA-256 is
 The subsequent search-explainability update changes only the exact
 `web/app.js`, `web/index.html`, and `web/styles.css` asset byte pins;
 current manifest SHA-256
-`4426810ee58a0edb5405f09dcf351a282545300e5712b9f35ca1404d44d53dca`.
+`a1c6d8a58012686a6760761d2a8ec7f66b77b76ae4147cce29b9af11229fe13b`.
 All declared HTML stylesheet/script/image dependencies are now audited,
 and browser CI requires six actual loaded gallery images.
 
@@ -45,7 +45,7 @@ The dependency setup uses the existing pinned jsonschema requirement;
 transitive package versions are not a full cross-platform lock.
 Installation may need package access once; the local service itself
 uses only local reviewed sources. A fresh Python 3.12 isolated
-environment was actually created and installed, then all 121
+environment was actually created and installed, then all 121 in the original browser launcher profile
 asset checks, five local query parity cases, six intake tests,
 three review tests and six HTTP tests executed. The existing actual
 formal box CVR replay also passed in that environment with the separately

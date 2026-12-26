@@ -68,6 +68,7 @@ jobs:
           node tests/claim-comparison-browser.cjs
           node tests/safe-explorer-browser.cjs
           node tests/search-explainability-browser.cjs
+          node tests/candidate-overlay-browser.cjs
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

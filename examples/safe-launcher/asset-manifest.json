@@ -571,6 +571,30 @@
       "size_bytes": 4239
     },
     {
+      "content_type": "text/css; charset=utf-8",
+      "path": "web/candidate-overlay.css",
+      "sha256": "9a15857ce1ba4423cb41079460c72b5048864ebaf91d36c524419151deedc6a7",
+      "size_bytes": 1998
+    },
+    {
+      "content_type": "text/html; charset=utf-8",
+      "path": "web/candidate-overlay.html",
+      "sha256": "b4aede586c9c7badf1f0d3a0a7ca54865068394fe0b3de48002f206cf2c5054d",
+      "size_bytes": 1571
+    },
+    {
+      "content_type": "application/javascript; charset=utf-8",
+      "path": "web/candidate-overlay.js",
+      "sha256": "f2428b8cb467796435e193adae5722363f35641894bf9da008a353d71d7eea13",
+      "size_bytes": 6910
+    },
+    {
+      "content_type": "application/json; charset=utf-8",
+      "path": "web/candidate-overlay.json",
+      "sha256": "976441c72adb517b15aef3af177bcff6a44dadc9f81ac9f844f162437f7fb314",
+      "size_bytes": 22514
+    },
+    {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/claim-comparison-query.js",
       "sha256": "7ab58acc92845e0216896f2d2dee7c4f06d509ec5dc504b4f533c0b73816d1c3",
@@ -645,8 +669,8 @@
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/index.html",
-      "sha256": "fe8491859c0c1a2342f0814a81e83577f00030021d67ea1934920888ddf2876f",
-      "size_bytes": 4733
+      "sha256": "f96feb85be6f58de407bd957ce8263f6f8d30d5ef40d0f8e780554d6f8910bad",
+      "size_bytes": 4813
     },
     {
       "content_type": "application/json; charset=utf-8",
