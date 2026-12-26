@@ -99,3 +99,32 @@ overflow and an altered snapshot. This is not a full accessibility audit.
 For machine-readable bounded paths, alternative paths and explicit
 predicate filters, use the separate [directed path query CLI](../docs/GRAPH_QUERY.md).
 It does not change the existing browser shortest-path behavior.
+
+## Workflow Archive: complete and deliberately blocked
+
+Open `/web/workflows.html` from the Explorer nav or either NOAA/Palmer
+claim/discovery detail. The reviewed summary is pinned. The browser checks
+all eight exact local plan/report/receipt/packet bodies and 18 distinct
+underlying assertion/CVR/report bodies before showing archived statuses;
+if any bytes are missing, malformed or changed it displays explicit
+unavailable without inferring an outcome. These are byte checks, not
+calculation, source measurement replication, producer authentication,
+canonical truth or live AXIOM execution.
+
+The ordered view distinguishes expected synthetic rejection from a deliberate
+NOT_RUN prerequisite failure. Complete and blocked variants show archive
+paths, source/design/manifest pins and explicit actual replay instructions.
+The separate [workflow archive API](../docs/WORKFLOW_ARCHIVE_API.md) is also
+transport-only. Actual workflow replay is the independently pinned CLI in
+[the mixed workflow instructions](../experiments/mixed-workflow/README.md).
+
+```sh
+python scripts/sync_workflow_explorer.py --check
+# With the local server and Chromium as above:
+CHROMIUM=/path/to/chromium node tests/workflows-browser.cjs
+```
+
+The browser regression checks navigation from the actual source claim,
+keyboard selection/focus, ordered statuses, exact receipt links and widths
+1280/390/320 px, plus unavailable on altered/missing summary or archive
+files. This is not a full screen-reader/accessibility audit.
