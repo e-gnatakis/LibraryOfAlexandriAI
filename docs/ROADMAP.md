@@ -24,6 +24,8 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add an AlphaTensor case study distinguishing its 4×4 F₂ result from AlphaEvolve's 4×4 complex result.
 - [x] Add a small number of complete case studies rather than hundreds of shallow links (AlphaEvolve, AlphaFold 2, AlphaTensor, the rank-39 lower bound, rank-47 local optimality, and GW150914 open-strain timing).
 - [ ] Record negative results, corrections, disputes, and failed replications.
+- [x] Implement the bounded [owner-local bibliographic paper inbox](../examples/paper-inbox/README.md) with exact DOI/arXiv version identity, source-specific provenance and correction/access signals, offline frozen controls, and an archived actual blocked API pilot.
+- [ ] Validate the corrected live discovery profile in a permitted network environment, expand domain and historical bands, and implement durable incremental pagination/revision watermarks without treating citations as scientific verification.
 - [ ] Inspect primary sources and populate exact evidence locators before promoting claims to reviewed.
 
 ## Phase 3 — Library v0.1 discovery workflow
