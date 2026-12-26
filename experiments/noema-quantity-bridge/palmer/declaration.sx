@@ -1,0 +1,4 @@
+(hello NOEMA-DISCOURSE/0.2 palmer a b)
+(scope s1 b sample palmer-adelie-complete-male-female)
+(source e1 b https://raw.githubusercontent.com/e-gnatakis/LibraryOfAlexandriAI/1efe8a604721ebebbf52550a5b05a233077bb992/data/palmer-penguins/result.json)
+(claim c1 b Library reported s1 certain (quantity sample-mean-body-mass-difference "Adelie complete male minus female" (rational 49250 73) g (uncertainty not-stated)) (evidence e1))
