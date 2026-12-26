@@ -6,6 +6,9 @@ from contextlib import contextmanager
 from email.utils import parsedate_to_datetime
 import hashlib
 import json
+import os
+import stat
+import tempfile
 from pathlib import Path
 import re
 import sys
@@ -291,7 +294,7 @@ def ingest(source,q,raw,retrieved,synthetic=False):
 
 def failed(source,q,retrieved,status,reason,retry=None):
     valid_query(source,q); utc(retrieved)
-    require(reason in {"HTTP_ERROR","RATE_LIMITED","NETWORK_UNAVAILABLE","INVALID_OR_OVERSIZE_RESPONSE","UNEXPECTED_MEDIA","FREE_BUDGET_UNAVAILABLE"},"invalid failure")
+    require(reason in {"HTTP_ERROR","RATE_LIMITED","NETWORK_UNAVAILABLE","INVALID_OR_OVERSIZE_RESPONSE","UNEXPECTED_MEDIA","FREE_BUDGET_UNAVAILABLE","PROVIDER_DEFERRED","RETRY_AFTER_UNPARSEABLE"},"invalid failure")
     return {"source":source,"query":q,"endpoint":endpoint(source,q),"terms":TERMS[source],"retrieved_utc":retrieved,
             "raw_sha256":None,"raw_bytes":None,"raw_retained":False,"synthetic":False,"outcome":reason,
             "reported_total":None,"returned":0,"complete_within_reported_page":False,"watermark_advanced":False,
@@ -412,8 +415,8 @@ class NoRedirect(request.HTTPRedirectHandler):
 def retry_after(value,as_of):
     if value is None: return None
     try:
-        if re.fullmatch(r"[0-9]{1,8}",value): return min(int(value),86400)
-        return min(86400,max(0,int((parsedate_to_datetime(value)-utc(as_of)).total_seconds())))
+        if re.fullmatch(r"[0-9]{1,8}",value): return int(value)
+        return max(0,int((parsedate_to_datetime(value)-utc(as_of)).total_seconds()))
     except (ValueError,TypeError,OverflowError):
         return None
 
@@ -433,29 +436,123 @@ def fetch(source,q):
             raw=res.read(MAX_RESPONSE+1)
         return ingest(source,q,raw,retrieved)
     except error.HTTPError as e:
-        return failed(source,q,retrieved,e.code,"RATE_LIMITED" if e.code==429 else "HTTP_ERROR",retry_after(e.headers.get("Retry-After"),retrieved))
+        header=e.headers.get("Retry-After")
+        delay=retry_after(header,retrieved)
+        reason="RETRY_AFTER_UNPARSEABLE" if header is not None and delay is None else ("RATE_LIMITED" if e.code==429 else "HTTP_ERROR")
+        return failed(source,q,retrieved,e.code,reason,delay)
     except (error.URLError,TimeoutError,OSError):
         return failed(source,q,retrieved,None,"NETWORK_UNAVAILABLE")
     except (ValueError,KeyError,TypeError,IndexError,AttributeError,ET.ParseError,RecursionError):
         return failed(source,q,retrieved,200,"INVALID_OR_OVERSIZE_RESPONSE")
 
 
-def run_live(category,start,until,existing=()):
+class ProviderGate:
+    """Persist conservative per-provider eligibility under the shared run lock.
+
+    No retries; uncertain interrupted requests and explicit denials require
+    legitimate operator resolution, not time expiration.
+    """
+    COOLDOWN={"arxiv":4,"crossref":2,"openalex":2,"opencitations":1}
+    MANUAL={"AUTHORIZATION","CONNECTIVITY","UNKNOWN_RETRY_AFTER","INTERRUPTED"}
+    NAME=".paper-inbox-provider-state.json"
+
+    def __init__(self,root,*,allow_create=False,clock=now):
+        self.root=root
+        self.path=root/self.NAME
+        self.clock=clock
+        require(not self.path.is_symlink(),"unsafe provider state")
+        stamp=self.clock(); utc(stamp)
+        if self.path.exists():
+            require(stat.S_ISREG(self.path.lstat().st_mode),"provider state must be regular")
+            self.state=decode(read_bounded(self.path,8192),8192)
+            self.validate()
+            self.check_clock(stamp)
+        else:
+            require(allow_create,"missing provider state; inspect prior provider outcomes")
+            self.state={"format":"PAPER-INBOX-PROVIDER-STATE/0.1","last_utc":stamp,
+                        "providers":{s:{"reason":"READY","until":None} for s in SOURCES}}
+            self.save()
+
+    def validate(self):
+        d=self.state
+        require(type(d) is dict and set(d)=={"format","last_utc","providers"} and
+                d["format"]=="PAPER-INBOX-PROVIDER-STATE/0.1","invalid provider state")
+        utc(d["last_utc"])
+        require(type(d["providers"]) is dict and set(d["providers"])==SOURCES,"invalid providers")
+        for entry in d["providers"].values():
+            require(type(entry) is dict and set(entry)=={"reason","until"},"invalid provider entry")
+            r,u=entry["reason"],entry["until"]
+            if r=="TIMED":
+                utc(u)
+            else:
+                require(r in self.MANUAL|{"READY"} and u is None,"invalid provider reason")
+
+    def check_clock(self,stamp):
+        require(utc(stamp)>=utc(self.state["last_utc"]),"provider clock rollback")
+
+    def save(self):
+        self.validate()
+        require(not self.path.is_symlink(),"unsafe provider state")
+        fd, tmp=tempfile.mkstemp(prefix=".provider-state-",dir=self.root)
+        try:
+            with os.fdopen(fd,"wb") as stream:
+                stream.write(encoded(self.state)); stream.flush(); os.fsync(stream.fileno())
+            os.replace(tmp,self.path)
+            dfd=os.open(self.root,os.O_RDONLY)
+            try: os.fsync(dfd)
+            finally: os.close(dfd)
+        finally:
+            if os.path.exists(tmp): os.unlink(tmp)
+
+    def call(self,source,q):
+        valid_query(source,q)
+        stamp=self.clock(); self.check_clock(stamp)
+        entry=self.state["providers"][source]
+        if entry["reason"] in self.MANUAL or (entry["reason"]=="TIMED" and utc(stamp)<utc(entry["until"])):
+            return failed(source,q,stamp,None,"PROVIDER_DEFERRED")
+        self.state["last_utc"]=stamp
+        self.state["providers"][source]={"reason":"INTERRUPTED","until":None}
+        self.save()  # crash/exception before next save leaves a conservative hold
+        result=fetch(source,q)
+        finish=self.clock(); self.check_clock(finish)
+        status=result["http_status"]; delay=result["retry_after_seconds"]
+        if status in {401,403}:
+            entry={"reason":"AUTHORIZATION","until":None}
+        elif result["outcome"]=="NETWORK_UNAVAILABLE":
+            entry={"reason":"CONNECTIVITY","until":None}
+        elif result["outcome"]=="RETRY_AFTER_UNPARSEABLE" or (status in {429,503} and delay is None):
+            entry={"reason":"UNKNOWN_RETRY_AFTER","until":None}
+        else:
+            require(delay is None or (type(delay) is int and delay>=0),"invalid retry duration")
+            wait=max(self.COOLDOWN[source],delay or 0)
+            try:
+                until=(utc(finish)+timedelta(seconds=wait)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                entry={"reason":"TIMED","until":until}
+            except OverflowError:
+                entry={"reason":"UNKNOWN_RETRY_AFTER","until":None}
+        self.state["last_utc"]=finish
+        self.state["providers"][source]=entry
+        self.save()
+        return result
+
+
+def run_live(category,start,until,existing=(),gate=None):
     # One invocation only; run serially; no retry or next page. Caller must coordinate
     # a single arXiv connection and >=3 seconds globally between invocations.
     q=valid_query("arxiv",{"category":category,"from":start,"until":until})
-    batches=[fetch("arxiv",q)]
+    call=gate.call if gate is not None else fetch
+    batches=[call("arxiv",q)]
     # Keyless, public first page only; no signup, key or payment.
-    batches.append(fetch("openalex",dict(HISTORICAL_QUERY)))
+    batches.append(call("openalex",dict(HISTORICAL_QUERY)))
     ids=sorted({r["declared_doi"] for b in batches for r in b["observations"] if r["declared_doi"]})[:5]
     blocked=set()
     for ident in ids:
-        for source,delay in (("crossref",1.05),("opencitations",0.35)):
+        for source,delay in (("crossref",2.05 if gate else 1.05),("opencitations",1.05 if gate else 0.35)):
             if source in blocked:
                 continue
-            b=fetch(source,{"doi":ident})
+            b=call(source,{"doi":ident})
             batches.append(b)
-            if b["http_status"] in {401,403,429} or b["outcome"]=="NETWORK_UNAVAILABLE":
+            if b["http_status"] in {401,403,429,503} or b["retry_after_seconds"] is not None or b["outcome"] in {"NETWORK_UNAVAILABLE","PROVIDER_DEFERRED","RETRY_AFTER_UNPARSEABLE"}:
                 blocked.add(source)  # honor denial/rate/network failure for remainder of invocation
             time.sleep(delay)
     return build([*existing,*batches])
@@ -470,7 +567,7 @@ def synthetic_fixture(fixture):
 
 
 @contextmanager
-def run_guard(root):
+def run_guard(root,*,provider_gate=False):
     # All local runs must share one owner-selected state directory; do not run
     # another instance elsewhere or coordinate via multiple IPs.
     require(root.is_dir() and not root.is_symlink(),"invalid rate-state root")
@@ -480,14 +577,15 @@ def run_guard(root):
         f.write(b"single active owner-local run\n")
     try:
         require(not stamp.is_symlink(),"invalid rate state")
-        if stamp.exists():
+        previously_ran=stamp.exists()
+        if previously_ran and not provider_gate:
             previous=utc(read_bounded(stamp,64).decode().strip())
             require((datetime.now(timezone.utc)-previous).total_seconds()>=4,"arXiv cooldown; defer")
         # Conservatively account for request even when it fails; UTC seconds
         # are truncated, hence four-second observed delta before next run.
         with stamp.open("wb") as f:
             f.write((now()+"\n").encode())
-        yield
+        yield previously_ran
     finally:
         lock.unlink()
 
@@ -517,8 +615,9 @@ def main():
             old=prior(read_bounded(a.prior,MAX_SNAPSHOT),a.prior_sha256) if a.prior else []
             require(not any(b["synthetic"] for b in old),"synthetic and live batches must remain separate")
             require(len(old)+12<=MAX_BATCHES,"snapshot cap; retain historical archive and start new bounded run")
-            with run_guard(a.rate_state_dir):
-                out=encoded(run_live(a.category,a.start,a.until,old))
+            with run_guard(a.rate_state_dir,provider_gate=True) as previously_ran:
+                gate=ProviderGate(a.rate_state_dir,allow_create=not previously_ran)
+                out=encoded(run_live(a.category,a.start,a.until,old,gate))
             require(len(out)<=MAX_SNAPSHOT,"snapshot size cap")
             with a.output.open("xb") as f: f.write(out)
             sys.stdout.write(f"Saved owner-local discovery snapshot SHA-256 {digest(out)}\n")
