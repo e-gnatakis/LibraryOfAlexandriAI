@@ -741,6 +741,70 @@
           "note": "Derived a descriptive contrast by exact arithmetic from two publicly available pinned NOAA data files. No raw-data or independent scientific replication claimed."
         }
       ]
+    },
+    {
+      "id": "palmer-penguin-sample-body-mass",
+      "title": "Observed male penguin sample body mass exceeds female mean within each species",
+      "claim": "In the pinned Palmer Penguins raw distribution of 2007–2009 field observations, among rows with recorded sex and positive integer body mass, the male minus female mean mass is positive for each sampled species: Adélie 49,250/73 g, Chinstrap 7,000/17 g and Gentoo 2,848,425/3,538 g.",
+      "scope": "Descriptive complete-case sample contrast in the author-distributed version 0.1.1 raw CSV: 333 included of 344 observations, 11 excluded for missing sex or mass. Equal individual weights within each species/sex; no imputation.",
+      "areas": [
+        "life_sciences",
+        "ecology",
+        "reproducibility"
+      ],
+      "publication_status": "unknown",
+      "record_status": "candidate",
+      "evidence": [
+        {
+          "id": "ev-palmer-penguin-source",
+          "type": "author_distributed_primary_observations",
+          "url": "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv",
+          "source_date": "2026-12-26",
+          "supports": "Pinned author-distributed raw observations of adult penguins, with Body Mass (g) and recorded sex; original EDI file endpoints were inaccessible to this run."
+        },
+        {
+          "id": "ev-palmer-primary-study",
+          "type": "primary_peer_reviewed_source",
+          "url": "https://doi.org/10.1371/journal.pone.0090081",
+          "supports": "Original field study and data collection context, not a claim that the paper reported this exact complete-case calculation."
+        },
+        {
+          "id": "ev-palmer-derived-report",
+          "type": "library_descriptive_calculation",
+          "url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/palmer-penguins/result.json",
+          "source_date": "2026-12-26",
+          "supports": "Exact sample mean and median contrasts and transparent overlapping missingness counts, independently checked by integer cross-products.",
+          "locator": {
+            "type": "TextQuoteSelector",
+            "exact": "\"male_minus_female_mean_g\": \"49250/73\""
+          }
+        }
+      ],
+      "assessment": {
+        "author_claim": "library_derived",
+        "formal_verification": "not_applicable",
+        "independent_reproduction": "not_performed",
+        "reproduction_evidence_ids": [],
+        "formal_evidence_ids": [],
+        "details": {
+          "calculation": "exact within-species complete-case sample arithmetic",
+          "raw_measurement_replication": false,
+          "population_inference": false,
+          "independent_external_review": false
+        }
+      },
+      "limitations": [
+        "Published raw observation distribution, not fresh field measurements or direct EDI re-download; those endpoints returned HTTP 403.",
+        "Missingness is not imputed; excluded rows may differ from included rows. Sample differences do not imply population differences, statistical significance, causal mechanisms or original-study replication.",
+        "No canonical CVR or independent external scientific review."
+      ],
+      "status_history": [
+        {
+          "date": "2026-12-26",
+          "record_status": "candidate",
+          "note": "Derived exact descriptive sample means/medians from pinned CC0 author-distributed observations, with independent arithmetic and missingness checks."
+        }
+      ]
     }
   ]
 }

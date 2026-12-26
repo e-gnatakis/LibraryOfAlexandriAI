@@ -1,0 +1,156 @@
+{
+  "canonical_promotion_authorized": false,
+  "canonical_records_in_registry": 0,
+  "claims": [
+    {
+      "claim_id": "claim-alphaevolve-4x4-48",
+      "discovery_id": "alphaevolve-4x4-complex-matmul-48",
+      "path": "claims/claim-alphaevolve-4x4-48.json",
+      "sha256": "f660a2c59b97aae80f863082d2c4499cd10d99681e9b19be646b715064e8dc3d",
+      "size_bytes": 9519,
+      "title": "48 scalar multiplications for 4×4 complex matrix multiplication"
+    },
+    {
+      "claim_id": "claim-alphafold2-casp14-accuracy",
+      "discovery_id": "alphafold2-casp14-structure-accuracy",
+      "path": "claims/claim-alphafold2-casp14-accuracy.json",
+      "sha256": "c4b5af0e78d5692be53e9af6b99c40cbe9b065aabab93ff1aaba9c7290e23169",
+      "size_bytes": 11071,
+      "title": "AlphaFold 2 achieved near-experimental accuracy on most CASP14 targets"
+    },
+    {
+      "claim_id": "claim-alphatensor-4x4-f2-rank47",
+      "discovery_id": "alphatensor-4x4-f2-rank47",
+      "path": "claims/claim-alphatensor-4x4-f2-rank47.json",
+      "sha256": "6497d3aff839fd2982982a20a40488a497054e20cb7cec7c8899303f150a17f1",
+      "size_bytes": 72353,
+      "title": "47 scalar multiplications for 4×4 matrix multiplication over F₂"
+    },
+    {
+      "claim_id": "claim-alphatensor-f2-rank-lower-bound-39",
+      "discovery_id": "alphatensor-f2-rank-lower-bound-39",
+      "path": "claims/claim-alphatensor-f2-rank-lower-bound-39.json",
+      "sha256": "d2cb65cb8a7ada7f435e00ad1d9d3fd35f97eccf8804f5062098c917b56c61bc",
+      "size_bytes": 10339,
+      "title": "R_F₂(⟨4,4,4⟩) ≥ 39"
+    },
+    {
+      "claim_id": "claim-alphatensor-rank47-local-optimality-depth18",
+      "discovery_id": "alphatensor-rank47-local-optimality-depth18",
+      "path": "claims/claim-alphatensor-rank47-local-optimality-depth18.json",
+      "sha256": "ad7cf0b20bd3a56db26f419f7ad44424edf4dd5f1c6d5837e4508cff83a066bd",
+      "size_bytes": 13449,
+      "title": "Five rank-47 F₂ schemes are locally optimal to depth 18"
+    },
+    {
+      "claim_id": "claim-exp019-correlations",
+      "discovery_id": "exp019-correlations",
+      "path": "claims/claim-exp019-correlations.json",
+      "sha256": "eee5f6d1e39762a96e4e71fa06a94a2e7149f4831164d8fae711464e8ccf03f7",
+      "size_bytes": 23974,
+      "title": "O1 calibration · Scalar equality test failed"
+    },
+    {
+      "claim_id": "claim-exp019-qmaps",
+      "discovery_id": "exp019-qmaps",
+      "path": "claims/claim-exp019-qmaps.json",
+      "sha256": "c4fce3ea6c7765415247aaa3adb5bf8d8ba94543e33198f6c9fc6437f4d97459",
+      "size_bytes": 21917,
+      "title": "O1 calibration · Q-map digest agreement"
+    },
+    {
+      "claim_id": "claim-noaa-marine-co2-decade-contrast",
+      "discovery_id": "noaa-marine-co2-decade-contrast",
+      "path": "claims/claim-noaa-marine-co2-decade-contrast.json",
+      "sha256": "9ff047c9111a9472df7e42ea751030032e52f6a02c1408ad6ae1633676d29aab",
+      "size_bytes": 8652,
+      "title": "Published global marine-surface CO₂ decade mean increased by 53.878 ppm"
+    }
+  ],
+  "format": "LIBRARY-READONLY-INDEX/0.1",
+  "generator_sources": [
+    {
+      "path": "scripts/build_claim_export.py",
+      "sha256": "e0b184df0e6d075de27fcd2754ea3954da451461094697473ddcb772aec5fada"
+    },
+    {
+      "path": "scripts/export_claim_evidence.py",
+      "sha256": "4f44fa03d150852be69568b328648f83cabedb771169e309683094ae156eaccb"
+    },
+    {
+      "path": "scripts/inspect_evidence.py",
+      "sha256": "5bb49f87166b5e9a053a19e86aecd9b6f1d0c79fca0a947f7214cfa1006ee189"
+    },
+    {
+      "path": "scripts/search_registry.py",
+      "sha256": "eb4a76a54fdde17209af83fef6f01b411e2a6afb1ff49564c3a771a011b2b571"
+    }
+  ],
+  "limitations": [
+    "Snapshot of trusted local source bytes, not identity authentication or scientific proof.",
+    "Static JSON only; no mutation endpoints, raw source data, new reviews or canonical admission.",
+    "A historical dossier uses its original independently trusted checkout for verification."
+  ],
+  "registry_sources": [
+    {
+      "last_updated": "2026-12-21",
+      "path": "registry/repositories.json",
+      "schema_version": "2.0",
+      "sha256": "a407a0d4c0dd60f47f81a1dfa2e081de2e9b482bd482d2b2fd53ef23a6f9a65b"
+    },
+    {
+      "last_updated": "2026-12-26",
+      "path": "registry/entities.json",
+      "schema_version": "2.0",
+      "sha256": "d305a457d4da0dc83613d9f3e54cc5e75d5923e16cc2c72c46bb0eecd2f997e9"
+    },
+    {
+      "last_updated": "2026-12-26",
+      "path": "registry/relations.json",
+      "schema_version": "2.0",
+      "sha256": "decac9394390c70d7f0133fc3f4bb9ce880c42545dc68f6b292d6cbc527b37be"
+    },
+    {
+      "last_updated": "2026-12-26",
+      "path": "registry/discoveries.json",
+      "schema_version": "3.0",
+      "sha256": "ede87da3514bfe7c205cc855dd1a5673fa212c1880e30cfaa3a481ff06d1bb58"
+    },
+    {
+      "last_updated": "2026-12-19",
+      "path": "registry/verification-records.json",
+      "schema_version": "0.1",
+      "sha256": "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
+    },
+    {
+      "last_updated": null,
+      "path": "registry/schema.json",
+      "schema_version": null,
+      "sha256": "cc0d772b6def8d4df43af83e27ebd2ef76ebc5fa0b4fb3663457725d73ea49f2"
+    },
+    {
+      "last_updated": null,
+      "path": "registry/verification-record.schema.json",
+      "schema_version": null,
+      "sha256": "2f85bb8e9fa5c19d5e32d321fdbfcf9490c0d943179a864d7da857a5d0dba705"
+    },
+    {
+      "last_updated": null,
+      "path": "registry/lean-bindings.json",
+      "schema_version": null,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "schema_files": [
+    {
+      "path": "index.schema.json",
+      "sha256": "b92639155b84d851217f36619994d4d168a65c5554992ecc26d28f58d89bd915",
+      "size_bytes": 3480
+    },
+    {
+      "path": "dossier.schema.json",
+      "sha256": "674d1c0e0e7837693638a8e5ec990349e98a5cbc2506b3c3ff7ad807b6d97dc2",
+      "size_bytes": 13580
+    }
+  ]
+}

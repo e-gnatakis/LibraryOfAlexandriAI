@@ -891,6 +891,66 @@
       ],
       "sha256": "21092c7eb3e503aec589a4e7628ebc47b2995d2d2f247e51d751ecef86290faa",
       "description": "Exact annual arithmetic and separate monthly cross-check; not causal attribution."
+    },
+    {
+      "id": "claim-palmer-penguin-sample-body-mass",
+      "type": "claim",
+      "title": "Observed male penguin sample body mass exceeds female mean within each species",
+      "areas": [
+        "life_sciences",
+        "ecology",
+        "reproducibility"
+      ],
+      "discovery_id": "palmer-penguin-sample-body-mass",
+      "description": "Descriptive complete-case sample contrast in the author-distributed version 0.1.1 raw CSV: 333 included of 344 observations, 11 excluded for missing sex or mass. Equal individual weights within each species/sex; no imputation."
+    },
+    {
+      "id": "dataset-palmer-penguins-raw",
+      "type": "dataset",
+      "title": "Palmer Penguins raw observations (author distribution 0.1.1)",
+      "canonical_url": "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv",
+      "areas": [
+        "life_sciences",
+        "ecology",
+        "reproducibility"
+      ],
+      "license": "CC0",
+      "external_ids": {
+        "edi_adelie": "knb-lter-pal.219.5",
+        "edi_gentoo": "knb-lter-pal.220.5",
+        "edi_chinstrap": "knb-lter-pal.221.6"
+      },
+      "description": "Original Gorman field observations published in the co-authored data package; version 0.1.1, pinned commit 8957207."
+    },
+    {
+      "id": "artifact-palmer-penguins-pinned",
+      "type": "artifact",
+      "title": "Pinned Palmer raw CSV and CC0 metadata",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/palmer-penguins/README.md",
+      "areas": [
+        "life_sciences",
+        "ecology",
+        "reproducibility"
+      ],
+      "license": "CC0",
+      "source_sha256": {
+        "penguins_raw.csv": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+        "UPSTREAM_DESCRIPTION": "71ffb68cb47285e2ea534da56b2e9af4532148542a063868c38646bd8c990a31"
+      },
+      "description": "Exact author-distributed CSV and license/version metadata bytes."
+    },
+    {
+      "id": "artifact-palmer-penguins-report",
+      "type": "artifact",
+      "title": "Palmer observed sample mass calculation",
+      "canonical_url": "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/palmer-penguins/result.json",
+      "areas": [
+        "life_sciences",
+        "ecology",
+        "reproducibility"
+      ],
+      "sha256": "561ad242c3a9ddca36c864307bea7f1a0fd03afea3a9ca9092f3a98243de45fb",
+      "description": "Exact rational means and medians with complete-case missingness accounting; no causal or population inference."
     }
   ]
 }

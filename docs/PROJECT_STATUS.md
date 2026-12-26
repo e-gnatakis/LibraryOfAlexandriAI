@@ -27,15 +27,15 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Repository records | 38 |
 | Repositories with no license declaration catalogued | 0 |
 | Repository license reviews with a pinned source commit | 38 |
-| Typed entities | 65 |
-| Sourced relationships | 32 |
-| Entities touching at least one relationship | 36 |
-| Scientific discovery records | 6 |
+| Typed entities | 69 |
+| Sourced relationships | 35 |
+| Entities touching at least one relationship | 40 |
+| Scientific discovery records | 7 |
 | Explicit comparison targets | 2 |
-| Evidence records | 32 |
-| Evidence records with pinpoint locators | 17 |
+| Evidence records | 35 |
+| Evidence records with pinpoint locators | 18 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 332 |
+| Python test methods defined in source | 338 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 

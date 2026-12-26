@@ -371,6 +371,41 @@
       ],
       "basis": "exact_descriptive_arithmetic",
       "notes": "Supports only the specified arithmetic result, not causal interpretation."
+    },
+    {
+      "id": "rel-palmer-snapshot-contains-dataset",
+      "subject": "artifact-palmer-penguins-pinned",
+      "predicate": "contains",
+      "object": "dataset-palmer-penguins-raw",
+      "source_urls": [
+        "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv",
+        "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/DESCRIPTION"
+      ],
+      "basis": "pinned_author_distribution",
+      "notes": "Pinned author-distributed raw observation CSV and metadata, not direct EDI reretrieval."
+    },
+    {
+      "id": "rel-palmer-claim-depends-on-inputs",
+      "subject": "claim-palmer-penguin-sample-body-mass",
+      "predicate": "depends_on",
+      "object": "artifact-palmer-penguins-pinned",
+      "source_urls": [
+        "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv"
+      ],
+      "basis": "calculation_input",
+      "notes": "333 complete observed rows; 11 excluded for recorded missing sex/mass."
+    },
+    {
+      "id": "rel-palmer-report-supports-claim",
+      "subject": "artifact-palmer-penguins-report",
+      "predicate": "supports",
+      "object": "claim-palmer-penguin-sample-body-mass",
+      "source_urls": [
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/palmer-penguins/result.json",
+        "https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/main/data/palmer-penguins/README.md"
+      ],
+      "basis": "exact_descriptive_arithmetic",
+      "notes": "Supports specified sample arithmetic only, not population or causal inference."
     }
   ]
 }
