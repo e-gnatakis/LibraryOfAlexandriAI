@@ -10,6 +10,8 @@ Library of AlexandriAI brings these pieces together in an evidence-first knowled
 
 [Quickstart](#quickstart) · [Knowledge model](#knowledge-model) · [Evidence & research](#evidence--research) · [Project status](docs/PROJECT_STATUS.md) · [Contributing](CONTRIBUTING.md)
 
+[Local acceptance journey and remaining gates](examples/local-acceptance/README.md).
+
 ## What you can do
 
 - **Explore** claims, papers, datasets, repositories and artifacts in one local interface.
@@ -31,6 +33,7 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements-ci.txt
 python -B scripts/safe_explorer.py --check
+python -B scripts/local_acceptance.py  # optional integrated local acceptance report
 python -B scripts/safe_explorer.py --port 8767
 ```
 

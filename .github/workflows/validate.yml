@@ -56,6 +56,7 @@ jobs:
           "$PYTHON" -m pip install --disable-pip-version-check -r requirements-ci.txt
           "$PYTHON" -B scripts/safe_explorer.py --check
           "$PYTHON" -B -m unittest discover -s tests -p test_safe_explorer.py -v
+          "$PYTHON" -B scripts/local_acceptance.py > "$RUNNER_TEMP/library-local-acceptance.json"
           "$PYTHON" -B scripts/safe_explorer.py --port 8039 &
           server=$!
           trap 'kill "$server"' EXIT
@@ -70,6 +71,13 @@ jobs:
           node tests/search-explainability-browser.cjs
           node tests/candidate-overlay-browser.cjs
           node tests/candidate-evidence-dossiers-browser.cjs
+      - name: Retain integrated local acceptance report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: library-local-acceptance
+          path: ${{ runner.temp }}/library-local-acceptance.json
+          if-no-files-found: warn
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
