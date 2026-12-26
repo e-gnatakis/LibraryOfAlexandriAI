@@ -11,7 +11,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 
 | Phase | Completed | Progress |
 |---|---:|---|
-| 1. Reliable foundation | 6 / 10 | `██████░░░░` 60% |
+| 1. Reliable foundation | 7 / 11 | `██████░░░░` 64% |
 | 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
 | 3. Library v0.1 discovery workflow | 9 / 11 | `████████░░` 82% |
 | 4. Research knowledge graph | 8 / 11 | `███████░░░` 73% |
@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 35 |
 | Evidence records with pinpoint locators | 18 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 414 |
+| Python test methods defined in source | 417 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
