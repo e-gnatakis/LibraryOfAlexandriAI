@@ -209,3 +209,19 @@ jobs:
           persist-credentials: false
       - name: Recheck actual four source-bound affine bundles and negative controls
         run: python -B scripts/formal_affine_bundle.py verify --axiom-source _axiom_affine_bundle_review | cmp - experiments/formal-affine-bundle/actual-recheck.json
+      - name: Checkout pinned NOEMA typed CNF public carrier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/Noema
+          ref: 413270487310634c2c24d9b63a0551e69674e589
+          path: _noema_cnf_review
+          persist-credentials: false
+      - name: Checkout pinned AXIOM typed CNF independent receiver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: fcf13f69b413bb4c86bcdd75d8444732afc055a0
+          path: _axiom_cnf_review
+          persist-credentials: false
+      - name: Reproduce actual native and named CNF report projection with independent proof replay
+        run: python -B scripts/noema_cnf_association.py verify --noema-source _noema_cnf_review --axiom-source _axiom_cnf_review | cmp - experiments/noema-cnf-bridge/actual-recheck.json
