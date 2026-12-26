@@ -1,0 +1,12 @@
+{
+  "scope":"Conservative closed rounding intervals only; not standard uncertainty, confidence or independent measurement. Positive masses permit monotone quotient.",
+  "formula":"p/e interval = [(p-dp/2)/(e+de/2),(p+dp/2)/(e-de/2)], reported ratio interval = [r-dr/2,r+dr/2].",
+  "central_ratio":"167262192595000/91093837139",
+  "central_minus_reported":"-203748584107/45546918569500000000",
+  "mass_ratio_interval":["334524385189000/182187674279","111508128397000/60729224759"],
+  "reported_ratio_interval":["3672305346851/2000000000","3672305346853/2000000000"],
+  "expected_overlap":true,
+  "negative_control_ratio":"1836.152674426",
+  "negative_control_interval":["3672305348851/2000000000","3672305348853/2000000000"],
+  "expected_negative_overlap":false
+}
