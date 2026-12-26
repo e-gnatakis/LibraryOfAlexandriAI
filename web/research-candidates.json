@@ -266,6 +266,71 @@
   "claims": [
     {
       "archive": {
+        "path": "examples/manual-bibliography/alpoge-n0-planar-distortion-claim.json",
+        "sha256": "8fd5d38ed7894509909be9835173592917d5a802f040fa2c07167a7e5a0b43df"
+      },
+      "bibliographic_context": [],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "For the five fixed labelled N0 lattice points of the exact prior report, define delta(q) as the maximum absolute difference between the ten planar squared distances and the original squared distances. Over all labelled configurations q in R^2, the minimum exists and satisfies 1/6 < min delta(q) <= 791/2500.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983",
+            "id": "ev-alpoge-n0-distortion-predecessor-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Merged AXIOM #94; exact 6575-byte report also archived by Library #118.",
+            "supports": "Exact previously archived finite five-point N0 squared-distance matrix and twice-real anchored Gram; prior rank obstruction only.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/96af1ba9774158ae03ee2ee2cfad27008aa82675/research/atg-alpoge-n0-bridge/report.json"
+          },
+          {
+            "artifact_sha256": "9d94ad8b0f6c46d97959337811ba546071ea25882bb07d33685a0f008184fc50",
+            "id": "ev-alpoge-n0-distortion-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact merged AXIOM #96 9681-byte independently replayed report; no native spectral or compactness proof.",
+            "supports": "Eight native exact signed-minor/rank checks ACCEPTED and one false rank-three control REJECTED. Separately, exact finite witness gives upper 791/2500 and analytical trace/inertia/compactness gives strict lower 1/6.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/1ae396664a7f68888ee3c225811d56149ef99f48/research/atg-n0-planar-distortion/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-alpoge-n0-distortion-predecessor-report",
+          "ev-alpoge-n0-distortion-report"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "alpoge-n0-planar-distortion-01",
+        "limitations": [
+          "No optimization or optimality certificate; the witness misses the tighter proposed upper 31/100. The strict lower bound is not asserted for general point configurations.",
+          "Native matrix rank/determinant checks are separate from sign-to-inertia, spectral, trace and compactness arguments; no native proof of the full inequality. Missing or corrupt evidence is INCONCLUSIVE.",
+          "The exact N0 predecessor report is already archived; no new external source material, manuscript text, or source identity authentication. No physical law, whole ATG theorem or RH/GRH proof is verified. No novelty claim.",
+          "This is a distinct follow-up candidate, not an amendment to the prior exact-planar impossibility claim. No new license grant; no canonical admission, scientific truth or external peer review."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "AXIOM #96 exact merged commit 1ae396664a7f68888ee3c225811d56149ef99f48, tree bf47a7020b3e6e3994a4c70af0bee81610473216. Independent Library source-direct replay from exact clean merged checkout checked all 117 native Git blobs, used the unchanged existing Library #118 N0 report and reproduced all 9681 report bytes. Generic intake never performs that replay.",
+        "scope": "One finite configuration and an absolute additive error on squared distances in original units. Native AXIOM checks only exact rational rank and signed full-rank minors of eight explicit square matrices, plus a false rank-three control. The centered Gram, inertia, spectral subspace, projector trace, compactness and explicit planar witness are separately scoped exact mathematics. This is not relative distortion, ordinary distance error or a graph-preservation metric.",
+        "status": "candidate",
+        "title": "Bounded additive squared-distance distortion for the finite N0 configuration"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-alpoge-n0-distortion-report",
+          "path": "examples/manual-bibliography/alpoge-n0-planar-distortion-report.json",
+          "recorded_scope": "Eight native exact signed-minor/rank checks ACCEPTED and one false rank-three control REJECTED. Separately, exact finite witness gives upper 791/2500 and analytical trace/inertia/compactness gives strict lower 1/6.",
+          "replayed_by_view": false,
+          "sha256": "9d94ad8b0f6c46d97959337811ba546071ea25882bb07d33685a0f008184fc50",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/1ae396664a7f68888ee3c225811d56149ef99f48/research/atg-n0-planar-distortion/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
         "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-claim.json",
         "sha256": "d43cf5c79beb2059782c4d7365b6d8a73b84b87c2dba871ea69da634fb366534"
       },
@@ -1007,10 +1072,10 @@
   ],
   "coverage": {
     "bibliographic_identities": 6,
-    "claim_candidates": 7
+    "claim_candidates": 8
   },
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG/0.1",
-  "manifest_sha256": "028790c8f7e43c71d820f9b16fa31e0bf1e2a89c7fdf00cb9574b3484623761a",
+  "manifest_sha256": "05b2b31e081ddf01d3060383371f216c1c2334212208692372592e5fc9371973",
   "network_used": false,
   "query": "",
   "registry_mutated": false,

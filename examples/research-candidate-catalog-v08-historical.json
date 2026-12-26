@@ -1,0 +1,155 @@
+{
+  "bibliography": [
+    {
+      "path": "examples/manual-paper-candidates/longley-1967-bibliography.json",
+      "sha256": "ed1ab1d41e5074b0fe35608d1b18a17685908bacab768a224576f19bd1bc2afb"
+    },
+    {
+      "path": "examples/manual-paper-candidates/ramsey-lrat-bibliography.json",
+      "sha256": "d85720e7d676b55ee70e453400752106a8f83208ada92fa1f1ef2d69530fd8dc"
+    },
+    {
+      "path": "examples/manual-bibliography/count-catcher-v1.json",
+      "sha256": "6593eb945fa3c65d95957108d0f0d95d411a266751baab4a3591d472d11269da"
+    },
+    {
+      "path": "examples/manual-bibliography/dorsey-1944.json",
+      "sha256": "2d3dbaf227efbc556257110bd753054c8d39a122afdc1b6dc55b7ae2d0f1cf58"
+    },
+    {
+      "path": "examples/manual-bibliography/codata2022-stefan-bibliography.json",
+      "sha256": "3dee01c8796710cee4d11b5f5abc6d84a5b67d97cabb0e5d7c61c1ce874b0863"
+    }
+  ],
+  "claims": [
+    {
+      "claim": {
+        "path": "examples/manual-paper-candidates/longley-r2-claim.json",
+        "sha256": "ee58e5c432505c5eecb8f6997753b05bf346ec0e07ed3674cf302b0a0be33c04"
+      },
+      "context": [
+        {
+          "identity": "doi:10.1080/01621459.1967.10500896",
+          "scope": "historical benchmark attribution, not claim from paper"
+        }
+      ],
+      "reports": [
+        {
+          "path": "examples/manual-paper-candidates/longley-report.json",
+          "sha256": "cf8f06e852e0f934b9901b65b0c6fc4315edeb0e483a932906e15de383b2320a"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-paper-candidates/ramsey-paley17-claim.json",
+        "sha256": "5e956869b84b1a15b8d34536f99ca60ef2043d6093ad98002bf2d3fe313ebb31"
+      },
+      "context": [
+        {
+          "identity": "arxiv:2607.00815v1",
+          "scope": "abstract reports full equality; witness lower bound only"
+        },
+        {
+          "identity": "arxiv:2607.00815v2",
+          "scope": "distinct later metadata, not a source of the numeric equality"
+        }
+      ],
+      "reports": [
+        {
+          "path": "examples/manual-paper-candidates/ramsey-paley17-report.json",
+          "sha256": "3de8b5d8343fc7325b02b25be7d00ca252ea8015a7ede2c3e725ba8920c7c5fe"
+        },
+        {
+          "path": "examples/manual-paper-candidates/ramsey-native-normalized-positive.json",
+          "sha256": "a6882d0ad95a2b4505715368c4c2c4060a7297df4ddfb51deb403e535754f4fc"
+        },
+        {
+          "path": "examples/manual-paper-candidates/ramsey-native-normalized-negative.json",
+          "sha256": "e3a2b14ae92e16c6fbc58060dd9964895fa915ff128a154bb06134587c09f7a8"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/michelson-r-claim.json",
+        "sha256": "98a7d4dfab24d6fa9fab8fba8ad63adcc9905ee1f5815e649a48d4e0c784d2a8"
+      },
+      "context": [
+        {
+          "identity": "doi:10.2307/1005532",
+          "scope": "NIST benchmark attribution only; R source has distinct declared lineage"
+        }
+      ],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/michelson-r-report.json",
+          "sha256": "7daaea0daa21098b07cbd9933af62a8c4c0fd534c234fe5b3479ca79b81d9d7c"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/count-catcher-nohint-claim.json",
+        "sha256": "dddbb279bebdca805729745eb6989a5416d1265337e06f974787ed8b256c8176"
+      },
+      "context": [
+        {
+          "identity": "arxiv:2610.36196v1",
+          "scope": "research context only; separate author repository regression"
+        }
+      ],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/count-catcher-nohint-report.json",
+          "sha256": "3e2e77366d9c6893963e90bda0c72846663f005c0d22f655b0274c6a4c8817df"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/stefan-boltzmann-prefix-claim.json",
+        "sha256": "5fb5054c09c0b2d1ce80881b7767444b11d5883428ed29febc138fe00f24d57f"
+      },
+      "context": [
+        {
+          "identity": "doi:10.1063/5.0279860",
+          "scope": "2022 CODATA report exact displayed prefix and stated formula; separate conditional calculation, not full article or physical law proof"
+        }
+      ],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/stefan-boltzmann-prefix-report.json",
+          "sha256": "cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/atg-unit-distance-bridge-claim.json",
+        "sha256": "8447acd1a298dec66815d722cd9bf94ee8a0df032aeea80fc6418ce436a6538d"
+      },
+      "context": [],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/atg-unit-distance-bridge-report.json",
+          "sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-claim.json",
+        "sha256": "d43cf5c79beb2059782c4d7365b6d8a73b84b87c2dba871ea69da634fb366534"
+      },
+      "context": [],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-report.json",
+          "sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983"
+        }
+      ]
+    }
+  ],
+  "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG-MANIFEST/0.1"
+}

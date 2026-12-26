@@ -221,6 +221,8 @@ The [ATG unit-distance candidate](examples/manual-bibliography/atg-unit-distance
 
 The [finite Alpöge N0 candidate](examples/manual-bibliography/alpoge-n0-planar-obstruction-candidate.md) is searchable with `python -B scripts/research_candidate_catalog.py --query alpoge-n0-planar-obstruction-01`. It preserves exact matrix-rank evidence and separate finite lattice arithmetic, not verification of the full RH/GRH proof or the ATG theorem. No canonical admission.
 
+The [separate finite N0 distortion candidate](examples/manual-bibliography/alpoge-n0-planar-distortion-candidate.md) is searchable with `python -B scripts/research_candidate_catalog.py --query alpoge-n0-planar-distortion-01`. It bounds the minimum additive squared-distance error strictly above 1/6 and at most 791/2500; its explicit witness is not optimality-certified and the prior N0 report remains a linked dependency. No canonical admission.
+
 The [Count-catcher regression candidate](examples/manual-bibliography/count-catcher-nohint-candidate.md) links the existing versioned preprint note to one exact independently replayed author-repository CNF fixture, with no CPOG/Lean or whole-paper verification claim.
 
 The [historical Michelson R-source candidate](examples/manual-bibliography/michelson-r-candidate.md) keeps Dorsey’s 1944 bibliographic reference separate from R’s Michelson 1882/Stigler lineage and links the exact scoped AXIOM aggregate replay. NIST raw source remains NOT_RUN; no lineage equivalence or scientific admission.

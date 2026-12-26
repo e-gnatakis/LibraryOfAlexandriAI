@@ -16,12 +16,18 @@ import research_candidate_catalog as catalog
 class ResearchCandidateCatalogTests(unittest.TestCase):
     def test_real_archives_and_distinct_statuses(self):
         view = catalog.catalog()
-        self.assertEqual(view["coverage"], {"bibliographic_identities": 6, "claim_candidates": 7})
-        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 9)
+        self.assertEqual(view["coverage"], {"bibliographic_identities": 6, "claim_candidates": 8})
+        self.assertEqual(len([r for c in view["claims"] for r in c["reports"]]), 10)
         historic = {"examples/research-candidate-catalog-v07-historical.json": "ab7b205f03cd0a3450a9512e65407fc35707f5d21d88c82e5c7b1379910bbb55",
                     "examples/safe-launcher/asset-manifest-v07-historical.json": "6ba2a3289a4e68978c873cf9c11271df48e987122acacd9ac76274dded0a9144",
                     "examples/local-acceptance/frozen-targets-v07.json": "3582719c972ea342d191dee62468dd1ca70f88d86128ef06ca67efca388506e7",
                     "examples/local-acceptance/global-local-result-v07.json": "87ff74e2aabe2b57c54d098ab87b999eda380b6efab4cc38aabb3ba8845fc2b5"}
+        historic.update({"examples/research-candidate-catalog-v08-historical.json": "028790c8f7e43c71d820f9b16fa31e0bf1e2a89c7fdf00cb9574b3484623761a",
+                         "examples/safe-launcher/asset-manifest-v08-historical.json": "1e2be381b265f2a0bfa1d7775f9d61ec6c365486fd2b9e8ac1003b09d711b6fc",
+                         "examples/local-acceptance/frozen-targets-v08.json": "7416302154cc2e10c3b80eed59ac6c4f1bf65c627f44c6bb060d63e881d21a50",
+                         "examples/local-acceptance/global-local-result-v08.json": "be1c8a41de117c0930fee054d0c9112c4b6f5c103ac70153cc57e6cebf597700"})
+        previous_reports=[r for c in view["claims"] for r in c["reports"] if r["sha256"]=="4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983"]
+        self.assertEqual(len(previous_reports),1)
         for path, pin in historic.items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), pin)
         for paper in view["bibliography"]:
@@ -87,6 +93,30 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
         src = n["candidate"]["evidence"]
         self.assertEqual([e["artifact_sha256"] for e in src], [None, None, "d4eba295237093cb6f0906f641e81fa35f29082a9529d2b15be447c56743f34c", "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983"])
         self.assertTrue(all(e["license_declared"] is None and e["license_source_url"] is None for e in src))
+        dist=catalog.catalog(query="alpoge-n0-planar-distortion-01")
+        self.assertEqual(dist["bibliography"],[])
+        self.assertEqual([x["candidate"]["id"] for x in dist["claims"]],["alpoge-n0-planar-distortion-01"])
+        r=dist["claims"][0]
+        self.assertEqual(r["bibliographic_context"],[])
+        self.assertEqual((r["review_status"],r["calculation_status"]),("UNREVIEWED","NOT_PERFORMED"))
+        self.assertFalse(r["canonical_promotion_authorized"])
+        self.assertEqual(r["archive"]["sha256"],"8fd5d38ed7894509909be9835173592917d5a802f040fa2c07167a7e5a0b43df")
+        self.assertEqual(len(r["reports"]),1)
+        report=r["reports"][0]
+        self.assertEqual(report["sha256"],"9d94ad8b0f6c46d97959337811ba546071ea25882bb07d33685a0f008184fc50")
+        self.assertEqual(report["evidence_id"],"ev-alpoge-n0-distortion-report")
+        self.assertEqual(report["status"],"ARCHIVED_SCOPED_RESULT")
+        self.assertFalse(report["replayed_by_view"])
+        self.assertEqual(report["source_url"],"https://github.com/e-gnatakis/AXIOM/blob/1ae396664a7f68888ee3c225811d56149ef99f48/research/atg-n0-planar-distortion/report.json")
+        for phrase in ("1/6 < min delta(q) <= 791/2500", "maximum absolute difference"):
+            self.assertIn(phrase,r["candidate"]["claim"])
+        for phrase in ("absolute additive error on squared distances", "only exact rational rank and signed full-rank minors", "separately scoped exact mathematics"):
+            self.assertIn(phrase,r["candidate"]["scope"])
+        self.assertIn("No optimization or optimality certificate",r["candidate"]["limitations"][0])
+        ev=r["candidate"]["evidence"]
+        self.assertEqual([e["id"] for e in ev],["ev-alpoge-n0-distortion-predecessor-report","ev-alpoge-n0-distortion-report"])
+        self.assertEqual([e["artifact_sha256"] for e in ev],["4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983","9d94ad8b0f6c46d97959337811ba546071ea25882bb07d33685a0f008184fc50"])
+        self.assertTrue(all(e["license_declared"] is None and e["license_source_url"] is None for e in ev))
         self.assertEqual(catalog.catalog(query="absent-unique-token")["claims"], [])
         longley = next(p for p in catalog.catalog()["bibliography"] if p["identity"].startswith("doi:10.1080"))
         self.assertEqual(longley["observations"][0]["observed_utc_date"], "2026-12-26")
@@ -99,7 +129,7 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
             shutil.copytree(ROOT / "examples/manual-paper-candidates", root / "examples/manual-paper-candidates")
             manifest = root / catalog.MANIFEST
             shutil.copyfile(ROOT / catalog.MANIFEST, manifest)
-            for name in ("count-catcher-nohint-report.json", "atg-unit-distance-bridge-report.json", "alpoge-n0-planar-obstruction-report.json", "alpoge-n0-planar-obstruction-claim.json"):
+            for name in ("count-catcher-nohint-report.json", "atg-unit-distance-bridge-report.json", "alpoge-n0-planar-obstruction-report.json", "alpoge-n0-planar-obstruction-claim.json", "alpoge-n0-planar-distortion-report.json", "alpoge-n0-planar-distortion-claim.json"):
                 with self.subTest(name=name):
                     target = root / "examples/manual-bibliography" / name
                     target.write_bytes(target.read_bytes() + b" ")
@@ -152,4 +182,16 @@ class ResearchCandidateCatalogTests(unittest.TestCase):
             manifest.write_bytes(raw)
             with patch.object(catalog, "PIN", hashlib.sha256(raw).hexdigest()):
                 with self.assertRaisesRegex(ValueError, "must bind one declared evidence item"):
+                    catalog.catalog(root)
+            changed=copy.deepcopy(data)
+            changed["claims"][-1]["reports"].append(copy.deepcopy(changed["claims"][-2]["reports"][0]))
+            raw=json.dumps(changed).encode();manifest.write_bytes(raw)
+            with patch.object(catalog,"PIN",hashlib.sha256(raw).hexdigest()):
+                with self.assertRaisesRegex(ValueError,"duplicate catalog path"):
+                    catalog.catalog(root)
+            changed=copy.deepcopy(data)
+            changed["claims"][-1]["context"]=[{"identity":"doi:10.fake/nonexistent","scope":"synthetic negative"}]
+            raw=json.dumps(changed).encode();manifest.write_bytes(raw)
+            with patch.object(catalog,"PIN",hashlib.sha256(raw).hexdigest()):
+                with self.assertRaisesRegex(ValueError,"unknown context identity"):
                     catalog.catalog(root)
