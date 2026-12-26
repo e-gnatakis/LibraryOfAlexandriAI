@@ -54,6 +54,24 @@ python scripts/inspect_evidence.py --status REJECTED --json
 
 The broad AlphaTensor claim acts only as a topic-navigation shortcut, not a binding for the candidate CVRs. JSON output contains exact source/report digests, local paths and recorded graph relations where available. Inspection does not execute Lean, rerun AXIOM, retrieve original ZIPs, or adjudicate scientific truth; use the experiment-specific workflows below for replay and review.
 
+### Share a claim with its evidence and provenance
+
+Export a portable, versioned JSON dossier and verify it against a trusted
+local checkout. It preserves the exact claim, its direct graph relations,
+source file hashes, limitations and separately scoped experimental evidence.
+
+```bash
+dossier_dir=$(mktemp -d)
+python scripts/export_claim_evidence.py export exp019-correlations > "$dossier_dir/claim.json"
+python scripts/export_claim_evidence.py verify exp019-correlations "$dossier_dir/claim.json"
+```
+
+The [claim export guide](docs/CLAIM_EVIDENCE_EXPORT.md) also demonstrates
+recomputing the two real EXP-019 preserved-file comparisons, including the
+rejected scalar equality test. No claim is promoted or authenticated by an
+export; the verification result means the dossier matches the trusted local
+snapshot.
+
 ### Validate the evidence catalogue
 
 Validate the registry and audit the archived EXP-020 records in a Python virtual environment (recommended). Use the activation command for your shell:
