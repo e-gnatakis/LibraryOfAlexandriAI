@@ -462,4 +462,4 @@ The core runs locally using free tools, without a paid AI provider or hosted dat
 
 ## Project license
 
-The project-wide license has not yet been selected. External records retain their own licenses and access terms. Cataloguing a resource does not grant permission to copy or redistribute it.
+There is no repository-wide license. The [limited phase-1 scope](LICENSE-SCOPE.md) applies on merge only to the 12 exact listed files' original material: Apache-2.0 for original software/schema material and CC BY 4.0 for original prose, with original executable snippets under Apache-2.0. All unlisted material remains outside the grant, including third-party content, data, evidence, registry records, AlphaTensor fixtures and brand assets. External records retain their own licenses and access terms. Cataloguing a resource does not grant permission to copy or redistribute it.
