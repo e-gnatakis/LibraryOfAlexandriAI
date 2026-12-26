@@ -83,6 +83,9 @@ fetches a claim with an independently supplied trusted index digest; this
 consumer supports the current empty canonical verification registry only. The
 [v0.2 auxiliary evidence preview](docs/CLAIM_EVIDENCE_EXPORT.md#version-02-explicitly-auxiliary-finite-evidence)
 also retrieves the reviewed NOAA finite CVR archive separately from canonical records.
+Its NOAA dossier check requires a matching trusted registry checkout: old
+v0.2 NOAA snapshots are intentionally rejected by a later registry checkout
+even with a valid historical index digest. See the [historical snapshot instructions](docs/CLAIM_EVIDENCE_EXPORT.md#historical-noaa-snapshots).
 No public service or mutation endpoint is enabled.
 
 ### Validate the evidence catalogue

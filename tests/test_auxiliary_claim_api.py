@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import threading
@@ -100,6 +101,41 @@ class AuxiliaryApiTest(unittest.TestCase):
         self.assertEqual(old_claim["format"],"LIBRARY-CLAIM-EVIDENCE/0.1")
         self.assertEqual({k:v for k,v in old_claim.items() if k!="format"},
                          {k:v for k,v in new_claim.items() if k not in ("format","auxiliary_evidence")})
+
+    def test_historical_pr55_snapshot_requires_matching_auxiliary_consumer(self):
+        fixture=ROOT/"tests/fixtures/claim-api-pr55"
+        historical_pins={
+            "v0.1":"a33a39b9824b6118626252c46229b66b5277b36d0a2a9afe813cd8e4cd0ee29a",
+            "v0.2":"449d1dc5027cfd2534be386b51f97459239e495a78835f849f0ad2af16f29149",
+        }
+        for version,pin in historical_pins.items():
+            raw=(fixture/version/"index.json").read_bytes()
+            self.assertEqual(digest(raw),pin)
+            dossier=(fixture/version/"claims"/(CLAIM+".json")).read_bytes()
+            row=next(x for x in json.loads(raw)["claims"] if x["claim_id"]==CLAIM)
+            self.assertEqual(digest(dossier),row["sha256"])
+            self.assertEqual(len(dossier),row["size_bytes"])
+        self.assertNotEqual(self.pin,historical_pins["v0.2"])
+        result=self.fetch()
+        self.assertEqual(result.returncode,0,result.stderr.decode())
+        # Preserve current reviewed archive bodies while serving only the original
+        # exact PR55 index and NOAA dossier (not a repinned synthetic mutation).
+        history=self.root/"historical"
+        shutil.copytree(fixture,history)
+        shutil.copytree(self.folder/"auxiliary",history/"v0.2/auxiliary")
+        base=f"http://127.0.0.1:{self.server.server_port}/historical"
+        old_v01=subprocess.run([sys.executable,"-B",str(ROOT/"scripts/fetch_claim_export.py"),
+            base+"/v0.1/index.json","--index-sha256",historical_pins["v0.1"],
+            "--claim",CLAIM],capture_output=True,timeout=15)
+        self.assertEqual(old_v01.returncode,0,old_v01.stderr.decode())
+        self.assertEqual(old_v01.stdout,(fixture/"v0.1/claims"/(CLAIM+".json")).read_bytes())
+        self.url=base+"/v0.2/index.json"
+        old_index=self.fetch(None,pin=historical_pins["v0.2"])
+        self.assertEqual(old_index.returncode,0,old_index.stderr.decode())
+        self.assertEqual(old_index.stdout,(fixture/"v0.2/index.json").read_bytes())
+        old_v02=self.fetch(pin=historical_pins["v0.2"])
+        self.rejected(old_v02)
+        self.assertIn(b"NOAA dossier differs from trusted local evidence snapshot",old_v02.stderr)
 
     def test_repinned_descriptor_scope_and_authority_rejected(self):
         pin=self.mutate_dossier(lambda d:d["auxiliary_evidence"][0].update(relation="proves_scientific_claim"))
