@@ -16,7 +16,14 @@ async function check(browser,width){
   assert.deepEqual(await page.locator(".source-backend").allTextContents(),[...Array(5).fill("EXECUTED"),"NOT_RUN"]);
   assert.deepEqual(await page.locator(".source-decision").allTextContents(),["REJECTED","ACCEPTED","REJECTED","ACCEPTED","ACCEPTED","NOT_RUN"]);
   assert.equal(await page.getByRole("link",{name:"Source-bound report",exact:true}).getAttribute("href"),"../experiments/source-bound-workflow/blocked/source-report.json");
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  const dimensions=await page.evaluate(()=>{
+    const width=document.documentElement.clientWidth;
+    const offending=[...document.querySelectorAll("body *")].filter(e=>{
+      const r=e.getBoundingClientRect();return r.width>0 && (r.right>width+1 || r.width>width+1);
+    }).slice(0,12).map(e=>({tag:e.tagName,id:e.id,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}));
+    return {scrollWidth:document.documentElement.scrollWidth,offending};
+  });
+  assert.equal(dimensions.scrollWidth,width,JSON.stringify(dimensions.offending));
   assert.deepEqual(errors,[]);
   console.log("PASS source-bound mapped-vs-executed distinction, focus and no overflow",width);
   await page.close();
