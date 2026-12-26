@@ -3,16 +3,22 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import platform
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
+from threadpoolctl import threadpool_info
 
 from scripts import analyze_gw150914_exp018_calibration as exp018
 from scripts.analyze_gw150914_background import whiten_window
+from scripts.analyze_gw150914_exp014_qmap_coincidence import BANDS, band_trace
+from scripts.exp019_deterministic_correlation import pearson_correlation_fsum
 from scripts.independent_qtransform import independent_q_transform
 
 
@@ -46,69 +52,19 @@ def independent_q_transform_map(record: dict, psd: dict, center_gps: float):
     return power, times, frequencies
 
 
-def compare(baseline: dict, independent: dict) -> dict:
-    expected_records = baseline["record_results"]
-    actual_records = independent["record_results"]
-    expected_windows = baseline["window_results"]
-    actual_windows = independent["window_results"]
-    if len(expected_records) != 100 or len(actual_records) != 100:
-        raise AssertionError("record count differs from frozen 100-record design")
-    if len(expected_windows) != 9200 or len(actual_windows) != 9200:
-        raise AssertionError("paired-window count differs from frozen 9,200-window design")
-
-    exact_band_values = {band: 0 for band in ("20-300Hz", "178-180Hz", "54-55Hz")}
-    exact_qmap_pairs = 0
-    for expected, actual in zip(expected_windows, actual_windows):
-        for key in ("window_id", "record_gps_start", "center_gps", "CW_injection_stratum", "lag_search_performed"):
-            if expected[key] != actual[key]:
-                raise AssertionError(f"window identity/metadata mismatch for {expected.get('window_id')}: {key}")
-        for band in exact_band_values:
-            if expected["zero_lag_correlations"][band] != actual["zero_lag_correlations"][band]:
-                raise AssertionError(
-                    f"{band} correlation mismatch at {expected['window_id']}: "
-                    f"{expected['zero_lag_correlations'][band]} != {actual['zero_lag_correlations'][band]}"
-                )
-            exact_band_values[band] += 1
-        for detector in ("H1", "L1"):
-            if expected[f"{detector}_qmap_sha256"] != actual[f"{detector}_qmap_sha256"]:
-                raise AssertionError(f"{detector} Q-map digest mismatch at {expected['window_id']}")
-        exact_qmap_pairs += 1
-
-    exact_record_maxima = 0
-    for expected, actual in zip(expected_records, actual_records):
-        if expected["record_gps_start"] != actual["record_gps_start"]:
-            raise AssertionError("record identity mismatch")
-        if expected["primary_record_maximum"] != actual["primary_record_maximum"]:
-            raise AssertionError(f"primary record maximum mismatch at {expected['record_gps_start']}")
-        if expected["band_record_maxima"] != actual["band_record_maxima"]:
-            raise AssertionError(f"band record maxima mismatch at {expected['record_gps_start']}")
-        if expected["primary_exceedance"] != actual["primary_exceedance"]:
-            raise AssertionError(f"primary exceedance mismatch at {expected['record_gps_start']}")
-        exact_record_maxima += 1
-
-    for detector in ("H1", "L1"):
-        for gps in independent["source_provenance"]:
-            if baseline["source_provenance"][gps][detector]["sha256"] != independent["source_provenance"][gps][detector]["sha256"]:
-                raise AssertionError(f"{detector} source checksum mismatch at GPS {gps}")
-
-    if baseline["sampling_design"]["selection_seed_hex"] != independent["sampling_design"]["selection_seed_hex"]:
-        raise AssertionError("frozen sample seed changed")
-    if baseline["primary_endpoint"]["sample_record_exceedances"] != independent["primary_endpoint"]["sample_record_exceedances"]:
-        raise AssertionError("primary record exceedance count changed")
-    if baseline["primary_endpoint"]["exact_finite_population_interval_95"] != independent["primary_endpoint"]["exact_finite_population_interval_95"]:
-        raise AssertionError("exact finite-population interval changed")
-
+def capture_runtime_fingerprint() -> dict:
+    runtime_buffer = io.StringIO()
+    with redirect_stdout(runtime_buffer):
+        np.show_runtime()
     return {
-        "status": "exact_full_sample_match",
-        "records_exact": exact_record_maxima,
-        "paired_windows_exact": exact_qmap_pairs,
-        "band_correlations_exact": exact_band_values,
-        "detector_qmap_digests_exact": exact_qmap_pairs * 2,
-        "source_sha256_files_exact": 200,
-        "selection_seed_exact": True,
-        "primary_exceedance_count_exact": True,
-        "finite_population_interval_exact": True,
-        "interpretation": "Exact full-sample computational reproduction of the frozen EXP-018 descriptive statistic using an independently implemented Q-transform and the same frozen per-record PSD/whitening path. This is not an astrophysical p-value, false-alarm rate, or detection-significance estimate.",
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+        "numpy": np.__version__,
+        "numpy_runtime": runtime_buffer.getvalue(),
+        "threadpoolctl_version": __import__("threadpoolctl").__version__,
+        "threadpools": threadpool_info(),
     }
 
 
@@ -123,12 +79,30 @@ def main() -> None:
     parser.add_argument("--progress-file", type=Path, required=True)
     parser.add_argument("--baseline-results", type=Path, required=True)
     parser.add_argument("--comparison-output", type=Path, required=True)
+    parser.add_argument("--diagnostic-output", type=Path, required=True)
     args = parser.parse_args()
 
-    # Patch only the transform function used by the frozen EXP-018 driver.
-    # All selection, validity, PSD, whitening, statistic, and provenance logic
-    # remains unchanged and is separately documented as shared/frozen.
+    runtime_fingerprint = capture_runtime_fingerprint()
+    fsum_rows = []
+    original_morphology = exp018.paired_zero_lag_morphology_from_maps
+
+    def morphology_with_fsum_diagnostic(maps: dict) -> dict:
+        # Keep the frozen morphology implementation and primary statistic
+        # unchanged; add a separate deterministic diagnostic sidecar only.
+        result = original_morphology(maps)
+        values = {}
+        for band, (low, high) in BANDS.items():
+            h_trace = band_trace(maps["H1"][0], maps["H1"][2], low, high)
+            l_trace = band_trace(maps["L1"][0], maps["L1"][2], low, high)
+            values[band] = pearson_correlation_fsum(h_trace, l_trace)
+        fsum_rows.append(values)
+        return result
+
+    # Patch only the transform and wrap morphology to collect parallel
+    # diagnostics. Selection, validity, PSD, whitening, legacy statistic,
+    # provenance and endpoint logic remain frozen.
     exp018.q_transform_map = independent_q_transform_map
+    exp018.paired_zero_lag_morphology_from_maps = morphology_with_fsum_diagnostic
     exp018.analyse(
         args.manifest,
         args.eligibility_manifest,
@@ -139,9 +113,56 @@ def main() -> None:
         args.progress_file,
     )
 
-    baseline = json.loads(args.baseline_results.read_text())
     independent = json.loads(args.output.read_text())
-    report = compare(baseline, independent)
+    windows = independent["window_results"]
+    if len(windows) != 9200 or len(fsum_rows) != 9200:
+        raise AssertionError(
+            f"expected 9,200 paired windows and fsum diagnostics; got {len(windows)} and {len(fsum_rows)}"
+        )
+    diagnostic = {
+        "experiment": "EXP-019",
+        "work_package": "WP-C",
+        "status": "diagnostic_sidecar_complete",
+        "primary_statistic_changed": False,
+        "selection_seed_hex": independent["sampling_design"]["selection_seed_hex"],
+        "window_count": len(windows),
+        "diagnostic_method": "fixed-order Python binary64 math.fsum Pearson correlation",
+        "runtime_fingerprint": runtime_fingerprint,
+        "windows": [
+            {
+                "window_id": window["window_id"],
+                "record_gps_start": window["record_gps_start"],
+                "center_gps": window["center_gps"],
+                "diagnostic_fsum_correlations": values,
+            }
+            for window, values in zip(windows, fsum_rows)
+        ],
+        "primary_endpoint_snapshot": {
+            "sample_record_exceedances": independent["primary_endpoint"]["sample_record_exceedances"],
+            "exact_finite_population_interval_95": independent["primary_endpoint"]["exact_finite_population_interval_95"],
+            "one_sided_exact_finite_population_upper_95": independent["primary_endpoint"]["one_sided_exact_finite_population_upper_95"],
+        },
+        "interpretation": (
+            "Parallel diagnostic only. Historical NumPy correlations and the EXP-018 primary endpoint "
+            "are untouched. These values do not establish cross-run reproducibility until compared "
+            "against a second independently executed fsum sidecar over the same frozen maps."
+        ),
+    }
+    args.diagnostic_output.parent.mkdir(parents=True, exist_ok=True)
+    args.diagnostic_output.write_text(json.dumps(diagnostic, indent=2, sort_keys=True) + "\n")
+
+    baseline = json.loads(args.baseline_results.read_text())
+    # Preserve exact-equality reporting without silently adding a tolerance:
+    # scalar roundoff is classified explicitly while Q-map, provenance,
+    # sample, and endpoint invariants are checked separately.
+    from scripts.compare_exp019_results import compare_results
+    report = compare_results(baseline, independent)
+    report["parallel_fsum_diagnostic"] = {
+        "status": "computed",
+        "window_count": len(fsum_rows),
+        "primary_statistic_changed": False,
+        "runtime_fingerprint_included": True,
+    }
     args.comparison_output.parent.mkdir(parents=True, exist_ok=True)
     args.comparison_output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, indent=2), flush=True)
