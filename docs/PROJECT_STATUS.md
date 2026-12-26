@@ -15,7 +15,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 | 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
 | 3. Library v0.1 discovery workflow | 8 / 10 | `████████░░` 80% |
 | 4. Research knowledge graph | 5 / 8 | `██████░░░░` 62% |
-| 5. Reproducibility and analysis | 12 / 15 | `████████░░` 80% |
+| 5. Reproducibility and analysis | 13 / 16 | `████████░░` 81% |
 | 6. Open research infrastructure | 3 / 7 | `████░░░░░░` 43% |
 
 Each percentage counts checked items within one phase. Scientific quality needs separate review.
@@ -35,7 +35,7 @@ Each percentage counts checked items within one phase. Scientific quality needs 
 | Evidence records | 32 |
 | Evidence records with pinpoint locators | 17 |
 | Canonical verification records | 0 |
-| Python test methods defined in source | 324 |
+| Python test methods defined in source | 326 |
 
 Test counts describe definitions in source. See CI for executed tests and skips. Experimental verification records are staged separately.
 
