@@ -67,7 +67,9 @@ attempts fail closed.
 
 A reviewer may provide notes with references only to exact evidence
 IDs in that candidate, or `local-scoped-arithmetic` if that actual
-calculation was performed. No links or commands from declarations are
+calculation was performed. This literal is reserved and prohibited as
+a candidate/evidence ID during intake; review also excludes it from the
+ordinary evidence reference namespace. No links or commands from declarations are
 executed, no external sources are fetched, and no scientific/identity
 authentication, public publication, canonical admission or automatic
 obligation closure occurs.

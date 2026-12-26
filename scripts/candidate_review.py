@@ -32,7 +32,7 @@ def history(candidate_raws,queue_raw,queue_pin,decl_raws):
         row=rows[id];require(row["input_sha256"]==d["candidate_input_sha256"],"wrong candidate input digest")
         require(d["previous_decision_sha256"]==latest.get(id),"wrong candidate predecessor")
         require(len(d["obligations"])==len(row["obligations"]),"missing or extra obligation")
-        allowed={e["id"] for e in row["candidate"]["evidence"]}
+        allowed={e["id"] for e in row["candidate"]["evidence"]}-intake.RESERVED_POLICY_REFERENCES
         if row["calculation"]["state"] in ("SCOPED_ARITHMETIC_MATCH","SCOPED_ARITHMETIC_MISMATCH"):allowed.add("local-scoped-arithmetic")
         for i,(obligation,record) in enumerate(zip(row["obligations"],d["obligations"],strict=True)):
             require(record["index"]==i and record["text"]==obligation,"obligation identity differs")

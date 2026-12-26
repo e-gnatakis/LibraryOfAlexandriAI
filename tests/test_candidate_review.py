@@ -32,6 +32,13 @@ class CandidateReviewTest(unittest.TestCase):
             # Replace escaped backslash-n in the explicit control fixture with actual newline.
             if "\\n" in d["reason"]:d["reason"]=d["reason"].replace("\\n","\n")
             with self.assertRaises(ValueError):f.history(self.candidates,self.queue,PIN,[i.encode(d)])
+        d=json.loads(self.decls[1]);d["obligations"][0]["references"]=["local-scoped-arithmetic"]
+        with self.assertRaisesRegex(ValueError,"unsupported obligation reference"):f.history(self.candidates,self.queue,PIN,[i.encode(d)])
+        candidate=json.loads(self.candidates[1]);candidate["evidence"][0]["id"]="local-scoped-arithmetic";candidate["evidence_ids"]=["local-scoped-arithmetic"]
+        with self.assertRaisesRegex(ValueError,"reserved policy reference"):i.queue([self.candidates[0],i.encode(candidate)])
+        # Typed policy reference is allowed only after the actual scoped calculation runs.
+        d=json.loads(self.decls[0]);d["obligations"][0]["references"]=["local-scoped-arithmetic"]
+        self.assertEqual(f.history(self.candidates,self.queue,PIN,[i.encode(d)])["decisions"][0]["calculation_state"],"SCOPED_ARITHMETIC_MATCH")
         d=json.loads(self.decls[1]);d["disposition"]="READY_FOR_INDEPENDENT_REVIEW"
         with self.assertRaisesRegex(ValueError,"ready handoff"):f.history(self.candidates,self.queue,PIN,[i.encode(d)])
         c=json.loads(self.candidates[0]);c["proposed_difference_ppm"]="53.87776";bad=[i.encode(c),self.candidates[1]]

@@ -11,6 +11,7 @@ SCHEMA="eefdc470e0e00d3a564dff96297c511e98dca89e55c9ef5e99aee45453574dd3"
 BASE="examples/candidate-intake/"
 FROZEN="4a8467ddcc3d435ddcf2ee749042ef360d0d57d9558b0a598f8661e60dfae0f6"
 TEMPLATE="4fb741b1f299fa0595b078c6cfb2d02a6d45a7d10dd266bd54bd2c581f390046"
+RESERVED_POLICY_REFERENCES={"local-scoped-arithmetic"}
 def encode(d):return (json.dumps(d,ensure_ascii=False,sort_keys=True,allow_nan=False,indent=2)+"\n").encode()
 def digest(b):return sha256(b).hexdigest()
 def load(path):
@@ -32,6 +33,7 @@ def validate(raw,existing):
     require(all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",v) is not None for v in [d["id"],*ids,*d["evidence_ids"]]),"invalid exact identifier")
     require(d["claim"].strip().casefold() not in existing["claims"],"duplicate existing candidate/claim")
     all_ids=[d["id"],*ids]
+    require(not (set(all_ids)&RESERVED_POLICY_REFERENCES),"reserved policy reference cannot identify candidate/evidence")
     require(len(set(all_ids))==len(all_ids) and not (set(all_ids)&existing["ids"]),"duplicate global candidate/evidence identifier")
     require(set(ids)==set(d["evidence_ids"]),"duplicate/dangling evidence ID")
     for e in d["evidence"]:
