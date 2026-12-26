@@ -95,3 +95,19 @@ jobs:
           persist-credentials: false
       - name: Replay complete and blocked actual source-bound workflows
         run: python examples/integrated_demo/test_source_bound_workflow_replay.py --axiom-source _axiom_source_workflow_review
+      - name: Checkout pinned NOEMA public quantity report and decoder
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/Noema
+          ref: 8aedb8acb75c5f14256f22d388f7bb84249efcfd
+          path: _noema_quantity_review
+          persist-credentials: false
+      - name: Checkout pinned AXIOM NOEMA quantity adapter
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: eef9f8d103ac648abe369f669e1c176fb8cb068f
+          path: _axiom_noema_quantity_review
+          persist-credentials: false
+      - name: Actual NOEMA decode and AXIOM literal reported quantity replay
+        run: python examples/integrated_demo/test_noema_quantity_association_replay.py --noema-source _noema_quantity_review --axiom-source _axiom_noema_quantity_review
