@@ -154,3 +154,12 @@ jobs:
           persist-credentials: false
       - name: Recheck portable actual interval CVRs and coordinated repinned negatives
         run: python examples/integrated_demo/test_formal_interval_cover_cvr_replay.py --axiom-source _axiom_interval_cvr_review
+      - name: Checkout pinned AXIOM exact bivariate box producer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: 3318a6cb322136971e997c5514ec558b52e01c23
+          path: _axiom_box_review
+          persist-credentials: false
+      - name: Replay exact bivariate box outcomes and repinned altered reports
+        run: python examples/integrated_demo/test_formal_box_cover_replay.py --axiom-source _axiom_box_review

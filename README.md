@@ -139,6 +139,8 @@ scientific results.
 
 The [portable interval CVR transfer](experiments/formal-interval-cover-cvr/README.md) independently rechecks the complete cover and exact refutation, preserving the original evidence bytes. The known-true inconclusive case has no certificate or CVR.
 
+The [bivariate product-square demonstration](experiments/formal-box-cover/README.md) extends the exact cover to a closed rational rectangle, checking all 11 certified tensor leaves, a false rational witness and a bounded unresolved case against a frozen direct endpoint oracle. No portable certificate is claimed.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with
