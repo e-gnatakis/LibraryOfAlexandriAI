@@ -79,6 +79,11 @@ def fetch(url, index_sha, claim=None):
     schemas = schema_files()
     raw = get(url, index_sha, MAX_INDEX)
     index = validate(raw, schemas["index.schema.json"])
+    # The current Library has no admitted canonical CVRs. This consumer
+    # deliberately rejects future nonempty canonical snapshots until their
+    # binding, identities and complete CVR schema have a reviewed contract.
+    require(index["canonical_records_in_registry"] == 0,
+            "nonzero canonical verification registry is unsupported by this consumer")
     schema_rows = index["schema_files"]
     require(len(schema_rows) == len(schemas) and {row["path"] for row in schema_rows} == set(schemas),
             "unexpected schema set")
@@ -109,6 +114,8 @@ def fetch(url, index_sha, claim=None):
             and dossier["canonical_records_in_registry"] == index["canonical_records_in_registry"]
             and dossier["preserved_replay"] is None,
             "dossier identity, snapshot or replay mode differs from index")
+    require(dossier["canonical_records_for_claim"] == [],
+            "canonical records are unsupported in the zero-record registry")
     for item in dossier["staged_evidence"]["exact_target"]:
         require(item.get("claim_id") == claim and item.get("canonical_promotion_authorized") is False,
                 "unexpected exact experimental binding")

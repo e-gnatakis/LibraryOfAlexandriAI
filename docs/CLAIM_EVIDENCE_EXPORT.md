@@ -165,6 +165,13 @@ responses (2 MiB index, 16 MiB dossier) and non-HTTPS endpoints except explicit
 loopback HTTP. No response directs the consumer to another host or executes
 received data. On error it exits nonzero and emits no dossier bytes.
 
+This reference consumer deliberately supports **only the current empty
+canonical verification registry**: it rejects a nonzero index count and any
+nonempty canonical record array, even if a fixture's index/body digests have
+been recomputed. A future consumer for nonzero canonical registries needs
+reviewed full CVR schema validation, exact claim binding, unique record IDs
+and count consistency; no such support is claimed here.
+
 Successful output is the exact verified original JSON, suitable for a local
 agent or further inspection. The trust anchor is the independently obtained
 index digest and the locally trusted consumer/schema version; the client

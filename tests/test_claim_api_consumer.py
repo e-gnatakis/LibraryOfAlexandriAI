@@ -130,6 +130,24 @@ class ClaimConsumerTest(unittest.TestCase):
             row.update(sha256=sha256(raw).hexdigest(), size_bytes=len(raw))
         self.rejected(self.fetch(CLAIM, pin=self.reindex(change)))
 
+    def test_reject_fabricated_canonical_records_in_zero_registry_even_with_new_pins(self):
+        path = self.index.parent / f"claims/{CLAIM}.json"
+        value = json.loads(path.read_bytes())
+        self.assertEqual(value["canonical_records_in_registry"], 0)
+        value["canonical_records_for_claim"] = [{"record_id": "fabricated",
+            "claim": {"reference": {"kind": "library_entity", "value": "different-claim"}}}]
+        raw = json.dumps(value).encode()
+        path.write_bytes(raw)
+        def change(index):
+            row = next(r for r in index["claims"] if r["claim_id"] == CLAIM)
+            row.update(sha256=sha256(raw).hexdigest(), size_bytes=len(raw))
+        self.rejected(self.fetch(CLAIM, pin=self.reindex(change)))
+
+    def test_reject_nonzero_canonical_registry_even_on_index_only_fetch(self):
+        pin = self.reindex(lambda x: x.update(canonical_records_in_registry=1))
+        self.rejected(self.fetch(pin=pin))
+        self.rejected(self.fetch(CLAIM, pin=pin))
+
     def test_reject_oversized_declared_and_actual(self):
         oversized = b"x" * (2 * 1024 * 1024 + 1)
         self.index.write_bytes(oversized)

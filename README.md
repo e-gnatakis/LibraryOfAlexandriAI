@@ -79,7 +79,8 @@ Generate the versioned static claim index, schemas and dossiers with
 [local API instructions](docs/CLAIM_EVIDENCE_EXPORT.md#versioned-static-read-only-api-local-preview)
 for serving the generated directory and verifying each response digest. The
 [reference consumer](docs/CLAIM_EVIDENCE_EXPORT.md#consume-and-verify-an-exact-claim)
-fetches a claim with an independently supplied trusted index digest.
+fetches a claim with an independently supplied trusted index digest; this
+consumer supports the current empty canonical verification registry only.
 No public service or mutation endpoint is enabled.
 
 ### Validate the evidence catalogue
