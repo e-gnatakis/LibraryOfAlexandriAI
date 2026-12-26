@@ -98,3 +98,12 @@ link explicitly records that distinction. No raw archives are duplicated by this
 command. No claim is promoted or proven: the `CONSISTENT` router status reports
 replay consistency, including an underlying `REJECTED` comparison. The report
 is not an authentication signature or a substitute for scientific review.
+
+## Separate follow-up archive audit (26 December)
+
+[Follow-up archive audit](FOLLOWUP_ARCHIVE_AUDIT_2026-12-26.md) independently
+rechecked three original Actions ZIPs, preserving the failed comparison above.
+The subsequent historical result is byte-identical to the EXP-018 baseline;
+the two distinct historical fixed-order `math.fsum` sidecars also match in all
+27,600 recorded scalar values. This is not a new raw-strain run, a proven cause
+of the older difference, or canonical scientific verification.
