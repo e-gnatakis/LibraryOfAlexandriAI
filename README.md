@@ -109,6 +109,16 @@ AXIOM backend. Expected synthetic rejections and a deliberately blocked
 step retain their distinct meanings. No scientific dependency or canonical
 verification is inferred between these datasets. Use the local [Workflow Archive](http://127.0.0.1:8000/web/workflows.html) from either source claim, or the [separate versioned archive API](docs/WORKFLOW_ARCHIVE_API.md) for machine-readable access. Neither display nor HTTP retrieval executes AXIOM. The separate [source-bound workflow archive](experiments/source-bound-workflow/README.md) additionally checks all six typed source-to-assertion mappings, while preserving the deliberately unexecuted backend state.
 
+### Trace a reported quantity across NOEMA and AXIOM
+
+The [reviewed two-quantity association](experiments/noema-quantity-bridge/README.md)
+preserves an original NOEMA public Palmer declaration and a separately
+authored NOAA declaration. Both were actually decoded and checked through
+the pinned AXIOM literal adapter. Its machine-readable association retains
+all source and result pins and distinct origin provenance, with no graph
+inference or canonical promotion. These are exact scoped arithmetic checks,
+not a protocol superiority claim.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with
