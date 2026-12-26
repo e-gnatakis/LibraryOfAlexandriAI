@@ -1,0 +1,77 @@
+{
+  "batches": [
+    {
+      "backlog": {
+        "query": {
+          "category": "math.LO",
+          "from": "2026-12-24T00:00:00Z",
+          "until": "2026-12-26T00:00:00Z"
+        },
+        "reason": "source failed; no progress advanced"
+      },
+      "complete_within_reported_page": false,
+      "endpoint": "https://export.arxiv.org/api/query?search_query=cat%3Amath.LO+AND+submittedDate%3A%5B202612240000+TO+202612252359%5D&sortBy=submittedDate&sortOrder=ascending&start=0&max_results=20",
+      "http_status": null,
+      "observations": [],
+      "outcome": "NETWORK_UNAVAILABLE",
+      "query": {
+        "category": "math.LO",
+        "from": "2026-12-24T00:00:00Z",
+        "until": "2026-12-26T00:00:00Z"
+      },
+      "raw_bytes": null,
+      "raw_retained": false,
+      "raw_sha256": null,
+      "reported_total": null,
+      "retrieved_utc": "2026-12-26T07:52:56Z",
+      "retry_after_seconds": null,
+      "returned": 0,
+      "source": "arxiv",
+      "synthetic": false,
+      "terms": "https://info.arxiv.org/help/api/tou.html",
+      "watermark_advanced": false
+    },
+    {
+      "backlog": {
+        "query": {
+          "field": "3100",
+          "from": "2010-01-01",
+          "until": "2015-12-31"
+        },
+        "reason": "source failed; no progress advanced"
+      },
+      "complete_within_reported_page": false,
+      "endpoint": "https://api.openalex.org/works?filter=primary_topic.field.id%3A3100%2Cfrom_publication_date%3A2010-01-01%2Cto_publication_date%3A2015-12-31&sort=cited_by_count%3Adesc&per_page=10&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Ccited_by_count%2Copen_access%2Cbest_oa_location%2Ctype%2Cis_retracted",
+      "http_status": null,
+      "observations": [],
+      "outcome": "NETWORK_UNAVAILABLE",
+      "query": {
+        "field": "3100",
+        "from": "2010-01-01",
+        "until": "2015-12-31"
+      },
+      "raw_bytes": null,
+      "raw_retained": false,
+      "raw_sha256": null,
+      "reported_total": null,
+      "retrieved_utc": "2026-12-26T07:52:56Z",
+      "retry_after_seconds": null,
+      "returned": 0,
+      "source": "openalex",
+      "synthetic": false,
+      "terms": "https://help.openalex.org/api/authentication/",
+      "watermark_advanced": false
+    }
+  ],
+  "canonical_promotion_authorized": false,
+  "citation_is_truth": false,
+  "format": "LIBRARY-PAPER-INBOX/0.1",
+  "fulltext_retrieved": false,
+  "papers": [],
+  "raw_retained": false,
+  "registry_mutated": false,
+  "scientific_review_performed": false,
+  "source_authenticated": false,
+  "source_declared_doi_links": [],
+  "watermark_advanced": false
+}
