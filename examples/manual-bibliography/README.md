@@ -87,3 +87,70 @@ Missing matches do not establish absence of evidence elsewhere. No raw report
 is returned; no report is replayed, source identity authenticated, scientific
 dependency or truth inferred, or canonical record admitted. Existing catalog
 CLI output, browser snapshot, safe paths and graph registries are unchanged.
+
+### Fixed public interoperability reference (017/018)
+
+The Library resolver is a source-bound reference view, not a proof executor.
+For the existing Alpöge N0 predecessor report only, the following separate
+fixture emits an exact opaque byte envelope on stdout. It accepts no data,
+path, URL, pin, or backend argument and never fetches or executes a report:
+
+```sh
+python -B scripts/public_reference_packet.py > packet.json
+```
+
+This produces the exact previously checked public reference packet using
+Library [#122 (8c8acb5)](https://github.com/e-gnatakis/LibraryOfAlexandriAI/commit/8c8acb570310a9d86fb3813ef269057c6243e9b7).
+The independently fixed pins are in the producer and verified by its tests:
+
+| Role | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Library reference | 3832 | `80c6c43d19e32520c9af82c727d4ee181f325883e072d6d5504b8ea18a85adfd` |
+| Archived report | 6575 | `4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983` |
+| Manifest | 473 | `5f113e057a12fa700b38ed4f350703c8e95f03f9b30fe908b031a4a082b672cf` |
+| Envelope | 14896 | `24912446852484b1a34c81ffbbc986d5288d29ed0460659eeb0f946a0950b49c` |
+
+Use a separately trusted local NOEMA checkout at [#105 (53e89e0)](https://github.com/e-gnatakis/Noema/commit/53e89e029a1f7adc386d9f1c78e26d5d59a6b694).
+Set `NOEMA` to that local checkout directory. Verify its exact revision/tree (`c1f5d0447b9e1ba91dd0b819b98a156a91e63dc3`) and clean state independently; run its unchanged receiver:
+
+```sh
+python -B "$NOEMA/experiments/local-artifact-sidecar-01/sidecar_stdin.py" \
+  --expected-manifest-sha256 5f113e057a12fa700b38ed4f350703c8e95f03f9b30fe908b031a4a082b672cf < packet.json
+```
+
+The actual local public-data demo 017 checked both byte objects against
+pre-transport originals, with 2/2 matched roles and all authority flags
+false. Receiver receipt `MATCH` is byte preservation only, not a scientific
+claim, a public visibility grant, or authentication; the envelope is larger
+than its source bytes and is not evidence of compression superiority.
+
+For a **separate native replay**, use a trusted clean AXIOM checkout
+at [b0cb3ba](https://github.com/e-gnatakis/AXIOM/commit/b0cb3ba999374df543868e87cad49f4fbf9003a3).
+The report source reference is the exact older immutable
+[96af1ba report](https://github.com/e-gnatakis/AXIOM/blob/96af1ba9774158ae03ee2ee2cfad27008aa82675/research/atg-alpoge-n0-bridge/report.json),
+not an arbitrary current-version URL. Before execution, verify the reference
+SHA **and** URL, and both local archived/source report hashes against the
+fixed report pin above, compare bytes, verify `replay.py` SHA-256
+`c5677d29baba57738dfacf429348e5e62dbd036bc406ea17b51bbaab3ff0dcb9` and
+`source-metadata.json` SHA-256
+`d4eba295237093cb6f0906f641e81fa35f29082a9529d2b15be447c56743f34c`.
+Only after those checks, from the exact AXIOM checkout:
+
+```sh
+PYTHONPATH=src python -B research/atg-alpoge-n0-bridge/replay.py \
+  --source-metadata research/atg-alpoge-n0-bridge/source-metadata.json > replay.json
+cmp replay.json research/atg-alpoge-n0-bridge/report.json
+sha256sum replay.json
+```
+
+The actual separate local demo 018 matched the native rank-only report:
+rank 4 accepted, false rank 2 rejected with actual rank 4, planar rank 2
+accepted, split rank 4 accepted. Five controls (changed declared SHA, URL,
+immutable version with same bytes, source report bytes, archive report bytes)
+were refused before replay; one positive replay was launched. No Lean
+comparator, full source proof, RH/GRH or physical theory was checked.
+Both Library candidates remain UNREVIEWED/NOT_PERFORMED; the archived result
+remains ARCHIVED_SCOPED_RESULT, not replayed by the view. Local fixture tests
+check the exact packet and refuse altered inputs; they do not run the external
+NOEMA or AXIOM checkouts in Library CI. No scientific dependency,
+source authentication, canonical promotion or new license is inferred.
