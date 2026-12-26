@@ -1,0 +1,20 @@
+# Generic owner-local manual bibliography 0.2
+
+The existing paper inbox ingests four bounded provider response contracts with raw response digests and query provenance. This separate tool accepts **manual official-web metadata observations only** when provider APIs are unavailable or a human/agent has manually inspected a publisher, institution or versioned preprint metadata page. It does not access the provider APIs, reset provider holds, fetch source URLs, retain raw response bodies, or imply any API coverage. The earlier case-specific Longley and LRAT notes remain unchanged.
+
+Use one independently curated metadata note per observation. The [closed note schema](../../registry/manual-bibliographic-note-0.2.schema.json) and existing paper-inbox normalizers reject unsupported keys, invalid identifiers, URLs, dates and authority fields. Source role and retrieval timestamp are caller declarations, not authenticated provider data. DOI identity is case-insensitively normalized; arXiv must specify an exact version (an arXiv metadata page must use the exact version URL). A source-declared arXiv DOI is a link, never inferred equivalence or a reason to merge identities. Original issue, online publication and version-submission dates are distinguished, with explicit UTC observation timestamp. Unknown dates may be omitted, unknown citation count, peer-review and retraction status remain null. Source rights declarations and their URLs are paired, not validated legal clearance. The schema contains no abstract, full text or scientific claim field.
+
+The queue groups exact identifiers, deduplicates identical normalized observation records, preserves changed source or timestamp observations, and reports conflicts in title, authors, kind, DOI, rights or the same date event rather than overwriting them. Same-title papers and different arXiv versions remain separate. Different date events do not constitute a conflict. It bounds a batch to 20 local notes at 32 KiB each and output to 1 MiB. Retain the source notes separately and run the tool over the bounded set to group repeat observations. This is not a scheduler, persistent database, global dedup, coverage watermark, or permission to resume guarded network requests.
+
+## Actual official-web metadata example
+
+[Count-catcher, arXiv:2610.36196v1](https://arxiv.org/abs/2610.36196v1), Johannes K. Fichte and Stefan Szeider, submitted 26 October 2026 at 19:34:36 UTC. On 26 December 2026, the versioned official metadata page and its declared [nonexclusive distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) were inspected. The latter grants distribution rights to arXiv; no general manuscript redistribution or code reuse rights were inferred. The `10.48550/arXiv.2610.36196` DataCite DOI is a record-level source declaration. No full text, code, claim, model-counted result or certificate was copied or executed. The research is relevant to AXIOM because of its model-counting proof-certification approach, but no scientific result has been checked.
+
+From the Library root, without a network or additional dependency:
+
+```sh
+python -B scripts/manual_bibliography.py examples/manual-bibliography/count-catcher-v1.json
+python -B -m unittest discover -s tests -p test_manual_bibliography.py -v
+```
+
+All rows are DISCOVERED, claim status null, calculation NOT_PERFORMED and no source authentication, scientific review, canonical promotion, or registry mutation. A separate [candidate claim intake](../candidate-intake/README.md) is required for a scoped proposition with exact evidence. Existing provider guards and API observations are unchanged.

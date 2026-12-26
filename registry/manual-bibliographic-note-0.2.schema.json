@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manually curated official-web bibliographic observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "identity", "title", "authors", "kind", "date_events", "declared_doi", "source", "rights", "priority_reason"],
+  "properties": {
+    "format": {"const": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2"},
+    "identity": {"type": "string", "minLength": 5, "maxLength": 300},
+    "title": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "authors": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "kind": {"enum": ["preprint", "journal-article", "conference-paper", "book-chapter", "other", null]},
+    "date_events": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["event", "value"],
+        "properties": {
+          "event": {"enum": ["original_issue", "published_online", "version_submitted"]},
+          "value": {"type": "string", "minLength": 4, "maxLength": 20}
+        }
+      }
+    },
+    "declared_doi": {"type": ["string", "null"], "maxLength": 256},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "role", "url", "observed_utc", "locator"],
+      "properties": {
+        "method": {"const": "manual-official-web-metadata-inspection"},
+        "role": {"enum": ["publisher-metadata", "preprint-metadata", "official-dataset-attribution", "official-institutional-metadata"]},
+        "url": {"type": "string", "maxLength": 2048},
+        "observed_utc": {"type": "string", "maxLength": 20},
+        "locator": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "rights": {
+      "type": "object", "additionalProperties": false, "required": ["declaration", "url"],
+      "properties": {
+        "declaration": {"type": ["string", "null"], "maxLength": 200},
+        "url": {"type": ["string", "null"], "maxLength": 2048}
+      }
+    },
+    "priority_reason": {"type": "string", "minLength": 1, "maxLength": 500}
+  }
+}
