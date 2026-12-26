@@ -1,5 +1,6 @@
 import functools
 from hashlib import sha256
+import base64
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -79,9 +80,33 @@ class AuxiliaryApiTest(unittest.TestCase):
             raw=(self.folder/artifact["path"]).read_bytes()
             self.assertEqual(digest(raw),artifact["sha256"])
             self.assertEqual(json.loads(raw),artifact["document"])
+            self.assertEqual(raw,base64.b64decode(artifact["raw_base64"],validate=True))
+
+    def test_deterministic_v02_and_unchanged_v01_contract(self):
+        from jsonschema import Draft202012Validator
+        second=Path(self.temp.name)/"second"
+        subprocess.run([sys.executable,"-B",str(BUILD),str(second)],check=True,capture_output=True)
+        for file in self.root.rglob("*"):
+            if file.is_file():
+                self.assertEqual(file.read_bytes(),(second/file.relative_to(self.root)).read_bytes())
+        for name in ("index.schema.json","dossier.schema.json"):
+            Draft202012Validator.check_schema(json.loads((self.folder/name).read_bytes()))
+        old=Path(self.temp.name)/"old"
+        subprocess.run([sys.executable,"-B",str(ROOT/"scripts/build_claim_export.py"),str(old)],
+                       check=True,capture_output=True)
+        old_claim=json.loads((old/"v0.1/claims"/(CLAIM+".json")).read_bytes())
+        new_claim=json.loads((self.folder/"claims"/(CLAIM+".json")).read_bytes())
+        self.assertNotIn("auxiliary_evidence",old_claim)
+        self.assertEqual(old_claim["format"],"LIBRARY-CLAIM-EVIDENCE/0.1")
+        self.assertEqual({k:v for k,v in old_claim.items() if k!="format"},
+                         {k:v for k,v in new_claim.items() if k not in ("format","auxiliary_evidence")})
 
     def test_repinned_descriptor_scope_and_authority_rejected(self):
         pin=self.mutate_dossier(lambda d:d["auxiliary_evidence"][0].update(relation="proves_scientific_claim"))
+        self.rejected(self.fetch(pin=pin))
+
+    def test_repinned_broad_claim_change_rejected(self):
+        pin=self.mutate_dossier(lambda d:d["discovery"].update(claim="NOAA measurements independently validated"))
         self.rejected(self.fetch(pin=pin))
 
     def test_modified_manifest_and_rewritten_outer_pins_rejected(self):
@@ -97,8 +122,10 @@ class AuxiliaryApiTest(unittest.TestCase):
 
     def test_edited_artifact_and_canonical_records_rejected(self):
         path=self.folder/"auxiliary/noaa-finite/negative/record.json"
-        path.write_bytes(path.read_bytes()+b"\n")
+        original=path.read_bytes()
+        path.write_bytes(original+b"\n")
         self.rejected(self.fetch())
+        path.write_bytes(original)
         pin=self.mutate_dossier(lambda d:d.update(canonical_records_for_claim=[{"record_id":"fabricated"}]))
         self.rejected(self.fetch(pin=pin))
 

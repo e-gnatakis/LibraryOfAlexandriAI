@@ -178,3 +178,50 @@ index digest and the locally trusted consumer/schema version; the client
 does not authenticate a publisher, verify the scientific content or authorize
 canonical promotion. It is an experimental read-only reference, not a public
 network security gateway or production availability guarantee.
+
+
+## Version 0.2: explicitly auxiliary finite evidence
+
+The original v0.1 builder, index, dossier and consumer are unchanged.
+Opt in to a separate version directory to discover the reviewed
+[NOAA-derived AXIOM finite transfer](../experiments/finite-noaa/README.md).
+
+```sh
+parent=$(mktemp -d)
+python scripts/build_claim_export_v02.py "$parent/library-api"
+python -m http.server 8766 --bind 127.0.0.1 --directory "$parent/library-api"
+```
+
+With the consumer requirements installed and an independently trusted raw
+index digest from the builder (the printed `index_sha256`):
+
+```sh
+PIN="<trusted v0.2 index SHA-256>"
+python scripts/fetch_claim_export_v02.py http://127.0.0.1:8766/v0.2/index.json   --index-sha256 "$PIN" --claim claim-noaa-marine-co2-decade-contrast
+python scripts/fetch_claim_export_v02.py http://127.0.0.1:8766/v0.2/index.json   --index-sha256 "$PIN" --claim claim-noaa-marine-co2-decade-contrast --include-auxiliary
+```
+
+The v0.2 dossier adds exactly one separate field, `auxiliary_evidence`.
+It is empty for other claims; the NOAA profile lists one typed,
+`derived_arithmetic_only` entry. The accepted case and explicitly synthetic
+negative control retain their own AXIOM-local claim IDs, statuses, immutable
+manifest/source/replay pins and eight relative auxiliary file paths.
+They are **not** canonical verification records or broad scientific claim
+bindings. The index and dossier have separate v0.2 structural schemas.
+
+Even the ordinary NOAA fetch retrieves and verifies the eight artifact
+bodies against the fixed reviewed archive and exact trusted local NOAA
+dossier snapshot. The optional retrieval packet includes parsed documents
+and exact `raw_base64` bytes for transfer to a separate replay process.
+It is intentionally a fixed profile, not a generic intake path for arbitrary
+remote CVRs. A changed or repinned descriptor, broad claim, manifest or
+record is rejected. The consumer requires a trusted checkout including the
+reviewed archived inputs; later registry versions need their matching trusted
+consumer snapshot. It still rejects any nonzero canonical count or nonempty
+canonical record array.
+
+Fetching/validating existing bytes is **not** actual AXIOM replay or evidence
+of truth. To replay use the separately documented [finite transfer
+workflow](../experiments/finite-noaa/README.md) with the separately trusted
+manifest digest and pinned AXIOM checkout. Public hosting and generalized
+auxiliary profile/schema evolution remain open.
