@@ -356,6 +356,12 @@
     },
     {
       "content_type": "text/plain; charset=utf-8",
+      "path": "experiments/noema-quantity-bridge/README.md",
+      "sha256": "b03ad43d0321a52305f9fd12df80a50000e44d9b0e411c8776d7e5f0cc0694b0",
+      "size_bytes": 6035
+    },
+    {
+      "content_type": "text/plain; charset=utf-8",
       "path": "experiments/rational-palmer/README.md",
       "sha256": "060cb516c5b636357f62bfd903942579da0cc75fb02fdd3b65599dacffa502b8",
       "size_bytes": 4173
@@ -657,20 +663,20 @@
     {
       "content_type": "text/css; charset=utf-8",
       "path": "web/evidence-review.css",
-      "sha256": "e64c7f58de776dbc4abca48176d8c0a25dd047310672c49e90119f1939578b74",
-      "size_bytes": 2645
+      "sha256": "618f4cbe725a8d3dd4ea2af7b58d9d6865633506f3efa84a3091c39f0b9fe3ff",
+      "size_bytes": 3167
     },
     {
       "content_type": "text/html; charset=utf-8",
       "path": "web/evidence-review.html",
-      "sha256": "533b0fd4f235c5d0eb3454afa9205c21ae9712070ea3700a17f3247dfaf7d375",
-      "size_bytes": 4194
+      "sha256": "8fbe757dcdc952baf1f2959fa0b6c26cf2ec74dfdc9b29ee7dec1691bc3e8f3e",
+      "size_bytes": 4400
     },
     {
       "content_type": "application/javascript; charset=utf-8",
       "path": "web/evidence-review.js",
-      "sha256": "afd077bc7258ec90c638957758cc09f8f6720f9611d204d3fe00dcc1cbf4a29d",
-      "size_bytes": 8059
+      "sha256": "023e48ab97ba016e721ca41af6ae6b9c6af0c1c9c28039c5064ebabce7a75336",
+      "size_bytes": 10341
     },
     {
       "content_type": "application/json; charset=utf-8",

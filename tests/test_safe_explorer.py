@@ -17,14 +17,17 @@ class SafeExplorerTest(unittest.TestCase):
         try:
             c.request(method,path,headers=headers or {});r=c.getresponse();return r.status,r.read(),r.headers
         finally:c.close()
-    def test_all_131_actual_asset_bytes_and_query_parity(self):
-        rows=f.preflight();self.assertEqual(len(rows),131)
+    def test_all_132_actual_asset_bytes_and_query_parity(self):
+        rows=f.preflight();self.assertEqual(len(rows),132)
         def run(port):
             for path,row in rows.items():
                 status,raw,headers=self.get(port,"/"+path)
                 self.assertEqual(status,200,path);self.assertEqual(api.digest(raw),row["sha256"]);self.assertEqual(headers["Content-Type"],row["content_type"])
             status,raw,headers=self.get(port,"/web/?record=exp019-correlations")
             self.assertEqual(status,200);self.assertEqual(raw,(ROOT/"web/index.html").read_bytes());self.assertIn("frame-ancestors 'none'",headers["Content-Security-Policy"])
+            status,raw,headers=self.get(port,"/experiments/noema-quantity-bridge/README.md")
+            self.assertEqual(status,200);self.assertEqual(api.digest(raw),"b03ad43d0321a52305f9fd12df80a50000e44d9b0e411c8776d7e5f0cc0694b0")
+            self.assertEqual(self.get(port,"/experiments/noema-quantity-bridge/palmer/normalized.json")[0],404)
             cases=json.loads((ROOT/"examples/local-query-api/frozen-targets.json").read_bytes())["cases"]
             for c in cases:self.assertEqual(api.digest(api.verify_client(port,c["target"])),c["expected_body_sha256"])
         self.run_server(run)

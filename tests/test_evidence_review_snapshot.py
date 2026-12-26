@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 from pathlib import Path
 import sys
 import unittest
@@ -13,6 +14,8 @@ from inspect_evidence import inspect
 class EvidenceReviewSnapshotTests(unittest.TestCase):
     def test_exact_snapshot_freshness(self):
         self.assertEqual(OUTPUT.read_bytes(), rendered())
+        self.assertEqual(sha256(OUTPUT.read_bytes()).hexdigest(),'713b0cc588b8d52406a6d16009ef782ae9b27307c93a3e4cfab80c6bb5e3fd05')
+        self.assertIn('713b0cc588b8d52406a6d16009ef782ae9b27307c93a3e4cfab80c6bb5e3fd05',(ROOT/'web/evidence-review.js').read_text())
 
     def test_projection_preserves_status_scope_and_obligations(self):
         snapshot = json.loads(OUTPUT.read_bytes())

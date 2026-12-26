@@ -8,6 +8,22 @@
   };
   const fmt = (n) => n.toLocaleString('en-US');
   let records = [], selected = null;
+  const SNAPSHOT_SHA256 = "713b0cc588b8d52406a6d16009ef782ae9b27307c93a3e4cfab80c6bb5e3fd05";
+  const controls = ["review-search","review-clear","review-experiment","review-status","review-snapshot-download"];
+  function downloadBytes(raw, name) {
+    const href = URL.createObjectURL(new Blob([raw], {type:"application/json"})), a = document.createElement("a");
+    a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+  }
+  async function exactSnapshot() {
+    const response=await fetch("./evidence-review.json",{redirect:"error",cache:"no-store"});
+    if (!response.ok || !response.body || !globalThis.crypto?.subtle) throw Error("snapshot or hash verification unavailable");
+    const reader=response.body.getReader(), chunks=[];let total=0;
+    try { for (;;) { const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>65536){await reader.cancel();throw Error("snapshot too large");}chunks.push(value); } } finally { reader.releaseLock(); }
+    const raw=new Uint8Array(total);let offset=0;for(const c of chunks){raw.set(c,offset);offset+=c.length;}
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),x=>x.toString(16).padStart(2,"0")).join("");
+    if(sha!==SNAPSHOT_SHA256)throw Error("snapshot byte pin differs");
+    return raw;
+  }
   function el(tag, text, cls) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -59,10 +75,7 @@
       packet.append(el('p', 'Download the exact pinned review packet. Edit only the decision section, then validate offline with the Library CLI. A submitted decision is unsigned and does not authenticate a reviewer or authorize canonical promotion.'));
       const download = el('button', 'Download pending review packet (JSON)', 'review-download'); download.type = 'button';
       download.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(row.review_packet, null, 2) + '\n'], {type: 'application/json'});
-        const href = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = href; a.download = row.id + '-review-packet.json'; document.body.append(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(href), 1000);
+        downloadBytes(JSON.stringify(row.review_packet, null, 2) + '\n', row.id + '-review-packet.json');
       });
       packet.append(download); detail.append(packet);
     }
@@ -78,6 +91,8 @@
       }
       detail.append(graph);
     }
+    const back=el("button","Back to selected review result","review-download");back.type="button";
+    back.addEventListener("click",()=>{const result=[...$("review-results").querySelectorAll("button")].find(b=>b.dataset.id===row.id);(result||$("review-search")).focus();});detail.append(back);
     if (focus) detail.focus();
   }
   function render() {
@@ -98,15 +113,25 @@
   }
   async function init() {
     try {
-      const response = await fetch('./evidence-review.json'); if (!response.ok) throw new Error('Evidence snapshot unavailable');
-      const data = await response.json();
-      if (data.format !== 'LIBRARY-EVIDENCE-REVIEW/0.1' || !Array.isArray(data.records) || data.canonical_promotion_authorized !== false || !Number.isInteger(data.canonical_verification_records) || data.records.some(r => r.canonical_promotion_authorized !== false)) throw new Error('Unsupported evidence snapshot');
-      records = data.records; $('staged-count').textContent = fmt(records.length); $('canonical-count').textContent = fmt(data.canonical_verification_records);
+      const raw=await exactSnapshot();
+      const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+      if (data.format !== 'LIBRARY-EVIDENCE-REVIEW/0.1' || !Array.isArray(data.records) || data.canonical_promotion_authorized !== false || data.canonical_verification_records !== 0 || data.records.some(r => r.canonical_promotion_authorized !== false)) throw new Error('Unsupported evidence snapshot');
+      records = data.records;
+      for(const id of controls) $(id).disabled=false;
+      $('review-snapshot-download').hidden=false;
+      $('review-snapshot-download').addEventListener('click',()=>downloadBytes(raw,'evidence-review.json')); $('staged-count').textContent = fmt(records.length); $('canonical-count').textContent = fmt(data.canonical_verification_records);
       $('review-search').addEventListener('input', render); $('review-experiment').addEventListener('change', render); $('review-status').addEventListener('change', render);
       $('review-clear').addEventListener('click', () => { $('review-search').value = ''; $('review-experiment').value = 'all'; $('review-status').value = 'all'; render(); $('review-search').focus(); });
       const claim = new URLSearchParams(location.search).get('claim'); if (claim) $('review-search').value = claim;
       render();
-    } catch (error) { $('review-count').textContent = 'Evidence unavailable'; const e = $('review-error'); e.hidden = false; e.textContent = `Unable to load evidence: ${error.message}`; }
+    } catch (error) {
+      records=[];selected=null;for(const id of controls) $(id).disabled=true;
+      $('review-snapshot-download').hidden=true;$('staged-count').textContent='Unavailable';$('canonical-count').textContent='Unavailable';
+      $('review-count').textContent='Evidence unavailable';$('review-results').replaceChildren();
+      $('review-detail').className='empty-state';$('review-detail').replaceChildren(el('h2','Evidence unavailable'),el('p','No archived verdict or obligation is displayed without the exact snapshot.'));
+      const e=$('review-error');e.hidden=false;e.textContent='Unable to verify the exact evidence snapshot. No count, verdict or review packet inferred.';
+    }
   }
+  document.querySelector(".skip-link").addEventListener("click", e=>{e.preventDefault();const search=$("review-search");if(!search.disabled)search.focus();else if(!$("review-error").hidden)$("review-error").focus();});
   init();
 })();
