@@ -1,9 +1,0 @@
-{
-  "entities": [
-    {
-      "id": "claim-exp020-f-bilinear-f2",
-      "type": "claim",
-      "title": "For arbitrary lists of matrix units over F₂ the fixed 47 mask triples give the XOR sum of all pairwise basis products in catalog W order."
-    }
-  ]
-}

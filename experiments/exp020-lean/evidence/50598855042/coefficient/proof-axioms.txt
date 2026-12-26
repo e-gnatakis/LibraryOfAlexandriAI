@@ -1,1 +1,0 @@
-'Exp020.coefficient_A03_B30_C12' does not depend on any axioms

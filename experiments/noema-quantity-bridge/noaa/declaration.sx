@@ -1,4 +1,0 @@
-(hello NOEMA-DISCOURSE/0.2 noaa a b)
-(scope s1 b sample noaa-annual-1980-1989-vs-2010-2019)
-(source e1 b https://raw.githubusercontent.com/e-gnatakis/LibraryOfAlexandriAI/316dc369c02c07de4a0d498aca473c4f4c714724/data/noaa-co2/result.json)
-(claim c1 b Library reported s1 certain (quantity annual-mean-co2-difference "2010-2019 minus 1980-1989 equal-weight published annual means" (rational 26939 500) ppm (uncertainty not-stated)) (evidence e1))

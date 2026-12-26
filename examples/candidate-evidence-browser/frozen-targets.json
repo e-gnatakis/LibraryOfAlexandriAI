@@ -1,9 +1,0 @@
-{
-  "base_commit":"1cba4df763d65cc8929378175f13d547ee8c0b4a",
-  "export_sha256":"910e8a8d96cd6340d0c255dafe3d1c74963b161d8a9b75a9dfca86075702423c",
-  "cards":[
-    {"profile":"codata-metrology","id":"codata2022-proton-electron-ratio-rounding-consistency","review_status":"UNREVIEWED","intake_state":"NOT_PERFORMED","obligations":5,"visible_outcomes":["OVERLAP","DISJOINT","167262192595000/91093837139","Full official source table not bundled or fetched here"]},
-    {"profile":"palmer-flipper","id":"palmer-penguins-flipper-length-observed-species-means","review_status":"UNREVIEWED","intake_state":"NOT_PERFORMED","obligations":4,"visible_outcomes":["342 of 344","28683/151","3329/17","26714/123","15068/2567","505805/18573","44671/2091"]},
-    {"profile":"usgs-comcat-q1","id":"usgs-comcat-2024-q1-us-reviewed-depth-summary","review_status":"UNREVIEWED","intake_state":"NOT_PERFORMED","obligations":5,"visible_outcomes":["24 returned catalog rows","mb","mww","31 km","10 km","ACTUAL_RETRIEVAL_RECORDED","SAME_BYTES","SYNTHETIC_TEST_ONLY","REORDERED_IDENTICAL_ROWS","RECORDS_CHANGED"]}
-  ]
-}

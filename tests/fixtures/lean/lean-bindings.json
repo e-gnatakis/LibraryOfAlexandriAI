@@ -1,9 +1,0 @@
-{
-  "claim-fixture-nat-add-zero": {
-    "statement_digest": "e1db0e12f833916d9b8a611454a55e3f52808b8742a5b847e91d4569ff29c436",
-    "config_sha256": [
-      "f567e3d9043e18c04d766acbc59952aa7d1691da45bd396aa71902e3bd474891",
-      "dd02525ea60cc24a953592ed9eac378293828629e326302362738f69fe171c3b"
-    ]
-  }
-}

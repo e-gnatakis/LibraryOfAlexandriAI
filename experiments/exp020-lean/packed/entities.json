@@ -1,9 +1,0 @@
-{
-  "entities": [
-    {
-      "id": "claim-exp020-d-packed-f2",
-      "type": "claim",
-      "title": "The XOR of 47 products of the specified packed AlphaTensor factors equals the 4096-bit matrix multiplication tensor over F₂."
-    }
-  ]
-}

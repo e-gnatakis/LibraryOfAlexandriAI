@@ -1,2 +1,0 @@
-# Pinned dependency used by deterministic registry JSON Schema validation.
-jsonschema==4.26.0
