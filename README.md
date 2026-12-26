@@ -170,6 +170,8 @@ The [local review-decision history](examples/candidate-review/README.md) binds d
 
 The [owner-local paper inbox 0.1](examples/paper-inbox/README.md) keeps bibliographic discovery separate from scientific claim intake and verification. It provides bounded public metadata adapters, exact source/version/DOI observations, distinct citation and access declarations, and explicit open obligations. The first direct API pilot encountered unavailable network access; the corrected profile has passed offline fixture tests, not live ingestion. No canonical records or existing graph data change.
 
+The [generic manual bibliography 0.2](examples/manual-bibliography/README.md) separately supports bounded official-web metadata observations, exact DOI/version identities and date-event conflicts when direct provider access is unavailable. It never fabricates API observations or promotes scientific claims; provider holds remain unchanged.
+
 The [manual Longley historical candidate](examples/manual-paper-candidates/README.md) links 1967 bibliographic metadata (separate 2012 online date), the scoped NIST benchmark claim, and the pinned actual standalone AXIOM repository replay. It is not a live API observation or a whole-paper verification; generic intake remains UNREVIEWED / NOT_PERFORMED.
 
 The [formal plan 0.7 / receipt 0.2 consumer](examples/formal-receipt-consumer/README.md) reuses the reviewed AXIOM backend across explicitly pinned artifacts, with actual Longley and blocked formal receipt replays. The older 0.6/0.1 consumer remains separate; no scientific or canonical admission is inferred.
