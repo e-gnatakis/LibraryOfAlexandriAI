@@ -70,6 +70,36 @@ class LiveAPI(unittest.TestCase):
                 conn.sendall(b"GET /query/v0.1/capabilities HTTP/1.1\r\nHost:")
                 self.assertEqual(conn.recv(1024),b"")
         self.assertEqual(self.request("/query/v0.1/capabilities")[0],200)
+    def test_exact_body_with_malformed_raw_response_framing_rejected(self):
+        target=self.fixture["cases"][0]["target"];body=a.encode(a.dispatch(target))
+        base=(b"HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\n"+
+              f"Content-Length: {len(body)}\r\nX-Content-SHA256: {a.digest(body)}\r\nConnection: close\r\n".encode())
+        invalid=[
+            b"invalid header\r\nTransfer-Encoding: chunked\r\n",
+            b"invalid header\r\n"+f"Content-Length: {len(body)}\r\n".encode(),
+            b"Transfer-Encoding : chunked\r\n",
+            b"X-Test: ok\r\n Transfer-Encoding: chunked\r\n",
+            b"X-Test: tab\there\r\n",
+            b"X-Test: nul\x00here\r\n",
+            f"Content-Length: {len(body)}\r\n".encode(),
+            b"Transfer-Encoding: chunked\r\n",
+            b"Content-Encoding: identity\r\n",
+            b"Content-Type: application/json; charset=utf-8\r\n",
+            f"X-Content-SHA256: {a.digest(body)}\r\n".encode(),
+            b"X-Test: "+b"a"*8192+b"\r\n",
+            b"".join(b"X-Test: a\r\n" for _ in range(33)),
+            b"".join(b"X-Test: "+b"a"*6000+b"\r\n" for _ in range(3)),
+        ]
+        for extra in invalid:
+            def fake(handler):
+                handler.wfile.write(base+extra+b"\r\n"+body);handler.close_connection=True
+            with patch.object(a.Handler,"do_GET",fake):
+                with self.assertRaises(ValueError):a.verify_client(self.port,target)
+        def extra_body(handler):
+            handler.wfile.write(base+b"\r\n"+body+b"x");handler.close_connection=True
+        with patch.object(a.Handler,"do_GET",extra_body):
+            with self.assertRaisesRegex(ValueError,"framing"):a.verify_client(self.port,target)
+        self.assertEqual(a.verify_client(self.port,target),body)
     def test_client_rejects_altered_repinned_response(self):
         original=a.Handler.do_GET
         def tampered(handler):handler.reply(200,{"fabricated":"repinned body"})

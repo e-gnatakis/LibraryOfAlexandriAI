@@ -52,8 +52,13 @@ python scripts/local_query_api.py verify --port 8767 '/query/v0.1/impact?kind=en
 ```
 
 The client uses only explicit loopback HTTP, no proxy/redirect handling,
-validates media type, length, digest header and exact response bytes
-against its own local recomputation. A repinned altered result fails.
+validates raw HTTP/1.1 response line and exact ASCII header framing
+with the same line/count/aggregate limits. Malformed or folded
+headers, duplicate critical fields, transfer/content encoding and extra
+bytes beyond the declared response length fail closed even when the
+expected JSON body itself matches. Connection-close framing, media
+type, length, digest header and exact response bytes are checked
+against the client’s own local recomputation. A repinned altered result fails.
 The server digest header is an integrity hint, not source authentication.
 Historical static clients remain unchanged.
 

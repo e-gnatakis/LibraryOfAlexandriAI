@@ -145,18 +145,33 @@ def server(port):
 def verify_client(port,target):
     require(type(port) is int and 1<=port<=65535,"invalid loopback port")
     expected=encode(dispatch(target));require(len(expected)<=MAX_BODY,"local response exceeds limit")
-    conn=http.client.HTTPConnection("127.0.0.1",port,timeout=TIMEOUT)
-    try:
-        conn.request("GET",target,headers={"Host":"127.0.0.1:"+str(port)})
-        res=conn.getresponse()
-        require(res.status==200 and res.headers.get_all("Content-Type")==["application/json; charset=utf-8"],"response status/media type rejected")
-        lengths=res.headers.get_all("Content-Length",[])
-        require(len(lengths)==1 and re.fullmatch(r"[0-9]{1,8}",lengths[0]) and int(lengths[0])<=MAX_BODY and not res.headers.get_all("Transfer-Encoding"),"invalid response length/framing")
-        require(not res.headers.get_all("Content-Encoding"),"unexpected content encoding")
-        raw=res.read(MAX_BODY+1)
-        require(len(raw)==int(lengths[0]) and raw==expected and res.headers.get_all("X-Content-SHA256")==[digest(raw)],"response differs from trusted local query")
-        return raw
-    finally:conn.close()
+    # Single fixed HTTP/1.1 contract: parse raw framing ourselves before
+    # semantic fields, preventing malformed lines from hiding duplicates.
+    with socket.create_connection(("127.0.0.1",port),timeout=TIMEOUT) as conn:
+        conn.settimeout(TIMEOUT)
+        conn.sendall(f"GET {target} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n".encode("ascii"))
+        with conn.makefile("rb") as stream:
+            status=stream.readline(MAX_HEADER_LINE+1)
+            require(re.fullmatch(rb"HTTP/1\.1 200 [ -~]+\r\n",status) is not None,"response status/framing rejected")
+            headers={};size=0;count=0
+            while True:
+                line=stream.readline(MAX_HEADER_LINE+1);size+=len(line)
+                require(len(line)<=MAX_HEADER_LINE and size<=MAX_HEADERS_BYTES,"response raw header bound")
+                if line==b"\r\n":break
+                count+=1
+                require(count<=MAX_HEADERS,"response header count bound")
+                require(re.fullmatch(rb"[!#$%&'*+.^_`|~0-9A-Za-z-]+:[ -~]*\r\n",line) is not None,"malformed raw response header")
+                name,value=line[:-2].decode("ascii").split(":",1)
+                headers.setdefault(name.lower(),[]).append(value.strip(" "))
+            require(headers.get("content-type")==["application/json; charset=utf-8"],"response media type rejected")
+            lengths=headers.get("content-length",[])
+            require(len(lengths)==1 and re.fullmatch(r"[0-9]{1,8}",lengths[0]) and int(lengths[0])<=MAX_BODY and "transfer-encoding" not in headers,"invalid response length/framing")
+            require("content-encoding" not in headers and headers.get("connection")==["close"],"unexpected response encoding/connection framing")
+            raw=stream.read(int(lengths[0]))
+            require(len(raw)==int(lengths[0]) and stream.read(1)==b"","response length/framing differs")
+            require(raw==expected and headers.get("x-content-sha256")==[digest(raw)],"response differs from trusted local query")
+            return raw
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest="action",required=True)
     s=sub.add_parser("serve");s.add_argument("--port",type=int,default=8767)
