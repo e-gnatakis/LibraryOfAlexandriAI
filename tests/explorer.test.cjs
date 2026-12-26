@@ -115,3 +115,20 @@ test("NOAA auxiliary arithmetic panel distinguishes data, archived outcomes and 
   assert.match(app.discoveryHtml(d), /Auxiliary evidence snapshot unavailable/);
   assert.match(app.discoveryHtml(d), /Canonical registry unavailable/);
 });
+
+test("canonical explorer accepts only exact reviewed empty bytes, rejects repinned-looking partial records", async () => {
+  const fs = require("node:fs");
+  const raw = fs.readFileSync(require("node:path").join(__dirname, "../registry/verification-records.json"));
+  const fake = Buffer.from(JSON.stringify({schema_version:"0.1",last_updated:"2026-12-19",
+    verification_records:[{claim:{reference:{kind:"library_entity",value:"claim-noaa-marine-co2-decade-contrast"}}}]}));
+  state.canonicalAvailable=true;
+  state.verification_records=JSON.parse(fake).verification_records;
+  const d=state.discoveries.find(x=>x.id==="noaa-marine-co2-decade-contrast");
+  assert.match(app.discoveryHtml(d), /Canonical registry unavailable/);
+  assert.doesNotMatch(app.discoveryHtml(d), /1 canonical verification records/);
+  assert.deepEqual(await app.readCanonicalSnapshot(raw), []);
+  await assert.rejects(app.readCanonicalSnapshot(fake));
+  await assert.rejects(app.readCanonicalSnapshot(Buffer.concat([raw,Buffer.from("\n")])));
+  state.canonicalAvailable=false;
+  state.verification_records=[];
+});

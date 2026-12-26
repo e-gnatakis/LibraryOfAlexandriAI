@@ -182,8 +182,8 @@ Agents should use these versioned records and explicit IDs, preserve provenance 
 
 The [Explorer](web/README.md#noaa-evidence-and-provenance-in-the-explorer)
 shows published NOAA data and citation, derived arithmetic and separate
-archived auxiliary checks on the linked claim, with the local canonical
-registry count and source hashes. The UI never promotes a claim or reruns
+archived auxiliary checks on the linked claim, with the pinned empty local canonical
+registry count (changed/nonempty snapshots shown as unavailable) and source hashes. The UI never promotes a claim or reruns
 AXIOM by displaying archived evidence.
 
 ## Evidence & research

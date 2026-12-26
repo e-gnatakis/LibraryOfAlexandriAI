@@ -4,6 +4,7 @@ const FILES = {
   relations: "../registry/relations.json",
   discoveries: "../registry/discoveries.json",
 };
+const CANONICAL_EMPTY_SHA256 = "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a";
 const AUXILIARY_SHA256 = "d644578b79afa823ce1ef5810250029a6daa2dc46a4a492ffedb520e162cbcb5";
 const state = {
   repositories: [],
@@ -401,16 +402,30 @@ function repositoryHtml(r) {
   );
 }
 
+async function checkedJsonSnapshot(raw, pin) {
+  if (!globalThis.crypto?.subtle) throw new Error("Snapshot hash unavailable");
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)))
+    .map(v=>v.toString(16).padStart(2,"0")).join("");
+  if (hash!==pin) throw new Error("Snapshot digest mismatch");
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+
+async function readCanonicalSnapshot(raw) {
+  const snapshot = await checkedJsonSnapshot(raw,CANONICAL_EMPTY_SHA256);
+  if (snapshot.schema_version !== "0.1" || !Array.isArray(snapshot.verification_records)
+      || snapshot.verification_records.length !== 0)
+    throw new Error("Only the reviewed empty canonical snapshot is supported");
+  return snapshot.verification_records;
+}
+
 function canonicalHtml(discoveryId) {
-  if (!state.canonicalAvailable)
+  if (!state.canonicalAvailable || !Array.isArray(state.verification_records) || state.verification_records.length!==0)
     return section("Canonical verification registry", "<p>Canonical registry unavailable; no count inferred.</p>");
   const entity = state.entities.find(e => e.type === "claim" && e.discovery_id === discoveryId);
   if (!entity) return section("Canonical verification registry", "<p>No resolved claim identity; no per-claim count inferred.</p>");
-  const count = state.verification_records.filter(record =>
-    record?.claim?.reference?.kind === "library_entity" && record.claim.reference.value === entity.id).length;
-  return section("Canonical verification registry", '<p><strong>' + esc(count) +
-    " canonical verification records for this claim</strong> · " + esc(state.verification_records.length) +
-    " in the local registry. This records admission only; a zero count is not a failed scientific claim.</p>");
+  return section("Canonical verification registry", '<p><strong>0 canonical verification records for this claim</strong> · '+
+    "0 in the verified empty local snapshot. Nonempty or changed snapshots are unsupported and shown as unavailable. "+
+    "This records admission only; a zero count is not a failed scientific claim.</p>");
 }
 
 function fixedLocalLink(path, label) {
@@ -592,18 +607,12 @@ async function load() {
     await Promise.all([
       fetch("../registry/verification-records.json").then(async res=>{
         if (!res.ok) throw new Error("Canonical registry unavailable");
-        const data=await res.json();
-        if (!Array.isArray(data.verification_records)) throw new Error("Invalid canonical registry");
-        state.verification_records=data.verification_records;
+        state.verification_records=await readCanonicalSnapshot(await res.arrayBuffer());
         state.canonicalAvailable=true;
-      }).catch(()=>{state.canonicalAvailable=false;}),
+      }).catch(()=>{state.verification_records=[];state.canonicalAvailable=false;}),
       fetch("./auxiliary-review.json").then(async res=>{
         if (!res.ok || !globalThis.crypto?.subtle) throw new Error("Auxiliary snapshot unavailable");
-        const raw=await res.arrayBuffer();
-        const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)))
-          .map(v=>v.toString(16).padStart(2,"0")).join("");
-        if (hash!==AUXILIARY_SHA256) throw new Error("Auxiliary snapshot mismatch");
-        state.auxiliary=JSON.parse(new TextDecoder().decode(raw));
+        state.auxiliary=await checkedJsonSnapshot(await res.arrayBuffer(),AUXILIARY_SHA256);
       }).catch(()=>{state.auxiliary=null;}),
     ]);
     state.records = makeRecords();
@@ -675,6 +684,7 @@ if (typeof module !== "undefined" && module.exports) {
     evidenceHtml,
     discoveryHtml,
     entityHtml,
+    readCanonicalSnapshot,
   };
 } else {
   start();

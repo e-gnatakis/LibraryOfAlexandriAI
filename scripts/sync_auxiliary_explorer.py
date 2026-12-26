@@ -8,6 +8,7 @@ from inspect_evidence import ROOT, checked, read_json
 from build_claim_export import encode
 
 OUTPUT = ROOT / "web/auxiliary-review.json"
+CANONICAL_PIN = "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
 RESULT_PIN = "21092c7eb3e503aec589a4e7628ebc47b2995d2d2f247e51d751ecef86290faa"
 
 
@@ -37,7 +38,11 @@ def main():
     args=parser.parse_args()
     expected=render()
     if args.check:
-        if OUTPUT.read_bytes()!=expected or ('const AUXILIARY_SHA256 = "'+sha256(expected).hexdigest()+'";') not in (ROOT/"web/app.js").read_text():
+        app=(ROOT/"web/app.js").read_text()
+        canonical=checked(ROOT,"registry/verification-records.json",CANONICAL_PIN)
+        if (read_json(canonical)["verification_records"] or OUTPUT.read_bytes()!=expected
+                or ('const CANONICAL_EMPTY_SHA256 = "'+CANONICAL_PIN+'";') not in app
+                or ('const AUXILIARY_SHA256 = "'+sha256(expected).hexdigest()+'";') not in app):
             parser.exit(1,"Auxiliary explorer snapshot or browser pin drift; regenerate snapshot and update browser pin\n")
         print("Auxiliary explorer view matches pinned archive and result")
     else:

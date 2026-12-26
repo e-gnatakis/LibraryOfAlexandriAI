@@ -120,6 +120,16 @@ async function check(browser, width) {
     assert.equal(await page.getByText("Canonical registry unavailable; no count inferred.",{exact:true}).count(),1);
     assert.equal(await page.locator(".aux-case").count(),0);
     await page.close();
+    const forged=await browser.newPage({viewport:{width:390,height:860}});
+    await forged.route("**/registry/verification-records.json", route=>route.fulfill({
+      contentType:"application/json",body:JSON.stringify({schema_version:"0.1",last_updated:"2026-12-19",
+        verification_records:[{claim:{reference:{kind:"library_entity",value:"claim-noaa-marine-co2-decade-contrast"}}}]})
+    }));
+    await forged.goto("http://127.0.0.1:8039/web/?record=noaa-marine-co2-decade-contrast");
+    await forged.getByText("Canonical registry unavailable; no count inferred.",{exact:true}).waitFor();
+    assert.equal(await forged.getByText("1 canonical verification records for this claim",{exact:true}).count(),0);
+    assert.equal(await forged.getByText("Synthetic off-by-one control",{exact:true}).count(),1);
+    await forged.close();
   } finally {
     await browser.close();
   }

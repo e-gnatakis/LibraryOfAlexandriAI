@@ -46,15 +46,17 @@ With the same local server, run `CHROMIUM=/path/to/chrome node tests/evidence-re
 ## NOAA evidence and provenance in the Explorer
 
 Open `/web/index.html?record=noaa-marine-co2-decade-contrast`. The discovery
-and linked claim entity show the actual local canonical registry count (zero
-is not a failed scientific claim), published NOAA source citation and hashes,
+and linked claim entity show the actual **pinned empty canonical registry**
+count (zero is not a failed scientific claim), published NOAA source citation and hashes,
 separate derived arithmetic, and separately labelled archived finite ACCEPTED
 and synthetic REJECTED control. The graph's NOAA claim detail links to that
 record. Other claim records do not inherit the NOAA auxiliary evidence.
 
 The view is generated from the reviewed local archive/result pins. The browser
 checks the snapshot byte hash via Web Crypto and shows an explicit unavailable
-message if the hash check, source or canonical registry load fails. This
+message if the hash check, source or canonical registry load fails. The
+current zero-only UI rejects nonempty or changed canonical bytes, including
+partial fabricated records, rather than displaying a count. This
 local preview is not an authenticated publisher, a scientific evaluation or
 a new AXIOM replay. Links point to the source files and independent replay
 workflow. Dataset and artifact records show available DOI, licenses and SHA
