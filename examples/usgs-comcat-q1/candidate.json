@@ -1,0 +1,33 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "usgs-comcat-2024-q1-us-reviewed-depth-summary",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Reported depth summaries by magnitude type in a fixed USGS ComCat snapshot",
+  "claim": "In the exact US-contributor ComCat CSV for reviewed earthquake events with reported magnitude at least 6 in 2024 Q1, the 23 mww records have a reported-depth median of 31 km and range 9.471 to 621.081 km; the one mb record has reported depth 10 km.",
+  "scope": "Fixed returned CSV, 24 distinct IDs, 2024-01-01T00:00:00Z to 2024-03-31T23:59:59.999Z inclusive, contributor=us, all net/locationSource/magSource us, earthquake, reviewed and preferred mag >=6. All 24 reported depths present; keep mww and mb separate. No catalog completeness or magnitude conversion.",
+  "claim_origin": "local_descriptive_calculation",
+  "limitations": [
+    "Exact returned source snapshot only; catalog may revise past events and the API version is not a permanent data edition.",
+    "Reported hypocenter depth reference and fixed estimates may differ; no raw measurement replication or uncertainty propagation.",
+    "Magnitude method strata are separate; mb is one observation. No hazard forecast, causal or population inference.",
+    "USGS reviewed source status is not Library scientific review. Agency data reuse policy recorded, no dataset-specific license or independent legal approval assigned."
+  ],
+  "provenance": "Credit U.S. Geological Survey, ANSS Comprehensive Earthquake Catalog (ComCat), US contributor. Official FDSN CSV query retrieved 2026-12-26T05:06:14Z, response dated 05:06:12Z, API version 2.9.0. All rows identify network, location and magnitude source us. USGS general source policy covers agency-authored or produced data, not all third-party material.",
+  "evidence": [
+    {
+      "id": "ev-usgs-comcat-2024-q1-us-depth-csv",
+      "type": "official_dataset",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01T00:00:00Z&endtime=2024-03-31T23:59:59.999Z&minmagnitude=6&eventtype=earthquake&reviewstatus=reviewed&contributor=us&orderby=time-asc",
+      "supports": "Exact USGS CSV response: event IDs, UTC times, preferred magnitude and type, reported depth in km, event review/type and network source fields.",
+      "locator": "All 24 returned data lines 2–25; depth, magType, mag, time, id, type, status, net, locationSource and magSource columns.",
+      "artifact_sha256": "de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e",
+      "license_declared": null,
+      "license_source_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    }
+  ],
+  "evidence_ids": [
+    "ev-usgs-comcat-2024-q1-us-depth-csv"
+  ],
+  "proposed_difference_ppm": null
+}
