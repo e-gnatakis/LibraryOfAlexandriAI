@@ -29,9 +29,9 @@ PINS = {NOTE:'3dee01c8796710cee4d11b5f5abc6d84a5b67d97cabb0e5d7c61c1ce874b0863',
         REPORT:'cd19771b0b80c5f31d3ae88a9b705839ad13053861094aedf36ea789631bf2cd'}
 REPLAY_PIN = '76b022d71e83334396f607efe5b0157b8075a568dd7779705cefe3614d47957c'
 TEST_PIN = '6e2764e618c9ef315c240bec27c0a5e95e9803817b9d7ca6c0a3e94dbf79e812'
-CATALOG_PIN = '7bb4f2384bff85d958b5c0078eb86807058afdd7b19a15589061be4c190a6cd0'
-SNAPSHOT_PIN = '190bca8fef330fa2b8d6456bf6ff9008d3dc8c15fa8ea898d122aacdada9abad'
-SAFE_PIN = 'dd442a2f4cd7ab73eca2c6041baf28586335f7b8110926396742bd288d39d660'
+CATALOG_PIN = 'ab7b205f03cd0a3450a9512e65407fc35707f5d21d88c82e5c7b1379910bbb55'
+SNAPSHOT_PIN = 'b26a39b398617c826aa59a790c34c67c03afd938cf69e2e2269b223c576be242'
+SAFE_PIN = '6ba2a3289a4e68978c873cf9c11271df48e987122acacd9ac76274dded0a9144'
 QUERY = '10.1063/5.0279860'
 IDENTITY = 'stefan-boltzmann-codata2022-prefix-01'
 LAUNCH = '''import importlib, runpy, sys
@@ -165,9 +165,9 @@ def verify(path):
     require(catalog.PIN==CATALOG_PIN and safe.MANIFEST==SAFE_PIN,'presentation manifest differs')
     snapshot=checked(ROOT,'web/research-candidates.json',SNAPSHOT_PIN)
     view=catalog.catalog()
-    require(encode(view)==snapshot and len(snapshot)==50140 and
-            view['coverage']=={'bibliographic_identities':6,'claim_candidates':5} and
-            sum(len(c['reports']) for c in view['claims'])==7 and
+    require(encode(view)==snapshot and len(snapshot)==57649 and
+            view['coverage']=={'bibliographic_identities':6,'claim_candidates':6} and
+            sum(len(c['reports']) for c in view['claims'])==8 and
             all(view[k] is False for k in ('network_used','report_replay_performed','registry_mutated','scientific_truth_established','canonical_promotion_authorized')),
             'catalog export or scope differs')
     query=catalog.catalog(query=QUERY)
@@ -194,14 +194,14 @@ def verify(path):
     except Blocked as exc:
         raise ValueError('AXIOM checkout changed during execution') from exc
     require(registry_hashes()==before and canon()==[],'registry mutated or canonical count differs')
-    return {'status':'PASS','claim_id':IDENTITY,'axiom_commit':AXIOM_COMMIT,'axiom_tree':AXIOM_TREE,
+    return {'status':'PASS','presentation_acceptance_version':'0.7','claim_id':IDENTITY,'axiom_commit':AXIOM_COMMIT,'axiom_tree':AXIOM_TREE,
             'execution_mode':'isolated_source_direct','actual_axiom_replay_performed':True,
             'source_tree_files_verified_before_and_after':117,'source_tree_bytes_verified_before_and_after':835327,
             'report_bytes':5575,'artifact_sha256':PINS,'repinned_source_mutation_refused':True,
             'independent_archive_scope_tests_passed':3,'catalog_manifest_sha256':CATALOG_PIN,
             'catalog_snapshot_sha256':SNAPSHOT_PIN,'safe_manifest_sha256':SAFE_PIN,
             'actual_loopback_snapshot_match':True,'raw_artifact_routes_denied':4,
-            'bibliographic_identities':6,'claim_candidates':5,'archived_reports':7,'canonical_records':0,
+            'bibliographic_identities':6,'claim_candidates':6,'archived_reports':8,'canonical_records':0,
             'catalog_view_replayed_report':False,'browser_execution_performed':False,
             'bibliographic_status':'DISCOVERED','candidate_review_status':'UNREVIEWED','candidate_intake_calculation':'NOT_PERFORMED',
             'source_binary_sha256':None,'source_identity_authenticated':False,'physical_law_derived':False,

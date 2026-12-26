@@ -266,6 +266,95 @@
   "claims": [
     {
       "archive": {
+        "path": "examples/manual-bibliography/atg-unit-distance-bridge-claim.json",
+        "sha256": "8447acd1a298dec66815d722cd9bf94ee8a0df032aeea80fc6418ce436a6538d"
+      },
+      "bibliographic_context": [],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "For points (a+b*r/2,b*r/2), a,b in {0,1,2}, with r real and r^2=2, both conjugate embeddings have exactly 12 unit-distance edges. The corresponding independent two-valued ATG edge-wire product has conditional weight 12, maximum grouped local dimension 16, and exact flattening ranks 4, 16, 4096 for vertex cuts {0}, {4}, {0,2,4,6,8} respectively, in a-major then b order.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-atg-dec11-manuscript",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "OpenAI Dec 11 2026 edition (manuscript date Dec 9); Introduction, Copying an index in the plane; theorem Planar spectral functionals and the two-error bound; corollary Lower bound per copy. Observed TeX Git blob 0a77d073455e0aad605714aed0fc009598b633a6.",
+            "supports": "Primary ATG definitions for independent shared indices, half-perimeter wire weight, and conditional two-error lower bound for fixed tensors; only used as cited definitions/premises, not re-proved.",
+            "type": "primary_manuscript",
+            "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-atg-unit-distance-manuscript",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "OpenAI May 20 2026 primary manuscript; Theorem 1.1 and sections on K=L(i), conjugation and projection.",
+            "supports": "Primary unit-distance manuscript motivates number-field projection and norm-one geometry; the full existence theorem is not a claim of this finite replay.",
+            "type": "primary_manuscript",
+            "url": "https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf"
+          },
+          {
+            "artifact_sha256": "9ee5626546ab41cb9c4fe29adf45e743b7444b34311291d78fbeb0f4405fa6e9",
+            "id": "ev-atg-axiom-source-metadata",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact merged AXIOM #93 source metadata sidecar; no third-party source binary bytes.",
+            "supports": "Frozen metadata-only source mapping, grid, formal residual identity, expected finite controls, and source binary pins unavailable.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/42c5bb3ed5c2951b4b512cdc5416faf65612e0da/research/atg-unit-distance-bridge/source-metadata.json"
+          },
+          {
+            "artifact_sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26",
+            "id": "ev-atg-axiom-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "Exact merged 6730-byte AXIOM report; source/producer/scientific/canonical authority flags false; finite checks not native verification.",
+            "supports": "Native residual identity ACCEPTED, two formal negatives REJECTED, all three independent certificate mutations refused; exact finite 36-pair graph, 12 edges in both embeddings, dimensions and three cut ranks; relaxed original squared-distance range [1/2,5] INCONCLUSIVE.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/42c5bb3ed5c2951b4b512cdc5416faf65612e0da/research/atg-unit-distance-bridge/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-atg-dec11-manuscript",
+          "ev-atg-unit-distance-manuscript",
+          "ev-atg-axiom-source-metadata",
+          "ev-atg-axiom-report"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "atg-unit-distance-bridge-01",
+        "limitations": [
+          "The full ATG two-error theorem, unit-distance theorem, general number-field theorem and physical law are not verified; no universal tensor cost or fixed-local-dimension superlinear result is asserted.",
+          "The native polynomial identity and its two deliberately false unrestricted-variable identities have certificate outcomes ACCEPTED/REJECTED/REJECTED. The finite graph, irrationality argument and sparse cut ranks are distinct, not native certificates.",
+          "No source binary SHA-256, source authentication or fresh external retrieval; observed ATG TeX Git blob SHA-1 is not a raw PDF SHA-256.",
+          "The two manuscripts are linked as primary evidence, not bibliographic queue entries: no exact DOI or arXiv version identity has been confirmed for either. The separately published unit-distance remarks/companion paper is not the OpenAI primary proof.",
+          "No raw paper text, PDF, external code or data is archived; the observed openai/math repository root LICENSE is Apache-2.0, but its paper-specific scope is not inferred here. No new license grant for these original candidate files.",
+          "Candidate only; no scientific truth, independent scientific peer review or canonical admission."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Source-conditioned original finite construction in AXIOM #93 merged at 42c5bb3ed5c2951b4b512cdc5416faf65612e0da; exact source-direct independent Library caller replay from that clean merged checkout reproduced all 6730 report bytes. Generic intake never calculates or replays this report.",
+        "scope": "One fixed finite construction. Native AXIOM establishes only the formal residual identity over Q[a,b,r]; the root relation and elementary irrationality argument are separate premises for the unit predicate. The 36 unordered finite pairs, edge set, dimensions, and three sparse flattening ranks are independently recomputable non-native arithmetic. The relaxed r in [-2,2] control omits the root premises: the original unreduced squared distance at da=db=1 ranges over [1/2,5], so unit classification is INCONCLUSIVE. Formal negative witnesses for unrestricted variables are not counterexamples under r^2=2.",
+        "status": "candidate",
+        "title": "Conditional ATG unit-distance bridge on a nine-point quadratic grid"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-atg-axiom-report",
+          "path": "examples/manual-bibliography/atg-unit-distance-bridge-report.json",
+          "recorded_scope": "Native residual identity ACCEPTED, two formal negatives REJECTED, all three independent certificate mutations refused; exact finite 36-pair graph, 12 edges in both embeddings, dimensions and three cut ranks; relaxed original squared-distance range [1/2,5] INCONCLUSIVE.",
+          "replayed_by_view": false,
+          "sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/42c5bb3ed5c2951b4b512cdc5416faf65612e0da/research/atg-unit-distance-bridge/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
         "path": "examples/manual-bibliography/count-catcher-nohint-claim.json",
         "sha256": "dddbb279bebdca805729745eb6989a5416d1265337e06f974787ed8b256c8176"
       },
@@ -829,10 +918,10 @@
   ],
   "coverage": {
     "bibliographic_identities": 6,
-    "claim_candidates": 5
+    "claim_candidates": 6
   },
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG/0.1",
-  "manifest_sha256": "7bb4f2384bff85d958b5c0078eb86807058afdd7b19a15589061be4c190a6cd0",
+  "manifest_sha256": "ab7b205f03cd0a3450a9512e65407fc35707f5d21d88c82e5c7b1379910bbb55",
   "network_used": false,
   "query": "",
   "registry_mutated": false,

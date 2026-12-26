@@ -22,7 +22,7 @@ All rows are DISCOVERED, claim status null, calculation NOT_PERFORMED and no sou
 ## Find recorded research candidates
 
 `python scripts/research_candidate_catalog.py` emits JSON for the pinned manual
-research candidate catalog, with six exact bibliographic identities and five
+research candidate catalog, with six exact bibliographic identities and six
 distinct generic claim candidates. For example:
 
 ```sh
@@ -31,12 +31,13 @@ python scripts/research_candidate_catalog.py --query 10.2307/1005532
 python scripts/research_candidate_catalog.py --query 2607.00815v2
 python scripts/research_candidate_catalog.py --query longley
 python scripts/research_candidate_catalog.py --query 10.1063/5.0279860
+python scripts/research_candidate_catalog.py --query atg-unit-distance-bridge-01
 ```
 
 Search is case-insensitive substring matching on recorded fields, including
 explicit bibliographic context links; these are navigation annotations, not
 inferred scientific graph relations. The manifest is explicit, byte pinned
-and version controlled. It lists actual existing notes, claims and seven
+and version controlled. It lists actual existing notes, claims and eight
 archived reports; it is not a filesystem scan or a complete publication
 catalog. New entries require a reviewed manifest/pin change. Older v0.1
 notes retain their original date precision and the Ramsey versions remain
@@ -52,3 +53,5 @@ attribution context, not an assertion that the separately retrieved R source
 has the same lineage. Count-catcher's repository regression is not its paper
 theorem; Paley17 is a lower bound only; Longley is the standalone benchmark
 report. Stefan–Boltzmann is a conditional exact prefix check; its coarse physical premise is INCONCLUSIVE even though separate native universal assertions are rejected. The catalog view is read-only and canonical records are unchanged.
+
+ATG is a separate generic candidate with two primary manuscript source links and exact archived AXIOM metadata and report. No confirmed DOI or exact arXiv identity is recorded; no bibliographic identity is invented. Native residual checks, finite non-native arithmetic and coarse INCONCLUSIVE classification remain distinct.

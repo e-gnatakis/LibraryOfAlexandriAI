@@ -14,8 +14,8 @@ import candidate_intake as intake
 import local_query_api as api
 import safe_explorer as safe
 
-FROZEN='examples/local-acceptance/frozen-targets-v06.json'
-PIN='206b7eb29b09cb75a5545a7e6ecb5752540d15070502eaa21b9621f6ff8dfec6'
+FROZEN='examples/local-acceptance/frozen-targets-v07.json'
+PIN='3582719c972ea342d191dee62468dd1ca70f88d86128ef06ca67efca388506e7'
 
 
 def run(script,*args):
@@ -98,7 +98,7 @@ def acceptance():
     passed('local_scoped_calculation_and_source_history_replay',{'reports':results,'fresh_external_source_retrieval_performed':False})
     after=registry_hashes();require(before==after,'registry bytes changed during journey');canonical=read_json((ROOT/'registry/verification-records.json').read_bytes())['verification_records'];require(len(canonical)==expected['canonical_records']==0,'unexpected canonical record count')
     passed('registry_graph_canonical_unchanged',{'registry_file_sha256':after,'canonical_records':0})
-    return {'format':'LIBRARY-LOCAL-ACCEPTANCE/0.6','frozen_targets_sha256':PIN,'environment':{'python':sys.version.split()[0],'jsonschema':version('jsonschema')},'checks':checks,
+    return {'format':'LIBRARY-LOCAL-ACCEPTANCE/0.7','frozen_targets_sha256':PIN,'environment':{'python':sys.version.split()[0],'jsonschema':version('jsonschema')},'checks':checks,
             'not_run':[{'capability':'actual_browser_chrome_navigation','reason':'Separate real Chrome CI suite; this local acceptance command does not execute a browser.'},{'capability':'fresh_external_source_retrieval_or_full_CODATA_raw_table_check','reason':'Pinned offline source/profile only.'},{'capability':'AXIOM_or_Lean_backend_reexecution','reason':'Separate dedicated CI workflows; packet checks here replay bounded local calculations only.'},{'capability':'independent_scientific_review_and_reviewer_authentication','reason':'External scientific/governance gate; synthetic fixture decisions are not real review.'},{'capability':'public_hosting_and_authentication','reason':'Local loopback profile, not public production.'},{'capability':'legal_reuse_project_license_and_full_accessibility','reason':'Separate unresolved rights, governance and accessibility review gates.'}],
             'canonical_promotion_authorized':False,'scientific_truth_established':False,'public_release_authorized':False}
 

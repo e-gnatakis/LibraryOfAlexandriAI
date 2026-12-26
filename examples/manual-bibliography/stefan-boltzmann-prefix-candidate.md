@@ -66,3 +66,5 @@ truth/canonical admission. It is not the previous installed-wheel replay or a
 fresh-install test. The separate historical v0.6 local acceptance report still
 correctly marks AXIOM backend reexecution NOT_RUN. These new paths do not expand
 the limited license grant.
+
+The joined command now checks the explicit current v0.7 presentation pins and records that version. See [local acceptance history](../local-acceptance/README.md#historical-v06-acceptance-target) for the exact v0.6 reproduction checkout. The AXIOM #92 backend and case-specific artifact pins remain unchanged.
