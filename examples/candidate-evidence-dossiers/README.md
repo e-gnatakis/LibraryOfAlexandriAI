@@ -25,3 +25,11 @@ The [independent frozen associations](frozen-associations.json) SHA-256 `e902225
 ```sh
 python -B -m unittest discover -s tests -p test_candidate_evidence_dossiers.py -v
 ```
+
+## Human browser view
+
+Start the safe local Explorer with `python -B scripts/safe_explorer.py --port 8767`, open `http://127.0.0.1:8767/web/`, and follow **Reproducible Candidate Evidence**. The historical Candidate Discovery page also links to this separate view. All original historical submissions are untouched; this page shows the newer linked scoped results without adding graph claims or canonical admissions.
+
+The browser verifies the exact 36,755-byte CLI dossier export before showing results, with the same SHA-256 as above. It presents separate intake and arithmetic status, exact values, source locator/terms/digest, report and candidate/queue pins, all open obligations and explicit USGS recorded-repeat versus synthetic-control distinctions. Use the exact candidate selector to narrow the view, or download the **complete original** JSON bytes. The browser does not execute calculations, fetch external sources or use a backend; recorded HTTPS source links require a user click. Missing/tampered archive bytes hide all dossier results and download controls. The local safe server separately validates exact allowlisted assets; it does not expose arbitrary research-file paths.
+
+The [browser target fixture](../candidate-evidence-browser/frozen-targets.json) was frozen before UI implementation. `python -B -m unittest discover -s tests -p test_candidate_evidence_browser_data.py -v` independently rebuilds the exact browser data via the local dossier CLI implementation. CI exercises actual Chrome at desktop and mobile widths 1280/390/320: linked navigation, fixed candidate selection, source links, exact scoped outcomes, 14 open obligations, keyboard focus, exact download bytes, missing/tampered archive, no automatic external requests and no horizontal overflow. This is a local read-only UI, not an external source authorization, public service, comprehensive accessibility audit or independent scientific review.
