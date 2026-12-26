@@ -1,5 +1,6 @@
 """Offline cross-run provider state and fail-closed controls."""
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -36,6 +37,10 @@ class ProviderGateTests(unittest.TestCase):
             self.assertEqual(g.call("opencitations",Q)["http_status"],403)
             fetch.assert_called_once_with("opencitations",Q)
         self.stamp="2026-12-28T00:00:00Z"
+        with patch.object(p,"fetch") as fetch:
+            self.assertEqual(self.gate().call("crossref",Q)["outcome"],"PROVIDER_DEFERRED")
+            fetch.assert_not_called()
+        self.stamp="2026-12-28T00:00:01Z"
         g=self.gate()
         with patch.object(p,"fetch",return_value=p.failed("crossref",Q,self.stamp,503,"HTTP_ERROR",120)) as fetch:
             self.assertEqual(g.call("crossref",Q)["http_status"],503)
@@ -87,6 +92,26 @@ class ProviderGateTests(unittest.TestCase):
         with p.run_guard(self.root,provider_gate=True) as prior:
             self.assertTrue(prior)
             with self.assertRaises(ValueError): self.gate(not prior)
+
+    def test_explicit_prior_cannot_initialize_new_rate_state(self):
+        prior=self.root/"prior.json"
+        raw=p.encoded(p.build([p.failed("arxiv",AR,self.stamp,None,"NETWORK_UNAVAILABLE")]))
+        prior.write_bytes(raw)
+        fresh=self.root/"new"; fresh.mkdir()
+        args=["paper_inbox.py","live","--category",AR["category"],"--from",AR["from"],"--until",AR["until"],
+              "--rate-state-dir",str(fresh),"--prior",str(prior),"--prior-sha256",p.digest(raw),"--output",str(self.root/"out.json")]
+        with patch.object(sys,"argv",args),patch.object(p,"fetch") as fetch:
+            with self.assertRaises(SystemExit) as ex: p.main()
+            self.assertEqual(ex.exception.code,2); fetch.assert_not_called()
+        self.assertFalse((fresh/p.ProviderGate.NAME).exists())
+
+    @unittest.skipUnless(hasattr(os,"mkfifo"),"POSIX FIFO test")
+    def test_nonregular_legacy_stamp_rejected(self):
+        path=self.root/".paper-inbox-last-arxiv"
+        os.mkfifo(path)
+        with self.assertRaises(ValueError):
+            with p.run_guard(self.root,provider_gate=True): self.fail("FIFO admitted")
+        self.assertFalse((self.root/".paper-inbox-run.lock").exists())
 
 
 if __name__=="__main__": unittest.main()

@@ -524,7 +524,7 @@ class ProviderGate:
             entry={"reason":"UNKNOWN_RETRY_AFTER","until":None}
         else:
             require(delay is None or (type(delay) is int and delay>=0),"invalid retry duration")
-            wait=max(self.COOLDOWN[source],delay or 0)
+            wait=max(self.COOLDOWN[source],delay+1 if delay is not None else 0)  # UTC clock truncates fractional seconds
             try:
                 until=(utc(finish)+timedelta(seconds=wait)).strftime("%Y-%m-%dT%H:%M:%SZ")
                 entry={"reason":"TIMED","until":until}
@@ -578,13 +578,21 @@ def run_guard(root,*,provider_gate=False):
     try:
         require(not stamp.is_symlink(),"invalid rate state")
         previously_ran=stamp.exists()
+        if previously_ran:
+            info=stamp.lstat()
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink==1,"invalid rate state")
         if previously_ran and not provider_gate:
             previous=utc(read_bounded(stamp,64).decode().strip())
             require((datetime.now(timezone.utc)-previous).total_seconds()>=4,"arXiv cooldown; defer")
         # Conservatively account for request even when it fails; UTC seconds
         # are truncated, hence four-second observed delta before next run.
-        with stamp.open("wb") as f:
-            f.write((now()+"\n").encode())
+        fd,tmp=tempfile.mkstemp(prefix=".last-arxiv-",dir=root)
+        try:
+            with os.fdopen(fd,"wb") as f:
+                f.write((now()+"\n").encode()); f.flush(); os.fsync(f.fileno())
+            os.replace(tmp,stamp)
+        finally:
+            if os.path.exists(tmp): os.unlink(tmp)
         yield previously_ran
     finally:
         lock.unlink()
@@ -616,7 +624,7 @@ def main():
             require(not any(b["synthetic"] for b in old),"synthetic and live batches must remain separate")
             require(len(old)+12<=MAX_BATCHES,"snapshot cap; retain historical archive and start new bounded run")
             with run_guard(a.rate_state_dir,provider_gate=True) as previously_ran:
-                gate=ProviderGate(a.rate_state_dir,allow_create=not previously_ran)
+                gate=ProviderGate(a.rate_state_dir,allow_create=not previously_ran and a.prior is None)
                 out=encoded(run_live(a.category,a.start,a.until,old,gate))
             require(len(out)<=MAX_SNAPSHOT,"snapshot size cap")
             with a.output.open("xb") as f: f.write(out)
