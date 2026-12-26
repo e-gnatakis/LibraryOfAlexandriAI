@@ -1,0 +1,680 @@
+{
+  "bibliography": [
+    {
+      "archive": {
+        "path": "examples/manual-paper-candidates/ramsey-lrat-bibliography.json",
+        "sha256": "d85720e7d676b55ee70e453400752106a8f83208ada92fa1f1ef2d69530fd8dc"
+      },
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "identity": "arxiv:2607.00815v1",
+      "observations": [
+        {
+          "abstract_reported_ramsey_value": "R(4,4)=18",
+          "article_license": "arXiv non-exclusive distribution (arXiv only)",
+          "article_license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+          "authors": [
+            "Stefan Szeider"
+          ],
+          "declared_doi": "10.48550/arXiv.2607.00815",
+          "discovery_method": "manual-primary-source-metadata-inspection",
+          "identity": "arxiv:2607.00815v1",
+          "observed_utc_date": "2026-12-26",
+          "submitted_utc": "2026-07-01T11:41:01Z",
+          "title": "LRAT-Catcher: Importing SAT Solver Certificates into Lean4 by Reflection",
+          "url": "https://arxiv.org/abs/2607.00815v1"
+        }
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-paper-candidates/ramsey-lrat-bibliography.json",
+        "sha256": "d85720e7d676b55ee70e453400752106a8f83208ada92fa1f1ef2d69530fd8dc"
+      },
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "identity": "arxiv:2607.00815v2",
+      "observations": [
+        {
+          "abstract_reported_ramsey_value": null,
+          "article_license": "arXiv non-exclusive distribution (arXiv only)",
+          "article_license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+          "authors": [
+            "Stefan Szeider"
+          ],
+          "declared_doi": "10.48550/arXiv.2607.00815",
+          "discovery_method": "manual-primary-source-metadata-inspection",
+          "identity": "arxiv:2607.00815v2",
+          "observed_utc_date": "2026-12-26",
+          "submitted_utc": "2026-09-07T06:27:52Z",
+          "title": "Streaming LRAT Certificates into Lean Theorems",
+          "url": "https://arxiv.org/abs/2607.00815v2"
+        }
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-bibliography/count-catcher-v1.json",
+        "sha256": "6593eb945fa3c65d95957108d0f0d95d411a266751baab4a3591d472d11269da"
+      },
+      "arxiv_base": "2610.36196",
+      "calculation_status": "NOT_PERFORMED",
+      "citation_count": null,
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "identity": "arxiv:2610.36196v1",
+      "observations": [
+        {
+          "authors": [
+            "Johannes K. Fichte",
+            "Stefan Szeider"
+          ],
+          "date_events": [
+            {
+              "event": "version_submitted",
+              "value": "2026-10-26T19:34:36Z"
+            }
+          ],
+          "declared_doi": "10.48550/arxiv.2610.36196",
+          "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+          "identity": "arxiv:2610.36196v1",
+          "kind": "preprint",
+          "priority_reason": "Contemporary research on formally checking model-counting certificates, relevant to AXIOM provenance and proof verification. No published count or performance claim evaluated.",
+          "rights": {
+            "declaration": "arXiv non-exclusive distribution (arXiv only)",
+            "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+          },
+          "source": {
+            "locator": "Versioned metadata: title, authors, citation identifier, DataCite DOI, submission history and view-license link",
+            "method": "manual-official-web-metadata-inspection",
+            "observed_utc": "2026-12-26T09:23:52Z",
+            "role": "preprint-metadata",
+            "url": "https://arxiv.org/abs/2610.36196v1"
+          },
+          "title": "count-catcher: Lean Theorems from Model Counting Certificates"
+        }
+      ],
+      "open_obligations": [
+        "independent source/rights verification",
+        "determine publication/review/retraction status",
+        "separately scope any scientific claim and its actual evidence"
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-paper-candidates/longley-1967-bibliography.json",
+        "sha256": "ed1ab1d41e5074b0fe35608d1b18a17685908bacab768a224576f19bd1bc2afb"
+      },
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "identity": "doi:10.1080/01621459.1967.10500896",
+      "observations": [
+        {
+          "authors": [
+            "James W. Longley"
+          ],
+          "dates": {
+            "note": "The publisher distinguishes the original issue from its later online-publication date. These describe different events, not competing years for the original publication.",
+            "online_publication_date": "2012-04-10",
+            "original_issue_year": 1967
+          },
+          "discovery_method": "manual-primary-source-metadata-inspection",
+          "identity": "doi:10.1080/01621459.1967.10500896",
+          "observed_utc_date": "2026-12-26",
+          "sources": [
+            {
+              "locator": "Volume 62, 1967 - Issue 319; Pages 819-841; Published online: 10 Apr 2012; author and title",
+              "role": "publisher-bibliographic-metadata",
+              "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1967.10500896"
+            },
+            {
+              "locator": "Reference; Dataset Information, Data and Model",
+              "role": "official-benchmark-attribution",
+              "url": "https://itl.nist.gov/div898/strd/lls/data/Longley.shtml"
+            },
+            {
+              "locator": "Additional Information: early use of this data to test least-squares computational accuracy",
+              "role": "official-historical-context",
+              "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/i-Longley.shtml"
+            }
+          ],
+          "title": "An Appraisal of Least Squares Programs for the Electronic Computer from the Point of View of the User"
+        }
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-bibliography/dorsey-1944.json",
+        "sha256": "2d3dbaf227efbc556257110bd753054c8d39a122afdc1b6dc55b7ae2d0f1cf58"
+      },
+      "arxiv_base": null,
+      "calculation_status": "NOT_PERFORMED",
+      "citation_count": null,
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "identity": "doi:10.2307/1005532",
+      "observations": [
+        {
+          "authors": [
+            "N. Ernest Dorsey"
+          ],
+          "date_events": [
+            {
+              "event": "original_issue",
+              "value": "1944"
+            }
+          ],
+          "declared_doi": "10.2307/1005532",
+          "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+          "identity": "doi:10.2307/1005532",
+          "kind": "journal-article",
+          "priority_reason": "Historical reference identified in NIST Michelso dataset documentation (Dorsey 1944, Table 22); no inference of raw identity with the separately documented R morley data or whole-paper claim.",
+          "rights": {
+            "declaration": null,
+            "url": null
+          },
+          "source": {
+            "locator": "Publisher-provided issue table of contents: Transactions of the American Philosophical Society volume 34, issue 1, October 1944; item 2, pp. 1–110, title/author/DOI.",
+            "method": "manual-official-web-metadata-inspection",
+            "observed_utc": "2026-12-26T09:38:56Z",
+            "role": "publisher-metadata",
+            "url": "https://www.jstor.org/stable/i242032"
+          },
+          "title": "The Velocity of Light"
+        }
+      ],
+      "open_obligations": [
+        "independent source/rights verification",
+        "determine publication/review/retraction status",
+        "separately scope any scientific claim and its actual evidence"
+      ],
+      "peer_review_status": null,
+      "retraction_status": null,
+      "status": "DISCOVERED"
+    }
+  ],
+  "canonical_promotion_authorized": false,
+  "claims": [
+    {
+      "archive": {
+        "path": "examples/manual-bibliography/count-catcher-nohint-claim.json",
+        "sha256": "dddbb279bebdca805729745eb6989a5416d1265337e06f974787ed8b256c8176"
+      },
+      "bibliographic_context": [
+        {
+          "identity": "arxiv:2610.36196v1",
+          "scope": "research context only; separate author repository regression"
+        }
+      ],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "The exact independently pinned author-repository nohint.cnf fixture at revision d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8, with 8 Boolean variables and 3 clauses, has exactly 196 satisfying assignments among all 256 total Boolean assignments, matching the independently sourced named expected output.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-count-catcher-v1-metadata",
+            "license_declared": "arXiv non-exclusive distribution (arXiv only)",
+            "license_source_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+            "locator": "v1 title, authors, abstract and submission history.",
+            "supports": "Versioned preprint metadata identifies the research topic, not this independent fixture result.",
+            "type": "primary_manuscript",
+            "url": "https://arxiv.org/abs/2610.36196v1"
+          },
+          {
+            "artifact_sha256": "057234d33bca330de7bcb272010633a339159fc178177d541f6b1f579fe9d4be",
+            "id": "ev-count-catcher-nohint-cnf",
+            "license_declared": null,
+            "license_source_url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/LICENSE",
+            "locator": "Exact named nohint regression input; 41 bytes and independent matching manifest SHA.",
+            "supports": "Exact author-repository concrete Boolean CNF for the scoped enumeration.",
+            "type": "research_artifact",
+            "url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/lean/test/data/nohint.cnf"
+          },
+          {
+            "artifact_sha256": "e61901b87cebd6a494c9ec3ee239eef1af9a465d7f20a920fb73d4f2cdd582a6",
+            "id": "ev-count-catcher-nohint-expected",
+            "license_declared": null,
+            "license_source_url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/LICENSE",
+            "locator": "Named count_models nohint line, 1679 bytes and matching manifest SHA.",
+            "supports": "Separate authored expected-output declaration of 196 models over 8 Boolean variables.",
+            "type": "research_artifact",
+            "url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/lean/test/expected/CountValid.out"
+          },
+          {
+            "artifact_sha256": "2b99453d62660820faf972f3cdf74507ad8b80cfc4f89cebc6f07d080f683364",
+            "id": "ev-count-catcher-nohint-test-name",
+            "license_declared": null,
+            "license_source_url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/LICENSE",
+            "locator": "Named nohint test declaration; exact repository revision and manifest entry.",
+            "supports": "Author source links the fixture to the named regression test, not an observed upstream execution.",
+            "type": "research_artifact",
+            "url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/lean/test/CountValid.lean"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-count-catcher-nohint-manifest",
+            "license_declared": null,
+            "license_source_url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/LICENSE",
+            "locator": "Entries for lean/test/data/nohint.cnf, lean/test/expected/CountValid.out and lean/test/CountValid.lean.",
+            "supports": "Author manifest lists the exact fixture, expected output and named test raw hashes.",
+            "type": "research_artifact",
+            "url": "https://github.com/leansolving/count-catcher/blob/d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8/MANIFEST"
+          },
+          {
+            "artifact_sha256": "3e2e77366d9c6893963e90bda0c72846663f005c0d22f655b0274c6a4c8817df",
+            "id": "ev-count-catcher-nohint-axiom-report",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "source, variables, clauses, domain, model counts, falsifying_intersection_sums_by_order, native comparison reports and scope.",
+            "supports": "Reviewed actual independent exact model count across bitmask, inclusion-exclusion and native finite grid applicable assignments, expected 196 accepted and adjacent 197 rejected.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/769298f1f62d152e0a15272c619dd417f3be1e3d/research/count-catcher-nohint-replay/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-count-catcher-v1-metadata",
+          "ev-count-catcher-nohint-cnf",
+          "ev-count-catcher-nohint-expected",
+          "ev-count-catcher-nohint-test-name",
+          "ev-count-catcher-nohint-manifest",
+          "ev-count-catcher-nohint-axiom-report"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "count-catcher-nohint-regression-model-count",
+        "limitations": [
+          "No CPOG/LRAT certificate checking, author Lean theorem execution, upstream software execution or verification of the full Count-catcher tool/preprint, competition benchmark or Latin-square count.",
+          "No upstream raw CNF, expected file, source code, proof certificate or manuscript copied into Library. Apache-2.0 repository code license and third-party NOTICE do not automatically grant unrelated rights.",
+          "Candidate only; no source or producer authentication, external scientific peer review or canonical admission. The versioned preprint metadata remains a separate discovery observation."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Manually inspected official arXiv:2610.36196v1 and author repository revision d2f6db13e111292fb5f9981f4d4b4184ab6bfcb8 exact manifest, CNF, expected output and named test metadata. This is a separate repository regression fixture, not a result attributed to the paper's main theorem. Reviewed AXIOM #87 merged at 769298f1f62d152e0a15272c619dd417f3be1e3d records exact bounded source fixture and native count replay.",
+        "scope": "One fixed author repository regression fixture only, checked across complete bitmask enumeration, inclusion-exclusion over falsifying assignment subcubes and native finite integer grid applicable assignment count. The native conclusion is deliberately tautological; ACCEPTED alone does not establish a model count. Exact counterexample to adjacent 197 used as deliberate negative.",
+        "status": "candidate",
+        "title": "One Count-catcher repository regression: exact concrete CNF model count"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-count-catcher-nohint-axiom-report",
+          "path": "examples/manual-bibliography/count-catcher-nohint-report.json",
+          "recorded_scope": "Reviewed actual independent exact model count across bitmask, inclusion-exclusion and native finite grid applicable assignments, expected 196 accepted and adjacent 197 rejected.",
+          "replayed_by_view": false,
+          "sha256": "3e2e77366d9c6893963e90bda0c72846663f005c0d22f655b0274c6a4c8817df",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/769298f1f62d152e0a15272c619dd417f3be1e3d/research/count-catcher-nohint-replay/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-bibliography/michelson-r-claim.json",
+        "sha256": "98a7d4dfab24d6fa9fab8fba8ad63adcc9905ee1f5815e649a48d4e0c784d2a8"
+      },
+      "bibliographic_context": [
+        {
+          "identity": "doi:10.2307/1005532",
+          "scope": "NIST benchmark attribution only; R source has distinct declared lineage"
+        }
+      ],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "For the exact independently pinned R morley table revision 90766, the 100 observations in their listed order, converted to millions of meters per second as (299000 + Speed)/1000, yield mean 749631/2500, sample variance 2341/375000, and centered lag-1 sample autocorrelation 2067289/3862650. These exact values match the separately published NIST Michelso mean and rounded standard deviation and lag-1 displays.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "6247b3d5551d71e2fb882d36a8803c497397a3c0e2ca05448d2b667f537b80b2",
+            "id": "ev-michelson-r-source",
+            "license_declared": null,
+            "license_source_url": "https://www.r-project.org/Licenses/",
+            "locator": "SVN revision 90766, 2122 bytes; 5 groups of 20 ordered integer-coded observations.",
+            "supports": "Exact R Project source table used in reviewed arithmetic replay; not NIST raw source.",
+            "type": "official_dataset",
+            "url": "https://svn.r-project.org/R/trunk/src/library/datasets/data/morley.tab?p=90766"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-michelson-r-documentation",
+            "license_declared": null,
+            "license_source_url": "https://www.r-project.org/Licenses/",
+            "locator": "Description, Format and Source sections; not the later Michelson-Morley experiment.",
+            "supports": "R documentation identifies coding and distinct historical attribution to Michelson 1882 Table 24, Stigler 1977 Table 6.",
+            "type": "research_artifact",
+            "url": "https://stat.ethz.ch/R-manual/R-patched/RHOME/library/datasets/html/morley.html"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-michelson-nist-values",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Certified Values, mean/sample standard deviation/lag-1 autocorrelation.",
+            "supports": "Separate NIST reference decimal comparison values for Michelso benchmark, no raw file retrieved.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/univ/certvalues/michelso.html"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-michelson-nist-method",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Certification Method and Definitions, sample variance denominator n-1 and lag1 denominator centered sum of squares.",
+            "supports": "NIST sample standard deviation and adjacent centered product lag-1 definition.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/univ/certmethdef/michelso.html"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-michelson-nist-attribution",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Dataset Information Reference; Dorsey, Transactions APS 34(1), pp.1–110.",
+            "supports": "NIST dataset metadata cites Dorsey 1944 Table 22, distinct attribution from R's citations.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/univ/michelso.html"
+          },
+          {
+            "artifact_sha256": "7daaea0daa21098b07cbd9933af62a8c4c0fd534c234fe5b3479ca79b81d9d7c",
+            "id": "ev-michelson-cross-source-replay",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "source, scope, integer_coded_aggregates, mean, sample_variance, lag1_autocorrelation, native_cases and adjacent false control.",
+            "supports": "Reviewed AXIOM actual R-source aggregate and five singleton native rational checks; NIST raw replay and identity false.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/e1a888ae2af082ae29163ebf8c600128800d34fa/research/michelson-r-replay/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-michelson-r-source",
+          "ev-michelson-r-documentation",
+          "ev-michelson-nist-values",
+          "ev-michelson-nist-method",
+          "ev-michelson-nist-attribution",
+          "ev-michelson-cross-source-replay"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "michelson-r-ordered-sample-statistics",
+        "limitations": [
+          "R documentation separately cites Michelson 1882 Table 24 and Stigler 1977 Table 6. NIST benchmark cites Dorsey 1944 Table 22, not the same declared table lineage or raw bytes.",
+          "NIST raw access returned 403 in the AXIOM investigation, remains NOT_RUN and was not retried. No direct comparison of NIST source bytes or source equivalence.",
+          "Native AXIOM checks only five singleton aggregate assertions, not a native reconstruction of the original 100 rows. Standard deviation rounding uses standalone exact arithmetic.",
+          "No source table, data rows, paper text or upstream software redistributed. R package GPL and NIST policy do not independently establish dataset-specific redistribution rights.",
+          "No historical experiment repetition, measurement uncertainty assessment, vacuum correction, whole-paper verification, producer or source authentication, scientific peer review or canonical admission."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Manually inspected R dataset documentation, NIST certified metadata/method and Dorsey bibliographic issue metadata on 2026-12-26. Reviewed AXIOM #86 merged at e1a888ae2af082ae29163ebf8c600128800d34fa archives actual independently obtained R Project revision 90766 exact-source replay and native scoped checks. NIST raw source NOT_RUN; no lineage equivalence. Dorsey bibliographic candidate is separate.",
+        "scope": "Exact tabulated R sample only, not NIST raw rows. Mean and sample variance are exact; variance denominator 99, lag-1 from the 99 adjacent centered products divided by the full centered sum of squares. Positive standard-deviation midpoint checked via exact squared bounds, adjacent wrong lag-1 decimal 0.535199668621284 refuted.",
+        "status": "candidate",
+        "title": "Exact R morley sample statistics and separate NIST displayed comparison"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-michelson-cross-source-replay",
+          "path": "examples/manual-bibliography/michelson-r-report.json",
+          "recorded_scope": "Reviewed AXIOM actual R-source aggregate and five singleton native rational checks; NIST raw replay and identity false.",
+          "replayed_by_view": false,
+          "sha256": "7daaea0daa21098b07cbd9933af62a8c4c0fd534c234fe5b3479ca79b81d9d7c",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/e1a888ae2af082ae29163ebf8c600128800d34fa/research/michelson-r-replay/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-paper-candidates/longley-r2-claim.json",
+        "sha256": "ee58e5c432505c5eecb8f6997753b05bf346ec0e07ed3674cf302b0a0be33c04"
+      },
+      "bibliographic_context": [
+        {
+          "identity": "doi:10.1080/01621459.1967.10500896",
+          "scope": "historical benchmark attribution, not claim from paper"
+        }
+      ],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "For the exact pinned 16-observation NIST Longley dataset, ordinary least squares with an intercept and all six listed predictors yields R-squared rounded to 15 decimal places equal to 0.995479004577296.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea",
+            "id": "ev-longley-benchmark-data",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "ASCII header and 16 seven-number observation rows after Data: y x1 x2 x3 x4 x5 x6.",
+            "supports": "Exact tabulated input and model used in standalone arithmetic replay.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-longley-benchmark-reference",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Certified Regression Statistics; R-Squared row.",
+            "supports": "NIST's displayed R-squared comparison value 0.995479004577296.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/v-Longley.shtml"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-longley-benchmark-method",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Methodology and R-Squared with intercept.",
+            "supports": "NIST least-squares reference method and intercept-model definition of R-squared.",
+            "type": "official_dataset",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/c-Longley.shtml"
+          },
+          {
+            "artifact_sha256": "cf8f06e852e0f934b9901b65b0c6fc4315edeb0e483a932906e15de383b2320a",
+            "id": "ev-longley-standalone-replay",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "source_sha256, observations, design_rank, r_squared, controls, exact_methods_agree, native_axiom_profile_executed.",
+            "supports": "Archived standalone exact arithmetic report: accepted displayed rounding, rejected adjacent higher control, native AXIOM execution false.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-longley-benchmark-data",
+          "ev-longley-benchmark-reference",
+          "ev-longley-benchmark-method",
+          "ev-longley-standalone-replay"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "nist-longley-intercept-r-squared-rounded",
+        "limitations": [
+          "No review of the original paper's full text, conclusions, algorithm accuracy, historical generalizations, model adequacy, causality or population inference.",
+          "The linked AXIOM repository report is a standalone fixed-source research replay, not an installed/native AXIOM verification profile; this generic Library intake performs no calculation.",
+          "Internal exact-algorithm agreement and separate arithmetic review do not constitute external scientific peer review.",
+          "NIST data-use policy and original data lineage require separate rights review before redistribution. The source rows and paper are not included here.",
+          "No canonical scientific admission or source authentication."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Manually inspected publisher bibliographic metadata on 2026-12-26 (original issue 1967, online publication 2012-04-10) and NIST StRD benchmark documentation. AXIOM PR #80 merged at 6bab8a86209f77a65c2bfa5748bfdebdbeb9f878 records a bounded actual standalone replay using a separately downloaded exact NIST ASCII file.",
+        "scope": "A literal numerical statement about the NIST tabulated benchmark only, using the exact decimal input values as rational numbers and the seven-column design matrix with intercept. NIST's displayed reference value is the comparison target; it is not asserted as a result quoted from Longley's 1967 paper.",
+        "status": "candidate",
+        "title": "NIST Longley benchmark: displayed R-squared for the exact tabulated intercept regression"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-longley-standalone-replay",
+          "path": "examples/manual-paper-candidates/longley-report.json",
+          "recorded_scope": "Archived standalone exact arithmetic report: accepted displayed rounding, rejected adjacent higher control, native AXIOM execution false.",
+          "replayed_by_view": false,
+          "sha256": "cf8f06e852e0f934b9901b65b0c6fc4315edeb0e483a932906e15de383b2320a",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "archive": {
+        "path": "examples/manual-paper-candidates/ramsey-paley17-claim.json",
+        "sha256": "5e956869b84b1a15b8d34536f99ca60ef2043d6093ad98002bf2d3fe313ebb31"
+      },
+      "bibliographic_context": [
+        {
+          "identity": "arxiv:2607.00815v1",
+          "scope": "abstract reports full equality; witness lower bound only"
+        },
+        {
+          "identity": "arxiv:2607.00815v2",
+          "scope": "distinct later metadata, not a source of the numeric equality"
+        }
+      ],
+      "calculation_status": "NOT_PERFORMED",
+      "candidate": {
+        "claim": "In the complete undirected graph on vertices 0 through 16, color an unordered edge red exactly when the nonzero difference modulo 17 is a quadratic residue modulo 17, blue otherwise. Every four-vertex subset contains at least one red edge and at least one blue edge. Consequently R(4,4) is at least 18.",
+        "claim_origin": "other",
+        "evidence": [
+          {
+            "artifact_sha256": null,
+            "id": "ev-ramsey-szeider-v1-metadata",
+            "license_declared": "arXiv non-exclusive distribution (arXiv only)",
+            "license_source_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+            "locator": "v1 abstract, final sentence.",
+            "supports": "The versioned abstract reports the known equality R(4,4)=18; it motivates but does not constitute the independent lower-bound witness.",
+            "type": "primary_manuscript",
+            "url": "https://arxiv.org/abs/2607.00815v1"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-ramsey-szeider-v2-metadata",
+            "license_declared": "arXiv non-exclusive distribution (arXiv only)",
+            "license_source_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+            "locator": "v2 title, submission history and abstract.",
+            "supports": "Later version with distinct title and date; abstract describes certificate streaming and case studies without explicitly restating the numerical equality.",
+            "type": "primary_manuscript",
+            "url": "https://arxiv.org/abs/2607.00815v2"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-ramsey-lrat-software",
+            "license_declared": "MIT",
+            "license_source_url": "https://github.com/leansolving/lrat-catcher/blob/6b1b7ded2d3c36a3f04a07611fb59752097e384e/LICENSE",
+            "locator": "README; Ramsey numbers example and license section.",
+            "supports": "Current project documentation of certificate-import software, not a witness or evidence of execution.",
+            "type": "research_artifact",
+            "url": "https://github.com/leansolving/lrat-catcher/blob/6b1b7ded2d3c36a3f04a07611fb59752097e384e/README.md"
+          },
+          {
+            "artifact_sha256": "3de8b5d8343fc7325b02b25be7d00ca252ea8015a7ede2c3e725ba8920c7c5fe",
+            "id": "ev-ramsey-paley17-standalone",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "positive_coloring, negative_control, affine_edge_checks, lower_bound, upper_bound_established, full_ramsey_value_established and native_axiom_profile_executed.",
+            "supports": "Actual finite Paley17 census all 2380 sets, zero red or blue K4; deliberate single-edge flip produces three red K4s. Composite lower bound only.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/research/paley17-replay/report.json"
+          },
+          {
+            "artifact_sha256": "a6882d0ad95a2b4505715368c4c2c4060a7297df4ddfb51deb403e535754f4fc",
+            "id": "ev-ramsey-native-normalized-positive",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "status, source_clause_count, verified_proof, variables and canonical_promotion_authorized.",
+            "supports": "Actual native AXIOM acceptance of normalized six-clause local UNSAT claim via five checked resolution steps.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/examples/paley17-normalized/paley17-normalized-red-additional-two-report.json"
+          },
+          {
+            "artifact_sha256": "e3a2b14ae92e16c6fbc58060dd9964895fa915ff128a154bb06134587c09f7a8",
+            "id": "ev-ramsey-native-normalized-negative",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "status, source_clause_count, satisfying_assignment and canonical_promotion_authorized.",
+            "supports": "Actual rejection of deliberately false altered five-clause UNSAT claim via complete satisfying assignment.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/examples/paley17-normalized/paley17-flipped-normalized-false-unsat-report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-ramsey-szeider-v1-metadata",
+          "ev-ramsey-szeider-v2-metadata",
+          "ev-ramsey-lrat-software",
+          "ev-ramsey-paley17-standalone",
+          "ev-ramsey-native-normalized-positive",
+          "ev-ramsey-native-normalized-negative"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "ramsey-four-four-paley17-lower-bound",
+        "limitations": [
+          "No upper-bound proof R(4,4) <= 18; no verification of the full equality, paper, reported performance, tool soundness or Lean/LRAT certificates.",
+          "No full manuscript, upstream code or source certificates copied or executed; the generic candidate intake performs no calculation.",
+          "The v1 abstract reports the full equality. The v2 abstract is separately observed and does not explicitly give that numerical statement.",
+          "No external scientific peer review, source authentication or canonical scientific admission.",
+          "The attached standalone census and the native CNF reports have distinct scope. Native CNF only checks the normalized common-neighbor subproblem; the global lower bound is composite. No LRAT proof or upper bound checked."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Manually inspected official arXiv v1 and v2 metadata on 2026-12-26 and the author's public MIT software repository at December commit 6b1b7ded2d3c36a3f04a07611fb59752097e384e; the exact paper release/source link is not authenticated. The finite witness construction is proposed independently. Reviewed AXIOM #83 merged at e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e; derived standalone complete census and scoped native normalized CNF reports are linked below.",
+        "scope": "A finite lower-bound witness, derived independently from the stated Paley graph construction. There are exactly 2380 four-vertex subsets; the check must cover every subset, with an explicit monochromatic K4 negative control. The v1 preprint's abstract reports the full equality, which this witness alone cannot establish.",
+        "status": "candidate",
+        "title": "Independent lower-bound witness for the two-color Ramsey number R(4,4)"
+      },
+      "canonical_promotion_authorized": false,
+      "reports": [
+        {
+          "evidence_id": "ev-ramsey-paley17-standalone",
+          "path": "examples/manual-paper-candidates/ramsey-paley17-report.json",
+          "recorded_scope": "Actual finite Paley17 census all 2380 sets, zero red or blue K4; deliberate single-edge flip produces three red K4s. Composite lower bound only.",
+          "replayed_by_view": false,
+          "sha256": "3de8b5d8343fc7325b02b25be7d00ca252ea8015a7ede2c3e725ba8920c7c5fe",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/research/paley17-replay/report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        },
+        {
+          "evidence_id": "ev-ramsey-native-normalized-positive",
+          "path": "examples/manual-paper-candidates/ramsey-native-normalized-positive.json",
+          "recorded_scope": "Actual native AXIOM acceptance of normalized six-clause local UNSAT claim via five checked resolution steps.",
+          "replayed_by_view": false,
+          "sha256": "a6882d0ad95a2b4505715368c4c2c4060a7297df4ddfb51deb403e535754f4fc",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/examples/paley17-normalized/paley17-normalized-red-additional-two-report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        },
+        {
+          "evidence_id": "ev-ramsey-native-normalized-negative",
+          "path": "examples/manual-paper-candidates/ramsey-native-normalized-negative.json",
+          "recorded_scope": "Actual rejection of deliberately false altered five-clause UNSAT claim via complete satisfying assignment.",
+          "replayed_by_view": false,
+          "sha256": "e3a2b14ae92e16c6fbc58060dd9964895fa915ff128a154bb06134587c09f7a8",
+          "source_url": "https://github.com/e-gnatakis/AXIOM/blob/e04d375d2ef4f3fa0ba07391574a19c9c1b6b81e/examples/paley17-normalized/paley17-flipped-normalized-false-unsat-report.json",
+          "status": "ARCHIVED_SCOPED_RESULT"
+        }
+      ],
+      "review_status": "UNREVIEWED"
+    }
+  ],
+  "coverage": {
+    "bibliographic_identities": 5,
+    "claim_candidates": 4
+  },
+  "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG/0.1",
+  "manifest_sha256": "a510c75810fd5be6b2fbb3f3f65fec0ebb32eb91225df96b07d610e351461f1c",
+  "network_used": false,
+  "query": "",
+  "registry_mutated": false,
+  "report_replay_performed": false,
+  "scientific_truth_established": false
+}

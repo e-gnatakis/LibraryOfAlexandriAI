@@ -72,6 +72,7 @@ jobs:
           node tests/source-impact-browser.cjs
           node tests/claim-comparison-browser.cjs
           node tests/safe-explorer-browser.cjs
+          node tests/research-candidates-browser.cjs
           node tests/search-explainability-browser.cjs
           node tests/candidate-overlay-browser.cjs
           node tests/candidate-evidence-dossiers-browser.cjs
