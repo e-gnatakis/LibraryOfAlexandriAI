@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """One fixed, noncanonical verification-to-Explorer journey; no installation."""
 import argparse
-from hashlib import sha256
+from hashlib import sha1, sha256
 from importlib.metadata import PackageNotFoundError, version
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import tempfile
@@ -52,16 +53,77 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
+def source_tree(path, git_raw):
+    """Check all actual importable source/schema bytes against the fixed Git tree."""
+    expected = {}
+    entries = git_raw('ls-tree','-r','-z','-l','HEAD','--','src').split(b'\0')
+    require(entries[-1]==b'', 'malformed source tree listing')
+    for entry in entries[:-1]:
+        info,name=entry.split(b'\t',1)
+        mode,kind,oid,size=info.split()
+        name=name.decode('utf-8');rel=Path(name)
+        size=int(size)
+        require(mode in (b'100644',b'100755') and kind==b'blob' and
+                len(oid)==40 and all(c in b'0123456789abcdef' for c in oid) and
+                rel.parts and rel.parts[0]=='src' and not rel.is_absolute() and
+                not any(part in ('..','.') for part in rel.parts) and
+                rel.as_posix()==name and name not in expected and 0<=size<=16*1024*1024,
+                'unsafe or unexpected pinned source entry')
+        expected[name]=(oid.decode('ascii'),size)
+    require(len(expected)==117 and sum(size for _,size in expected.values())==835327,
+            'unexpected pinned source inventory')
+    expected_dirs={p.as_posix() for name in expected for p in Path(name).parents
+                   if p.parts and p.parts[0]=='src'}
+    actual,actual_dirs=set(),set()
+    source=path/'src'
+    require(stat.S_ISDIR(source.lstat().st_mode) and source.resolve()==source,
+            'symlinked or invalid source root')
+    def walk_error(exc):
+        raise exc
+    for directory,dirs,names in os.walk(source,followlinks=False,onerror=walk_error):
+        d=Path(directory)
+        require(stat.S_ISDIR(d.lstat().st_mode) and d.resolve()==d,'symlinked source directory')
+        actual_dirs.add(d.relative_to(path).as_posix())
+        for name in dirs:
+            require(stat.S_ISDIR((d/name).lstat().st_mode),'non-directory or symlinked source directory')
+        for name in names:
+            f=d/name
+            require(stat.S_ISREG(f.lstat().st_mode),'nonregular or symlinked source file')
+            actual.add(f.relative_to(path).as_posix())
+    require(actual==set(expected) and actual_dirs==expected_dirs,
+            'missing or unexpected source entries, including ignored caches')
+    for name,(oid,size) in expected.items():
+        f=path/name;initial=f.lstat()
+        require(f.resolve()==f and stat.S_ISREG(initial.st_mode) and initial.st_size==size,
+                'pinned source file type or size differs')
+        flags=os.O_RDONLY | getattr(os,'O_BINARY',0) | getattr(os,'O_NONBLOCK',0) | getattr(os,'O_NOFOLLOW',0)
+        with os.fdopen(os.open(f,flags),'rb') as stream:
+            opened=os.fstat(stream.fileno())
+            require(stat.S_ISREG(opened.st_mode) and opened.st_size==size and
+                    (opened.st_dev,opened.st_ino)==(initial.st_dev,initial.st_ino),
+                    'pinned source file changed during open')
+            raw=stream.read(size+1)
+        require(len(raw)==size and sha1(b'blob '+str(size).encode('ascii')+b'\0'+raw,usedforsecurity=False).hexdigest()==oid,
+                'actual source bytes differ from pinned Git blob')
+
 def checkout(path):
     path = path.resolve()
     env = {k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+    def git_raw(*args):
+        return subprocess.check_output(['git','--no-optional-locks','--no-replace-objects','-C',str(path),*args], env=env, stderr=subprocess.DEVNULL, timeout=20)
     def git(*args):
-        return subprocess.check_output(['git','--no-optional-locks','--no-replace-objects','-C',str(path),*args], env=env, stderr=subprocess.DEVNULL, text=True, timeout=20).strip()
+        return git_raw(*args).decode('utf-8').strip()
     try:
         require(path.is_dir() and Path(git('rev-parse','--show-toplevel')).resolve()==path and
                 git('rev-parse','HEAD')==AXIOM_COMMIT and git('rev-parse','HEAD^{tree}')==AXIOM_TREE and
                 not git('status','--porcelain','--untracked-files=all'), 'expected exact clean Git checkout')
-    except (ValueError,OSError,subprocess.SubprocessError) as exc:
+        flags=git_raw('ls-files','-v','-z').split(b'\0')
+        require(flags[-1]==b'' and len(flags[:-1])==802 and all(entry.startswith(b'H ') for entry in flags[:-1]),
+                'hidden or unexpected Git index flags')
+        source_tree(path,git_raw)
+    except ValueError as exc:
+        raise Blocked(str(exc)) from exc
+    except (OSError,subprocess.SubprocessError) as exc:
         raise Blocked('requires authorized clean exact AXIOM #92 checkout') from exc
     return path
 
@@ -134,6 +196,7 @@ def verify(path):
     require(registry_hashes()==before and canon()==[],'registry mutated or canonical count differs')
     return {'status':'PASS','claim_id':IDENTITY,'axiom_commit':AXIOM_COMMIT,'axiom_tree':AXIOM_TREE,
             'execution_mode':'isolated_source_direct','actual_axiom_replay_performed':True,
+            'source_tree_files_verified_before_and_after':117,'source_tree_bytes_verified_before_and_after':835327,
             'report_bytes':5575,'artifact_sha256':PINS,'repinned_source_mutation_refused':True,
             'independent_archive_scope_tests_passed':3,'catalog_manifest_sha256':CATALOG_PIN,
             'catalog_snapshot_sha256':SNAPSHOT_PIN,'safe_manifest_sha256':SAFE_PIN,

@@ -280,9 +280,28 @@ jobs:
       - name: Run joined Stefan–Boltzmann actual replay and pinned Explorer check
         run: |
           python -I -B scripts/stefan_replay.py --axiom-source _axiom_stefan_review
-          set +e
-          python -I -B scripts/stefan_replay.py --axiom-source _axiom_formal_receipt_review > "$RUNNER_TEMP/stefan-blocked.json"
-          status=$?
-          set -e
-          test "$status" -eq 3
-          test ! -s "$RUNNER_TEMP/stefan-blocked.json"
+          expect_blocked() {
+            if python -I -B scripts/stefan_replay.py --axiom-source "$1" > "$RUNNER_TEMP/stefan-blocked.json" 2> "$RUNNER_TEMP/stefan-blocked.err"; then return 1; else status=$?; fi
+            test "$status" -eq 3
+            test ! -s "$RUNNER_TEMP/stefan-blocked.json"
+            grep -F "$2" "$RUNNER_TEMP/stefan-blocked.err"
+          }
+          expect_blocked _axiom_formal_receipt_review 'expected exact clean Git checkout'
+          tamper_parent=$(mktemp -d "$RUNNER_TEMP/stefan-tamper.XXXXXX")
+          tamper="$tamper_parent/axiom"
+          cp -a _axiom_stefan_review "$tamper"
+          git -C "$tamper" update-index --assume-unchanged src/axiom/exact.py
+          printf '\n# benign hidden mutation\n' >> "$tamper/src/axiom/exact.py"
+          test -z "$(git -C "$tamper" status --porcelain --untracked-files=all)"
+          expect_blocked "$tamper" 'hidden or unexpected Git index flags'
+          git -C "$tamper" update-index --no-assume-unchanged src/axiom/exact.py
+          git -C "$tamper" restore --source HEAD --worktree -- src/axiom/exact.py
+          git -C "$tamper" update-index --skip-worktree src/axiom/exact.py
+          expect_blocked "$tamper" 'hidden or unexpected Git index flags'
+          git -C "$tamper" update-index --no-skip-worktree src/axiom/exact.py
+          printf '\n/src/axiom/__pycache__/\n' >> "$tamper/.git/info/exclude"
+          mkdir -p "$tamper/src/axiom/__pycache__"
+          printf '# ignored extra\n' > "$tamper/src/axiom/__pycache__/rogue.py"
+          git -C "$tamper" check-ignore -q src/axiom/__pycache__/rogue.py
+          test -z "$(git -C "$tamper" status --porcelain --untracked-files=all)"
+          expect_blocked "$tamper" 'missing or unexpected source entries'

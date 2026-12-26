@@ -48,7 +48,11 @@ python -I -B scripts/stefan_replay.py --axiom-source /path/to/authorized/AXIOM
 
 This explicit, read-only journey runs the pinned AXIOM source directly in an
 isolated interpreter, from a temporary directory outside both repositories.
-It checks module origins, exact replay/report/source pins, byte-identical actual
+It refuses hidden Git index flags and independently checks the exact 117
+tracked source/schema files (835327 bytes), including their Git blob IDs,
+before and after actual execution. Unexpected files/directories, including
+ignored caches, and source symlinks are refused. It checks module origins, exact
+replay/report/source pins, byte-identical actual
 stdout and refusal of a re-pinned altered source mapping. It runs the existing
 three independent Library semantic tests, checks the exact catalog and actual
 loopback snapshot, verifies four raw artifact routes are denied, and checks
