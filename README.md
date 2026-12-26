@@ -138,6 +138,8 @@ The [claim comparison workspace](examples/claim-comparison/README.md) displays t
 
 The [local contribution intake](examples/candidate-intake/README.md) creates digest-bound unreviewed queues outside the repository. It independently recomputes the pinned NOAA monthly aggregation while keeping it distinct from the annual claim; generic sources remain unreviewed with explicit missing-data and license obligations. No automatic registration or canonical admission.
 
+The [local review-decision history](examples/candidate-review/README.md) binds declared, unauthenticated reviewer dispositions to exact candidate and queue digests, with append-only predecessor checks and open obligations. The examples are synthetic; no actual approval or canonical admission is claimed.
+
 ### Demonstrate exact proof over a whole interval
 
 The [shifted-square interval demonstration](experiments/formal-interval-cover/README.md)
