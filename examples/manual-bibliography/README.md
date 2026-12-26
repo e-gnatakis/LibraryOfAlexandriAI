@@ -154,3 +154,38 @@ remains ARCHIVED_SCOPED_RESULT, not replayed by the view. Local fixture tests
 check the exact packet and refuse altered inputs; they do not run the external
 NOEMA or AXIOM checkouts in Library CI. No scientific dependency,
 source authentication, canonical promotion or new license is inferred.
+
+### One-command fixed claim → check → evidence (020)
+
+From a trusted checkout containing `scripts/public_claim_check_evidence.py`,
+provide four independently obtained, clean, authorized local checkouts. The
+script does not clone, install dependencies, access a network, or choose paths
+from received data. Use the existing Library dependency in the active Python
+environment. Exact public merge revisions required:
+
+- Library #123 `c0b65e22f72f959687f38e7d6313181f594ca498`
+- NOEMA #106 `032d695c7294114602e23fe3c5685d3602769fa5`
+- AXIOM #109 `f52d1adeafdaa5966ca62b3c2e88f99470ffb224`
+- Native baseline AXIOM #108 `b0cb3ba999374df543868e87cad49f4fbf9003a3`
+
+```sh
+python -B scripts/public_claim_check_evidence.py \
+  --library /path/to/clean-library-123 --noema /path/to/clean-noema-106 \
+  --axiom /path/to/clean-axiom-109 --baseline /path/to/clean-axiom-108
+```
+
+Keep the pinned Library checkout separate from the checkout containing this
+new runner. The runner checks all four commits/trees/clean states and exact
+producer/receiver/verifier Git blob pins before project code execution. It
+composes the fixed packet, real receiver and native rank-only preflight/replay
+on the received bytes using temporary storage. The stdout result contains
+only scoped metadata; no report, packet or result archive is bundled. Actual
+local run: 2 matched artifact roles, 1 native replay, 6 refused controls
+(tampered envelope, changed received report, forged scope, same-length
+authority-only flip, wrong immutable source version and changed archive).
+None of the negatives launched replay. The actual deterministic output hash
+was `404c979b10e37667df168722dcabdb36f8c83494578a7a6bf7d6b6479cac310f`.
+Unit tests use local temporary Git fixtures and ensure preflight failures
+cannot reach project code; the actual multi-checkout execution is separate.
+No generalized verification, identity authentication, scientific dependency,
+canonical admission, licensing grant or truth conclusion follows.
