@@ -91,3 +91,44 @@ test("pinpoints display escaped text and distinguish missing evidence", () => {
     /href=/,
   );
 });
+
+test("NOAA auxiliary arithmetic panel distinguishes data, archived outcomes and canonical status", () => {
+  state.auxiliary = require("../web/auxiliary-review.json");
+  state.verification_records = [];
+  state.canonicalAvailable = true;
+  const d = state.discoveries.find(x => x.id === "noaa-marine-co2-decade-contrast");
+  const html = app.discoveryHtml(d);
+  assert.match(html, /Published NOAA data/);
+  assert.match(html, /53\.878 ppm/);
+  assert.match(html, /ACCEPTED.*1\/1 applicable/s);
+  assert.match(html, /REJECTED.*0\/1 applicable/s);
+  assert.match(html, /Synthetic off-by-one control/);
+  assert.match(html, /0 canonical verification records for this claim/);
+  assert.match(html, /does not rerun raw measurements or AXIOM/);
+  assert.match(html, /10\.15138\/9N0H-ZH07/);
+  assert.match(html, /53b0a543c56719575a3f7ee018e7a7c11e52181da1c20db69ec83d83efab2033/);
+  assert.match(app.entityHtml(state.entities.find(x=>x.id==="dataset-noaa-global-co2")), /CC0-1.0/);
+  assert.match(app.entityHtml(state.entities.find(x=>x.id==="artifact-noaa-global-co2-pinned")), /7b40c6d4/);
+  assert.doesNotMatch(app.discoveryHtml(state.discoveries[0]), /Synthetic off-by-one control/);
+  state.auxiliary=null;
+  state.canonicalAvailable=false;
+  assert.match(app.discoveryHtml(d), /Auxiliary evidence snapshot unavailable/);
+  assert.match(app.discoveryHtml(d), /Canonical registry unavailable/);
+});
+
+test("canonical explorer accepts only exact reviewed empty bytes, rejects repinned-looking partial records", async () => {
+  const fs = require("node:fs");
+  const raw = fs.readFileSync(require("node:path").join(__dirname, "../registry/verification-records.json"));
+  const fake = Buffer.from(JSON.stringify({schema_version:"0.1",last_updated:"2026-12-19",
+    verification_records:[{claim:{reference:{kind:"library_entity",value:"claim-noaa-marine-co2-decade-contrast"}}}]}));
+  state.canonicalAvailable=true;
+  state.verification_records=JSON.parse(fake).verification_records;
+  const d=state.discoveries.find(x=>x.id==="noaa-marine-co2-decade-contrast");
+  assert.match(app.discoveryHtml(d), /Canonical registry unavailable/);
+  assert.doesNotMatch(app.discoveryHtml(d), /1 canonical verification records/);
+  assert.deepEqual(await app.readCanonicalSnapshot(raw), []);
+  await assert.rejects(app.readCanonicalSnapshot(fake));
+  await assert.rejects(app.readCanonicalSnapshot(Buffer.concat([raw,Buffer.from("\n")])));
+  state.canonicalAvailable=false;
+  state.verification_records=[];
+});

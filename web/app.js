@@ -4,11 +4,16 @@ const FILES = {
   relations: "../registry/relations.json",
   discoveries: "../registry/discoveries.json",
 };
+const CANONICAL_EMPTY_SHA256 = "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a";
+const AUXILIARY_SHA256 = "d644578b79afa823ce1ef5810250029a6daa2dc46a4a492ffedb520e162cbcb5";
 const state = {
   repositories: [],
   entities: [],
   relations: [],
   discoveries: [],
+  verification_records: [],
+  canonicalAvailable: false,
+  auxiliary: null,
   records: [],
   selectedId: null,
   query: "",
@@ -397,6 +402,77 @@ function repositoryHtml(r) {
   );
 }
 
+async function checkedJsonSnapshot(raw, pin) {
+  if (!globalThis.crypto?.subtle) throw new Error("Snapshot hash unavailable");
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)))
+    .map(v=>v.toString(16).padStart(2,"0")).join("");
+  if (hash!==pin) throw new Error("Snapshot digest mismatch");
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+
+async function readCanonicalSnapshot(raw) {
+  const snapshot = await checkedJsonSnapshot(raw,CANONICAL_EMPTY_SHA256);
+  if (snapshot.schema_version !== "0.1" || !Array.isArray(snapshot.verification_records)
+      || snapshot.verification_records.length !== 0)
+    throw new Error("Only the reviewed empty canonical snapshot is supported");
+  return snapshot.verification_records;
+}
+
+function canonicalHtml(discoveryId) {
+  if (!state.canonicalAvailable || !Array.isArray(state.verification_records) || state.verification_records.length!==0)
+    return section("Canonical verification registry", "<p>Canonical registry unavailable; no count inferred.</p>");
+  const entity = state.entities.find(e => e.type === "claim" && e.discovery_id === discoveryId);
+  if (!entity) return section("Canonical verification registry", "<p>No resolved claim identity; no per-claim count inferred.</p>");
+  return section("Canonical verification registry", '<p><strong>0 canonical verification records for this claim</strong> · '+
+    "0 in the verified empty local snapshot. Nonempty or changed snapshots are unsupported and shown as unavailable. "+
+    "This records admission only; a zero count is not a failed scientific claim.</p>");
+}
+
+function fixedLocalLink(path, label) {
+  return '<a href="' + esc(path) + '">' + esc(label) + '</a>';
+}
+
+function auxiliaryHtml(discoveryId) {
+  if (discoveryId !== "noaa-marine-co2-decade-contrast") return "";
+  const d=state.auxiliary;
+  if (!d || d.discovery_id!==discoveryId)
+    return section("Auxiliary arithmetic evidence", "<p>Auxiliary evidence snapshot unavailable; no result inferred.</p>");
+  const sources=[
+    ["../data/noaa-co2/co2_annmean_gl.csv","Annual source CSV",d.source_sha256["co2_annmean_gl.csv"]],
+    ["../data/noaa-co2/co2_mm_gl.csv","Monthly source CSV",d.source_sha256["co2_mm_gl.csv"]]
+  ];
+  const data = '<p>' + esc(d.citation) + ' · ' + link("https://doi.org/10.15138/9N0H-ZH07",d.doi) +
+    ' · ' + esc(d.license) + ' · source files created ' + esc(d.source_file_creation_date) + '</p>' +
+    '<p>Published marine-surface annual and monthly means, not original measurements.</p>' +
+    sources.map(([path,label,pin])=>'<p>'+fixedLocalLink(path,label)+' · SHA-256 <code>'+esc(pin)+'</code></p>').join("") +
+    '<p>'+fixedLocalLink("../data/noaa-co2/README.md","Source attribution and method")+'</p>';
+  const arithmetic = '<p>Equal weights over ten published annual means per decade.</p><div class="aux-grid">' +
+    d.periods.map((period,i)=>'<div><span>'+esc(period)+'</span><strong>'+esc(d.annual.means_ppm[i])+' ppm</strong></div>').join("") +
+    '<div><span>Later − earlier</span><strong>'+esc(d.annual.difference_ppm)+' ppm</strong></div></div>' +
+    '<p>Separate monthly aggregation: '+esc(d.monthly_difference_ppm)+' ppm; not exact equality or NOAA aggregation proof.</p><p>'+
+    fixedLocalLink("../data/noaa-co2/result.json","Calculation JSON")+' · SHA-256 <code>'+esc(d.result_sha256)+'</code></p>';
+  const cases=d.cases.map(c=>{
+    const negative=c.case==="negative";
+    const witness=c.counterexample;
+    return '<div class="aux-case"><h4>'+(negative?"Synthetic off-by-one control":"Derived arithmetic check")+
+      '</h4><p><strong>'+esc(c.status)+'</strong> · '+esc(c.counts.satisfying)+'/'+esc(c.counts.applicable)+
+      ' applicable assignments satisfied.</p>'+
+      (negative?'<p>Deliberately false equality; not negative evidence against the original NOAA scientific claim.</p>':'<p>Fixed singleton finite assertion; not a general proof.</p>')+
+      (witness?'<p>Counterexample: early '+esc(witness.assignment.early)+', later '+esc(witness.assignment.later)+
+      '; calculated difference '+esc(witness.conclusion_lhs)+' millippm.</p>':'')+
+      '<p><code>'+esc(c.record_id)+'</code></p>'+
+      '<p>'+fixedLocalLink("../experiments/finite-noaa/archive/"+(negative?"negative":"accepted")+"/record.json","Portable CVR")+
+      ' · '+fixedLocalLink("../experiments/finite-noaa/archive/"+(negative?"negative":"accepted")+"/report.json","Recorded report")+'</p></div>';
+  }).join("");
+  return section("Published NOAA data",data)+section("Library-derived arithmetic",arithmetic)+
+    section("Auxiliary evidence · archived finite checks",
+      '<p>Noncanonical evidence for derived arithmetic only. This display does not rerun raw measurements or AXIOM and cannot establish scientific truth.</p>'+
+      cases+'<p>'+fixedLocalLink("../experiments/finite-noaa/archive/manifest.json","Archive manifest")+
+      ' · SHA-256 <code>'+esc(d.descriptor.manifest_sha256)+'</code></p><p>'+
+      fixedLocalLink("../experiments/finite-noaa/replay.json","Archived replay")+' · '+
+      fixedLocalLink("../experiments/finite-noaa/README.md","Independent replay instructions")+'</p>');
+}
+
 function discoveryHtml(r) {
   const { details, ...assessment } = r.assessment;
   return (
@@ -408,6 +484,8 @@ function discoveryHtml(r) {
         )
       : section("Claim", "<p>" + esc(r.claim) + "</p>")) +
     section("Scope", "<p>" + esc(r.scope || "Not recorded.") + "</p>") +
+    canonicalHtml(r.id) +
+    auxiliaryHtml(r.id) +
     section("Research areas", list(r.areas)) +
     section("Evidence", evidenceHtml(r.evidence)) +
     section("Assessment dimensions", kv(assessment) + kv(details)) +
@@ -431,6 +509,10 @@ function discoveryHtml(r) {
 }
 
 function entityHtml(r) {
+  if (r.type === "claim" && r.discovery_id) {
+    const discovery=state.discoveries.find(d=>d.id===r.discovery_id);
+    if (discovery) return discoveryHtml(discovery);
+  }
   let out = "";
   if (r.description)
     out += section("Description", "<p>" + esc(r.description) + "</p>");
@@ -445,6 +527,13 @@ function entityHtml(r) {
     );
   if (r.canonical_url)
     out += section("Canonical source", link(r.canonical_url));
+  if (r.license || r.external_ids || r.source_sha256 || r.sha256)
+    out += section("Source provenance", kv({
+      ...(r.license ? {license:r.license} : {}),
+      ...(r.external_ids || {}),
+      ...(r.source_sha256 || {}),
+      ...(r.sha256 ? {sha256:r.sha256} : {}),
+    }));
   return (
     out ||
     section(
@@ -460,9 +549,11 @@ function select(item, focus = false) {
   renderResults();
   const r = item.record,
     url = r.canonical_url,
+    statusRecord = item.type === "claim" && r.discovery_id ?
+      state.discoveries.find(d=>d.id===r.discovery_id) || r : r,
     status = [
-      r.publication_status ? "Publication: " + r.publication_status : null,
-      r.record_status ? "Record: " + r.record_status : null,
+      statusRecord.publication_status ? "Publication: " + statusRecord.publication_status : null,
+      statusRecord.record_status ? "Record: " + statusRecord.record_status : null,
     ].filter(Boolean);
   let body =
     item.sourceKind === "repository-record"
@@ -513,6 +604,17 @@ async function load() {
       }),
     );
     pairs.forEach(([name, data]) => (state[name] = data[name] || []));
+    await Promise.all([
+      fetch("../registry/verification-records.json").then(async res=>{
+        if (!res.ok) throw new Error("Canonical registry unavailable");
+        state.verification_records=await readCanonicalSnapshot(await res.arrayBuffer());
+        state.canonicalAvailable=true;
+      }).catch(()=>{state.verification_records=[];state.canonicalAvailable=false;}),
+      fetch("./auxiliary-review.json").then(async res=>{
+        if (!res.ok || !globalThis.crypto?.subtle) throw new Error("Auxiliary snapshot unavailable");
+        state.auxiliary=await checkedJsonSnapshot(await res.arrayBuffer(),AUXILIARY_SHA256);
+      }).catch(()=>{state.auxiliary=null;}),
+    ]);
     state.records = makeRecords();
     const requested = new URLSearchParams(location.search).get("record");
     if (requested && findRecord(requested)) select(findRecord(requested), true);
@@ -581,6 +683,8 @@ if (typeof module !== "undefined" && module.exports) {
     locatorHtml,
     evidenceHtml,
     discoveryHtml,
+    entityHtml,
+    readCanonicalSnapshot,
   };
 } else {
   start();

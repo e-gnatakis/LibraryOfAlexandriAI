@@ -178,6 +178,14 @@ For example, the registry records that the AlphaEvolve manuscript `paper-alphaev
 
 Agents should use these versioned records and explicit IDs, preserve provenance and uncertainty, and treat candidate records separately from canonical verification. There is no hosted search service or public API yet.
 
+### Human-readable evidence trail
+
+The [Explorer](web/README.md#noaa-evidence-and-provenance-in-the-explorer)
+shows published NOAA data and citation, derived arithmetic and separate
+archived auxiliary checks on the linked claim, with the pinned empty local canonical
+registry count (changed/nonempty snapshots shown as unavailable) and source hashes. The UI never promotes a claim or reruns
+AXIOM by displaying archived evidence.
+
 ## Evidence & research
 
 Current documented inventory (26 December 2026): **38 repository records · 65 typed entities · 32 sourced relations · 6 scientific claim records · 0 canonical verification records.** See the [generated status dashboard](docs/PROJECT_STATUS.md) and [roadmap](docs/ROADMAP.md) for the latest counts and completion criteria.

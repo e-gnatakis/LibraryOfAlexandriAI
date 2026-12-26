@@ -42,3 +42,39 @@ Each repository occupies one row. Both stable IDs resolve to that row. Discovery
 Run `node --test tests/*.test.cjs` from the repository root. The optional browser test needs Playwright Core and a Chrome or Chromium executable. Serve the root with `python3 -m http.server 8039 --bind 127.0.0.1` and run `CHROMIUM=/path/to/chrome node tests/explorer-browser.cjs` in a second terminal. The test visits only the local server.
 
 With the same local server, run `CHROMIUM=/path/to/chrome node tests/evidence-review-browser.cjs` for desktop/mobile Evidence Review navigation.
+
+## NOAA evidence and provenance in the Explorer
+
+Open `/web/index.html?record=noaa-marine-co2-decade-contrast`. The discovery
+and linked claim entity show the actual **pinned empty canonical registry**
+count (zero is not a failed scientific claim), published NOAA source citation and hashes,
+separate derived arithmetic, and separately labelled archived finite ACCEPTED
+and synthetic REJECTED control. The graph's NOAA claim detail links to that
+record. Other claim records do not inherit the NOAA auxiliary evidence.
+
+The view is generated from the reviewed local archive/result pins. The browser
+checks the snapshot byte hash via Web Crypto and shows an explicit unavailable
+message if the hash check, source or canonical registry load fails. The
+current zero-only UI rejects nonempty or changed canonical bytes, including
+partial fabricated records, rather than displaying a count. This
+local preview is not an authenticated publisher, a scientific evaluation or
+a new AXIOM replay. Links point to the source files and independent replay
+workflow. Dataset and artifact records show available DOI, licenses and SHA
+source pins. No new graph edges or canonical records are created.
+
+To regenerate and test from the repository root:
+
+```sh
+python scripts/sync_auxiliary_explorer.py --check
+node --test tests/*.test.cjs
+python -m http.server 8039 --bind 127.0.0.1
+# In a separate shell with playwright-core and installed Chromium:
+CHROMIUM=/path/to/chromium node tests/explorer-browser.cjs
+```
+
+The browser test exercises keyboard focus, graph/claim/discovery navigation,
+source links, text and scope boundaries at 1280, 390 and 320 px, and rejects an
+invalid auxiliary snapshot / unavailable canonical registry. It checks
+viewport overflow; screenshots can be saved by setting `SCREENSHOT_DIR` to an
+existing local directory. These automated checks are not a complete screen
+reader audit.

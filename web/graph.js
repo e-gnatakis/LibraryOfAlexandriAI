@@ -277,6 +277,11 @@ function showDetails(id) {
     esc((e.areas || []).join(" · ") || "Research areas not recorded") +
     "</p>" +
     metadata +
+    (e.id === "claim-noaa-marine-co2-decade-contrast"
+      ? '<p><strong>Auxiliary evidence:</strong> archived arithmetic check and synthetic negative control are available in the linked Explorer record. Not canonical admission or proof of original measurements.</p>'
+      : "") +
+    (e.license ? "<p><strong>License:</strong> " + esc(e.license) + "</p>" : "") +
+    (e.external_ids?.doi ? "<p><strong>DOI:</strong> " + esc(e.external_ids.doi) + "</p>" : "") +
     (canonical
       ? '<p><a href="' +
         esc(canonical) +

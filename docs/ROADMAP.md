@@ -31,6 +31,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [ ] Stabilize the registry contract and search fields.
 - [x] Enforce the machine-readable JSON Schema in CI; extend cross-collection ID/URL validation.
 - [x] Add end-to-end Explorer tests for evidence navigation, keyboard selection, focus and narrow screens.
+- [x] Add source provenance and a hash-checked scoped auxiliary evidence panel to the claim/discovery Explorer, distinguishing published data, derived arithmetic, archived controls and canonical count.
 - [ ] Review screen-reader behaviour and complete an accessibility audit.
 - [x] Build a lightweight static browser explorer; hosted deployment remains open.
 - [x] Build local text and identifier search over the JSON registries.
