@@ -1,0 +1,42 @@
+{
+  "claim_id": "library-sophie-germain-resource-nonproof",
+  "format": "AXIOM-POLYNOMIAL-IDENTITY/0.1",
+  "left": {
+    "args": [
+      {
+        "base": {
+          "name": "x",
+          "op": "var"
+        },
+        "exponent": 8,
+        "op": "pow"
+      },
+      {
+        "name": "x",
+        "op": "var"
+      }
+    ],
+    "op": "mul"
+  },
+  "right": {
+    "args": [
+      {
+        "base": {
+          "name": "x",
+          "op": "var"
+        },
+        "exponent": 8,
+        "op": "pow"
+      },
+      {
+        "name": "x",
+        "op": "var"
+      }
+    ],
+    "op": "mul"
+  },
+  "variables": [
+    "x",
+    "y"
+  ]
+}
