@@ -1,0 +1,218 @@
+{
+  "actual_backend_recheck_performed": true,
+  "actual_backend_recheck_performed_by_export": false,
+  "actual_negative_controls_rejected": [
+    "unrelated-matrix-control.json against consistent-source.json",
+    "wrong-claim-control.json against consistent-source.json",
+    "alternate-bundle.json against unique-source.json",
+    "repinned false source status",
+    "repinned altered basis"
+  ],
+  "actual_rechecks": [
+    {
+      "actual_independent_recheck": "MATCHES_ARCHIVED_REPORT",
+      "case": "unique",
+      "verification_sha256": "300599cb2b70d510a62348f53e604dcd49e973fc79a0a1f2558990a15869cfd5"
+    },
+    {
+      "actual_independent_recheck": "MATCHES_ARCHIVED_REPORT",
+      "case": "consistent",
+      "verification_sha256": "7b03fe05cddf78e20d5684d6191bab1b19f388c174ef0e19b6804c4535c4fe28"
+    },
+    {
+      "actual_independent_recheck": "MATCHES_ARCHIVED_REPORT",
+      "case": "alternate",
+      "verification_sha256": "41240bc5bf7a3a61f4ce28f8ea3beac44a432abc7f42819c4c04f5a9a485a645"
+    },
+    {
+      "actual_independent_recheck": "MATCHES_ARCHIVED_REPORT",
+      "case": "dual",
+      "verification_sha256": "202337af8fd47b5b21d29a7d1d8c2b7ac6f36aeef55b453000ad29ab06e6db74"
+    }
+  ],
+  "alternate_scope": "Same literal CONSISTENT source, different coordinates. The false UNIQUE source has distinct literal claim and digest.",
+  "axiom_commit": "74bee4ef592f15a0f480b071bbdd8b8ba3519d34",
+  "axiom_tree": "e7cfd130a239ba1206e67d232cbd82a5284b0ad3",
+  "canonical_promotion_authorized": false,
+  "canonical_records": 0,
+  "format": "LIBRARY-FORMAL-AFFINE-BUNDLE-ASSOCIATION/0.1",
+  "frozen_manifest_sha256": "2240c42b875d4aea887a95605b6e159cec51a442072f6532b6e69fd9b365dc5d",
+  "producer_authenticated": false,
+  "producer_execution_replayed": false,
+  "rows": [
+    {
+      "artifacts": {
+        "bundle": "experiments/formal-affine-bundle/unique-bundle.json",
+        "source": "experiments/formal-affine-bundle/unique-source.json",
+        "verification": "experiments/formal-affine-bundle/unique-verification.json"
+      },
+      "bundle_sha256": "9aec9bec551a1d42ab1cfc342d28b6ba38d082f452c6663635e1faa706a1b485",
+      "case": "unique",
+      "complete_family_established": true,
+      "established_fact": "MULTIPLE_SOLUTIONS",
+      "independent_rational_oracle": {
+        "basis": [
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "-1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "nullity": 2,
+        "particular": [
+          "2",
+          "2",
+          "0",
+          "0"
+        ],
+        "rank": 2
+      },
+      "original_claim": "UNIQUE",
+      "original_claim_id": "nullity-two-refutes-unique",
+      "original_claim_status": "REJECTED",
+      "source_sha256": "721cfe46bb0b2b3a33c9bc8f54bbcbba3e6e6ab44736a5055eb2ee8d60e85a13",
+      "verification_sha256": "300599cb2b70d510a62348f53e604dcd49e973fc79a0a1f2558990a15869cfd5",
+      "verified_bundle_kind": "BASIS_VERIFIED"
+    },
+    {
+      "artifacts": {
+        "bundle": "experiments/formal-affine-bundle/consistent-bundle.json",
+        "source": "experiments/formal-affine-bundle/consistent-source.json",
+        "verification": "experiments/formal-affine-bundle/consistent-verification.json"
+      },
+      "bundle_sha256": "8c619e4e89a0f029ef44bf34cdd350591b13b49b8a9cdf4d8d10f4b78d05d12c",
+      "case": "consistent",
+      "complete_family_established": true,
+      "established_fact": "MULTIPLE_SOLUTIONS",
+      "independent_rational_oracle": {
+        "basis": [
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "-1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "nullity": 2,
+        "particular": [
+          "2",
+          "2",
+          "0",
+          "0"
+        ],
+        "rank": 2
+      },
+      "original_claim": "CONSISTENT",
+      "original_claim_id": "nullity-two",
+      "original_claim_status": "ACCEPTED",
+      "source_sha256": "99e82abaa5bf4e7e41665796022a31f0207bcb4ef376fad89910cf1366e1b362",
+      "verification_sha256": "7b03fe05cddf78e20d5684d6191bab1b19f388c174ef0e19b6804c4535c4fe28",
+      "verified_bundle_kind": "BASIS_VERIFIED"
+    },
+    {
+      "artifacts": {
+        "bundle": "experiments/formal-affine-bundle/alternate-bundle.json",
+        "source": "experiments/formal-affine-bundle/consistent-source.json",
+        "verification": "experiments/formal-affine-bundle/alternate-verification.json"
+      },
+      "bundle_sha256": "5c131a652792cb3b1ac60359b3bdb54e1928e3b6964171eadd7dca45762548d7",
+      "case": "alternate",
+      "complete_family_established": true,
+      "established_fact": "MULTIPLE_SOLUTIONS",
+      "independent_rational_oracle": {
+        "basis": [
+          [
+            "-3/2",
+            "0"
+          ],
+          [
+            "0",
+            "-3/2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        "nullity": 2,
+        "particular": [
+          "3/2",
+          "3/2",
+          "1",
+          "0"
+        ],
+        "rank": 2
+      },
+      "original_claim": "CONSISTENT",
+      "original_claim_id": "nullity-two",
+      "original_claim_status": "ACCEPTED",
+      "source_sha256": "99e82abaa5bf4e7e41665796022a31f0207bcb4ef376fad89910cf1366e1b362",
+      "verification_sha256": "41240bc5bf7a3a61f4ce28f8ea3beac44a432abc7f42819c4c04f5a9a485a645",
+      "verified_bundle_kind": "BASIS_VERIFIED"
+    },
+    {
+      "artifacts": {
+        "bundle": "experiments/formal-affine-bundle/dual-bundle.json",
+        "source": "experiments/formal-affine-bundle/dual-source.json",
+        "verification": "experiments/formal-affine-bundle/dual-verification.json"
+      },
+      "bundle_sha256": "f734c8b599cd545e19392106165f7a1a53f747d30fa9fe83e495426738b24d39",
+      "case": "dual",
+      "complete_family_established": false,
+      "established_fact": "INCONSISTENT",
+      "independent_rational_oracle": {
+        "dual": [
+          "-1/2",
+          "1",
+          "0"
+        ],
+        "dual_times_a": [
+          "0",
+          "0"
+        ],
+        "dual_times_b": "1"
+      },
+      "original_claim": "INCONSISTENT",
+      "original_claim_id": "dual-inconsistent",
+      "original_claim_status": "ACCEPTED",
+      "source_sha256": "8595b9c67969eb24aebeffb28d3efd48aeaaab5e6c01c680540a30ceb660469f",
+      "verification_sha256": "202337af8fd47b5b21d29a7d1d8c2b7ac6f36aeef55b453000ad29ab06e6db74",
+      "verified_bundle_kind": "INCONSISTENT_VERIFIED"
+    }
+  ],
+  "schema_pins": {
+    "affine-solution-basis-0.1.schema.json": "5147555c78ab7b14f206afe064b36e117ce48eb51ef3eb27c1e0b65d4d2090f9",
+    "affine-solution-basis-evidence-0.1.schema.json": "a331f8e713c061bc8be4e5ee974c4060557afc4940658bc024333852d8f08dae",
+    "linear-system-0.1.schema.json": "3eb8cf51045e31a80f4185990076ffeca7d5bf2462ad8f968b5e77be5f87b54d",
+    "linear-system-evidence-0.1.schema.json": "34b04e525d1ac2808fb899ddc855e65c8d5a3b61c44034610e4ad7f60fa0e7f6",
+    "matrix-rank-0.1.schema.json": "0bf32813fa82374ac7287b86586f44a2e911f01bb4f1b566bf54162d46f21088",
+    "matrix-rank-evidence-0.1.schema.json": "e28cbd4dd75b70a7fc5a03b49e0ab39a12310784f899469b24a8d7fce9f168f3"
+  },
+  "scientific_truth_established": false,
+  "solver_completeness_claimed": false
+}
