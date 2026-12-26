@@ -66,3 +66,9 @@ The [result JSON](result.json) gives exact per-year differences and source
 pins. A modified CSV is rejected. This is a local, transparent arithmetic
 calculation on published processed values, not raw sampling, new climate
 science, causal attribution, independent analyst review, or canonical CVR.
+
+
+A separate [finite AXIOM evidence transfer](../../experiments/finite-noaa/README.md)
+archives and replays the derived annual difference in exact millippm, with a
+deliberate off-by-one control. It does not revalidate the original NOAA
+measurements or bind a portable CVR to the canonical scientific claim.

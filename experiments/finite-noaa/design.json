@@ -1,0 +1,81 @@
+{
+  "annual_mean_millippm": [
+    345161,
+    399039
+  ],
+  "cases": [
+    {
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "noaa-annual-difference-millippm-accepted",
+        "conclusion": {
+          "op": "eq",
+          "rhs": 53878,
+          "terms": {
+            "early": -1,
+            "later": 1
+          }
+        },
+        "format": "AXIOM-FINITE-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": 345161,
+            "min": 345161,
+            "name": "early"
+          },
+          {
+            "max": 399039,
+            "min": 399039,
+            "name": "later"
+          }
+        ]
+      },
+      "assertion_sha256": "eda2c0e3f5da54a91b1cd70dbdbfc633548a8eeb0f599c3a5e0c652bba154c81",
+      "case": "accepted",
+      "expected_status": "ACCEPTED",
+      "synthetic_negative": false
+    },
+    {
+      "assertion": {
+        "assumptions": [],
+        "claim_id": "noaa-annual-difference-millippm-negative",
+        "conclusion": {
+          "op": "eq",
+          "rhs": 53879,
+          "terms": {
+            "early": -1,
+            "later": 1
+          }
+        },
+        "format": "AXIOM-FINITE-ASSERTION/0.1",
+        "variables": [
+          {
+            "max": 345161,
+            "min": 345161,
+            "name": "early"
+          },
+          {
+            "max": 399039,
+            "min": 399039,
+            "name": "later"
+          }
+        ]
+      },
+      "assertion_sha256": "28e271845017f932a2c5dc523a434411eeb88046dbb948f8b1154cae9ee41219",
+      "case": "negative",
+      "expected_status": "REJECTED",
+      "synthetic_negative": true
+    }
+  ],
+  "claim_relation": "AXIOM-local arithmetic case only; not canonical binding to NOAA scientific claim",
+  "difference_millippm": 53878,
+  "format": "LIBRARY-NOAA-FINITE-DESIGN/0.1",
+  "periods": [
+    "1980-1989",
+    "2010-2019"
+  ],
+  "raw_measurement_replication": false,
+  "source_path": "data/noaa-co2/co2_annmean_gl.csv",
+  "source_sha256": "7b40c6d4f208baa44259e6baafaaa3f878c6e51db3dd77b08055379f35ad0d7c",
+  "years_per_decade": 10
+}

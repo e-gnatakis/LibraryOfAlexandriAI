@@ -1,0 +1,82 @@
+{
+  "canonical_promotion_authorized": false,
+  "canonical_records": 0,
+  "cases": [
+    {
+      "actual_replay": {
+        "assertion_recomputed": true,
+        "assertion_sha256": "eda2c0e3f5da54a91b1cd70dbdbfc633548a8eeb0f599c3a5e0c652bba154c81",
+        "canonical_promotion_authorized": false,
+        "claim_id": "noaa-annual-difference-millippm-accepted",
+        "consistent": true,
+        "envelope_schema_sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd",
+        "external_record_digest_checked": true,
+        "external_report_digest_checked": true,
+        "producer_authenticated": false,
+        "proofs_executed": false,
+        "record_id": "cvr:finite:a811afb424afd20e56348fd24f3d208b11c10c824b8d2593ef990e120e516c87",
+        "record_sha256": "e27f0aa7e7fe1f5214b44282d12dd8cfdf44f231da9e25db9750d824b940879c",
+        "recorded_status": "ACCEPTED",
+        "report_sha256": "4cb0860945a7d8ce39639a5ed111c995ba9fe1faf0c6c1f68cf6654baef47e79",
+        "schema_sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129",
+        "source_commit_field_checked": true,
+        "truth_established": false
+      },
+      "canonical_admission_denied": true,
+      "case": "accepted",
+      "counterexample": null,
+      "counts": {
+        "applicable": 1,
+        "domain": 1,
+        "satisfying": 1,
+        "violating": 0
+      },
+      "portable_schema_valid": true,
+      "record_id": "cvr:finite:a811afb424afd20e56348fd24f3d208b11c10c824b8d2593ef990e120e516c87",
+      "status": "ACCEPTED"
+    },
+    {
+      "actual_replay": {
+        "assertion_recomputed": true,
+        "assertion_sha256": "28e271845017f932a2c5dc523a434411eeb88046dbb948f8b1154cae9ee41219",
+        "canonical_promotion_authorized": false,
+        "claim_id": "noaa-annual-difference-millippm-negative",
+        "consistent": true,
+        "envelope_schema_sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd",
+        "external_record_digest_checked": true,
+        "external_report_digest_checked": true,
+        "producer_authenticated": false,
+        "proofs_executed": false,
+        "record_id": "cvr:finite:0273e8bcc03d8f58a8f216aafbf779c57b05c34e1b8fd23083e8337cc0a833b9",
+        "record_sha256": "f30c33667049c7cc8a25654fb5f57a238b8579ab0911f15aed0c2eaa60559634",
+        "recorded_status": "REJECTED",
+        "report_sha256": "8475355145863b055ece9b6dd4d1e5487fdc4fd74594df0e84ee59b96176999f",
+        "schema_sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129",
+        "source_commit_field_checked": true,
+        "truth_established": false
+      },
+      "canonical_admission_denied": true,
+      "case": "negative",
+      "counterexample": {
+        "assignment": {
+          "early": 345161,
+          "later": 399039
+        },
+        "assumption_lhs": [],
+        "conclusion_lhs": 53878
+      },
+      "counts": {
+        "applicable": 1,
+        "domain": 1,
+        "satisfying": 0,
+        "violating": 1
+      },
+      "portable_schema_valid": true,
+      "record_id": "cvr:finite:0273e8bcc03d8f58a8f216aafbf779c57b05c34e1b8fd23083e8337cc0a833b9",
+      "status": "REJECTED"
+    }
+  ],
+  "format": "LIBRARY-NOAA-FINITE-REPLAY/0.1",
+  "manifest_sha256": "53b0a543c56719575a3f7ee018e7a7c11e52181da1c20db69ec83d83efab2033",
+  "raw_measurement_replication": false
+}
