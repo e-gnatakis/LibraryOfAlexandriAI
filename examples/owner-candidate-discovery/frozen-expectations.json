@@ -1,0 +1,19 @@
+{
+  "base_commit":"41077a36081049588bd2af877c2b22902acf11a4",
+  "candidate_id":"owner-demo-penguin-bill-depth-proposal",
+  "evidence_id":"ev-owner-demo-bill-depth-source",
+  "claim":"A proposed descriptive comparison would evaluate recorded bill depth by species; no result asserted.",
+  "review_status":"UNREVIEWED",
+  "intake_calculation":"NOT_PERFORMED",
+  "initial_disposition":null,
+  "first_declaration_kind":"synthetic_test",
+  "first_disposition":"CHANGES_REQUESTED",
+  "second_declaration_kind":"local_declaration",
+  "second_disposition":"DEFERRED",
+  "open_obligations":9,
+  "query":"missing provenance declaration",
+  "matched_fields":["obligations[4]"],
+  "scientific_review_performed":false,
+  "canonical_promotion_authorized":false,
+  "old_fixed_export_sha256":"976441c72adb517b15aef3af177bcff6a44dadc9f81ac9f844f162437f7fb314"
+}
