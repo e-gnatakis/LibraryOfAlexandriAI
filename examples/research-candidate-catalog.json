@@ -136,6 +136,19 @@
           "sha256": "f9432aa3a2d6944cae597230361cff9b54748199fbf09d6be02df76ad7436f26"
         }
       ]
+    },
+    {
+      "claim": {
+        "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-claim.json",
+        "sha256": "d43cf5c79beb2059782c4d7365b6d8a73b84b87c2dba871ea69da634fb366534"
+      },
+      "context": [],
+      "reports": [
+        {
+          "path": "examples/manual-bibliography/alpoge-n0-planar-obstruction-report.json",
+          "sha256": "4950e201dd7ba93a5f64ce119da602c6af7d998ee5d6536d909a1318c8670983"
+        }
+      ]
     }
   ],
   "format": "LIBRARY-RESEARCH-CANDIDATE-CATALOG-MANIFEST/0.1"

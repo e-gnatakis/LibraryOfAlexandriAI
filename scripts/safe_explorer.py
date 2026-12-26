@@ -7,7 +7,7 @@ import local_query_api as api
 import research_candidate_catalog as catalog
 from candidate_intake import encode
 from jsonschema import ValidationError
-MANIFEST="6ba2a3289a4e68978c873cf9c11271df48e987122acacd9ac76274dded0a9144"
+MANIFEST="1e2be381b265f2a0bfa1d7775f9d61ec6c365486fd2b9e8ac1003b09d711b6fc"
 MANIFEST_PATH="examples/safe-launcher/asset-manifest.json"
 MIME={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json; charset=utf-8",".csv":"text/csv; charset=utf-8",".md":"text/plain; charset=utf-8",".txt":"text/plain; charset=utf-8"}
 CSP="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"

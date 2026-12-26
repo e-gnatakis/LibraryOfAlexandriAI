@@ -1,5 +1,5 @@
 "use strict";
-const PIN = "b26a39b398617c826aa59a790c34c67c03afd938cf69e2e2269b223c576be242";
+const PIN = "1ddda7e852a8879fe48002d1790afd1d7b89a3c20b56c00317e80d259f9ec0f4";
 const $ = id => document.getElementById(id);
 let snapshot = null;
 const el = (tag, text, parent) => {
