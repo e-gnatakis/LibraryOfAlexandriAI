@@ -1,0 +1,14 @@
+{
+  "base_commit": "aea4f42156083ac2be3b6f5edc5c075e5ac7ff56",
+  "cases": [
+    {"id":"codata2022-proton-electron-ratio-rounding-consistency", "review":"UNREVIEWED", "intake":"NOT_PERFORMED", "disposition":null, "open_obligations":5, "separate_calculation":"OVERLAP"},
+    {"id":"noaa-marine-co2-monthly-decade-contrast", "review":"UNREVIEWED", "intake":"SCOPED_ARITHMETIC_MATCH", "disposition":"READY_FOR_INDEPENDENT_REVIEW", "open_obligations":4, "separate_calculation":null},
+    {"id":"palmer-penguins-flipper-length-proposed-comparison", "review":"UNREVIEWED", "intake":"NOT_PERFORMED", "disposition":"DEFERRED", "open_obligations":9, "separate_calculation":null}
+  ],
+  "query_cases": [
+    {"query":"missing provenance declaration", "matches":{"palmer-penguins-flipper-length-proposed-comparison":["obligations[4]"]}},
+    {"query":"https://www.nist.gov/open/license", "matches":{"codata2022-proton-electron-ratio-rounding-consistency":["candidate.evidence[0].license_source_url"]}},
+    {"query":"equal month weights", "matches":{"noaa-marine-co2-monthly-decade-contrast":["candidate.scope"]}},
+    {"query":"not a listed candidate", "matches":{}}
+  ]
+}

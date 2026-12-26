@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),raw=fs.readFileSync(path.join(root,'web/candidate-overlay.json')),doc=JSON.parse(raw),api=require('../web/candidate-overlay.js'),gold=require('../examples/candidate-overlay-browser/frozen-query-targets.json');
+test('exact fixed browser export and query parity',()=>{assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'976441c72adb517b15aef3af177bcff6a44dadc9f81ac9f844f162437f7fb314');
+ for(const c of gold.query_cases.concat([{query:'miſſing provenance declaration',matches:gold.query_cases[0].matches},{query:'equal month WEIGHTS',matches:gold.query_cases[2].matches}])){const actual=api.choose(doc,'',c.query);assert.deepEqual(Object.fromEntries(actual.map(r=>[r.candidate.id,r.matched_fields])),c.matches);}
+ assert.throws(()=>api.choose(doc,'unknown',''));assert.throws(()=>api.choose(doc,'','\u202e'));assert.throws(()=>api.choose(doc,'','x'.repeat(257)));assert.equal(api.choose(doc,'','').length,3);for(const r of doc.rows)assert.equal(api.choose(doc,r.candidate.id,'')[0].candidate.id,r.candidate.id);
+});
