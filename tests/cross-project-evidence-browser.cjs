@@ -1,0 +1,16 @@
+const {chromium}=require("playwright-core"),assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto");
+const BASE="http://127.0.0.1:8039",PIN="f41fd736ac8f4ad397173bd3928f3085fb2e43fbca9a55cbc36bcc24b400ff1c";
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined});try{
+for(const width of [1280,390,320]){const p=await browser.newPage({viewport:{width,height:900},acceptDownloads:true});p.setDefaultTimeout(15000);const errors=[],external=[];p.on("pageerror",e=>errors.push(e.message));p.on("request",r=>{if(!r.url().startsWith(BASE+"/"))external.push(r.url());});
+await p.goto(BASE+"/web/");await p.getByRole("link",{name:"Cross-project Verification ↗",exact:true}).click();await p.getByText("Pinned catalog bytes verified.",{exact:false}).waitFor();assert.equal(await p.locator(".candidate").count(),4);assert.equal(await p.locator("[data-case]").count(),17);
+const unique=p.locator('[data-case="unique"]');assert.match(await unique.innerText(),/REJECTED/);assert.match(await unique.innerText(),/BASIS VERIFIED/);
+const nonproof=p.locator('[data-case="invented-resolvent"]');assert.match(await nonproof.innerText(),/INCONCLUSIVE/);assert.match(await nonproof.innerText(),/NEITHER_ESTABLISHED/);
+const pub=p.locator('[data-case="published-overlap"]'),synthetic=p.locator('[data-case="synthetic-false-overlap"]');assert.match(await pub.innerText(),/PUBLISHED DISPLAY/);assert.match(await synthetic.innerText(),/SYNTHETIC CONTROL/);
+assert.match(await p.locator('[data-profile="palmer-flipper-axiom"]').innerText(),/Candidate review: UNREVIEWED/);assert.equal(await p.locator(".obligations li").count(),9);
+assert.equal(await p.locator('a[href^="https://github.com/e-gnatakis/LibraryOfAlexandriAI/blob/"]').count(),25);
+await p.getByLabel("Literal assertion status").selectOption("INCONCLUSIVE");assert.deepEqual(await p.locator("[data-case]").evaluateAll(ns=>ns.map(n=>n.dataset.case)),["invented-resolvent"]);
+const clear=p.getByRole("button",{name:"Clear filters"});await clear.focus();await clear.press("Enter");assert.equal(await p.evaluate(()=>document.activeElement.id),"profile");assert.equal(await p.locator("[data-case]").count(),17);
+assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+const [d]=await Promise.all([p.waitForEvent("download"),p.getByRole("button",{name:"Download exact catalog JSON"}).click()]);assert.equal(crypto.createHash("sha256").update(fs.readFileSync(await d.path())).digest("hex"),PIN);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await p.close();console.log("PASS cross-project evidence linked archive, scoped status, filters, keyboard, exact download, no overflow",width);}
+for(const mode of ["missing","tampered"]){const p=await browser.newPage();await p.route("**/web/cross-project-evidence.json",r=>r.fulfill({status:mode==="missing"?404:200,body:'{"format":"LIBRARY-CROSS-PROJECT-EVIDENCE/0.1","profiles":[]}'}));await p.goto(BASE+"/web/cross-project-evidence.html");await p.getByRole("alert").waitFor();assert.equal(await p.locator("#controls").isVisible(),false);assert.equal(await p.locator("[data-case]").count(),0);await p.close();}console.log("PASS missing/tampered cross-project catalog unavailable");
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

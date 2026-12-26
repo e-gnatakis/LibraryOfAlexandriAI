@@ -14,8 +14,8 @@ import candidate_intake as intake
 import local_query_api as api
 import safe_explorer as safe
 
-FROZEN='examples/local-acceptance/frozen-targets.json'
-PIN='079300be6510f7f9e34a3e162673164a23fc142196a8779f80f0ef9f1900fa8e'
+FROZEN='examples/local-acceptance/frozen-targets-v02.json'
+PIN='ee9455ab41922076da3c9d698e133dd681ba2d152307d173feb4acc4b5489d9d'
 
 
 def run(script,*args):
@@ -81,6 +81,8 @@ def acceptance():
             for script,path,pin in [('candidate_overlay.py','web/candidate-overlay.json',expected['candidate_overlay_sha256']),('candidate_evidence_dossiers.py','web/candidate-evidence-dossiers.json',expected['candidate_dossiers_sha256'])]:
                 status,body,header=get(port,'/'+path);fresh=run(script,'--json');require(status==200 and fresh==body and intake.digest(body)==header==pin,'candidate HTTP export mismatch')
                 passed('candidate_overlay_export' if script=='candidate_overlay.py' else 'scoped_candidate_evidence_export',{'sha256':pin,'bytes':len(body),'canonical_promotion_authorized':False})
+            status,body,header=get(port,'/web/cross-project-evidence.json');fresh=run('cross_project_evidence.py');require(status==200 and fresh==body and intake.digest(body)==header==expected['cross_project_evidence_sha256'],'cross-project evidence HTTP export mismatch')
+            passed('cross_project_evidence_export',{'sha256':header,'bytes':len(body),'backend_execution_performed':False,'canonical_promotion_authorized':False})
             with tempfile.TemporaryDirectory(prefix='library-acceptance-private-') as tmp:
                 root=Path(tmp);require(not root.resolve().is_relative_to(ROOT),'private test root is inside repository');passed('private_candidate_submit_review_append_discover',private_journey(root,expected,port))
         finally:server.shutdown();thread.join(10)
@@ -94,7 +96,7 @@ def acceptance():
     passed('local_scoped_calculation_and_source_history_replay',{'reports':results,'fresh_external_source_retrieval_performed':False})
     after=registry_hashes();require(before==after,'registry bytes changed during journey');canonical=read_json((ROOT/'registry/verification-records.json').read_bytes())['verification_records'];require(len(canonical)==expected['canonical_records']==0,'unexpected canonical record count')
     passed('registry_graph_canonical_unchanged',{'registry_file_sha256':after,'canonical_records':0})
-    return {'format':'LIBRARY-LOCAL-ACCEPTANCE/0.1','frozen_targets_sha256':PIN,'environment':{'python':sys.version.split()[0],'jsonschema':version('jsonschema')},'checks':checks,
+    return {'format':'LIBRARY-LOCAL-ACCEPTANCE/0.2','frozen_targets_sha256':PIN,'environment':{'python':sys.version.split()[0],'jsonschema':version('jsonschema')},'checks':checks,
             'not_run':[{'capability':'actual_browser_chrome_navigation','reason':'Separate real Chrome CI suite; this local acceptance command does not execute a browser.'},{'capability':'fresh_external_source_retrieval_or_full_CODATA_raw_table_check','reason':'Pinned offline source/profile only.'},{'capability':'AXIOM_or_Lean_backend_reexecution','reason':'Separate dedicated CI workflows; packet checks here replay bounded local calculations only.'},{'capability':'independent_scientific_review_and_reviewer_authentication','reason':'External scientific/governance gate; synthetic fixture decisions are not real review.'},{'capability':'public_hosting_and_authentication','reason':'Local loopback profile, not public production.'},{'capability':'legal_reuse_project_license_and_full_accessibility','reason':'Separate unresolved rights, governance and accessibility review gates.'}],
             'canonical_promotion_authorized':False,'scientific_truth_established':False,'public_release_authorized':False}
 
