@@ -1,0 +1,11 @@
+{
+  "scope":"Independently selected monthly arithmetic oracle from previously published exact means, before intake implementation; not a new scientific discovery.",
+  "monthly_csv_sha256":"d6621deed45dd49827e479b3b243ec7f13fb3f8ae2caec8d428a65cb5fdf150b",
+  "source_document_sha256":"364b77ed47aaee6bea0a4ca34889752c72e910fa8b1c512bc75da50b272bec6d",
+  "expected_count_per_decade":120,
+  "expected_sum_centippm":[4141934,4788467],
+  "expected_difference_ppm":"53.87775",
+  "annual_difference_ppm":"53.878",
+  "negative_proposed_difference_ppm":"53.87776",
+  "invalid_cases":["duplicate_existing_claim_id","duplicate_claim_text","unsupported_status","embedded_canonical_flag","missing_provenance","missing_license_declaration","dangling_evidence_reference","non_http_source","unsafe_artifact_path_or_command","known_profile_scope_drift"]
+}
