@@ -13,3 +13,9 @@
 .workflow-file code,.workflow-step code{font-size:11px;overflow-wrap:anywhere}
 #workflow-detail{overflow-wrap:anywhere;scroll-margin-top:16px}
 @media(max-width:620px){.workflow-counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Source-mapping view: long immutable SHA-256 values must wrap on phones. */
+#source-detail{min-width:0;max-width:100%;overflow-wrap:anywhere;scroll-margin-top:16px}
+#source-detail p,#source-detail code,#source-detail summary,#source-detail h4{overflow-wrap:anywhere;word-break:normal}
+#source-detail code{font-size:11px;word-break:break-word}
+#source-detail .workflow-step,#source-detail .workflow-counts>div{min-width:0;max-width:100%}

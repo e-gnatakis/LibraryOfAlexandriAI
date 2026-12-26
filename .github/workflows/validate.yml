@@ -40,6 +40,8 @@ jobs:
           python scripts/sync_auxiliary_explorer.py --check
           python scripts/sync_palmer_explorer.py --check
           python scripts/sync_workflow_explorer.py --check
+          python scripts/sync_source_bound_explorer.py --check
+          node --check web/source-bound.js
           node --check web/workflows.js
           node --check web/evidence-review.js
       - name: Check generated roadmap and inventory counts
@@ -56,6 +58,7 @@ jobs:
           node tests/explorer-browser.cjs
           node tests/evidence-review-browser.cjs
           node tests/workflows-browser.cjs
+          node tests/source-bound-browser.cjs
       - name: Checkout pinned AXIOM finite CVR producer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -83,3 +86,12 @@ jobs:
           persist-credentials: false
       - name: Replay complete and deliberately blocked mixed workflow receipts
         run: python examples/integrated_demo/test_mixed_workflow_receipt.py --axiom-source _axiom_workflow_review
+      - name: Checkout pinned AXIOM source-bound workflow backend
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: e-gnatakis/AXIOM
+          ref: edf373eb7f90a143047f655361436a37d5c6374d
+          path: _axiom_source_workflow_review
+          persist-credentials: false
+      - name: Replay complete and blocked actual source-bound workflows
+        run: python examples/integrated_demo/test_source_bound_workflow_replay.py --axiom-source _axiom_source_workflow_review
