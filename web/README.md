@@ -128,3 +128,24 @@ The browser regression checks navigation from the actual source claim,
 keyboard selection/focus, ordered statuses, exact receipt links and widths
 1280/390/320 px, plus unavailable on altered/missing summary or archive
 files. This is not a full screen-reader/accessibility audit.
+
+## Separate source mapping archive
+
+Open `/web/source-bound.html` from Workflow Archive. Its independent pinned
+summary verifies 24 fixed source/spec/assertion/plan/report/packet file
+bodies before display. The source mapping state and backend state/decision
+are separate columns in each ordered case card: both archived variants map
+all six assertions, but the deliberately blocked Gentoo backend is NOT_RUN.
+No source derivation or backend execution is performed by this browser;
+missing/altered bytes give explicit unavailable without inferred status.
+See [source-bound workflow instructions](../experiments/source-bound-workflow/README.md)
+for actual pinned local #41 replay and transport packet pins.
+
+```sh
+python scripts/sync_source_bound_explorer.py --check
+CHROMIUM=/path/to/chromium node tests/source-bound-browser.cjs
+```
+
+Actual CI browser checks navigation, 1280/390/320 px, keyboard focus,
+separate mapping/backend statuses and missing/tampered archive cases. This
+is not a full accessibility audit.
