@@ -1,0 +1,107 @@
+{
+  "canonical_promotion_authorized": false,
+  "format": "LIBRARY-CANDIDATE-QUEUE/0.1",
+  "network_used": false,
+  "registry_mutated": false,
+  "registry_source_sha256": {
+    "discoveries.json": "8399191dc00a37973a6f5f3ee955a091ac87d72d3fbc9f1cd3a85279283fe8e6",
+    "entities.json": "2c6ce7c3a54939608ab6e2cd5ba1192c042bf360c1fae336d894a504e7ee0f7c",
+    "relations.json": "acbf0e2f1fc355f2552d31783c171bc1932ae147bfda6d058ceca9dde73464e1",
+    "schema.json": "cc0d772b6def8d4df43af83e27ebd2ef76ebc5fa0b4fb3663457725d73ea49f2",
+    "verification-records.json": "c6fb299ba3b5878911cf6e6bea01a9425db286b48a47547e8467c4a979383f0a"
+  },
+  "rows": [
+    {
+      "calculation": {
+        "state": "NOT_PERFORMED"
+      },
+      "candidate": {
+        "claim": "For the exact pinned 16-observation NIST Longley dataset, ordinary least squares with an intercept and all six listed predictors yields R-squared rounded to 15 decimal places equal to 0.995479004577296.",
+        "claim_origin": "local_descriptive_calculation",
+        "evidence": [
+          {
+            "artifact_sha256": "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea",
+            "id": "ev-longley-benchmark-data",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "ASCII header and 16 seven-number observation rows after Data: y x1 x2 x3 x4 x5 x6.",
+            "supports": "Exact tabulated input and model used in standalone arithmetic replay.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-longley-benchmark-reference",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Certified Regression Statistics; R-Squared row.",
+            "supports": "NIST's displayed R-squared comparison value 0.995479004577296.",
+            "type": "official_dataset",
+            "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/v-Longley.shtml"
+          },
+          {
+            "artifact_sha256": null,
+            "id": "ev-longley-benchmark-method",
+            "license_declared": null,
+            "license_source_url": "https://www.nist.gov/open/license",
+            "locator": "Methodology and R-Squared with intercept.",
+            "supports": "NIST least-squares reference method and intercept-model definition of R-squared.",
+            "type": "official_dataset",
+            "url": "https://www.itl.nist.gov/div898/strd/lls/data/LINKS/c-Longley.shtml"
+          },
+          {
+            "artifact_sha256": "cf8f06e852e0f934b9901b65b0c6fc4315edeb0e483a932906e15de383b2320a",
+            "id": "ev-longley-standalone-replay",
+            "license_declared": null,
+            "license_source_url": null,
+            "locator": "source_sha256, observations, design_rank, r_squared, controls, exact_methods_agree, native_axiom_profile_executed.",
+            "supports": "Archived standalone exact arithmetic report: accepted displayed rounding, rejected adjacent higher control, native AXIOM execution false.",
+            "type": "research_artifact",
+            "url": "https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json"
+          }
+        ],
+        "evidence_ids": [
+          "ev-longley-benchmark-data",
+          "ev-longley-benchmark-reference",
+          "ev-longley-benchmark-method",
+          "ev-longley-standalone-replay"
+        ],
+        "format": "LIBRARY-CANDIDATE/0.1",
+        "id": "nist-longley-intercept-r-squared-rounded",
+        "limitations": [
+          "No review of the original paper's full text, conclusions, algorithm accuracy, historical generalizations, model adequacy, causality or population inference.",
+          "The linked AXIOM repository report is a standalone fixed-source research replay, not an installed/native AXIOM verification profile; this generic Library intake performs no calculation.",
+          "Internal exact-algorithm agreement and separate arithmetic review do not constitute external scientific peer review.",
+          "NIST data-use policy and original data lineage require separate rights review before redistribution. The source rows and paper are not included here.",
+          "No canonical scientific admission or source authentication."
+        ],
+        "profile": "generic",
+        "proposed_difference_ppm": null,
+        "provenance": "Manually inspected publisher bibliographic metadata on 2026-12-26 (original issue 1967, online publication 2012-04-10) and NIST StRD benchmark documentation. AXIOM PR #80 merged at 6bab8a86209f77a65c2bfa5748bfdebdbeb9f878 records a bounded actual standalone replay using a separately downloaded exact NIST ASCII file.",
+        "scope": "A literal numerical statement about the NIST tabulated benchmark only, using the exact decimal input values as rational numbers and the seven-column design matrix with intercept. NIST's displayed reference value is the comparison target; it is not asserted as a result quoted from Longley's 1967 paper.",
+        "status": "candidate",
+        "title": "NIST Longley benchmark: displayed R-squared for the exact tabulated intercept regression"
+      },
+      "canonical_promotion_authorized": false,
+      "input_sha256": "ee58e5c432505c5eecb8f6997753b05bf346ec0e07ed3674cf302b0a0be33c04",
+      "license_independently_verified": false,
+      "obligations": [
+        "Independent scientific/source scope review required.",
+        "Verify citation, artifact provenance and exact source locator.",
+        "Review source-declared license and actual reuse rights; no license assigned by intake.",
+        "Assess duplicate/related scientific claims manually; no inferred relationship.",
+        "Missing license_declared for ev-longley-benchmark-data.",
+        "Missing artifact_sha256 for ev-longley-benchmark-reference.",
+        "Missing license_declared for ev-longley-benchmark-reference.",
+        "Missing artifact_sha256 for ev-longley-benchmark-method.",
+        "Missing license_declared for ev-longley-benchmark-method.",
+        "Missing license_declared for ev-longley-standalone-replay.",
+        "Missing license_source_url for ev-longley-standalone-replay."
+      ],
+      "review_status": "UNREVIEWED",
+      "source_authenticated": false
+    }
+  ],
+  "schema_sha256": "eefdc470e0e00d3a564dff96297c511e98dca89e55c9ef5e99aee45453574dd3",
+  "scientific_truth_established": false
+}

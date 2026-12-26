@@ -1,0 +1,26 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "nist-longley-intercept-r-squared-rounded",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "NIST Longley benchmark: displayed R-squared for the exact tabulated intercept regression",
+  "claim": "For the exact pinned 16-observation NIST Longley dataset, ordinary least squares with an intercept and all six listed predictors yields R-squared rounded to 15 decimal places equal to 0.995479004577296.",
+  "scope": "A literal numerical statement about the NIST tabulated benchmark only, using the exact decimal input values as rational numbers and the seven-column design matrix with intercept. NIST's displayed reference value is the comparison target; it is not asserted as a result quoted from Longley's 1967 paper.",
+  "claim_origin": "local_descriptive_calculation",
+  "limitations": [
+    "No review of the original paper's full text, conclusions, algorithm accuracy, historical generalizations, model adequacy, causality or population inference.",
+    "The linked AXIOM repository report is a standalone fixed-source research replay, not an installed/native AXIOM verification profile; this generic Library intake performs no calculation.",
+    "Internal exact-algorithm agreement and separate arithmetic review do not constitute external scientific peer review.",
+    "NIST data-use policy and original data lineage require separate rights review before redistribution. The source rows and paper are not included here.",
+    "No canonical scientific admission or source authentication."
+  ],
+  "provenance": "Manually inspected publisher bibliographic metadata on 2026-12-26 (original issue 1967, online publication 2012-04-10) and NIST StRD benchmark documentation. AXIOM PR #80 merged at 6bab8a86209f77a65c2bfa5748bfdebdbeb9f878 records a bounded actual standalone replay using a separately downloaded exact NIST ASCII file.",
+  "evidence": [
+    {"id":"ev-longley-benchmark-data","type":"official_dataset","url":"https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat","supports":"Exact tabulated input and model used in standalone arithmetic replay.","locator":"ASCII header and 16 seven-number observation rows after Data: y x1 x2 x3 x4 x5 x6.","artifact_sha256":"fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea","license_declared":null,"license_source_url":"https://www.nist.gov/open/license"},
+    {"id":"ev-longley-benchmark-reference","type":"official_dataset","url":"https://itl.nist.gov/div898/strd/lls/data/LINKS/v-Longley.shtml","supports":"NIST's displayed R-squared comparison value 0.995479004577296.","locator":"Certified Regression Statistics; R-Squared row.","artifact_sha256":null,"license_declared":null,"license_source_url":"https://www.nist.gov/open/license"},
+    {"id":"ev-longley-benchmark-method","type":"official_dataset","url":"https://www.itl.nist.gov/div898/strd/lls/data/LINKS/c-Longley.shtml","supports":"NIST least-squares reference method and intercept-model definition of R-squared.","locator":"Methodology and R-Squared with intercept.","artifact_sha256":null,"license_declared":null,"license_source_url":"https://www.nist.gov/open/license"},
+    {"id":"ev-longley-standalone-replay","type":"research_artifact","url":"https://github.com/e-gnatakis/AXIOM/blob/6bab8a86209f77a65c2bfa5748bfdebdbeb9f878/research/longley-replay/report.json","supports":"Archived standalone exact arithmetic report: accepted displayed rounding, rejected adjacent higher control, native AXIOM execution false.","locator":"source_sha256, observations, design_rank, r_squared, controls, exact_methods_agree, native_axiom_profile_executed.","artifact_sha256":"cf8f06e852e0f934b9901b65b0c6fc4315edeb0e483a932906e15de383b2320a","license_declared":null,"license_source_url":null}
+  ],
+  "evidence_ids": ["ev-longley-benchmark-data","ev-longley-benchmark-reference","ev-longley-benchmark-method","ev-longley-standalone-replay"],
+  "proposed_difference_ppm": null
+}
