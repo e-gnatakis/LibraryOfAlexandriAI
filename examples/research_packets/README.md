@@ -70,3 +70,62 @@ repinned graph/claim/source/record/path/authority changes, malformed and
 oversized packets and a real changed local registry snapshot. It also
 demonstrates acceptance with the valid later snapshot's own newly generated
 digest, not reinterpretation of the earlier archived bytes.
+
+## Two-profile research catalog and NOAA packet
+
+The new catalog exposes two exact claim profiles without changing the prior
+Palmer packet or CLI. `list` publishes local deterministic digest/size/profile
+metadata and whether each checked-in example matches the current local
+snapshot. **These generated digests are discovery metadata, not
+independent trust or publisher authentication.**
+
+```sh
+python scripts/claim_research_catalog.py list
+```
+
+[Download the actual NOAA packet](noaa.json) (85,249 bytes).
+
+- Format: `LIBRARY-CLAIM-RESEARCH-PACKET/0.1`
+- Profile: `LIBRARY-NOAA-RESEARCH/0.1`
+- Claim ID: `claim-noaa-marine-co2-decade-contrast`
+- Packet SHA-256: `fd8198abd5eae1aba2f824f146602b156eacf566c990c838fb7aafb29230e2a6`
+
+Its exact three-hop trail connects the derived report to the existing
+candidate claim, pinned input artifact and published NOAA dataset.
+The 13 original artifact bodies consist of the two published CSVs,
+source attribution/CC0 documentation, exact descriptive result and frozen
+finite assertion design (five), plus the eight reviewed finite integer
+archive bodies. The official ERDDAP metadata links in the included source
+attribution document identify CC0 1.0; the actual published CSV headers are
+preserved. These are processed global marine-surface annual/monthly means,
+not original field measurements.
+
+The trusted local calculation is actually rerun: 20 annual published values
+produce a 53.878 ppm contrast; 240 published monthly values independently
+aggregated with equal monthly weights produce 53.87775 ppm. They are distinct
+descriptive aggregations; the latter does not validate NOAA's aggregation
+algorithm. The archived AXIOM accepted integer difference and synthetic
+off-by-one rejected case are not executed or promoted by this packet. No new
+causal, population or scientific proof claim is made.
+
+```sh
+python scripts/claim_research_catalog.py export claim-noaa-marine-co2-decade-contrast > /tmp/noaa.json
+python scripts/claim_research_catalog.py verify claim-noaa-marine-co2-decade-contrast /tmp/noaa.json \
+  --packet-sha256 fd8198abd5eae1aba2f824f146602b156eacf566c990c838fb7aafb29230e2a6
+```
+
+The same catalog commands also accept the exact Palmer ID and original
+3c69208b… packet digest above, delegating to the unchanged prior verifier.
+All other IDs are rejected; one profile cannot verify a packet of the other
+profile even when its digest is supplied correctly. Both profile verifiers
+require exact trusted matching local checkout and independently supplied
+digest, 1 MiB packet cap, 128 KiB per artifact, and never follow a received
+path or execute a received program. The existing historic snapshot
+boundary remains: a valid previous digest does not bypass changes to local
+registry/generator bytes.
+
+For actual AXIOM execution see [NOAA finite transfer](../../experiments/finite-noaa/README.md).
+Regression: `python tests/test_claim_research_catalog.py` reproduces both
+exact examples, verifies all 13 NOAA artifact bytes and graph trail, rejects
+wrong-profile and repinned altered source/graph/record/scope/path claims,
+and checks real changed local registry snapshot mismatch.
