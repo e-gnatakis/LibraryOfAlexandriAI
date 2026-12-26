@@ -75,7 +75,7 @@ The roadmap prioritizes trustworthy records over volume or interface development
 - [x] Add a local versioned claim-evidence export and trusted-checkout verification, including direct graph provenance and opt-in preserved EXP-019 comparison replay ([0.1 dossier format](CLAIM_EVIDENCE_EXPORT.md)).
 - [x] Generate a deterministic versioned local static index, JSON schemas and content-pinned claim dossiers; exercise them via actual HTTP GET and failure controls.
 - [x] Add an actual pin-verifying read-only client with locally trusted schema validation, explicit URL/path and response bounds, and real HTTP tampering/redirect/unknown-claim controls.
-- [x] Add one [bounded portable Palmer claim research packet](../examples/research_packets/README.md) with actual graph path, CC0 raw data, calculation and archived CVR bytes, independently pinned local-snapshot verifier and explicit noncanonical receipt.
+- [x] Add an [explicit two-profile portable research packet catalog](../examples/research_packets/README.md) with Palmer and NOAA graph paths, CC0 source data, descriptive calculation and archived CVR bytes, independently pinned local-snapshot verifiers and explicit noncanonical receipts.
 - [x] Add an opt-in v0.2 auxiliary evidence profile and pin-verifying local client for the exact archived NOAA finite transfer; retain v0.1 and deny canonical promotion.
 - [ ] Stabilize the public data format/version policy and publish a hardened read-only API; local export 0.1 is not a hosted service.
 - [ ] Support independent contributors and research groups.

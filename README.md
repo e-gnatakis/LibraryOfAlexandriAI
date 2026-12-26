@@ -87,13 +87,17 @@ python scripts/query_graph.py artifact-palmer-penguins-report dataset-palmer-pen
 
 ### Carry a complete bounded research packet
 
-The [Palmer claim research packet](examples/research_packets/README.md)
-combines the actual 3-hop evidence path and claim dossier with 18 pinned
-source/result/archive artifacts. It includes the raw CC0 source bytes and
-checks the preserved descriptive calculation locally. A receiver verifies
-an independently supplied packet digest against the exact trusted local
-checkout, receiving a machine-readable receipt. This is not new AXIOM
-replay, scientific proof or canonical admission.
+The [reviewed research packet catalog](examples/research_packets/README.md)
+contains two portable examples: Palmer (18 pinned artifacts) and NOAA
+(13 pinned artifacts). Each combines actual graph provenance, claim dossier,
+source bytes, local descriptive calculation and archived CVRs. A receiver
+verifies an independently supplied packet digest against the exact trusted
+local checkout, receiving a machine-readable receipt. This is not new
+AXIOM replay, scientific proof or canonical admission.
+
+```sh
+python scripts/claim_research_catalog.py list
+```
 
 ### Machine-consumable local API
 
