@@ -47,7 +47,7 @@ jobs:
       - name: Reproduce bounded exact Pearson contract candidate
         run: python -B scripts/audit_exp019_exact_pearson.py | cmp - experiments/exp019-pearson-contract/result.json
       - name: Reproduce bounded offline paper-discovery fixture
-        run: python -B scripts/paper_inbox.py fixture --file examples/paper-inbox/frozen-design-corrected-field.json | cmp - examples/paper-inbox/synthetic-result.json
+        run: python -B scripts/paper_inbox.py fixture --file examples/paper-inbox/frozen-design-list-contract.json | cmp - examples/paper-inbox/synthetic-result.json
       - name: Check generated roadmap and inventory counts
         run: python scripts/sync_project_status.py --check
       - name: Exercise local keyboard and evidence navigation in Chrome

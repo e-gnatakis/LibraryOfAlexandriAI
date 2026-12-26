@@ -12,8 +12,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 import paper_inbox as p
 
-FIXTURE=ROOT/"examples/paper-inbox/frozen-design-corrected-field.json"
-PIN="af5692501d322ce6406b487fc04836e15725cd00a75c608ebf95fe016359ff2d"
+FIXTURE=ROOT/"examples/paper-inbox/frozen-design-list-contract.json"
+PIN="eacca2b38110badd3c9c3738bae589fcd505b0c270a1490039fe78b9fbd8df71"
 STAMP="2026-12-26T00:00:00Z"
 
 
@@ -31,6 +31,9 @@ class PaperInboxTests(unittest.TestCase):
         self.assertEqual(sorted(x["source"] for x in doi["observations"]),g["doi_observation_sources"])
         self.assertEqual({x["source"]:x["metadata"]["citation_count"] for x in doi["observations"]},g["doi_citation_counts"])
         self.assertTrue("published" in doi["conflicting_metadata"])
+        self.assertEqual(o["batches"][1]["reported_total"],g["crossref_total"])
+        self.assertEqual(o["batches"][1]["returned"],g["crossref_returned"])
+        self.assertEqual(o["batches"][1]["complete_within_reported_page"],g["crossref_complete"])
         self.assertEqual(o["papers"][-1]["observations"][0]["metadata"]["citation_count"],g["openalex_unknown_count"])
         for idx,key in [(0,"arxiv"),(2,"historical_openalex")]:
             self.assertEqual(o["batches"][idx]["reported_total"],g[key+"_total"])
@@ -146,3 +149,31 @@ class PaperInboxTests(unittest.TestCase):
             result=p.run_live(self.q["category"],self.q["from"],self.q["until"])
         self.assertEqual([x[0] for x in seen],["arxiv","openalex","crossref","opencitations"])
         self.assertFalse(result["watermark_advanced"])
+
+    def test_crossref_genuine_list_and_partial_total(self):
+        q={"doi":"10.1234/example-a"}
+        d=copy.deepcopy(self.d["crossref"]); d["message"]["total-results"]=2
+        b=p.ingest("crossref",q,p.encoded(d),STAMP,True)
+        self.assertEqual(b["reported_total"],2); self.assertEqual(b["returned"],1)
+        self.assertFalse(b["complete_within_reported_page"]); self.assertIsNotNone(b["backlog"])
+        self.assertFalse(b["watermark_advanced"])
+        d["message"]["items"]=[]
+        with self.assertRaises(ValueError): p.ingest("crossref",q,p.encoded(d),STAMP,True)
+        d["message"]["total-results"]=0
+        self.assertEqual(p.ingest("crossref",q,p.encoded(d),STAMP,True)["reported_total"],0)
+        for total in (None,True,-1,"1",0):
+            bad=copy.deepcopy(self.d["crossref"]); bad["message"]["total-results"]=total
+            with self.assertRaises(ValueError): p.ingest("crossref",q,p.encoded(bad),STAMP,True)
+        bad=copy.deepcopy(self.d["crossref"]); del bad["message"]["total-results"]
+        with self.assertRaises(KeyError): p.ingest("crossref",q,p.encoded(bad),STAMP,True)
+        bad={"status":"ok","message-type":"work","message-version":"1.0.0","message":self.d["crossref"]["message"]["items"][0]}
+        with self.assertRaises(ValueError): p.ingest("crossref",q,p.encoded(bad),STAMP,True)
+
+    def test_openalex_retraction_bool_or_null(self):
+        q=dict(p.HISTORICAL_QUERY)
+        d=copy.deepcopy(self.d["openalex"]); d["results"][0]["is_retracted"]=True
+        b=p.ingest("openalex",q,p.encoded(d),STAMP,True)
+        self.assertEqual(b["observations"][0]["correction_retraction_signals"],[{"type":"source-retracted","doi":"10.1234/example-a"}])
+        for bad in ("true",1,[],{}):
+            d["results"][0]["is_retracted"]=bad
+            with self.assertRaises(ValueError): p.ingest("openalex",q,p.encoded(d),STAMP,True)

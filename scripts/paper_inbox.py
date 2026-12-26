@@ -169,13 +169,16 @@ def atom_rows(raw, query):
 
 
 def crossref_rows(raw, query):
-    d = decode(raw)["message"]
-    if "items" in d:
-        items = d["items"]
-        require(isinstance(items, list) and len(items) <= 1, "Crossref row cap")
-        if not items:
-            return [], 0
-        d = items[0]
+    envelope=decode(raw)
+    require(isinstance(envelope,dict) and envelope.get("status")=="ok" and envelope.get("message-type")=="work-list" and envelope.get("message-version")=="1.0.0","Crossref work-list envelope required")
+    message=envelope["message"]
+    total=count(message["total-results"])
+    items=message["items"]
+    require(total is not None and isinstance(items,list) and len(items)<=1 and len(items)<=total,"Crossref row/count mismatch")
+    require(bool(items)==(total>0),"Crossref empty/nonempty result inconsistent with reported total")
+    if not items:
+        return [],total
+    d=items[0]
     ident = doi(d["DOI"])
     require(ident == query["doi"], "Crossref DOI mismatch")
     dates = d.get("published", {}).get("date-parts", [])
@@ -199,7 +202,7 @@ def crossref_rows(raw, query):
     return [row("doi:"+ident, clean(titles[0]) if titles else None, published, authors,
                 observed_doi=ident,kind=optional_text(d.get("type"),80),citations=count(d.get("is-referenced-by-count")),
                 access={"landing_page":"https://doi.org/"+ident,"oa":None,"license_declared":licenses,"version":None},
-                signals=signals)], 1
+                signals=signals)], total
 
 
 def openalex_rows(raw, query):
@@ -219,7 +222,9 @@ def openalex_rows(raw, query):
         loc = r.get("best_oa_location") or {}
         oa = (r.get("open_access") or {}).get("is_oa")
         require(oa is None or type(oa) is bool, "invalid OA indication")
-        signals = [{"type":"source-retracted","doi":ident}] if r.get("is_retracted") is True else []
+        retracted=r.get("is_retracted")
+        require(retracted is None or type(retracted) is bool,"invalid OpenAlex retraction indication")
+        signals = [{"type":"source-retracted","doi":ident}] if retracted is True else []
         rows.append(row("doi:"+ident if ident else "openalex:"+oid,
                         optional_text(r.get("display_name")),pub,categories=["openalex-field:"+query["field"]],observed_doi=ident,openalex_id=oid,
                         kind=optional_text(r.get("type"),80),citations=count(r.get("cited_by_count")),
