@@ -72,6 +72,14 @@ rejected scalar equality test. No claim is promoted or authenticated by an
 export; the verification result means the dossier matches the trusted local
 snapshot.
 
+### Machine-consumable local API
+
+Generate the versioned static claim index, schemas and dossiers with
+`python scripts/build_claim_export.py /path/to/new/output`. See the
+[local API instructions](docs/CLAIM_EVIDENCE_EXPORT.md#versioned-static-read-only-api-local-preview)
+for serving the generated directory and verifying each response digest.
+No public service or mutation endpoint is enabled.
+
 ### Validate the evidence catalogue
 
 Validate the registry and audit the archived EXP-020 records in a Python virtual environment (recommended). Use the activation command for your shell:

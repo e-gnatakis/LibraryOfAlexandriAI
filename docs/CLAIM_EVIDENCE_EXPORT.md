@@ -104,14 +104,37 @@ screen-reader review and independent scientific review. These are separate
 from the local export and remain open.
 
 
-## Path toward a stable public read-only API
+## Versioned static read-only API (local preview)
 
-Before hosting, freeze this version's JSON Schema and define compatibility
-tests against versioned golden dossiers (including candidate, comparison
-target, Library-derived and topic-only evidence cases). Generate an immutable
-static index of claim IDs, dossier paths and file digests from a single
-reviewed Git revision, retaining prior index versions. A read-only local
-HTTP smoke test should validate media types, unknown IDs, content hashes and
-no mutation endpoints. Only after these gates should a public static export
-be deployed. The version policy, durable hosting and source authenticity
-remain independent of scientific authority or review.
+Generate an index, schemas and all exact-claim dossiers into a **new folder
+outside the repository**. This publishes nothing and copies no original raw
+source data.
+
+```sh
+parent=$(mktemp -d)
+python scripts/build_claim_export.py "$parent/library-api"
+python -m http.server 8765 --bind 127.0.0.1 --directory "$parent/library-api"
+```
+
+Open [the local JSON index](http://127.0.0.1:8765/v0.1/index.json). Every
+`claims[]` entry contains a stable claim ID, discovery ID, title, relative path,
+byte length and SHA-256. Agents should read the index rather than guess paths,
+resolve paths relative to the version directory and check each response hash
+before processing. Both `index.schema.json` and `dossier.schema.json` are
+available under the same prefix; they are standalone structural schemas, not
+scientific validation.
+The index also pins registry source bytes, generator code and schema files.
+It does not sign the publisher or authenticate the source revision; use a
+separately trusted checkout and index digest for that.
+
+Each dossier is byte-identical to the ordinary CLI export at the same source
+snapshot, with preserved replay disabled. Duplicate builds give identical
+files. The builder refuses an existing destination or a destination within
+Git; retain old versioned outputs separately rather than overwrite them.
+
+The HTTP server exposes only the newly generated directory, not the live
+repository. It serves JSON with appropriate content type, returns 404 for
+unknown IDs and does not implement POST. Stop it with Ctrl+C. This is a local
+preview, not a hardened public service, stable production SLA or scientific
+certification. Public version migration, durable hosting, accessibility and
+external authentication remain open.
