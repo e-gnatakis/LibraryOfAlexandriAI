@@ -147,6 +147,10 @@ The [loopback-only read-only query API](examples/local-query-api/README.md) call
 
 The [component license inventory](examples/license-inventory/README.md) exposes the 59 recorded component declarations for all 38 repositories, including eight actual pinned source files inspected across five priority resources; remaining terms and metadata-only components are explicit. It is not legal reuse approval or a Library project license.
 
+### Inspect published metrology consistency
+
+The [NIST/CODATA 2022 rounding consistency candidate](examples/codata-metrology/README.md) independently compares exact conservative rounding bounds for three published numeric values. The reported mass-ratio interval overlaps the quotient interval, while a deliberately shifted control is disjoint. Stated measurement uncertainties and correlation are separate, and the candidate remains unreviewed without canonical registration.
+
 ### Prepare a scientific candidate for review
 
 The [local contribution intake](examples/candidate-intake/README.md) creates digest-bound unreviewed queues outside the repository. It independently recomputes the pinned NOAA monthly aggregation while keeping it distinct from the annual claim; generic sources remain unreviewed with explicit missing-data and license obligations. No automatic registration or canonical admission.
