@@ -1,0 +1,21 @@
+{
+  "base_commit":"e8370346308aa1dcb9d3a2d98e4a039080d8728c",
+  "source_sha256":"144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+  "source_license_metadata_sha256":"71ffb68cb47285e2ea534da56b2e9af4532148542a063868c38646bd8c990a31",
+  "source_commit":"8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+  "source_column":"Flipper Length (mm)",
+  "unit":"mm",
+  "source_rows":344,
+  "included_rows":342,
+  "missing_flipper_rows":2,
+  "species":[
+    {"species":"Adelie Penguin (Pygoscelis adeliae)","source_rows":152,"included_rows":151,"missing_flipper_rows":1,"sum_mm":28683,"mean_mm":"28683/151","min_mm":172,"max_mm":210,"included_missing_sex_rows":5,"missing_keys":[["PAL0708","4","N2A2"]]},
+    {"species":"Chinstrap penguin (Pygoscelis antarctica)","source_rows":68,"included_rows":68,"missing_flipper_rows":0,"sum_mm":13316,"mean_mm":"3329/17","min_mm":178,"max_mm":212,"included_missing_sex_rows":0,"missing_keys":[]},
+    {"species":"Gentoo penguin (Pygoscelis papua)","source_rows":124,"included_rows":123,"missing_flipper_rows":1,"sum_mm":26714,"mean_mm":"26714/123","min_mm":203,"max_mm":231,"included_missing_sex_rows":4,"missing_keys":[["PAL0910","120","N38A2"]]}
+  ],
+  "contrasts":[
+    {"minuend":"Chinstrap penguin (Pygoscelis antarctica)","subtrahend":"Adelie Penguin (Pygoscelis adeliae)","difference_mm":"15068/2567"},
+    {"minuend":"Gentoo penguin (Pygoscelis papua)","subtrahend":"Adelie Penguin (Pygoscelis adeliae)","difference_mm":"505805/18573"},
+    {"minuend":"Gentoo penguin (Pygoscelis papua)","subtrahend":"Chinstrap penguin (Pygoscelis antarctica)","difference_mm":"44671/2091"}
+  ]
+}

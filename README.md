@@ -149,6 +149,8 @@ The [component license inventory](examples/license-inventory/README.md) exposes 
 
 ### Inspect published metrology consistency
 
+The [Palmer Penguins observed flipper-length sample means](examples/palmer-flipper/README.md) use the previously pinned author-distributed source to compute exact sample means and pairwise contrasts from 342 of 344 observations, with two missing values explicitly named. A new unreviewed candidate is discoverable via the owner-local CLI; the older uncalculated proposal and body-mass evidence are unchanged. No population or causal conclusion.
+
 The [NIST/CODATA 2022 rounding consistency candidate](examples/codata-metrology/README.md) independently compares exact conservative rounding bounds for three published numeric values. The reported mass-ratio interval overlaps the quotient interval, while a deliberately shifted control is disjoint. Stated measurement uncertainties and correlation are separate, and the candidate remains unreviewed without canonical registration.
 
 ### Prepare a scientific candidate for review
