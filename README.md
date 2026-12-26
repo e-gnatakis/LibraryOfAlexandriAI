@@ -85,6 +85,16 @@ python scripts/query_graph.py artifact-palmer-penguins-report dataset-palmer-pen
   --predicate supports --predicate depends_on --predicate contains
 ```
 
+### Carry a complete bounded research packet
+
+The [Palmer claim research packet](examples/research_packets/README.md)
+combines the actual 3-hop evidence path and claim dossier with 18 pinned
+source/result/archive artifacts. It includes the raw CC0 source bytes and
+checks the preserved descriptive calculation locally. A receiver verifies
+an independently supplied packet digest against the exact trusted local
+checkout, receiving a machine-readable receipt. This is not new AXIOM
+replay, scientific proof or canonical admission.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with
