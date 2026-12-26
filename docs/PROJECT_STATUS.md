@@ -13,7 +13,7 @@ This dashboard reports progress by phase. It does not combine phases into one ov
 |---|---:|---|
 | 1. Reliable foundation | 6 / 10 | `██████░░░░` 60% |
 | 2. Evidence-led catalogue | 3 / 7 | `████░░░░░░` 43% |
-| 3. Library v0.1 discovery workflow | 8 / 10 | `████████░░` 80% |
+| 3. Library v0.1 discovery workflow | 9 / 11 | `████████░░` 82% |
 | 4. Research knowledge graph | 5 / 8 | `██████░░░░` 62% |
 | 5. Reproducibility and analysis | 13 / 16 | `████████░░` 81% |
 | 6. Open research infrastructure | 4 / 8 | `█████░░░░░` 50% |
