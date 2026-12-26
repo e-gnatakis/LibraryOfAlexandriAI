@@ -72,6 +72,7 @@ jobs:
           node tests/candidate-overlay-browser.cjs
           node tests/candidate-evidence-dossiers-browser.cjs
           node tests/cross-project-evidence-browser.cjs
+          node tests/graph-accessibility-browser.cjs
       - name: Retain integrated local acceptance report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
