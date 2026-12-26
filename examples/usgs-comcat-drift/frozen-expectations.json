@@ -1,0 +1,52 @@
+{
+  "actual_repeat": {
+    "added_ids": [],
+    "changed_fields": [],
+    "classification": "SAME_BYTES",
+    "removed_ids": [],
+    "response_date_utc": "2026-12-26T05:16:09Z",
+    "retrieved_utc": "2026-12-26T05:16:15Z",
+    "source_bytes": 4693,
+    "source_sha256": "de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e"
+  },
+  "api_version": "2.9.0",
+  "api_version_sha256": "6184643630b8a8075b0c62de6daf273239a389336ecdd5b7e41070668f0c81e0",
+  "base_commit": "f6749ba57691c86b8ce1c57f5f4024747c9d9246",
+  "old_retrieved_utc": "2026-12-26T05:06:14Z",
+  "old_source_sha256": "de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e",
+  "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01T00:00:00Z&endtime=2024-03-31T23:59:59.999Z&minmagnitude=6&eventtype=earthquake&reviewstatus=reviewed&contributor=us&orderby=time-asc",
+  "synthetic_drift": {
+    "added_ids": [
+      "ussynthetic1"
+    ],
+    "changed_fields": [
+      {
+        "event_id": "us6000m0xl",
+        "fields": [
+          {
+            "field": "depth",
+            "new": "11",
+            "old": "10"
+          },
+          {
+            "field": "updated",
+            "new": "2026-12-26T05:16:00.000Z",
+            "old": "2026-12-23T11:05:45.235Z"
+          }
+        ]
+      }
+    ],
+    "classification": "RECORDS_CHANGED",
+    "removed_ids": [
+      "us6000m0xm"
+    ],
+    "source_sha256": "2d063a6fcb18cab34ba605a25240a7b7c84bcfa80a750cb4e56c613e4041454b"
+  },
+  "synthetic_reordered": {
+    "added_ids": [],
+    "changed_fields": [],
+    "classification": "REORDERED_IDENTICAL_ROWS",
+    "removed_ids": [],
+    "source_sha256": "625b81bbf3eac524eafd98e7c76d1e3d479f96c5d942db1187b55cc535273016"
+  }
+}

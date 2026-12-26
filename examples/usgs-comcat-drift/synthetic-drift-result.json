@@ -1,0 +1,50 @@
+{
+  "added_ids": [
+    "ussynthetic1"
+  ],
+  "alternate_event_rows": 24,
+  "alternate_source_sha256": "2d063a6fcb18cab34ba605a25240a7b7c84bcfa80a750cb4e56c613e4041454b",
+  "alternate_time_ordered": true,
+  "caller_source_authenticated": false,
+  "canonical_promotion_authorized": false,
+  "changed_fields": [
+    {
+      "event_id": "us6000m0xl",
+      "fields": [
+        {
+          "field": "depth",
+          "new": "11",
+          "old": "10"
+        },
+        {
+          "field": "updated",
+          "new": "2026-12-26T05:16:00.000Z",
+          "old": "2026-12-23T11:05:45.235Z"
+        }
+      ]
+    }
+  ],
+  "classification": "RECORDS_CHANGED",
+  "comparison_provenance": {
+    "case": "SYNTHETIC_TEST_ONLY",
+    "note": "Deliberately modified local bytes, not an actual catalog revision."
+  },
+  "declared_api_version": "2.9.0",
+  "declared_query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01T00:00:00Z&endtime=2024-03-31T23:59:59.999Z&minmagnitude=6&eventtype=earthquake&reviewstatus=reviewed&contributor=us&orderby=time-asc",
+  "format": "LIBRARY-USGS-COMCAT-SNAPSHOT-DIFF/0.1",
+  "frozen_expectations_sha256": "7e385a0e909a390e1303be24841288be8012fea77863a85ed0769b6cbe91069b",
+  "limitations": [
+    "Comparison of exact displayed CSV field strings under one declared query profile; no inferred origin, event merger or changes to physical events.",
+    "Added/removed IDs mean rows in these two snapshots only, not appearance/disappearance of earthquakes.",
+    "No catalog completeness, hazard forecast, causal inference, uncertainty propagation or independent scientific review."
+  ],
+  "network_used": false,
+  "old_event_rows": 24,
+  "old_source_sha256": "de8aefd0428ccfecf67fae5dd2a5ce835651406197c515d5be7f59a0bfe3b99e",
+  "registry_mutated": false,
+  "removed_ids": [
+    "us6000m0xm"
+  ],
+  "row_order_changed": true,
+  "scientific_review_performed": false
+}
