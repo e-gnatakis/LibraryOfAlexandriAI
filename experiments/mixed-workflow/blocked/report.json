@@ -1,0 +1,385 @@
+{
+  "format": "AXIOM-CHECK-PLAN-RESULT/0.6",
+  "plan_id": "library-noaa-palmer-blocked-control",
+  "plan_sha256": "ac71b5d30051add36e7fd33e6bd0b62f0d492c9357f89cccd086064594aaf599",
+  "status": "COMPLETED_WITH_NOT_RUN",
+  "steps": [
+    {
+      "id": "finite-noaa-negative",
+      "state": "EXECUTED",
+      "decision_status": "REJECTED",
+      "requires": [],
+      "blocked_by": [],
+      "envelope": {
+        "format": "AXIOM-LOCAL-CHECK/0.3",
+        "method": "replay-finite-record",
+        "status": "CONSISTENT",
+        "producer": {
+          "name": "AXIOM",
+          "version": "0.1.0"
+        },
+        "provenance": {
+          "backend": "AXIOM finite CVR replay",
+          "inputs": [
+            {
+              "role": "assertion",
+              "sha256": "28e271845017f932a2c5dc523a434411eeb88046dbb948f8b1154cae9ee41219"
+            },
+            {
+              "role": "schema",
+              "sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129"
+            },
+            {
+              "role": "envelope_schema",
+              "sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd"
+            },
+            {
+              "role": "record",
+              "sha256": "f30c33667049c7cc8a25654fb5f57a238b8579ab0911f15aed0c2eaa60559634"
+            },
+            {
+              "role": "report",
+              "sha256": "8475355145863b055ece9b6dd4d1e5487fdc4fd74594df0e84ee59b96176999f"
+            }
+          ]
+        },
+        "result": {
+          "consistent": true,
+          "recorded_status": "REJECTED",
+          "record_id": "cvr:finite:0273e8bcc03d8f58a8f216aafbf779c57b05c34e1b8fd23083e8337cc0a833b9",
+          "claim_id": "noaa-annual-difference-millippm-negative",
+          "assertion_recomputed": true,
+          "assertion_sha256": "28e271845017f932a2c5dc523a434411eeb88046dbb948f8b1154cae9ee41219",
+          "schema_sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129",
+          "envelope_schema_sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd",
+          "report_sha256": "8475355145863b055ece9b6dd4d1e5487fdc4fd74594df0e84ee59b96176999f",
+          "record_sha256": "f30c33667049c7cc8a25654fb5f57a238b8579ab0911f15aed0c2eaa60559634",
+          "external_record_digest_checked": true,
+          "external_report_digest_checked": true,
+          "source_commit_field_checked": true,
+          "proofs_executed": false,
+          "producer_authenticated": false,
+          "truth_established": false,
+          "canonical_promotion_authorized": false,
+          "claim_kind": "axiom_claim",
+          "claimed_source_commit": "776a94f6e119a48ecef44ca7b8fa853251359c0f"
+        },
+        "claim_outcome": null,
+        "proofs_executed": false,
+        "truth_established": false,
+        "producer_authenticated": false,
+        "canonical_promotion_authorized": false
+      }
+    },
+    {
+      "id": "finite-noaa-accepted",
+      "state": "EXECUTED",
+      "decision_status": "ACCEPTED",
+      "requires": [
+        {
+          "step_id": "finite-noaa-negative",
+          "required_status": "REJECTED"
+        }
+      ],
+      "blocked_by": [],
+      "envelope": {
+        "format": "AXIOM-LOCAL-CHECK/0.3",
+        "method": "replay-finite-record",
+        "status": "CONSISTENT",
+        "producer": {
+          "name": "AXIOM",
+          "version": "0.1.0"
+        },
+        "provenance": {
+          "backend": "AXIOM finite CVR replay",
+          "inputs": [
+            {
+              "role": "assertion",
+              "sha256": "eda2c0e3f5da54a91b1cd70dbdbfc633548a8eeb0f599c3a5e0c652bba154c81"
+            },
+            {
+              "role": "schema",
+              "sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129"
+            },
+            {
+              "role": "envelope_schema",
+              "sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd"
+            },
+            {
+              "role": "record",
+              "sha256": "e27f0aa7e7fe1f5214b44282d12dd8cfdf44f231da9e25db9750d824b940879c"
+            },
+            {
+              "role": "report",
+              "sha256": "4cb0860945a7d8ce39639a5ed111c995ba9fe1faf0c6c1f68cf6654baef47e79"
+            }
+          ]
+        },
+        "result": {
+          "consistent": true,
+          "recorded_status": "ACCEPTED",
+          "record_id": "cvr:finite:a811afb424afd20e56348fd24f3d208b11c10c824b8d2593ef990e120e516c87",
+          "claim_id": "noaa-annual-difference-millippm-accepted",
+          "assertion_recomputed": true,
+          "assertion_sha256": "eda2c0e3f5da54a91b1cd70dbdbfc633548a8eeb0f599c3a5e0c652bba154c81",
+          "schema_sha256": "1af292a1c72d4835797201d6a86a4013ac63edf5ff5125ab8e6de82ab5117129",
+          "envelope_schema_sha256": "d2c436ddee217e8c88cf79bfaca217e9e7523b626f2fb84be21a44cd4af988fd",
+          "report_sha256": "4cb0860945a7d8ce39639a5ed111c995ba9fe1faf0c6c1f68cf6654baef47e79",
+          "record_sha256": "e27f0aa7e7fe1f5214b44282d12dd8cfdf44f231da9e25db9750d824b940879c",
+          "external_record_digest_checked": true,
+          "external_report_digest_checked": true,
+          "source_commit_field_checked": true,
+          "proofs_executed": false,
+          "producer_authenticated": false,
+          "truth_established": false,
+          "canonical_promotion_authorized": false,
+          "claim_kind": "axiom_claim",
+          "claimed_source_commit": "776a94f6e119a48ecef44ca7b8fa853251359c0f"
+        },
+        "claim_outcome": null,
+        "proofs_executed": false,
+        "truth_established": false,
+        "producer_authenticated": false,
+        "canonical_promotion_authorized": false
+      }
+    },
+    {
+      "id": "rational-palmer-gentoo-synthetic-negative",
+      "state": "EXECUTED",
+      "decision_status": "REJECTED",
+      "requires": [],
+      "blocked_by": [],
+      "envelope": {
+        "format": "AXIOM-LOCAL-CHECK/0.4",
+        "method": "replay-rational-record",
+        "status": "CONSISTENT",
+        "producer": {
+          "name": "AXIOM",
+          "version": "0.1.0"
+        },
+        "provenance": {
+          "backend": "AXIOM rational CVR replay",
+          "inputs": [
+            {
+              "role": "assertion",
+              "sha256": "a74cdac19ad8dc7373c13f7adacdfc40308c211228c3d9bb6318460d78a5cee0"
+            },
+            {
+              "role": "schema",
+              "sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73"
+            },
+            {
+              "role": "result_schema",
+              "sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff"
+            },
+            {
+              "role": "record",
+              "sha256": "1e22af45b6d7c07815c15bea329159b7f8272b49b459e8fb3810caa509992a5a"
+            },
+            {
+              "role": "report",
+              "sha256": "85fc59cfdd98f3224a78efc15ce7180e0777937e1f53375bc4d2b05e04979a3e"
+            }
+          ]
+        },
+        "result": {
+          "consistent": true,
+          "recorded_status": "REJECTED",
+          "record_id": "cvr:rational:a65165e5de56fa9a386e5b574fadd62ab400b3b2b16c889e64a4b59e1f7e0046",
+          "claim_id": "palmer-gentoo-synthetic-negative",
+          "assertion_recomputed": true,
+          "assertion_sha256": "a74cdac19ad8dc7373c13f7adacdfc40308c211228c3d9bb6318460d78a5cee0",
+          "schema_sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73",
+          "result_schema_sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff",
+          "report_sha256": "85fc59cfdd98f3224a78efc15ce7180e0777937e1f53375bc4d2b05e04979a3e",
+          "record_sha256": "1e22af45b6d7c07815c15bea329159b7f8272b49b459e8fb3810caa509992a5a",
+          "external_record_digest_checked": true,
+          "external_report_digest_checked": true,
+          "source_commit_field_checked": true,
+          "proofs_executed": false,
+          "producer_authenticated": false,
+          "truth_established": false,
+          "canonical_promotion_authorized": false,
+          "claim_kind": "axiom_claim",
+          "claimed_source_commit": "3c27b6540ccd9dc2669369e99b1dd53ff4d78f56"
+        },
+        "claim_outcome": null,
+        "proofs_executed": false,
+        "truth_established": false,
+        "producer_authenticated": false,
+        "canonical_promotion_authorized": false
+      }
+    },
+    {
+      "id": "rational-palmer-adelie-accepted",
+      "state": "EXECUTED",
+      "decision_status": "ACCEPTED",
+      "requires": [
+        {
+          "step_id": "rational-palmer-gentoo-synthetic-negative",
+          "required_status": "REJECTED"
+        }
+      ],
+      "blocked_by": [],
+      "envelope": {
+        "format": "AXIOM-LOCAL-CHECK/0.4",
+        "method": "replay-rational-record",
+        "status": "CONSISTENT",
+        "producer": {
+          "name": "AXIOM",
+          "version": "0.1.0"
+        },
+        "provenance": {
+          "backend": "AXIOM rational CVR replay",
+          "inputs": [
+            {
+              "role": "assertion",
+              "sha256": "9f66de6c963857114f90ba2aca170b1c932a4d7918a383cee7e4bafb73798f5b"
+            },
+            {
+              "role": "schema",
+              "sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73"
+            },
+            {
+              "role": "result_schema",
+              "sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff"
+            },
+            {
+              "role": "record",
+              "sha256": "1f0df8349dec0cae507403e144b201ece2c873644d03c6cc2e84da49b168dc6e"
+            },
+            {
+              "role": "report",
+              "sha256": "b271d87ddbbf1fecbfafb0966f63cfbe3d9dc7a081b80bdbbda14745e4032593"
+            }
+          ]
+        },
+        "result": {
+          "consistent": true,
+          "recorded_status": "ACCEPTED",
+          "record_id": "cvr:rational:7ef5fc7d1c56d388563938a95f2075091ee96af81a5a1980b53a88a6f09bb155",
+          "claim_id": "palmer-adelie-accepted",
+          "assertion_recomputed": true,
+          "assertion_sha256": "9f66de6c963857114f90ba2aca170b1c932a4d7918a383cee7e4bafb73798f5b",
+          "schema_sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73",
+          "result_schema_sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff",
+          "report_sha256": "b271d87ddbbf1fecbfafb0966f63cfbe3d9dc7a081b80bdbbda14745e4032593",
+          "record_sha256": "1f0df8349dec0cae507403e144b201ece2c873644d03c6cc2e84da49b168dc6e",
+          "external_record_digest_checked": true,
+          "external_report_digest_checked": true,
+          "source_commit_field_checked": true,
+          "proofs_executed": false,
+          "producer_authenticated": false,
+          "truth_established": false,
+          "canonical_promotion_authorized": false,
+          "claim_kind": "axiom_claim",
+          "claimed_source_commit": "3c27b6540ccd9dc2669369e99b1dd53ff4d78f56"
+        },
+        "claim_outcome": null,
+        "proofs_executed": false,
+        "truth_established": false,
+        "producer_authenticated": false,
+        "canonical_promotion_authorized": false
+      }
+    },
+    {
+      "id": "rational-palmer-chinstrap-accepted",
+      "state": "EXECUTED",
+      "decision_status": "ACCEPTED",
+      "requires": [
+        {
+          "step_id": "rational-palmer-gentoo-synthetic-negative",
+          "required_status": "REJECTED"
+        }
+      ],
+      "blocked_by": [],
+      "envelope": {
+        "format": "AXIOM-LOCAL-CHECK/0.4",
+        "method": "replay-rational-record",
+        "status": "CONSISTENT",
+        "producer": {
+          "name": "AXIOM",
+          "version": "0.1.0"
+        },
+        "provenance": {
+          "backend": "AXIOM rational CVR replay",
+          "inputs": [
+            {
+              "role": "assertion",
+              "sha256": "e5b51545525b4b5aa1c1015ee4e3c46110c0a78e8f42124a10af373beb37e140"
+            },
+            {
+              "role": "schema",
+              "sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73"
+            },
+            {
+              "role": "result_schema",
+              "sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff"
+            },
+            {
+              "role": "record",
+              "sha256": "253a45ebb75e802c728c06a59bb351f4185a13906e44000d5485409aaedda015"
+            },
+            {
+              "role": "report",
+              "sha256": "b62eb76afe27201cc0bb554330b5c3fd7ad7836e9f5f28b6682705a1bc6bea52"
+            }
+          ]
+        },
+        "result": {
+          "consistent": true,
+          "recorded_status": "ACCEPTED",
+          "record_id": "cvr:rational:64b0b8d1264e26470f5ce5ec3df2bc7bc860967dfe5cadec7f9e7439afa26830",
+          "claim_id": "palmer-chinstrap-accepted",
+          "assertion_recomputed": true,
+          "assertion_sha256": "e5b51545525b4b5aa1c1015ee4e3c46110c0a78e8f42124a10af373beb37e140",
+          "schema_sha256": "7af8427855059ffa150dd057cf32e2198d0b5e9b6d8dcd29dccee7504c756e73",
+          "result_schema_sha256": "c81f62a31650779e2431f30e687efee93487990c59975c09a7791bf19c2884ff",
+          "report_sha256": "b62eb76afe27201cc0bb554330b5c3fd7ad7836e9f5f28b6682705a1bc6bea52",
+          "record_sha256": "253a45ebb75e802c728c06a59bb351f4185a13906e44000d5485409aaedda015",
+          "external_record_digest_checked": true,
+          "external_report_digest_checked": true,
+          "source_commit_field_checked": true,
+          "proofs_executed": false,
+          "producer_authenticated": false,
+          "truth_established": false,
+          "canonical_promotion_authorized": false,
+          "claim_kind": "axiom_claim",
+          "claimed_source_commit": "3c27b6540ccd9dc2669369e99b1dd53ff4d78f56"
+        },
+        "claim_outcome": null,
+        "proofs_executed": false,
+        "truth_established": false,
+        "producer_authenticated": false,
+        "canonical_promotion_authorized": false
+      }
+    },
+    {
+      "id": "rational-palmer-gentoo-accepted",
+      "state": "NOT_RUN",
+      "decision_status": "NOT_RUN",
+      "requires": [
+        {
+          "step_id": "rational-palmer-gentoo-synthetic-negative",
+          "required_status": "ACCEPTED"
+        }
+      ],
+      "blocked_by": [
+        {
+          "step_id": "rational-palmer-gentoo-synthetic-negative",
+          "required_status": "ACCEPTED",
+          "observed_status": "REJECTED"
+        }
+      ],
+      "envelope": null
+    }
+  ],
+  "claim_outcome": null,
+  "truth_established": false,
+  "producer_authenticated": false,
+  "canonical_promotion_authorized": false,
+  "counts": {
+    "executed": 5,
+    "not_run": 1
+  }
+}

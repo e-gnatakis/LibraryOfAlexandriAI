@@ -99,6 +99,16 @@ AXIOM replay, scientific proof or canonical admission.
 python scripts/claim_research_catalog.py list
 ```
 
+### Replay a mixed verification workflow
+
+The [NOAA–Palmer mixed workflow receipt catalog](experiments/mixed-workflow/README.md)
+preserves an actual six-check AXIOM dependency plan and its separate
+five-executed/one-NOT_RUN routing control. Discovery/export is archive transport;
+verification actually reexecutes the fixed reviewed plan with the exact
+AXIOM backend. Expected synthetic rejections and a deliberately blocked
+step retain their distinct meanings. No scientific dependency or canonical
+verification is inferred between these datasets.
+
 ### Machine-consumable local API
 
 Generate the versioned static claim index, schemas and dossiers with
