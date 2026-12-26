@@ -1,0 +1,604 @@
+{
+  "batches": [
+    {
+      "backlog": {
+        "query": {
+          "category": "math.LO",
+          "from": "2026-12-24T00:00:00Z",
+          "until": "2026-12-25T00:00:00Z"
+        },
+        "reason": "bounded first page; later pagination/re-query required"
+      },
+      "complete_within_reported_page": false,
+      "endpoint": "https://export.arxiv.org/api/query?search_query=cat%3Amath.LO+AND+submittedDate%3A%5B202612240000+TO+202612242359%5D&sortBy=submittedDate&sortOrder=ascending&start=0&max_results=20",
+      "http_status": 200,
+      "observations": [
+        {
+          "access_declaration": {
+            "landing_page": "https://arxiv.org/abs/2612.00001v1",
+            "license_declared": null,
+            "oa": null,
+            "version": "2612.00001v1"
+          },
+          "authors": [
+            "Example A"
+          ],
+          "categories": [
+            "math.LO"
+          ],
+          "citation_count": null,
+          "correction_retraction_signals": [],
+          "declared_doi": "10.1234/example-a",
+          "id": "arxiv:2612.00001v1",
+          "openalex_id": null,
+          "published": "2026-12-24T01:00:00Z",
+          "title": "Shared title",
+          "type": "preprint",
+          "updated": "2026-12-24T01:00:00Z"
+        },
+        {
+          "access_declaration": {
+            "landing_page": "https://arxiv.org/abs/2612.00001v2",
+            "license_declared": null,
+            "oa": null,
+            "version": "2612.00001v2"
+          },
+          "authors": [
+            "Example A"
+          ],
+          "categories": [
+            "math.LO"
+          ],
+          "citation_count": null,
+          "correction_retraction_signals": [],
+          "declared_doi": "10.1234/example-a",
+          "id": "arxiv:2612.00001v2",
+          "openalex_id": null,
+          "published": "2026-12-24T01:00:00Z",
+          "title": "Revised title",
+          "type": "preprint",
+          "updated": "2026-12-25T01:00:00Z"
+        },
+        {
+          "access_declaration": {
+            "landing_page": "https://arxiv.org/abs/2612.00002v1",
+            "license_declared": null,
+            "oa": null,
+            "version": "2612.00002v1"
+          },
+          "authors": [
+            "Example B"
+          ],
+          "categories": [
+            "math.LO"
+          ],
+          "citation_count": null,
+          "correction_retraction_signals": [],
+          "declared_doi": null,
+          "id": "arxiv:2612.00002v1",
+          "openalex_id": null,
+          "published": "2026-12-24T02:00:00Z",
+          "title": "Shared title",
+          "type": "preprint",
+          "updated": "2026-12-24T02:00:00Z"
+        }
+      ],
+      "outcome": "RECEIVED",
+      "query": {
+        "category": "math.LO",
+        "from": "2026-12-24T00:00:00Z",
+        "until": "2026-12-25T00:00:00Z"
+      },
+      "raw_bytes": 1096,
+      "raw_retained": false,
+      "raw_sha256": "c21bba7b1c03305356bda82c2f20630139968eea114229e0a48b214233dc1048",
+      "reported_total": 25,
+      "retrieved_utc": "2026-12-26T00:00:00Z",
+      "retry_after_seconds": null,
+      "returned": 3,
+      "source": "arxiv",
+      "synthetic": true,
+      "terms": "https://info.arxiv.org/help/api/tou.html",
+      "watermark_advanced": false
+    },
+    {
+      "backlog": null,
+      "complete_within_reported_page": true,
+      "endpoint": "https://api.crossref.org/works?filter=doi%3A10.1234%2Fexample-a&rows=1&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ctype%2Cis-referenced-by-count%2Cupdate-to%2Clicense",
+      "http_status": 200,
+      "observations": [
+        {
+          "access_declaration": {
+            "landing_page": "https://doi.org/10.1234/example-a",
+            "license_declared": [],
+            "oa": null,
+            "version": null
+          },
+          "authors": [
+            "Example A"
+          ],
+          "categories": [],
+          "citation_count": 0,
+          "correction_retraction_signals": [
+            {
+              "doi": "10.1234/example-a",
+              "type": "correction"
+            }
+          ],
+          "declared_doi": "10.1234/example-a",
+          "id": "doi:10.1234/example-a",
+          "openalex_id": null,
+          "published": "2026-12-24",
+          "title": "Published title",
+          "type": "journal-article",
+          "updated": null
+        }
+      ],
+      "outcome": "RECEIVED",
+      "query": {
+        "doi": "10.1234/example-a"
+      },
+      "raw_bytes": 479,
+      "raw_retained": false,
+      "raw_sha256": "64a07388267a74211b54298d94022c23344a91b63228a8acd016a787e45166e1",
+      "reported_total": 1,
+      "retrieved_utc": "2026-12-26T00:00:00Z",
+      "retry_after_seconds": null,
+      "returned": 1,
+      "source": "crossref",
+      "synthetic": true,
+      "terms": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+      "watermark_advanced": false
+    },
+    {
+      "backlog": {
+        "query": {
+          "field": "31",
+          "from": "2010-01-01",
+          "until": "2015-12-31"
+        },
+        "reason": "bounded first page; later pagination/re-query required"
+      },
+      "complete_within_reported_page": false,
+      "endpoint": "https://api.openalex.org/works?filter=primary_topic.field.id%3A31%2Cfrom_publication_date%3A2010-01-01%2Cto_publication_date%3A2015-12-31&sort=cited_by_count%3Adesc&per_page=10&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Ccited_by_count%2Copen_access%2Cbest_oa_location%2Ctype%2Cis_retracted%2Cprimary_topic",
+      "http_status": 200,
+      "observations": [
+        {
+          "access_declaration": {
+            "landing_page": "https://example.org/article",
+            "license_declared": null,
+            "oa": true,
+            "version": "publishedVersion"
+          },
+          "authors": [],
+          "categories": [
+            "openalex-field:31"
+          ],
+          "citation_count": 5,
+          "correction_retraction_signals": [],
+          "declared_doi": "10.1234/example-a",
+          "id": "doi:10.1234/example-a",
+          "openalex_id": "W123",
+          "published": "2013-01-02",
+          "title": "Published title",
+          "type": null,
+          "updated": null
+        },
+        {
+          "access_declaration": {
+            "landing_page": null,
+            "license_declared": null,
+            "oa": false,
+            "version": null
+          },
+          "authors": [],
+          "categories": [
+            "openalex-field:31"
+          ],
+          "citation_count": null,
+          "correction_retraction_signals": [],
+          "declared_doi": null,
+          "id": "openalex:W456",
+          "openalex_id": "W456",
+          "published": "2013-01-01",
+          "title": "Shared title",
+          "type": null,
+          "updated": null
+        }
+      ],
+      "outcome": "RECEIVED",
+      "query": {
+        "field": "31",
+        "from": "2010-01-01",
+        "until": "2015-12-31"
+      },
+      "raw_bytes": 1073,
+      "raw_retained": false,
+      "raw_sha256": "bd4fd69f07d3a9c03c75deaa8bb5f6292c87704940b5404356dd21d746240ece",
+      "reported_total": 100,
+      "retrieved_utc": "2026-12-26T00:00:00Z",
+      "retry_after_seconds": null,
+      "returned": 2,
+      "source": "openalex",
+      "synthetic": true,
+      "terms": "https://help.openalex.org/api/authentication/",
+      "watermark_advanced": false
+    },
+    {
+      "backlog": null,
+      "complete_within_reported_page": true,
+      "endpoint": "https://api.opencitations.net/index/v2/citation-count/doi:10.1234%2Fexample-a",
+      "http_status": 200,
+      "observations": [
+        {
+          "access_declaration": null,
+          "authors": [],
+          "categories": [],
+          "citation_count": 0,
+          "correction_retraction_signals": [],
+          "declared_doi": "10.1234/example-a",
+          "id": "doi:10.1234/example-a",
+          "openalex_id": null,
+          "published": null,
+          "title": null,
+          "type": null,
+          "updated": null
+        }
+      ],
+      "outcome": "RECEIVED",
+      "query": {
+        "doi": "10.1234/example-a"
+      },
+      "raw_bytes": 29,
+      "raw_retained": false,
+      "raw_sha256": "757a6bf89b724546f4b3b6b17d3dace95dcc7483cdc8f3e3dd81fe607ddd5c8b",
+      "reported_total": 1,
+      "retrieved_utc": "2026-12-26T00:00:00Z",
+      "retry_after_seconds": null,
+      "returned": 1,
+      "source": "opencitations",
+      "synthetic": true,
+      "terms": "https://opencitations.net/",
+      "watermark_advanced": false
+    }
+  ],
+  "canonical_promotion_authorized": false,
+  "citation_is_truth": false,
+  "format": "LIBRARY-PAPER-INBOX/0.1",
+  "fulltext_retrieved": false,
+  "papers": [
+    {
+      "arxiv_base": "2612.00001",
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "id": "arxiv:2612.00001v1",
+      "observations": [
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": "https://arxiv.org/abs/2612.00001v1",
+              "license_declared": null,
+              "oa": null,
+              "version": "2612.00001v1"
+            },
+            "authors": [
+              "Example A"
+            ],
+            "categories": [
+              "math.LO"
+            ],
+            "citation_count": null,
+            "correction_retraction_signals": [],
+            "declared_doi": "10.1234/example-a",
+            "id": "arxiv:2612.00001v1",
+            "openalex_id": null,
+            "published": "2026-12-24T01:00:00Z",
+            "title": "Shared title",
+            "type": "preprint",
+            "updated": "2026-12-24T01:00:00Z"
+          },
+          "query": {
+            "category": "math.LO",
+            "from": "2026-12-24T00:00:00Z",
+            "until": "2026-12-25T00:00:00Z"
+          },
+          "response_sha256": "c21bba7b1c03305356bda82c2f20630139968eea114229e0a48b214233dc1048",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "arxiv",
+          "synthetic": true
+        }
+      ],
+      "open_obligations": [
+        "inspect exact source version and access/reuse terms",
+        "identify a literal scoped claim with pinpoint source evidence",
+        "locate and pin any data/code/proof explicitly supplied",
+        "run applicable scoped reproduction or record why not run",
+        "obtain independent scientific review"
+      ],
+      "status": "DISCOVERED"
+    },
+    {
+      "arxiv_base": "2612.00001",
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "id": "arxiv:2612.00001v2",
+      "observations": [
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": "https://arxiv.org/abs/2612.00001v2",
+              "license_declared": null,
+              "oa": null,
+              "version": "2612.00001v2"
+            },
+            "authors": [
+              "Example A"
+            ],
+            "categories": [
+              "math.LO"
+            ],
+            "citation_count": null,
+            "correction_retraction_signals": [],
+            "declared_doi": "10.1234/example-a",
+            "id": "arxiv:2612.00001v2",
+            "openalex_id": null,
+            "published": "2026-12-24T01:00:00Z",
+            "title": "Revised title",
+            "type": "preprint",
+            "updated": "2026-12-25T01:00:00Z"
+          },
+          "query": {
+            "category": "math.LO",
+            "from": "2026-12-24T00:00:00Z",
+            "until": "2026-12-25T00:00:00Z"
+          },
+          "response_sha256": "c21bba7b1c03305356bda82c2f20630139968eea114229e0a48b214233dc1048",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "arxiv",
+          "synthetic": true
+        }
+      ],
+      "open_obligations": [
+        "inspect exact source version and access/reuse terms",
+        "identify a literal scoped claim with pinpoint source evidence",
+        "locate and pin any data/code/proof explicitly supplied",
+        "run applicable scoped reproduction or record why not run",
+        "obtain independent scientific review"
+      ],
+      "status": "DISCOVERED"
+    },
+    {
+      "arxiv_base": "2612.00002",
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "id": "arxiv:2612.00002v1",
+      "observations": [
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": "https://arxiv.org/abs/2612.00002v1",
+              "license_declared": null,
+              "oa": null,
+              "version": "2612.00002v1"
+            },
+            "authors": [
+              "Example B"
+            ],
+            "categories": [
+              "math.LO"
+            ],
+            "citation_count": null,
+            "correction_retraction_signals": [],
+            "declared_doi": null,
+            "id": "arxiv:2612.00002v1",
+            "openalex_id": null,
+            "published": "2026-12-24T02:00:00Z",
+            "title": "Shared title",
+            "type": "preprint",
+            "updated": "2026-12-24T02:00:00Z"
+          },
+          "query": {
+            "category": "math.LO",
+            "from": "2026-12-24T00:00:00Z",
+            "until": "2026-12-25T00:00:00Z"
+          },
+          "response_sha256": "c21bba7b1c03305356bda82c2f20630139968eea114229e0a48b214233dc1048",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "arxiv",
+          "synthetic": true
+        }
+      ],
+      "open_obligations": [
+        "inspect exact source version and access/reuse terms",
+        "identify a literal scoped claim with pinpoint source evidence",
+        "locate and pin any data/code/proof explicitly supplied",
+        "run applicable scoped reproduction or record why not run",
+        "obtain independent scientific review"
+      ],
+      "status": "DISCOVERED"
+    },
+    {
+      "arxiv_base": null,
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "conflicting_metadata": {
+        "published": [
+          "2013-01-02",
+          "2026-12-24"
+        ]
+      },
+      "id": "doi:10.1234/example-a",
+      "observations": [
+        {
+          "metadata": {
+            "access_declaration": null,
+            "authors": [],
+            "categories": [],
+            "citation_count": 0,
+            "correction_retraction_signals": [],
+            "declared_doi": "10.1234/example-a",
+            "id": "doi:10.1234/example-a",
+            "openalex_id": null,
+            "published": null,
+            "title": null,
+            "type": null,
+            "updated": null
+          },
+          "query": {
+            "doi": "10.1234/example-a"
+          },
+          "response_sha256": "757a6bf89b724546f4b3b6b17d3dace95dcc7483cdc8f3e3dd81fe607ddd5c8b",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "opencitations",
+          "synthetic": true
+        },
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": "https://doi.org/10.1234/example-a",
+              "license_declared": [],
+              "oa": null,
+              "version": null
+            },
+            "authors": [
+              "Example A"
+            ],
+            "categories": [],
+            "citation_count": 0,
+            "correction_retraction_signals": [
+              {
+                "doi": "10.1234/example-a",
+                "type": "correction"
+              }
+            ],
+            "declared_doi": "10.1234/example-a",
+            "id": "doi:10.1234/example-a",
+            "openalex_id": null,
+            "published": "2026-12-24",
+            "title": "Published title",
+            "type": "journal-article",
+            "updated": null
+          },
+          "query": {
+            "doi": "10.1234/example-a"
+          },
+          "response_sha256": "64a07388267a74211b54298d94022c23344a91b63228a8acd016a787e45166e1",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "crossref",
+          "synthetic": true
+        },
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": "https://example.org/article",
+              "license_declared": null,
+              "oa": true,
+              "version": "publishedVersion"
+            },
+            "authors": [],
+            "categories": [
+              "openalex-field:31"
+            ],
+            "citation_count": 5,
+            "correction_retraction_signals": [],
+            "declared_doi": "10.1234/example-a",
+            "id": "doi:10.1234/example-a",
+            "openalex_id": "W123",
+            "published": "2013-01-02",
+            "title": "Published title",
+            "type": null,
+            "updated": null
+          },
+          "query": {
+            "field": "31",
+            "from": "2010-01-01",
+            "until": "2015-12-31"
+          },
+          "response_sha256": "bd4fd69f07d3a9c03c75deaa8bb5f6292c87704940b5404356dd21d746240ece",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "openalex",
+          "synthetic": true
+        }
+      ],
+      "open_obligations": [
+        "inspect exact source version and access/reuse terms",
+        "identify a literal scoped claim with pinpoint source evidence",
+        "locate and pin any data/code/proof explicitly supplied",
+        "run applicable scoped reproduction or record why not run",
+        "obtain independent scientific review"
+      ],
+      "status": "DISCOVERED"
+    },
+    {
+      "arxiv_base": null,
+      "calculation_status": "NOT_PERFORMED",
+      "claim_status": null,
+      "conflicting_metadata": {},
+      "id": "openalex:W456",
+      "observations": [
+        {
+          "metadata": {
+            "access_declaration": {
+              "landing_page": null,
+              "license_declared": null,
+              "oa": false,
+              "version": null
+            },
+            "authors": [],
+            "categories": [
+              "openalex-field:31"
+            ],
+            "citation_count": null,
+            "correction_retraction_signals": [],
+            "declared_doi": null,
+            "id": "openalex:W456",
+            "openalex_id": "W456",
+            "published": "2013-01-01",
+            "title": "Shared title",
+            "type": null,
+            "updated": null
+          },
+          "query": {
+            "field": "31",
+            "from": "2010-01-01",
+            "until": "2015-12-31"
+          },
+          "response_sha256": "bd4fd69f07d3a9c03c75deaa8bb5f6292c87704940b5404356dd21d746240ece",
+          "retrieved_utc": "2026-12-26T00:00:00Z",
+          "source": "openalex",
+          "synthetic": true
+        }
+      ],
+      "open_obligations": [
+        "inspect exact source version and access/reuse terms",
+        "identify a literal scoped claim with pinpoint source evidence",
+        "locate and pin any data/code/proof explicitly supplied",
+        "run applicable scoped reproduction or record why not run",
+        "obtain independent scientific review"
+      ],
+      "status": "DISCOVERED"
+    }
+  ],
+  "raw_retained": false,
+  "registry_mutated": false,
+  "scientific_review_performed": false,
+  "source_authenticated": false,
+  "source_declared_doi_links": [
+    {
+      "arxiv_id": "arxiv:2612.00001v1",
+      "doi_id": "doi:10.1234/example-a",
+      "publication_equivalence_inferred": false,
+      "relationship": "arxiv-declared-doi"
+    },
+    {
+      "arxiv_id": "arxiv:2612.00001v2",
+      "doi_id": "doi:10.1234/example-a",
+      "publication_equivalence_inferred": false,
+      "relationship": "arxiv-declared-doi"
+    }
+  ],
+  "watermark_advanced": false
+}
