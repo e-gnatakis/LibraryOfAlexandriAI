@@ -1,0 +1,28 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "arxiv:2612.16252v1",
+  "title": "Higher Gessel–Lucas congruences and logarithmic columns for the fifteen sporadic Apéry-like sequences",
+  "authors": [
+    "Santiago Pineda Montoya"
+  ],
+  "kind": "preprint",
+  "date_events": [
+    {
+      "event": "version_submitted",
+      "value": "2026-12-10T07:18:34Z"
+    }
+  ],
+  "declared_doi": "10.48550/arXiv.2612.16252",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "preprint-metadata",
+    "url": "https://arxiv.org/abs/2612.16252v1",
+    "observed_utc": "2026-12-30T14:04:01Z",
+    "locator": "Official exact version submission history and author; source-listed article DOI registration pending; versioned HTML manuscript separately dated 9 December 2026."
+  },
+  "rights": {
+    "declaration": "CC BY 4.0 (manuscript, source-declared)",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "priority_reason": "The preprint treats higher congruences and a normalized homogeneous second solution for the classical Apéry recurrence, distinguished from the first jet; relevant to exact denominator and digit checks."
+}
