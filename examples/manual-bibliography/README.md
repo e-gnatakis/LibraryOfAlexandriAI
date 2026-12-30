@@ -226,3 +226,28 @@ The generic intake is nonexecuting and remains UNREVIEWED / NOT_PERFORMED;
 it does not validate the physics, establish observational evidence or admit
 a canonical claim. The existing pinned catalog and public reference packet
 are unchanged.
+
+## Lean proof trust audit: reported coverage is not proof trust
+
+The [versioned bibliographic note](lean-hw-trust-v1-bibliography.json) and
+[separate generic candidate](lean-hw-trust-replay-classification-claim.json)
+record Yasir Mahmud's [arXiv:2612.19369v1](https://arxiv.org/abs/2612.19369v1),
+and the author-linked companion at [5adc657a75985fa64abf5205edad5132fd88b116](https://github.com/yasirmahmud/lean-hw-trust/tree/5adc657a75985fa64abf5205edad5132fd88b116).
+The manuscript and covered audit dataset declare CC BY 4.0; covered code
+declares Apache-2.0. Repository third-party attribution exclusions remain
+applicable, and no article, table, or source code bytes are bundled.
+
+The author reports a final kernel replay aggregate of 1,158 passing
+module/toolchain pairs and 14,294 covered theorem records (zero failed
+modules in this aggregate). The separate trust classification includes
+12,376 kernel-only and 174 sorry-class records. The author's coverage report
+explains the Sparkle scope aggregation and earlier infrastructure failures.
+This is important to AXIOM: a replayed theorem and a proof that depends
+only on the intended axioms are different propositions, and neither by
+itself identifies a physical artifact.
+
+The linked source tables and coverage report have independently measured
+SHA-256 digests matching the repository manifest. No individual Lean proof
+or hardware verification was rerun by this intake. Bibliographic state is
+DISCOVERED; the generic candidate stays UNREVIEWED / NOT_PERFORMED.
+The existing pinned research catalog and interoperability fixture are unchanged.

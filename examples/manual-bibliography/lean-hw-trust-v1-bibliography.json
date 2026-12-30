@@ -1,0 +1,28 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "arxiv:2612.19369v1",
+  "title": "How Much Can You Trust a Lean 4 Hardware Proof? Trust Boundaries, Ecosystem Audit, and Certificate-Checking Costs",
+  "authors": [
+    "Yasir Mahmud"
+  ],
+  "kind": "preprint",
+  "date_events": [
+    {
+      "event": "version_submitted",
+      "value": "2026-12-11T20:48:24Z"
+    }
+  ],
+  "declared_doi": "10.48550/arXiv.2612.19369",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "preprint-metadata",
+    "url": "https://arxiv.org/abs/2612.19369v1",
+    "observed_utc": "2026-12-30T12:52:26Z",
+    "locator": "Versioned arXiv metadata and submission history, arXiv-issued DataCite DOI, declared manuscript license, and author-linked companion repository."
+  },
+  "rights": {
+    "declaration": "Creative Commons Attribution 4.0 International (source-declared manuscript license)",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "priority_reason": "Relevant to AXIOM because kernel replay coverage, reliance on axioms or native evaluation, and correspondence with an external artifact are separate trust questions."
+}

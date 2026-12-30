@@ -1,0 +1,66 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "lean-hw-trust-replay-classification-01",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Reported Lean hardware audit coverage and trust-class distinction",
+  "claim": "In the author's twelve-project audit, the final archived replay summary reports 1,158 checked and passed module/toolchain pairs and 14,294 covered theorem records, while the separate trust classification counts 12,376 (about 86.6 percent) as kernel-only and includes 174 sorry-class records.",
+  "scope": "Exact versioned preprint and pinned author-supplied aggregate audit tables for the stated corpus, not independent proof execution or a universal result.",
+  "claim_origin": "author_reported",
+  "limitations": [
+    "Reported replay coverage is not equivalent to axiom-free proof or validation of a theorem's intended external meaning.",
+    "The author's module/toolchain and theorem-record aggregation follows the documented scope-folding and exclusion rules. These are counts of the defined records, not independent measurements of hardware correctness.",
+    "No Lean checker, theorem proof, hardware simulation or external solver is executed by candidate intake; the claimed full-corpus replay and correctness are not independently established.",
+    "No manuscript, repository data, proof or source bytes are archived by this intake. The code license Apache-2.0 and data declaration CC BY 4.0 are distinct; third-party derived material retains upstream terms. No canonical admission or source authentication."
+  ],
+  "provenance": "Manual inspection of the exact arXiv version, its declared rights and author-linked repository at the stated commit. The three source artifact SHA-256 values were independently measured from exact pinned response bytes and match the repository manifest. The candidate intake itself performs no scientific calculation.",
+  "evidence": [
+    {
+      "id": "ev-lean-hw-trust-v1-manuscript",
+      "type": "primary_manuscript",
+      "url": "https://arxiv.org/abs/2612.19369v1",
+      "supports": "The author reports a twelve-project Lean audit, separates proof trust from artifact correspondence, and reports a 14,294-theorem corpus.",
+      "locator": "Versioned arXiv abstract and author-linked companion, submitted 11 December 2026.",
+      "artifact_sha256": null,
+      "license_declared": "CC BY 4.0 (manuscript)",
+      "license_source_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "ev-lean-hw-trust-replay-summary",
+      "type": "research_artifact",
+      "url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/audit/kernel_replay/summary.tsv",
+      "supports": "Author's per-project aggregate table reports 1,158 checked and passed module/toolchain pairs, 14,294 counted theorem records covered, and zero failed modules in the final aggregate.",
+      "locator": "Pinned commit 5adc657a75985fa64abf5205edad5132fd88b116; 12 data rows, Git blob 25845647bda543b5279972e7aca216fa1ac8c5a5; SHA-256 agrees with repository MANIFEST.tsv.",
+      "artifact_sha256": "141afeb759c727d6020082c1f57eb2e8f9da17c2bff36c337f6f12a4424b73e8",
+      "license_declared": "CC BY 4.0 (covered audit data; exceptions noted)",
+      "license_source_url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/LICENSE-DATA"
+    },
+    {
+      "id": "ev-lean-hw-trust-classification-summary",
+      "type": "research_artifact",
+      "url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/audit/trust/summary.csv",
+      "supports": "Separate author reporting assigns 12,376 counted theorem records to the kernel-only class, with 421 bv_decide, 1,303 native_decide, 20 custom-axiom, zero kernel-skipped and 174 sorry-class records.",
+      "locator": "Pinned commit 5adc657a75985fa64abf5205edad5132fd88b116; 19 data rows, Git blob 9e68fafcc824b787d77d64421e28c7263f5faff7; SHA-256 agrees with repository MANIFEST.tsv.",
+      "artifact_sha256": "a2d42f97d8edc5254615554b4bfbaf8e57782d1ae1aec9f194fc766b3f867718",
+      "license_declared": "CC BY 4.0 (covered audit data; exceptions noted)",
+      "license_source_url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/LICENSE-DATA"
+    },
+    {
+      "id": "ev-lean-hw-trust-replay-method",
+      "type": "research_artifact",
+      "url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/audit/kernel_replay/REPORT.md",
+      "supports": "The report describes the aggregation and coverage definitions, including folding the three Sparkle scopes into one corpus project and distinguishing earlier import infrastructure failures from kernel rejection.",
+      "locator": "Pinned commit 5adc657a75985fa64abf5205edad5132fd88b116; coverage denominator and project inventory discussion, Git blob f93649b811b4e27423a171d9f78c12283ed862ad; SHA-256 agrees with repository MANIFEST.tsv.",
+      "artifact_sha256": "ca0913949f32f8a6604147e0df7be8872a7dbfbb93607a46908abd26dc2703bf",
+      "license_declared": "CC BY 4.0 (covered audit data; exceptions noted)",
+      "license_source_url": "https://github.com/yasirmahmud/lean-hw-trust/blob/5adc657a75985fa64abf5205edad5132fd88b116/LICENSE-DATA"
+    }
+  ],
+  "evidence_ids": [
+    "ev-lean-hw-trust-v1-manuscript",
+    "ev-lean-hw-trust-replay-summary",
+    "ev-lean-hw-trust-classification-summary",
+    "ev-lean-hw-trust-replay-method"
+  ],
+  "proposed_difference_ppm": null
+}
