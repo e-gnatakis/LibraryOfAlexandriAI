@@ -213,3 +213,16 @@ claim remains UNREVIEWED / NOT_PERFORMED. These standalone inputs intentionally
 leave the pinned v09 research catalog and existing public interoperability
 fixtures unchanged. No independently checked proof, scientific truth, source
 authentication, canonical admission or licensing grant is implied.
+
+## Frontier de Sitter model: source-reported candidate
+
+The [exact version metadata](de-sitter-frontier-v1-bibliography.json) and
+[generic static-well candidate](de-sitter-frontier-static-candidate.json)
+record the authors' conditional theoretical result and pinned companion
+repository. The preprint's pending DOI is not treated as registered. The
+preprint distribution license and the repository software license are separate.
+No article, source code, numerical table, or proof bytes are archived here.
+The generic intake is nonexecuting and remains UNREVIEWED / NOT_PERFORMED;
+it does not validate the physics, establish observational evidence or admit
+a canonical claim. The existing pinned catalog and public reference packet
+are unchanged.
