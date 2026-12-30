@@ -1,0 +1,167 @@
+{
+  "format": "LIBRARY-CARCARA-BOUNDARY-EXECUTION-OBSERVATION/0.1",
+  "candidate_id": "carcara-v120-bounded-execution-01",
+  "status": "candidate",
+  "scope": "Release executable, two exact public Boolean input/proof pairs plus explicitly constructed controls; independently reran the same harness on the exact bytes.",
+  "source_commit": "5cf6733639f1e80d5192d574da5b259548a01544",
+  "release": {
+    "tag": "carcara-1.2.0",
+    "published_at": "2026-12-17T15:15:05Z",
+    "release_id": 486571673,
+    "asset_id": 896398671,
+    "asset_url": "https://github.com/ufmg-smite/carcara/releases/download/carcara-1.2.0/carcara-linux",
+    "asset_bytes": 4396064,
+    "asset_sha256": "37fa4204911ea77c9a450fd4585cf9c434fc479b4b7cb572fae496102e6c9773",
+    "published_metadata_digest_matches": true
+  },
+  "fixture_pins": [
+    {
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2",
+      "sha256": "cf326da8e77e6d3c9e778a25c4ab74500114c9c0d1817f509801eaaa5a874b44"
+    },
+    {
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2.alethe",
+      "sha256": "7b3ee92ab13514f7b2c85e94440dd5f0cf94679a50dfa122a486b3912d67538d"
+    },
+    {
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2",
+      "sha256": "6b749a33b55c501d8daf5e07dd12f1cdbae2d23786a47f87708c151c75d34d04"
+    },
+    {
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2.alethe",
+      "sha256": "9bd1169d6b29a4b2bf643458b3c1325540d3b522ada555e447f5acaaa59b441d"
+    }
+  ],
+  "original_owner_result_sha256": "c86227e6b866c0c1ba3ee9da571edec91b06100519af9411e07a92fd847e83d0",
+  "independent_replay_result_sha256": "c86227e6b866c0c1ba3ee9da571edec91b06100519af9411e07a92fd847e83d0",
+  "exact_result_bytes_equal": true,
+  "harness_sha256": "c415ef05d74e28c6e1aed68b9a68e6804c8440e260b7fba0e6274150782eff2e",
+  "acceptance_rule": "returncode == 0 AND UTF-8-decoded stdout (errors=replace), stripped of surrounding whitespace, equals valid",
+  "observed_cases": [
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "exact official fixture",
+      "expected": "accept",
+      "returncode": 0,
+      "stdout": "valid",
+      "accepted": true
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "changed source",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "unknown rule",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "missing required premise",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "unbound premise",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "nonempty ending",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-implicit-false",
+      "case": "hole instead of contradiction",
+      "expected": "not accept",
+      "returncode": 0,
+      "stdout": "holey",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "exact official fixture",
+      "expected": "accept",
+      "returncode": 0,
+      "stdout": "valid",
+      "accepted": true
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "earlier contradiction retained",
+      "expected": "accept",
+      "returncode": 0,
+      "stdout": "valid",
+      "accepted": true
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "changed source",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "unknown rule",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "missing required premise",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "unbound premise",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "nonempty ending",
+      "expected": "not accept",
+      "returncode": 1,
+      "stdout": "invalid",
+      "accepted": false
+    },
+    {
+      "fixture": "elaborate-resolution-empty-premise",
+      "case": "hole instead of contradiction",
+      "expected": "not accept",
+      "returncode": 0,
+      "stdout": "holey",
+      "accepted": false
+    }
+  ],
+  "source_rebuild_performed": false,
+  "general_rule_soundness_established": false,
+  "source_authenticated": false,
+  "scientific_truth_established": false,
+  "canonical_promotion_authorized": false
+}
