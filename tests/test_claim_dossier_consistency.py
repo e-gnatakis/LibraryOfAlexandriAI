@@ -222,6 +222,120 @@ class DossierConsistencyTest(unittest.TestCase):
                     thread.join(timeout=5)
                     server.server_close()
 
+    def test_present_staged_comparison_chain_consistency_all_versions(self):
+        # Actual accepted/rejected public records, repinned only after deliberately
+        # changing one of the repeated comparison fields. No raw-data replay.
+        def staged(value):
+            return value["staged_evidence"]["exact_target"][0]
+
+        def comparison(value):
+            return staged(value)["evidence"]["comparison"]
+
+        def historical(value):
+            return staged(value)["evidence"]["historical_record"]
+
+        def flip(status):
+            return "REJECTED" if status == "ACCEPTED" else "ACCEPTED"
+
+        def staged_status(value):
+            row = staged(value)
+            row["recorded_status"] = flip(row["recorded_status"])
+
+        def comparison_status(value):
+            row = comparison(value)
+            row["status"] = flip(row["status"])
+
+        def historical_status(value):
+            row = historical(value)["verification"]
+            row["status"] = flip(row["status"])
+
+        def count_sum(value):
+            comparison(value)["expected"] += 1
+
+        def count_boolean(value):
+            row = comparison(value)
+            row.update(expected=1 if row["status"] == "ACCEPTED" else 2,
+                       matched=True, mismatched=0 if row["status"] == "ACCEPTED" else 1)
+
+        def outcome_disagrees(value):
+            row = comparison(value)
+            if row["status"] == "ACCEPTED":
+                row.update(matched=row["expected"]-1, mismatched=1)
+            else:
+                row.update(matched=row["expected"], mismatched=0)
+
+        def report_digest(value):
+            row = comparison(value)
+            row["report_sha256"] = "0"*64 if row["report_sha256"] != "0"*64 else "1"*64
+
+        def different_claim(value):
+            historical(value)["claim"]["reference"]["value"] = "claim-other-target"
+
+        def missing_historical(value):
+            staged(value)["evidence"].pop("historical_record")
+
+        def missing_comparison(value):
+            staged(value)["evidence"].pop("comparison")
+
+        mutations = (staged_status, comparison_status, historical_status, count_sum,
+                     count_boolean, outcome_disagrees, report_digest, different_claim,
+                     missing_historical, missing_comparison)
+        claims = (CLAIM, "claim-exp019-qmaps")
+        for version, suffix in VERSIONS:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp) / "export"
+                subprocess.run([sys.executable, "-B", str(ROOT / f"scripts/build_claim_export{suffix}.py"),
+                                str(root)], check=True, capture_output=True, timeout=30)
+                folder = root / ("v" + version)
+                index = folder / "index.json"
+                index_raw = index.read_bytes()
+                server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    url = f"http://127.0.0.1:{server.server_port}/v{version}/index.json"
+                    def fetch(pin, claim):
+                        return subprocess.run([sys.executable, "-B",
+                            str(ROOT / f"scripts/fetch_claim_export{suffix}.py"), url,
+                            "--index-sha256", pin, "--claim", claim],
+                            capture_output=True, timeout=15)
+                    for claim in claims:
+                        dossier = folder / "claims" / (claim + ".json")
+                        body = dossier.read_bytes()
+                        positive = fetch(sha256(index_raw).hexdigest(), claim)
+                        self.assertEqual(positive.returncode, 0, positive.stderr.decode())
+                        self.assertEqual(positive.stdout, body)
+                        for mutate in mutations:
+                            with self.subTest(claim=claim, mutation=mutate.__name__):
+                                value = json.loads(body)
+                                mutate(value)
+                                bad = json.dumps(value).encode()
+                                dossier.write_bytes(bad)
+                                modified = json.loads(index_raw)
+                                row = next(r for r in modified["claims"] if r["claim_id"] == claim)
+                                row.update(sha256=sha256(bad).hexdigest(), size_bytes=len(bad))
+                                raw = json.dumps(modified).encode()
+                                index.write_bytes(raw)
+                                rejected = fetch(sha256(raw).hexdigest(), claim)
+                                self.assertNotEqual(rejected.returncode, 0, mutate.__name__)
+                                self.assertEqual(rejected.stdout, b"")
+                                diagnostic = ({
+                                    count_sum: b"dossier staged comparison counts inconsistent",
+                                    count_boolean: b"dossier staged comparison counts inconsistent",
+                                    outcome_disagrees: b"dossier staged comparison counts contradict verdict",
+                                    report_digest: b"dossier staged comparison report pin mismatch",
+                                    different_claim: b"dossier staged comparison historical claim mismatch",
+                                    missing_historical: b"dossier staged comparison lacks comparison or historical record",
+                                    missing_comparison: b"dossier staged comparison lacks comparison or historical record",
+                                }).get(mutate, b"dossier staged comparison verdict mismatch")
+                                self.assertIn(diagnostic, rejected.stderr)
+                        dossier.write_bytes(body)
+                        index.write_bytes(index_raw)
+                finally:
+                    server.shutdown()
+                    thread.join(timeout=5)
+                    server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

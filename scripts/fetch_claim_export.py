@@ -126,6 +126,50 @@ def validate_experimental_source_consistency(dossier):
     require(referenced == set(pins), "dossier experimental source pins differ from staged references")
 
 
+def validate_staged_comparison_consistency(dossier):
+    """Check repeated verdict/count/report/claim bindings, not source contents.
+
+    The current comparison-target exporter includes its inspected experimental
+    rows as exact-target staged evidence. A row is not a canonical verification
+    record. This check covers present rows only; it cannot detect omission of
+    all such rows from a newly pinned snapshot.
+    """
+    claim_id = dossier["claim_entity"]["id"]
+    assessment = dossier["discovery"]["assessment"]
+    if assessment["author_claim"] != "comparison_target":
+        return
+    status = assessment["details"].get("comparison_status")
+    for row in dossier["staged_evidence"]["exact_target"]:
+        evidence = row["evidence"]
+        comparison = evidence.get("comparison")
+        historic = evidence.get("historical_record")
+        require(isinstance(comparison, dict) and isinstance(historic, dict),
+                "dossier staged comparison lacks comparison or historical record")
+        verification = historic.get("verification")
+        claim = historic.get("claim")
+        require(isinstance(verification, dict) and isinstance(claim, dict),
+                "dossier staged comparison historical record shape")
+        require(row.get("recorded_status") == comparison.get("status")
+                == verification.get("status") == status,
+                "dossier staged comparison verdict mismatch")
+        expected, matched, mismatched = (comparison.get(key) for key in
+                                         ("expected", "matched", "mismatched"))
+        require(all(type(value) is int for value in (expected, matched, mismatched))
+                and expected > 0 and matched >= 0 and mismatched >= 0
+                and matched + mismatched == expected,
+                "dossier staged comparison counts inconsistent")
+        require(status == ("ACCEPTED" if mismatched == 0 else "REJECTED"),
+                "dossier staged comparison counts contradict verdict")
+        report = verification.get("report")
+        report_sha = comparison.get("report_sha256")
+        require(isinstance(report, dict) and type(report_sha) is str
+                and HEX.fullmatch(report_sha) is not None
+                and report.get("sha256") == report_sha,
+                "dossier staged comparison report pin mismatch")
+        require(claim.get("reference") == {"kind": "library_entity", "value": claim_id},
+                "dossier staged comparison historical claim mismatch")
+
+
 def validate_dossier_consistency(dossier):
     """Check the existing registry-local invariants visible in a portable dossier.
 
@@ -173,6 +217,7 @@ def validate_dossier_consistency(dossier):
                     row["object"] == claim["id"] and row["predicate"] == direction
                     and urls.intersection(row["source_urls"]) for row in relations),
                 "dossier comparison target lacks matching evidence relation")
+    validate_staged_comparison_consistency(dossier)
 
 
 def fetch(url, index_sha, claim=None):
