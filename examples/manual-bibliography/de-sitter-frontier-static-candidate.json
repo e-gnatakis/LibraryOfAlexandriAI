@@ -1,0 +1,44 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "de-sitter-frontier-static-well-01",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Conditional de Sitter static minimum in the twist-four model",
+  "claim": "Under the authors' effective-field-theory and local-source assumptions, the model has a reported metastable positive minimum with Lambda / M4^2 approximately 7e-35.",
+  "scope": "Theoretical preprint and pinned companion software; source-reported result only. The reported static Hessian and area table have separately inspectable arithmetic, not observational evidence.",
+  "claim_origin": "author_reported",
+  "limitations": [
+    "No independent model fit, Hessian construction, physical-model replay or universal proof is performed by this intake.",
+    "Static Hessian alone does not determine physical masses, dynamical or kinetic stability, or vacuum lifetime.",
+    "The effective-field-theory and local-source assumptions are not independently established; no physical reality or observational confirmation is inferred.",
+    "No article, proof, source code or numerical table bytes are archived by this intake. The repository license does not apply to the preprint. No canonical admission or source authentication."
+  ],
+  "provenance": "Manual inspection of the exact arXiv version and linked software repository at the stated commit. The candidate intake itself performs no scientific calculation.",
+  "evidence": [
+    {
+      "id": "ev-de-sitter-frontier-v1-manuscript",
+      "type": "primary_manuscript",
+      "url": "https://arxiv.org/abs/2612.30255v1",
+      "supports": "Authors report a positive local effective-potential minimum under their stated physical assumptions.",
+      "locator": "Abstract and Sections 4-5 of arXiv:2612.30255v1, submitted 18 December 2026.",
+      "artifact_sha256": null,
+      "license_declared": "arXiv non-exclusive distribution license",
+      "license_source_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html"
+    },
+    {
+      "id": "ev-de-sitter-frontier-pinned-companion",
+      "type": "research_artifact",
+      "url": "https://github.com/gbdl/ds-frontier/blob/17e778f1a80e3e3f0ec495c77283360f00e2feb4/README.md",
+      "supports": "Companion repository describes its bounded static calculations, scope and physical assumptions; no independent execution or validity claim.",
+      "locator": "Commit 17e778f1a80e3e3f0ec495c77283360f00e2feb4; README sections What the calculations establish and Individual calculations. section5/spectrum-output.txt Git blob 27dd07b37cf487921a54e21ec0b32928e32fc30d; section5/area-output.txt Git blob 066c860f9c31f8715aa7b3ad88d1b7eae34877e9; section5/wrapped_area_test.py Git blob afcc686950f2ea15c32820b471f7a7f943879ba4. These are Git blob IDs, not artifact SHA-256 digests.",
+      "artifact_sha256": null,
+      "license_declared": "MIT (covered repository software and documentation only)",
+      "license_source_url": "https://github.com/gbdl/ds-frontier/blob/17e778f1a80e3e3f0ec495c77283360f00e2feb4/LICENSE"
+    }
+  ],
+  "evidence_ids": [
+    "ev-de-sitter-frontier-v1-manuscript",
+    "ev-de-sitter-frontier-pinned-companion"
+  ],
+  "proposed_difference_ppm": null
+}

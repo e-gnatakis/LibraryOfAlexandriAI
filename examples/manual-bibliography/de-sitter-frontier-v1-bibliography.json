@@ -1,0 +1,30 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "arxiv:2612.30255v1",
+  "title": "A Frontier de Sitter model in M theory",
+  "authors": [
+    "G. Bruno De Luca",
+    "Eva Silverstein",
+    "Gonzalo Torroba"
+  ],
+  "kind": "preprint",
+  "date_events": [
+    {
+      "event": "version_submitted",
+      "value": "2026-12-18T07:59:14Z"
+    }
+  ],
+  "declared_doi": null,
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "preprint-metadata",
+    "url": "https://arxiv.org/abs/2612.30255v1",
+    "observed_utc": "2026-12-30T08:20:50Z",
+    "locator": "Versioned arXiv record and submission history. DOI 10.48550/arXiv.2612.30255 is displayed as pending registration; no registered DOI asserted."
+  },
+  "rights": {
+    "declaration": "arXiv non-exclusive distribution license (not a general reuse grant)",
+    "url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html"
+  },
+  "priority_reason": "Theoretical model with version-linked numerical and formal companion software; bibliographic discovery only."
+}
