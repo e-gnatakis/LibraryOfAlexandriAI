@@ -1,0 +1,77 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "carcara-v120-bounded-execution-01",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Observed Carcara 1.2.0 exit-code versus verdict distinction",
+  "claim": "On the recorded two upstream Boolean fixtures and their local controls, the official released Carcara executable returned three valid results with exit 0, ten invalid results with exit 1, and two holey results with exit 0. A gate requiring both exit 0 and trimmed decoded stdout equal to valid refused both holey controls; an exit-code-only gate would accept them. An independent rerun of the same pinned harness produced byte-identical result output.",
+  "scope": "Fifteen specifically recorded cases using the exact official release executable and pinned source fixture bytes. The local observation record describes the measured outcomes, not a theorem about all proof checks.",
+  "claim_origin": "other",
+  "limitations": [
+    "Generic candidate intake does not execute Carcara or verify a local result report; it remains UNREVIEWED and NOT_PERFORMED as an intake status. The separate local observation report and source input pins must be reviewed together.",
+    "The release digest matches official GitHub metadata but this does not authenticate the publisher or reproduce a source build; the source commit and release artifact are distinct pins.",
+    "Three valid cases include a deliberate earlier contradiction retained; a syntactic final-empty-only policy is not equivalent to Carcara acceptance. Two exit-zero holey cases are not accepted as complete proof checks.",
+    "No claim of general Alethe conformance, rule implementation soundness, kernel verification, a universal classification of all possible Carcara returns or scientific truth. No third-party executable or fixture bytes archived or relicensed."
+  ],
+  "provenance": "Local observation record carcara-v120-bounded-execution-report.json SHA-256 23717749c25453ac2a384230de5e210f76cd2ae74f980cc2da2158b31e656458; independently repeated owner harness SHA-256 c415ef05d74e28c6e1aed68b9a68e6804c8440e260b7fba0e6274150782eff2e with exact raw result SHA-256 c86227e6b866c0c1ba3ee9da571edec91b06100519af9411e07a92fd847e83d0. The report is local to this candidate; no URL is asserted for it. Linked external evidence items are inputs, not local observations.",
+  "evidence": [
+    {
+      "id": "ev-carcara-v120-execution-release-asset",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/releases/download/carcara-1.2.0/carcara-linux",
+      "supports": "The official release asset is the exact executable input used in the observed local replay; its bytes match the source-published SHA-256.",
+      "locator": "GitHub release ID 486571673, asset ID 896398671, 4,396,064 bytes; tagged source commit recorded separately. This URL is an executable input, not a local execution report.",
+      "artifact_sha256": "37fa4204911ea77c9a450fd4585cf9c434fc479b4b7cb572fae496102e6c9773",
+      "license_declared": "Apache-2.0 repository declaration; no binary redistribution performed",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-execution-implicit-input",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2",
+      "supports": "Pinned upstream input or proof bytes used as a fixture for the local bounded execution; this source is not the independent execution report.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-implicit-false.smt2. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "cf326da8e77e6d3c9e778a25c4ab74500114c9c0d1817f509801eaaa5a874b44",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-execution-implicit-proof",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2.alethe",
+      "supports": "Pinned upstream input or proof bytes used as a fixture for the local bounded execution; this source is not the independent execution report.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-implicit-false.smt2.alethe. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "7b3ee92ab13514f7b2c85e94440dd5f0cf94679a50dfa122a486b3912d67538d",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-execution-empty-input",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2",
+      "supports": "Pinned upstream input or proof bytes used as a fixture for the local bounded execution; this source is not the independent execution report.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-empty-premise.smt2. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "6b749a33b55c501d8daf5e07dd12f1cdbae2d23786a47f87708c151c75d34d04",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-execution-empty-proof",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2.alethe",
+      "supports": "Pinned upstream input or proof bytes used as a fixture for the local bounded execution; this source is not the independent execution report.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-empty-premise.smt2.alethe. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "9bd1169d6b29a4b2bf643458b3c1325540d3b522ada555e447f5acaaa59b441d",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    }
+  ],
+  "evidence_ids": [
+    "ev-carcara-v120-execution-release-asset",
+    "ev-carcara-v120-execution-implicit-input",
+    "ev-carcara-v120-execution-implicit-proof",
+    "ev-carcara-v120-execution-empty-input",
+    "ev-carcara-v120-execution-empty-proof"
+  ],
+  "proposed_difference_ppm": null
+}
