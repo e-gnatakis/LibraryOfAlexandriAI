@@ -1,0 +1,88 @@
+{
+  "format": "LIBRARY-CANDIDATE/0.1",
+  "id": "carcara-v120-boolean-regression-pairs-01",
+  "status": "candidate",
+  "profile": "generic",
+  "title": "Carcara 1.2.0 certificate checking and Boolean regression inputs",
+  "claim": "The Carcara 1.2.0 release provides Alethe certificate checking and elaboration, and its pinned repository includes two Boolean resolution elaboration regression input/proof pairs classified as valid by the upstream project.",
+  "scope": "Release-specific capability reporting and two named upstream regression pairs, not validation of the checker as a whole.",
+  "claim_origin": "author_reported",
+  "limitations": [
+    "The candidate records the upstream release and classification; no Carcara executable, Rust build, formal rule proof, independent SMT solver or theorem prover execution is performed by candidate intake.",
+    "A finite Boolean semantic check can assess the selected fragments, not certify Alethe syntax, rule implementation, or other theories. Correctness of the checker and absence of holes are separate questions.",
+    "The 2023 paper and 2026 software version are separate sources. No claim that original benchmark numbers apply to this release.",
+    "No third-party source or proof bytes are archived or relicensed here. Source authentication and canonical admission have not been performed."
+  ],
+  "provenance": "Manual inspection of the publisher citation and official release. Exact release tag peeled to the stated Git commit, clone fixture SHA-256 measured locally. Candidate intake is nonexecuting.",
+  "evidence": [
+    {
+      "id": "ev-carcara-tacas2023-paper",
+      "type": "primary_manuscript",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-30823-9_19",
+      "supports": "The authors describe an independent checker and elaborator for SMT certificates in Alethe format.",
+      "locator": "TACAS 2023 conference paper, LNCS 13993, DOI 10.1007/978-3-031-30823-9_19.",
+      "artifact_sha256": null,
+      "license_declared": "CC BY 4.0 (published chapter)",
+      "license_source_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "ev-carcara-v120-release",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/releases/tag/carcara-1.2.0",
+      "supports": "The official 17 December 2026 release reports additional rules and bug fixes, a reorganized elaboration pipeline and Rust 1.95 requirement.",
+      "locator": "Release tag carcara-1.2.0, annotated tag object 1b5df4d88f1ab43600cdf3211076d9a26201575b, peeled commit 5cf6733639f1e80d5192d574da5b259548a01544.",
+      "artifact_sha256": null,
+      "license_declared": "Apache-2.0 (repository code and documentation)",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-implicit-input",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2",
+      "supports": "One file in the release regression pair for a Boolean resolution elaboration example.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-implicit-false.smt2. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "cf326da8e77e6d3c9e778a25c4ab74500114c9c0d1817f509801eaaa5a874b44",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-implicit-proof",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-implicit-false.smt2.alethe",
+      "supports": "One file in the release regression pair for a Boolean resolution elaboration example.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-implicit-false.smt2.alethe. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "7b3ee92ab13514f7b2c85e94440dd5f0cf94679a50dfa122a486b3912d67538d",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-empty-input",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2",
+      "supports": "One file in the release regression pair for a Boolean resolution elaboration example.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-empty-premise.smt2. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "6b749a33b55c501d8daf5e07dd12f1cdbae2d23786a47f87708c151c75d34d04",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    },
+    {
+      "id": "ev-carcara-v120-empty-proof",
+      "type": "research_artifact",
+      "url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/tests/regression/valid/elaborate-resolution-empty-premise.smt2.alethe",
+      "supports": "One file in the release regression pair for a Boolean resolution elaboration example.",
+      "locator": "Pinned commit 5cf6733639f1e80d5192d574da5b259548a01544; tests/regression/valid/elaborate-resolution-empty-premise.smt2.alethe. SHA-256 measured from cloned tracked bytes, not a publisher digest.",
+      "artifact_sha256": "9bd1169d6b29a4b2bf643458b3c1325540d3b522ada555e447f5acaaa59b441d",
+      "license_declared": "Repository Apache-2.0 declaration; no separate fixture-specific rights conclusion or redistribution",
+      "license_source_url": "https://github.com/ufmg-smite/carcara/blob/5cf6733639f1e80d5192d574da5b259548a01544/LICENSE"
+    }
+  ],
+  "evidence_ids": [
+    "ev-carcara-tacas2023-paper",
+    "ev-carcara-v120-release",
+    "ev-carcara-v120-implicit-input",
+    "ev-carcara-v120-implicit-proof",
+    "ev-carcara-v120-empty-input",
+    "ev-carcara-v120-empty-proof"
+  ],
+  "proposed_difference_ppm": null
+}
