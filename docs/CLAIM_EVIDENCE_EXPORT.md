@@ -183,6 +183,13 @@ verdicts, nonnegative integer counts and count-derived verdict, historical
 claim reference, and repeated report digest must be consistent. This checks
 only these repeated fields in the dossier, not the underlying report bytes
 or the completeness of the staged evidence list.
+The current comparison-target profile also repeats the direct graph as
+nested staged edge and endpoint objects. Present copies must match the
+direct graph exactly by relation ID, once each, irrespective of relation
+list order. Topic-only rows must retain their intentionally empty
+relation mirror; a related candidate or rejected control does not
+supply an exact evidence edge. This checks internal copies only, not
+external graph completeness or source content.
 These checks refuse internally inconsistent producer snapshots even when
 the index and dossier have matching new hashes. They do not establish that
 a different otherwise-consistent snapshot is authoritative or that all

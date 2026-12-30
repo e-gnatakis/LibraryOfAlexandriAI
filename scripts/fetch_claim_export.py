@@ -10,6 +10,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 
 from jsonschema import Draft202012Validator
 from inspect_evidence import ROOT, read_json, read_local, require
+from export_claim_evidence import canonical
 from validate_registry import RELATION_TYPE_PAIRS, assessment_errors
 
 MAX_INDEX = 2 * 1024 * 1024
@@ -170,6 +171,41 @@ def validate_staged_comparison_consistency(dossier):
                 "dossier staged comparison historical claim mismatch")
 
 
+def validate_staged_relation_mirrors(dossier):
+    """Compare present staged graph copies with the already checked direct graph.
+
+    The current comparison-target exporter mirrors the selected claim's direct
+    relations with their endpoint objects. Topic-only records intentionally
+    carry no such edges. This checks only those internal copies, not graph
+    completeness or independently identified source content.
+    """
+    staged = dossier["staged_evidence"]
+    for row in staged["topic_only"]:
+        require(row.get("recorded_relations") == [],
+                "dossier topic-only staged relation mirror must be empty")
+    if dossier["discovery"]["assessment"]["author_claim"] != "comparison_target":
+        return
+    entities = {e["id"]: e for e in [dossier["claim_entity"], *dossier["connected_entities"]]}
+    expected = {r["id"]: canonical({"relation": r, "subject": entities[r["subject"]],
+                                    "object": entities[r["object"]]})
+                for r in dossier["direct_relations"]}
+    for row in staged["exact_target"]:
+        mirrors = row.get("recorded_relations")
+        require(isinstance(mirrors, list), "dossier staged relation mirror shape")
+        seen = set()
+        for edge in mirrors:
+            require(isinstance(edge, dict) and set(edge) == {"relation", "subject", "object"}
+                    and isinstance(edge["relation"], dict),
+                    "dossier staged relation mirror shape")
+            relation_id = edge["relation"].get("id")
+            require(type(relation_id) is str and relation_id in expected and relation_id not in seen,
+                    "dossier staged relation mirror duplicate or unknown ID")
+            require(canonical(edge) == expected[relation_id],
+                    "dossier staged relation mirror content differs from direct graph")
+            seen.add(relation_id)
+        require(seen == set(expected), "dossier staged relation mirror missing direct edge")
+
+
 def validate_dossier_consistency(dossier):
     """Check the existing registry-local invariants visible in a portable dossier.
 
@@ -218,6 +254,7 @@ def validate_dossier_consistency(dossier):
                     and urls.intersection(row["source_urls"]) for row in relations),
                 "dossier comparison target lacks matching evidence relation")
     validate_staged_comparison_consistency(dossier)
+    validate_staged_relation_mirrors(dossier)
 
 
 def fetch(url, index_sha, claim=None):

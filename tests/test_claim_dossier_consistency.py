@@ -336,6 +336,137 @@ class DossierConsistencyTest(unittest.TestCase):
                     thread.join(timeout=5)
                     server.server_close()
 
+    def test_present_staged_relation_mirrors_all_versions(self):
+        def exact(value):
+            return value["staged_evidence"]["exact_target"][0]
+
+        def topic(value):
+            return value["staged_evidence"]["topic_only"][0]
+
+        def mirror(value):
+            return exact(value)["recorded_relations"]
+
+        def flipped_predicate(value):
+            row = next(item["relation"] for item in mirror(value)
+                       if item["relation"]["predicate"] in ("supports", "contradicts"))
+            row["predicate"] = "supports" if row["predicate"] == "contradicts" else "contradicts"
+
+        def changed_source(value):
+            mirror(value)[0]["relation"]["source_urls"] = ["https://example.org/unregistered"]
+
+        def changed_endpoint(value):
+            mirror(value)[0]["subject"]["title"] = "A changed endpoint label"
+
+        def reversed_endpoint_copies(value):
+            row = mirror(value)[0]
+            row["subject"], row["object"] = row["object"], row["subject"]
+
+        def duplicate_edge(value):
+            mirror(value).append(mirror(value)[0])
+
+        def missing_edge(value):
+            mirror(value).pop()
+
+        def unrelated_edge(value):
+            mirror(value)[0]["relation"]["id"] = "rel-unregistered"
+
+        def missing_relation_field(value):
+            exact(value).pop("recorded_relations")
+
+        def fabricated_topic_edge(value):
+            edge = value["direct_relations"][0]
+            entities = {e["id"]: e for e in [value["claim_entity"], *value["connected_entities"]]}
+            topic(value)["recorded_relations"] = [{
+                "relation": edge, "subject": entities[edge["subject"]],
+                "object": entities[edge["object"]]}]
+
+        def missing_topic_field(value):
+            topic(value).pop("recorded_relations")
+
+        def negative_control_edge(value):
+            fabricated_topic_edge(value)
+            rows = value["staged_evidence"]["topic_only"]
+            control = next(row for row in rows if row["id"] == "exp020-negative-control")
+            control["recorded_relations"] = rows[0]["recorded_relations"]
+            rows[0]["recorded_relations"] = []
+
+        exact_mutations = (flipped_predicate, changed_source, changed_endpoint,
+                           reversed_endpoint_copies, duplicate_edge, missing_edge,
+                           unrelated_edge, missing_relation_field)
+        cases = {
+            CLAIM: exact_mutations,
+            "claim-exp019-qmaps": exact_mutations,
+            "claim-alphatensor-4x4-f2-rank47": (fabricated_topic_edge, missing_topic_field,
+                                             negative_control_edge),
+        }
+        def repin(value, claim, index_raw, dossier, index):
+            bad = json.dumps(value).encode()
+            dossier.write_bytes(bad)
+            modified = json.loads(index_raw)
+            row = next(r for r in modified["claims"] if r["claim_id"] == claim)
+            row.update(sha256=sha256(bad).hexdigest(), size_bytes=len(bad))
+            raw = json.dumps(modified).encode()
+            index.write_bytes(raw)
+            return sha256(raw).hexdigest(), bad
+
+        for version, suffix in VERSIONS:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp) / "export"
+                subprocess.run([sys.executable, "-B", str(ROOT / f"scripts/build_claim_export{suffix}.py"),
+                                str(root)], check=True, capture_output=True, timeout=30)
+                folder = root / ("v" + version)
+                index = folder / "index.json"
+                index_raw = index.read_bytes()
+                server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    url = f"http://127.0.0.1:{server.server_port}/v{version}/index.json"
+                    def fetch(pin, claim):
+                        return subprocess.run([sys.executable, "-B",
+                            str(ROOT / f"scripts/fetch_claim_export{suffix}.py"), url,
+                            "--index-sha256", pin, "--claim", claim],
+                            capture_output=True, timeout=15)
+                    for claim, mutations in cases.items():
+                        dossier = folder / "claims" / (claim + ".json")
+                        body = dossier.read_bytes()
+                        positive = fetch(sha256(index_raw).hexdigest(), claim)
+                        self.assertEqual(positive.returncode, 0, positive.stderr.decode())
+                        self.assertEqual(positive.stdout, body)
+                        if claim in (CLAIM, "claim-exp019-qmaps"):
+                            # Relation identity and exact content matter; producer
+                            # registry ordering need not equal sorted direct edges.
+                            unchanged_graph = json.loads(body)
+                            mirror(unchanged_graph).reverse()
+                            pin, reordered = repin(unchanged_graph, claim, index_raw, dossier, index)
+                            result = fetch(pin, claim)
+                            self.assertEqual(result.returncode, 0, result.stderr.decode())
+                            self.assertEqual(result.stdout, reordered)
+                        for mutate in mutations:
+                            with self.subTest(claim=claim, mutation=mutate.__name__):
+                                value = json.loads(body)
+                                mutate(value)
+                                pin, _ = repin(value, claim, index_raw, dossier, index)
+                                rejected = fetch(pin, claim)
+                                self.assertNotEqual(rejected.returncode, 0, mutate.__name__)
+                                self.assertEqual(rejected.stdout, b"")
+                                diagnostic = ({
+                                    duplicate_edge: b"dossier staged relation mirror duplicate or unknown ID",
+                                    unrelated_edge: b"dossier staged relation mirror duplicate or unknown ID",
+                                    missing_edge: b"dossier staged relation mirror missing direct edge",
+                                    missing_relation_field: b"dossier staged relation mirror shape",
+                                    fabricated_topic_edge: b"dossier topic-only staged relation mirror must be empty",
+                                    missing_topic_field: b"dossier topic-only staged relation mirror must be empty",
+                                    negative_control_edge: b"dossier topic-only staged relation mirror must be empty",
+                                }).get(mutate, b"dossier staged relation mirror content differs from direct graph")
+                                self.assertIn(diagnostic, rejected.stderr)
+                        dossier.write_bytes(body)
+                        index.write_bytes(index_raw)
+                finally:
+                    server.shutdown()
+                    thread.join(timeout=5)
+                    server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
