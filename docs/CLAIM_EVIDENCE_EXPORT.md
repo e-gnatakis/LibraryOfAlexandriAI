@@ -172,6 +172,11 @@ evidence and end at their recorded status history; directly incident graph
 edges must have unique IDs and matching, correctly typed endpoints. A
 comparison-target status must have the corresponding supporting or
 contradicting relation tied to the referenced reproduction evidence URL.
+The experimental source pin list must also contain one entry per path in
+the recorded staged evidence source references, including exact and topic-only
+ledger, handoff, manifest and member references. Any nested explicit digest
+must match that path's top-level digest. No declared path is opened by this
+check and the underlying file or manifest content is not verified.
 These checks refuse internally inconsistent producer snapshots even when
 the index and dossier have matching new hashes. They do not establish that
 a different otherwise-consistent snapshot is authoritative or that all
