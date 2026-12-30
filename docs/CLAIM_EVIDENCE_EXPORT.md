@@ -177,6 +177,12 @@ the recorded staged evidence source references, including exact and topic-only
 ledger, handoff, manifest and member references. Any nested explicit digest
 must match that path's top-level digest. No declared path is opened by this
 check and the underlying file or manifest content is not verified.
+For comparison targets, a present exact-target staged row must also agree
+with the recorded assessment: the repeated comparison and historical record
+verdicts, nonnegative integer counts and count-derived verdict, historical
+claim reference, and repeated report digest must be consistent. This checks
+only these repeated fields in the dossier, not the underlying report bytes
+or the completeness of the staged evidence list.
 These checks refuse internally inconsistent producer snapshots even when
 the index and dossier have matching new hashes. They do not establish that
 a different otherwise-consistent snapshot is authoritative or that all
