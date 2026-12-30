@@ -1,0 +1,32 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "doi:10.37236/1006",
+  "title": "Apéry's Double Sum is Plain Sailing Indeed",
+  "authors": [
+    "Carsten Schneider"
+  ],
+  "kind": "journal-article",
+  "date_events": [
+    {
+      "event": "original_issue",
+      "value": "2007"
+    },
+    {
+      "event": "published_online",
+      "value": "2007-01-29"
+    }
+  ],
+  "declared_doi": "10.37236/1006",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "publisher-metadata",
+    "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v14i1n5",
+    "observed_utc": "2026-12-26T19:21:26Z",
+    "locator": "Publisher citation: Electronic Journal of Combinatorics, volume 14, issue 1, article N5; published 29 January 2007; title, author and DOI."
+  },
+  "rights": {
+    "declaration": null,
+    "url": null
+  },
+  "priority_reason": "Historical symbolic-summation treatment of the classical Apéry double-sum recurrence; bibliographic discovery only."
+}

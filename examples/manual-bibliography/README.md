@@ -189,3 +189,27 @@ Unit tests use local temporary Git fixtures and ensure preflight failures
 cannot reach project code; the actual multi-checkout execution is separate.
 No generalized verification, identity authentication, scientific dependency,
 canonical admission, licensing grant or truth conclusion follows.
+
+## Historical literature intake: Apéry and Schneider
+
+The standalone [Schneider bibliographic observation](schneider-2007-apery-bibliography.json)
+records the exact publisher DOI [10.37236/1006](https://doi.org/10.37236/1006),
+Electronic Journal of Combinatorics 14(1), N5 (2007). The separate
+[historical recurrence candidate](historical-apery-recurrence-claim.json)
+links the original [Apéry, Astérisque 61 (1979), pp. 11–13](https://www.numdam.org/item/AST_1979__61__11_0/)
+with the [final Schneider article](https://www3.risc.jku.at/publications/download/risc_3027/Apery.pdf),
+only for the classical cubic recurrence and initial values of the two sequences.
+The original Apéry archival identifier is recorded as source provenance only;
+no DOI or arXiv version is confirmed, so it is not forced into the current
+bibliographic identity schema. No paper bytes or report are bundled.
+
+```sh
+python -B scripts/manual_bibliography.py examples/manual-bibliography/schneider-2007-apery-bibliography.json
+python -B scripts/candidate_intake.py review examples/manual-bibliography/historical-apery-recurrence-claim.json
+```
+
+The metadata observation remains DISCOVERED; the separate author-reported
+claim remains UNREVIEWED / NOT_PERFORMED. These standalone inputs intentionally
+leave the pinned v09 research catalog and existing public interoperability
+fixtures unchanged. No independently checked proof, scientific truth, source
+authentication, canonical admission or licensing grant is implied.
