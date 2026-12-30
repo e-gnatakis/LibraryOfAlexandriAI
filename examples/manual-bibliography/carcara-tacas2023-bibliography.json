@@ -1,0 +1,30 @@
+{
+  "format": "LIBRARY-MANUAL-BIBLIOGRAPHIC-NOTE/0.2",
+  "identity": "doi:10.1007/978-3-031-30823-9_19",
+  "title": "Carcara: An Efficient Proof Checker and Elaborator for SMT Proofs in the Alethe Format",
+  "authors": [
+    "Bruno Andreotti",
+    "Hanna Lachnitt",
+    "Haniel Barbosa"
+  ],
+  "kind": "conference-paper",
+  "date_events": [
+    {
+      "event": "original_issue",
+      "value": "2023"
+    }
+  ],
+  "declared_doi": "10.1007/978-3-031-30823-9_19",
+  "source": {
+    "method": "manual-official-web-metadata-inspection",
+    "role": "publisher-metadata",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-30823-9_19",
+    "observed_utc": "2026-12-30T13:51:20Z",
+    "locator": "Publisher proceedings citation, LNCS 13993, pages 367–386, title, authors, DOI and chapter rights."
+  },
+  "rights": {
+    "declaration": "Creative Commons Attribution 4.0 International (publisher chapter declaration)",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "priority_reason": "Independent checking of SMT solver certificates and the separation between checker execution and the correctness of its proof-rule implementation."
+}

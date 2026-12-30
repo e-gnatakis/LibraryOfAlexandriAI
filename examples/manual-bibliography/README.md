@@ -251,3 +251,7 @@ SHA-256 digests matching the repository manifest. No individual Lean proof
 or hardware verification was rerun by this intake. Bibliographic state is
 DISCOVERED; the generic candidate stays UNREVIEWED / NOT_PERFORMED.
 The existing pinned research catalog and interoperability fixture are unchanged.
+
+### Carcara 1.2.0 certificate checking candidate
+
+`carcara-tacas2023-bibliography.json` records the [TACAS 2023 paper](https://doi.org/10.1007/978-3-031-30823-9_19) and its publisher-declared CC BY 4.0 rights. The [17 December 2026 release](https://github.com/ufmg-smite/carcara/releases/tag/carcara-1.2.0) is separately pinned to commit `5cf6733639f1e80d5192d574da5b259548a01544`. `carcara-v120-regression-candidate.json` records four exact file links and locally measured SHA-256 values for two upstream Boolean regression pairs. The repository declares Apache-2.0 for code and documentation; no fixture-specific redistribution claim is made. Neither intake nor citation asserts an independent checker build, generalized rule soundness or proof validation. The generic candidate remains author-reported, unreviewed and nonexecuting. No source bytes or upstream proof text are included.
