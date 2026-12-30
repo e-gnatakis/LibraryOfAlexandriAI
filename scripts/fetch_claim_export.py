@@ -10,6 +10,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Requ
 
 from jsonschema import Draft202012Validator
 from inspect_evidence import ROOT, read_json, read_local, require
+from validate_registry import RELATION_TYPE_PAIRS, assessment_errors
 
 MAX_INDEX = 2 * 1024 * 1024
 MAX_DOSSIER = 16 * 1024 * 1024
@@ -74,6 +75,55 @@ def validate(raw, schema):
     return value
 
 
+
+def validate_dossier_consistency(dossier):
+    """Check the existing registry-local invariants visible in a portable dossier.
+
+    The caller has already checked the schema, independently pinned bytes and
+    selected claim identity. This is not a full registry or evidence audit.
+    """
+    claim = dossier["claim_entity"]
+    discovery = dossier["discovery"]
+    evidence = discovery["evidence"]
+    require(len({item["id"] for item in evidence}) == len(evidence),
+            "duplicate dossier evidence ID")
+    errors = assessment_errors(discovery)
+    require(not errors, "dossier assessment inconsistent with evidence or status history")
+
+    neighbors = dossier["connected_entities"]
+    entity_types = {row["id"]: row["type"] for row in [claim, *neighbors]}
+    require(len(entity_types) == 1 + len(neighbors), "duplicate dossier entity ID")
+    relations = dossier["direct_relations"]
+    require(len({row["id"] for row in relations}) == len(relations),
+            "duplicate dossier relation ID")
+    endpoints = set()
+    for row in relations:
+        subject, obj = row["subject"], row["object"]
+        require(subject != obj and claim["id"] in (subject, obj)
+                and subject in entity_types and obj in entity_types,
+                "dossier relation not directly incident or missing endpoint")
+        pair = (entity_types[subject], entity_types[obj])
+        require(pair in RELATION_TYPE_PAIRS[row["predicate"]],
+                "dossier relation has incompatible endpoint types")
+        endpoints.update((subject, obj))
+    require(endpoints - {claim["id"]} == {row["id"] for row in neighbors},
+            "dossier connected entities differ from direct relation endpoints")
+
+    # Mirror the registry's comparison-target rule for the selected claim,
+    # including the URL of the specifically referenced reproduction evidence.
+    assessment = discovery["assessment"]
+    if assessment["author_claim"] == "comparison_target":
+        direction = {"ACCEPTED": "supports", "REJECTED": "contradicts"}.get(
+            assessment["details"].get("comparison_status"))
+        urls = {item["url"] for item in evidence
+                if item["id"] in assessment["reproduction_evidence_ids"]}
+        require(assessment["independent_reproduction"] == "preserved_output_comparison"
+                and direction is not None and any(
+                    row["object"] == claim["id"] and row["predicate"] == direction
+                    and urls.intersection(row["source_urls"]) for row in relations),
+                "dossier comparison target lacks matching evidence relation")
+
+
 def fetch(url, index_sha, claim=None):
     base = base_url(url)
     schemas = schema_files()
@@ -116,6 +166,7 @@ def fetch(url, index_sha, claim=None):
             "dossier identity, snapshot or replay mode differs from index")
     require(dossier["canonical_records_for_claim"] == [],
             "canonical records are unsupported in the zero-record registry")
+    validate_dossier_consistency(dossier)
     for item in dossier["staged_evidence"]["exact_target"]:
         require(item.get("claim_id") == claim and item.get("canonical_promotion_authorized") is False,
                 "unexpected exact experimental binding")
