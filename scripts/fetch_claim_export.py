@@ -76,12 +76,63 @@ def validate(raw, schema):
 
 
 
+def validate_experimental_source_consistency(dossier):
+    """Check internal path/digest bindings without accessing declared files.
+
+    The producer gathers these paths as a unique union of the local source
+    references in both staged evidence groups. A nested source digest, when
+    present, must equal the corresponding digest in that union. This is a
+    consistency check only, not a local file or manifest verification.
+    """
+    sources = dossier["experimental_source_files"]
+    pins = {row["path"]: row["sha256"] for row in sources}
+    require(len(pins) == len(sources), "duplicate dossier experimental source path")
+    referenced, historical = set(), set()
+
+    def add(path):
+        require(isinstance(path, str) and path in pins,
+                "dossier experimental source reference lacks a pin")
+        referenced.add(path)
+
+    staged = dossier["staged_evidence"]
+    for row in staged["exact_target"] + staged["topic_only"]:
+        evidence = row.get("evidence")
+        require(isinstance(evidence, dict), "dossier staged evidence lacks source metadata")
+        for key in ("ledger", "handoff"):
+            if key in evidence:
+                add(evidence[key])
+
+        nested = evidence.get("source_file_sha256", {})
+        require(isinstance(nested, dict), "invalid dossier nested source pins")
+        for path, expected in nested.items():
+            add(path)
+            require(pins[path] == expected, "conflicting dossier experimental source pins")
+
+        if "historical_report" in evidence:
+            report = evidence["historical_report"]
+            require(isinstance(report, str), "invalid dossier historical report path")
+            historical.add(report)
+
+        if "manifest" in evidence:
+            add(evidence["manifest"])
+            local = evidence.get("local_files")
+            require(isinstance(local, (dict, list)), "invalid dossier manifest member references")
+            for path in local.values() if isinstance(local, dict) else local:
+                add(path)
+        else:
+            require("local_files" not in evidence, "dossier local files lack a manifest reference")
+
+    require(historical <= referenced, "dossier historical report lacks a source pin")
+    require(referenced == set(pins), "dossier experimental source pins differ from staged references")
+
+
 def validate_dossier_consistency(dossier):
     """Check the existing registry-local invariants visible in a portable dossier.
 
     The caller has already checked the schema, independently pinned bytes and
     selected claim identity. This is not a full registry or evidence audit.
     """
+    validate_experimental_source_consistency(dossier)
     claim = dossier["claim_entity"]
     discovery = dossier["discovery"]
     evidence = discovery["evidence"]

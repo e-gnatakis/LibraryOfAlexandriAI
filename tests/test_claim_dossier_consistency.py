@@ -117,6 +117,111 @@ class DossierConsistencyTest(unittest.TestCase):
                     thread.join(timeout=5)
                     server.server_close()
 
+    def test_public_dossier_experimental_source_pin_consistency_all_versions(self):
+        # Actual public producer outputs, independently repinned after each
+        # deliberately inconsistent mutation. Both exact and topic-only rows.
+        def remove_pin(value, path):
+            value["experimental_source_files"] = [
+                row for row in value["experimental_source_files"] if row["path"] != path]
+
+        def exact_evidence(value):
+            return value["staged_evidence"]["exact_target"][0]["evidence"]
+
+        def topic_evidence(value):
+            return value["staged_evidence"]["topic_only"][0]["evidence"]
+
+        def conflict(value):
+            evidence = exact_evidence(value)["source_file_sha256"]
+            path = next(iter(evidence))
+            evidence[path] = "0" * 64 if evidence[path] != "0" * 64 else "1" * 64
+
+        def missing_digest_pin(value):
+            remove_pin(value, next(iter(exact_evidence(value)["source_file_sha256"])))
+
+        def missing_handoff(value):
+            remove_pin(value, exact_evidence(value)["handoff"])
+
+        def duplicate_pin(value):
+            value["experimental_source_files"].append(dict(value["experimental_source_files"][0]))
+
+        def conflicting_pin(value):
+            row = dict(value["experimental_source_files"][0])
+            row["sha256"] = "0" * 64 if row["sha256"] != "0" * 64 else "1" * 64
+            value["experimental_source_files"].append(row)
+
+        def extra_pin(value):
+            value["experimental_source_files"].append({"path": "experiments/no-such-record.json", "sha256": "0"*64})
+
+        def missing_ledger(value):
+            remove_pin(value, topic_evidence(value)["ledger"])
+
+        def missing_manifest(value):
+            remove_pin(value, topic_evidence(value)["manifest"])
+
+        def missing_local_file(value):
+            remove_pin(value, next(iter(topic_evidence(value)["local_files"].values())))
+
+        def missing_evidence(value):
+            value["staged_evidence"]["exact_target"][0].pop("evidence")
+
+        cases = {
+            CLAIM: (conflict, missing_digest_pin, missing_handoff, duplicate_pin,
+                    conflicting_pin, extra_pin, missing_evidence),
+            "claim-alphatensor-4x4-f2-rank47": (missing_ledger, missing_manifest, missing_local_file),
+        }
+        for version, suffix in VERSIONS:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp) / "export"
+                subprocess.run([sys.executable, "-B", str(ROOT / f"scripts/build_claim_export{suffix}.py"),
+                                str(root)], check=True, capture_output=True, timeout=30)
+                folder = root / ("v" + version)
+                index = folder / "index.json"
+                index_raw = index.read_bytes()
+                server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    url = f"http://127.0.0.1:{server.server_port}/v{version}/index.json"
+                    def fetch(pin, claim):
+                        return subprocess.run([sys.executable, "-B", str(ROOT / f"scripts/fetch_claim_export{suffix}.py"),
+                                              url, "--index-sha256", pin, "--claim", claim],
+                                              capture_output=True, timeout=15)
+                    for claim, mutations in cases.items():
+                        dossier = folder / "claims" / (claim + ".json")
+                        body = dossier.read_bytes()
+                        index.write_bytes(index_raw)
+                        positive = fetch(sha256(index_raw).hexdigest(), claim)
+                        self.assertEqual(positive.returncode, 0, positive.stderr.decode())
+                        self.assertEqual(positive.stdout, body)
+                        for mutate in mutations:
+                            with self.subTest(claim=claim, mutation=mutate.__name__):
+                                value = json.loads(body)
+                                mutate(value)
+                                bad = json.dumps(value).encode()
+                                dossier.write_bytes(bad)
+                                modified = json.loads(index_raw)
+                                row = next(r for r in modified["claims"] if r["claim_id"] == claim)
+                                row.update(sha256=sha256(bad).hexdigest(), size_bytes=len(bad))
+                                raw = json.dumps(modified).encode()
+                                index.write_bytes(raw)
+                                rejected = fetch(sha256(raw).hexdigest(), claim)
+                                self.assertNotEqual(rejected.returncode, 0, mutate.__name__)
+                                self.assertEqual(rejected.stdout, b"")
+                                diagnostic = ({
+                                    conflict: b"conflicting dossier experimental source pins",
+                                    duplicate_pin: b"duplicate dossier experimental source path",
+                                    conflicting_pin: b"duplicate dossier experimental source path",
+                                    extra_pin: b"dossier experimental source pins differ from staged references",
+                                    missing_evidence: b"dossier staged evidence lacks source metadata",
+                                }).get(mutate, b"dossier experimental source reference lacks a pin")
+                                self.assertIn(diagnostic, rejected.stderr)
+                        dossier.write_bytes(body)
+                        index.write_bytes(index_raw)
+                finally:
+                    server.shutdown()
+                    thread.join(timeout=5)
+                    server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
