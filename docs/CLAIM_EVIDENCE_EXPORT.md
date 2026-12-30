@@ -165,6 +165,19 @@ responses (2 MiB index, 16 MiB dossier) and non-HTTPS endpoints except explicit
 loopback HTTP. No response directs the consumer to another host or executes
 received data. On error it exits nonzero and emits no dossier bytes.
 
+All three reference consumer versions also check the dossier's internal
+referential consistency after validating its independently pinned bytes and
+structural schema. Discovery assessments must refer to unique compatible
+evidence and end at their recorded status history; directly incident graph
+edges must have unique IDs and matching, correctly typed endpoints. A
+comparison-target status must have the corresponding supporting or
+contradicting relation tied to the referenced reproduction evidence URL.
+These checks refuse internally inconsistent producer snapshots even when
+the index and dossier have matching new hashes. They do not establish that
+a different otherwise-consistent snapshot is authoritative or that all
+graph edges are present in an external registry; the independent index
+pin remains required, and full local comparison is a separate operation.
+
 This reference consumer deliberately supports **only the current empty
 canonical verification registry**: it rejects a nonzero index count and any
 nonempty canonical record array, even if a fixture's index/body digests have

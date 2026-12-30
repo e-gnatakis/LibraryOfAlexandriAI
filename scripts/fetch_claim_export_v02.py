@@ -5,7 +5,8 @@ from http.client import HTTPException
 import sys
 from urllib.parse import urlsplit, urlunsplit
 
-from fetch_claim_export import get, validate, digest, MAX_INDEX, MAX_DOSSIER, ID
+from fetch_claim_export import (get, validate, validate_dossier_consistency, digest,
+                                MAX_INDEX, MAX_DOSSIER, ID)
 from build_claim_export import encode
 from export_claim_evidence import export_claim
 from inspect_evidence import ROOT, read_local, read_json, require
@@ -53,6 +54,7 @@ def fetch(url,pin,claim=None,include=False):
             and dossier["registry_sources"]==index["registry_sources"] and dossier["canonical_records_in_registry"]==0
             and dossier["canonical_records_for_claim"]==[] and dossier["preserved_replay"] is None,
             "dossier identity, canonical boundary or snapshot differs")
+    validate_dossier_consistency(dossier)
     for item in dossier["staged_evidence"]["exact_target"]:
         require(item.get("claim_id")==claim and item.get("canonical_promotion_authorized") is False,
                 "unexpected exact experimental binding")
