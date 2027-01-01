@@ -42,3 +42,51 @@ class ExternalCarcaraReportTests(unittest.TestCase):
     a,b=enc(p),enc(r);bad=b.replace(b'"checker_accepted":true',b'"checker_accepted":true,"checker_accepted":false')
     for z in (bad,b' '+b,b.replace(b'"returncode":0',b'"returncode":0.0')):
         with self.assertRaises(ValueError):v.inspect(a,v.digest(a),z,v.digest(z))
+
+def pair2(verdict='VALID', expected='VALID', stderr=b'', reason=None):
+    p,r=pair(verdict,expected)
+    r.update(format='AXIOM-CARCARA-LOCAL-REPORT/0.2',stderr_sha256=None if stderr is None else v.digest(stderr),
+             stderr_empty=None if stderr is None else not stderr,inconclusive_reason=reason)
+    return p,r
+
+class ExternalCarcaraV2Tests(unittest.TestCase):
+ def test_completed_and_missing_capture(self):
+    for verdict,stderr in [('VALID',b''),('HOLEY',b''),('INVALID',b''),('INVALID',b'error')]:
+        p,r=pair2(verdict,stderr=stderr);out=view(p,r)
+        self.assertEqual(out['format'],'LIBRARY-EXTERNAL-CARCARA-REPORT-INSPECTION/0.2')
+        self.assertEqual(out['reported_stderr_sha256'],v.digest(stderr))
+        self.assertIs(out['reported_stderr_empty'],not stderr)
+        self.assertIsNone(out['reported_inconclusive_reason'])
+        self.assertIs(out['stderr_available'],False)
+        for flag in v.AUTHORITY:self.assertIs(out[flag],False)
+    for reason in ('UNSUPPORTED_PLATFORM','TIMEOUT','OUTPUT_LIMIT','EXECUTION_ERROR'):
+        p,r=pair2('INCONCLUSIVE',stderr=None,reason=reason)
+        self.assertEqual(view(p,r)['reported_inconclusive_reason'],reason)
+    for code,stdout,stderr in ((0,b'valid\n',b'warning'),(1,b'other',b''),(255,b'',b''),(-64,b'',b''),(0,b'holey\n',b'warning')):
+        p,r=pair2('INCONCLUSIVE',stderr=stderr,reason='UNEXPECTED_PROCESS_RESULT')
+        r.update(returncode=code,stdout_sha256=v.digest(stdout))
+        self.assertEqual(view(p,r)['reported_checker_verdict'],'INCONCLUSIVE')
+ def test_refuse_v2_untruthful_metadata(self):
+    for key,val in [('stderr_empty',False),('stderr_empty',1),('stderr_sha256','0'*64),('stderr_sha256',None),('inconclusive_reason','TIMEOUT'),('returncode',False),('stdout_sha256','0'*64),('canonical_promotion_authorized',True)]:
+        p,r=pair2();r[key]=val
+        with self.subTest(key=key,val=val), self.assertRaises(ValueError):view(p,r)
+    for code,stdout,stderr in ((0,b'valid\n',b''),(1,b'invalid\n',b'warning'),(0,b'holey\n',b''),(256,b'other',b''),(-65,b'other',b'')):
+        p,r=pair2('INCONCLUSIVE',stderr=stderr,reason='UNEXPECTED_PROCESS_RESULT')
+        r.update(returncode=code,stdout_sha256=v.digest(stdout))
+        with self.subTest(code=code,stdout=stdout),self.assertRaises(ValueError):view(p,r)
+    for key,val in [('returncode',0),('stdout_sha256',v.digest(b'')),('stderr_sha256',v.digest(b'')),('stderr_empty',False),('inconclusive_reason',None),('inconclusive_reason','UNEXPECTED_PROCESS_RESULT'),('inconclusive_reason','UNKNOWN')]:
+        p,r=pair2('INCONCLUSIVE',stderr=None,reason='TIMEOUT');r[key]=val
+        with self.subTest(key=key,val=val),self.assertRaises(ValueError):view(p,r)
+ def test_v2_exact_fields_and_profile(self):
+    for field in ('stderr_sha256','stderr_empty','inconclusive_reason'):
+        p,r=pair2();del r[field]
+        with self.assertRaises(ValueError):view(p,r)
+    p,r=pair2();r['format']=v.REPORT
+    with self.assertRaises(ValueError):view(p,r)
+ def test_v1_impossible_linux_codes(self):
+    for code in (-65,256,2147483647,-2147483648):
+        p,r=pair('INCONCLUSIVE');r.update(returncode=code,stdout_sha256=v.digest(b'other'))
+        with self.subTest(code=code),self.assertRaises(ValueError):view(p,r)
+    for code in (-64,-9,-1,0,1,255):
+        p,r=pair('INCONCLUSIVE');r.update(returncode=code,stdout_sha256=v.digest(b'other'))
+        self.assertEqual(view(p,r)['format'],v.VIEW)
