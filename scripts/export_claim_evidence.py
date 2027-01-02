@@ -116,6 +116,29 @@ def replay_preserved(claim_id):
             "proofs_executed": False, "truth_established": False}
 
 
+NOAA = "claim-noaa-marine-co2-decade-contrast"
+
+
+def check_noaa(entities, edges):
+    """Check only the three local artifacts bound by this registry claim."""
+    dataset = "artifact-noaa-global-co2-pinned"
+    report = "artifact-noaa-global-co2-report"
+    links = {(edge["subject"], edge["predicate"], edge["object"]) for edge in edges}
+    require({(NOAA, "depends_on", dataset), (report, "supports", NOAA)} <= links,
+            "missing NOAA evidence link")
+    pins = entities[dataset]["source_sha256"]
+    require(isinstance(pins, dict) and set(pins) == {"co2_annmean_gl.csv", "co2_mm_gl.csv"},
+            "unexpected NOAA input set")
+    # Paths come only from this fixed set, never from a received bundle.
+    for name, pin in sorted({**pins, "result.json": entities[report]["sha256"]}.items()):
+        raw = read_local(ROOT, "data/noaa-co2/" + name)
+        require(digest(raw) == pin, f"NOAA artifact mismatch: {name}")
+        if name == "result.json":
+            result = read_json(raw)
+            require(isinstance(result, dict) and result.get("source_sha256") == pins,
+                    "NOAA report references different inputs")
+
+
 def export_claim(selector, with_replay=False):
     docs, sources = source_snapshot()
     entities = index_unique(docs["entities"], "id")
@@ -133,9 +156,15 @@ def export_claim(selector, with_replay=False):
     bound = [row for row in records.values()
              if row["claim"]["reference"] == {"kind": "library_entity", "value": claim_id}]
 
-    rows, canonical_count, inspected = inspect(ROOT)
-    require(all(inspected[k] == docs[k] for k in inspected) and canonical_count == len(records),
-            "registry changed during evidence inspection")
+    if claim_id == NOAA:
+        # The EXP-019/020 inspector has no staged records for this target.
+        # Keep the 0.1 dossier byte-compatible. Its two artifact entities hold the pins.
+        check_noaa(entities, edges)
+        rows, canonical_count = [], len(records)
+    else:
+        rows, canonical_count, inspected = inspect(ROOT)
+        require(all(inspected[k] == docs[k] for k in inspected) and canonical_count == len(records),
+                "registry changed during evidence inspection")
     exact = [row for row in rows if row["claim_id"] == claim_id]
     topic = [row for row in rows if row.get("topic_navigation_id") == claim_id
              and row["claim_id"] != claim_id]
@@ -145,6 +174,8 @@ def export_claim(selector, with_replay=False):
     # or hostile filesystem attestation; a trusted stable checkout is required.
     require(source_snapshot()[1] == sources and source_files(exact + topic) == evidence_pins,
             "source changed during export")
+    if claim_id == NOAA:
+        check_noaa(entities, edges)
     return {"format": FORMAT, "claim_entity": claim, "discovery": discovery,
             "direct_relations": sorted(edges, key=lambda row: row["id"]),
             "connected_entities": [entities[key] for key in sorted(endpoints)],
@@ -180,6 +211,9 @@ def main(argv=None):
                       "format": FORMAT, "claim_id": expected["claim_entity"]["id"],
                       "canonical_promotion_authorized": False, "truth_established": False,
                       "preserved_replay_performed": args.replay_preserved}
+            if result["claim_id"] == NOAA:
+                result.update(artifacts_verified=True, calculation_reproduced=False,
+                              independent_replication_performed=False)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False, sort_keys=True, indent=2))
     except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as exc:
         parser.exit(2, f"Claim evidence export failed: {exc}\n")
