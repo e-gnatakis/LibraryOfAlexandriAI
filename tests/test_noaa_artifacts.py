@@ -19,7 +19,7 @@ class ArtifactTests(unittest.TestCase):
         for folder in ("registry", "data/noaa-co2"):
             shutil.copytree(ROOT / folder, self.root / folder)
         (self.root / "scripts").mkdir()
-        for name in ("export_claim_evidence", "inspect_evidence", "search_registry"):
+        for name in ("noaa_evidence", "export_claim_evidence", "inspect_evidence", "search_registry"):
             shutil.copyfile(ROOT / f"scripts/{name}.py", self.root / f"scripts/{name}.py")
         self.packet = self.root / "packet.json"
         initial = self.call("export", CLAIM)
@@ -27,7 +27,7 @@ class ArtifactTests(unittest.TestCase):
         self.packet.write_bytes(initial.stdout)
 
     def call(self, *args):
-        return subprocess.run([sys.executable, "-B", "scripts/export_claim_evidence.py", *args],
+        return subprocess.run([sys.executable, "-B", "scripts/noaa_evidence.py", *args],
                               cwd=self.root, capture_output=True, timeout=15)
 
     def test_scoped_success_with_no_exp019(self):

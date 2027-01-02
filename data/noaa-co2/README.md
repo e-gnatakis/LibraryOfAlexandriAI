@@ -72,15 +72,3 @@ A separate [finite AXIOM evidence transfer](../../experiments/finite-noaa/README
 archives and replays the derived annual difference in exact millippm, with a
 deliberate off-by-one control. It does not revalidate the original NOAA
 measurements or bind a portable CVR to the canonical scientific claim.
-
-## Reading a successful dossier check
-
-Both export and verify check the two CSV files and result.json against the
-linked registry artifacts. Verification also compares the supplied dossier
-with the local snapshot. The registry snapshot still covers all registry files.
-Unrelated EXP-019/020 archives are outside this NOAA check. Use the full
-evidence inspector for that audit. The 0.1 dossier bytes are unchanged.
-
-A successful verification reports `artifacts_verified=true`. No calculation
-or independent replication runs in that command. Use the separate analysis
-command above to reproduce the calculation.
